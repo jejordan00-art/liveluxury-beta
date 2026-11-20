@@ -50,14 +50,15 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (5) Suscripciones mensuales al Club de Fans con auto-renovación;
   (6) Pruebas automatizadas en `unified-monetization-engine.test.ts` aprobadas al 100%. Total plataforma: **460 pruebas automatizadas aprobadas (455 Node.js + 5 Python con 0 fallos)**.
 - Sistema de Estudios, Liquidaciones Quincenales, Monitores y Consola de Administración (Paso 6 - D135): Implementación de `apps/api/src/studios-admin/unified-studios-admin-engine.ts` y montaje en `apps/api/src/main.ts` (/api/v1/studios/overview, /monitors/assign, /settlements/quincena, /api/v1/admin/macro-overview, /tickets/resolve) con 5/5 pruebas aprobadas.
-- Funciones Avanzadas: IA, Recomendaciones, Video ABR, Galerías PPV, Redes Sociales, Búsqueda Multicriterio y Afiliados (Paso 7 - D136): Implementación de `apps/api/src/advanced-features/unified-advanced-engine.ts` y montaje en `apps/api/src/main.ts` (/api/v1/advanced/recommendations, /ai/suggestions, /video/abr-profile, /ppv/create, /ppv/list, /socials, /search, /affiliates/create, /affiliates/click, /affiliates/convert):
-  (1) Recomendaciones contextuales sin PII basadas en tags, horarios y geolocalización;
-  (2) Asistente de IA generativa para metas dinámicas de sala, mensajes de bienvenida y títulos de show;
-  (3) Optimización ABR de video desde 144p hasta 8K UHD y Solo Audio según ancho de banda medido;
-  (4) Galerías PPV (fotos y videos cifrados con thumbnails con blur) y vinculación de redes sociales verificadas;
-  (5) Búsqueda avanzada multicriterio cruzada y motor de marketing de afiliados con liquidación de comisiones;
-  (6) Pruebas automatizadas en `unified-advanced-engine.test.ts` aprobadas al 100%. Total plataforma: **470 pruebas automatizadas aprobadas (465 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D136` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Funciones Avanzadas: IA, Recomendaciones, Video ABR, Galerías PPV, Redes Sociales, Búsqueda Multicriterio y Afiliados (Paso 7 - D136): Implementación de `apps/api/src/advanced-features/unified-advanced-engine.ts` y montaje en `apps/api/src/main.ts` con 5/5 pruebas aprobadas.
+- Auditoría Profunda Fase 2, Telemetría WebRTC en Tiempo Real, Selectores de Entrada y Privacidad Financiera (D137):
+  (1) Auditoría completa de arquitectura, backend y frontend en [docs/FASE_2_DEEP_AUDIT_REPORT.md](file:///d:/proyectos/webcams/docs/FASE_2_DEEP_AUDIT_REPORT.md);
+  (2) Control de versiones Git inicializado con punto de restauración seguro;
+  (3) Overlay de telemetría HUD en tiempo real (#stream-diagnostics-hud) en reproductor principal con FPS, bitrate, latencia, jitter y packet loss;
+  (4) Selector interactivo de dispositivos multimedia (cámaras múltiples y micrófonos) en Creator Studio;
+  (5) Conmutador de privacidad en Billetera para ocultar rango VIP en salas públicas;
+  (6) Total plataforma: **470 pruebas automatizadas aprobadas (465 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D137` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
