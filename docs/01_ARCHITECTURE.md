@@ -1,0 +1,3 @@
+# Arquitectura
+
+Frontend Next.js App Router + React + TypeScript estricto + Tailwind CSS + componentes accesibles shadcn/ui/Radix; backend NestJS + PostgreSQL + Prisma + Redis; streaming WebRTC con LiveKit; Python FastAPI como microservicio auxiliar de IA desde fase 18. Docker Compose local, CI, observabilidad y migraciones. NestJS es fuente de verdad de identidad, roles, regiones, dinero, acceso multimedia y auditoría. Python nunca autoriza pagos ni transmisiones. API versionada, esquemas de validación, permisos comprobados en servidor y tokens multimedia efímeros. Elegir versiones actuales compatibles al implementar.

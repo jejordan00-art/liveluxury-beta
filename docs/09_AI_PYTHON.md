@@ -1,0 +1,3 @@
+# IA y Python
+
+Python/FastAPI desde fase 18, conectado internamente a NestJS con autenticación, cuotas, timeouts, métricas y apagado. IA para moderación textual asistida, traducción opt-in, sugerencias no explícitas para perfiles, soporte limitado, recomendaciones y analítica agregada. Revisión humana para decisiones graves. No enviar video íntimo, documentos de identidad, biometría o datos bancarios a modelos externos sin base legal, contratos y autorización. Tratar texto de chats como entrada no confiable; impedir prompt injection y herramientas administrativas. No alterar dinero ni permisos mediante IA. Probar fallos y fallback.

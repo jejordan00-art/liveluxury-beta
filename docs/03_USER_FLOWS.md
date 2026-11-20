@@ -1,0 +1,3 @@
+# Flujos
+
+Espectador: portada neutra → control de edad/región → registro → descubrir → perfil → sala pública → seguir/propina → historial. Privado: tarifa visible → solicitud → aceptación → confirmación de saldo → sesión exclusiva → contador de servidor → finalizar → recibo. Modelo: registro → verificación y consentimiento → perfil artístico → privacidad y tarifas → prueba de dispositivos → directo → moderación y privados → finalizar → ganancias. Administración: reporte → revisión humana → acción proporcional → registro → apelación. Contemplar red lenta, saldo insuficiente, revocación, cancelación, falta de permisos y reconexión.

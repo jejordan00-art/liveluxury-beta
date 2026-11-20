@@ -1,0 +1,9 @@
+{
+  "name": "@platform/database",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "index.ts",
+  "scripts": {
+    "test": "node --experimental-strip-types --test postgres-repository.test.ts"
+  }
+}

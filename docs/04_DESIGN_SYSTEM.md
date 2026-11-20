@@ -1,0 +1,3 @@
+# Sistema de diseño
+
+Tokens: canvas, surface, surface-raised, text-primary, text-muted, accent, border, focus, danger, success, warning; spacing base 4px, radios sm/md/lg/xl y escala tipográfica consistente. Componentes: Button, IconButton, Input, Select, FormField, Dialog, Drawer, Tabs, Toast, Alert, Skeleton, EmptyState, CreatorCard, StreamCard, VideoShell, ChatFeed, ChatComposer, TipDialog, PriceDisclosure, BalanceChip, SessionTimer, DeviceSelector, NetworkStatus, StopStreamAction, DataTable, Pagination y AgeGateScreen. Diseñar prototipos y validar tareas antes de elegir estética final. Evitar efectos que distraigan o escondan controles de seguridad. Localización desde el comienzo con cadenas externas.

@@ -1,0 +1,3 @@
+# Mapa de pantallas
+
+Rutas previstas: /, /age-check, /auth/login, /auth/signup, /auth/recovery, /discover, /live, /creators/[slug], /rooms/[id], /private/request/[id], /private/session/[id], /wallet, /wallet/history, /following, /settings, /creator/onboarding, /creator/dashboard, /creator/studio, /creator/profile, /creator/prices, /creator/earnings, /creator/payouts, /creator/safety, /moderation/queue, /moderation/case/[id], /admin, /help, /safety, /legal, /status. Cada ruta debe tener permisos por rol, edad y región evaluados en servidor, y estados de carga/error/sin permiso. Prohibido precargar medios restringidos detrás de una capa visual.

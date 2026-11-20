@@ -1,0 +1,3 @@
+# Visión y alcance
+
+Plataforma de streaming para adultos, Colombia como mercado principal y disponibilidad internacional solo en países aprobados. Dos modalidades: transmisiones públicas gratuitas con propinas y sesiones privadas de pago por minuto. Experiencias diferenciadas para espectadores, modelos/creadores y personal administrativo. No clonar marcas o interfaces existentes. El MVP debe operar primero con datos de demostración y dinero de prueba. Todo contenido adulto requiere controles de acceso por edad y región adecuados, verificaciones de identidad y consentimiento de todos los participantes y moderación efectiva.

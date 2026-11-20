@@ -1,0 +1,3 @@
+# Seguridad y cumplimiento
+
+Bloquear por defecto mercados pendientes. Verificación apropiada de edad para espectadores y edad, identidad y consentimiento para todas las personas en cámara. Prohibir menores y contenido no consentido. RBAC en servidor, MFA administrativo, cifrado, retención mínima, controles de privacidad, reportes, revisión humana y apelaciones. No guardar documentos o material íntimo innecesariamente; no grabación automática. Contratos de proveedores de hosting/video/pagos/IA y asesoría legal por país antes de producción. Datos de prueba sintéticos. Pruebas de autorización, privacidad, antiabuso, inyección y seguridad del ledger.

@@ -1,0 +1,10 @@
+{
+  "name": "@platform/ui-tokens",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "scripts": {
+    "test": "node --test src/**/*.test.ts"
+  }
+}

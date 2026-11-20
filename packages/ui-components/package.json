@@ -1,0 +1,10 @@
+{
+  "name": "@platform/ui-components",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./src/contracts.ts",
+  "types": "./src/contracts.ts",
+  "scripts": {
+    "test": "node --test src/**/*.test.ts"
+  }
+}

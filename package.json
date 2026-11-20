@@ -1,0 +1,20 @@
+{
+  "name": "streaming-platform-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Plataforma internacional de streaming para adultos con sede en Colombia",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "test:core": "node --experimental-strip-types --test src/core/*.test.ts",
+    "test": "node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts",
+    "docker:up": "docker compose -f docker/docker-compose.yml up -d",
+    "docker:down": "docker compose -f docker/docker-compose.yml down"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

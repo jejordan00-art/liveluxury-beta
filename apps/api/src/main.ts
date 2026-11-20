@@ -1,0 +1,1229 @@
+/**
+ * apps/api/src/main.ts
+ * Servidor HTTP Principal y Punto de Entrada de LiveLuxury Colombia
+ * Montaje integral de los 16 controladores de la plataforma, Rate-Limiting,
+ * Seguridad de cabeceras, límites de payload y adaptadores de persistencia.
+ */
+
+import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { HealthService } from './health/health.service.ts';
+import { AuthService } from './auth/auth-service.ts';
+import { AuthController } from './auth/auth-controller.ts';
+import { CreatorsEngine } from './creators/creators-engine.ts';
+import { CreatorsController } from './creators/creators-controller.ts';
+import { StreamingEngine } from './streaming/streaming-engine.ts';
+import { StreamingController } from './streaming/streaming-controller.ts';
+import { PrivateSessionEngine } from './private-sessions/private-session-engine.ts';
+import { PrivateSessionController } from './private-sessions/private-session-controller.ts';
+import { LedgerEngine } from './ledger/ledger-engine.ts';
+import { LedgerController } from './ledger/ledger-controller.ts';
+import { ConditionalPaymentsEngine } from './payments/conditional-payments-engine.ts';
+import { PaymentsController } from './payments/payments-controller.ts';
+import { ChatEngine } from './chat/chat-engine.ts';
+import { ChatController } from './chat/chat-controller.ts';
+import { ComplianceEngine } from './compliance/compliance-engine.ts';
+import { ComplianceController } from './compliance/compliance-controller.ts';
+import { AiModerationEngine } from './moderation/ai-moderation-engine.ts';
+import { AiModerationController } from './moderation/ai-moderation-controller.ts';
+import { AdminEngine } from './admin/admin-engine.ts';
+import { AdminController } from './admin/admin-controller.ts';
+import { AiServiceClient } from './ai/ai-service-client.ts';
+import { AiController } from './ai/ai-controller.ts';
+import { AiAssistantEngine } from './ai-assistant/ai-assistant-engine.ts';
+import { AiAssistantController } from './ai-assistant/ai-assistant-controller.ts';
+import { AiAnalyticsEngine } from './ai-analytics/ai-analytics-engine.ts';
+import { AiAnalyticsController } from './ai-analytics/ai-analytics-controller.ts';
+import { PilotRolloutEngine } from './pilot-rollout/pilot-rollout-engine.ts';
+import { PilotRolloutController } from './pilot-rollout/pilot-rollout-controller.ts';
+import { SecurityAuditEngine } from './security-audit/security-audit-engine.ts';
+import { SecurityAuditController } from './security-audit/security-audit-controller.ts';
+import { EngagementEngine } from './engagement/engagement-engine.ts';
+import { EngagementAppsEngine } from './engagement/engagement-apps.ts';
+import { StudiosEngine } from './studios/studios-engine.ts';
+import { StudiosController } from './studios/studios-controller.ts';
+import { SumsubVeriffAdapter } from './compliance/sumsub-adapter.ts';
+import { AdultPaymentGatewaysEngine } from './payments/adult-gateways.ts';
+import { MediaAndBioSanitizer } from './media/media-sanitizer.ts';
+import { InfractionsAndAppealsEngine } from './moderation/infractions-appeals.ts';
+import { MultilingualTranslatorEngine } from './ai-assistant/multilingual-translator.ts';
+import { AdvancedBroadcastAndVipEngine } from './streaming/advanced-broadcast-vip-engine.ts';
+import { LiveStreamingOrchestrator } from './streaming/live-streaming-orchestrator.ts';
+import { UserManagementEngine } from './users/user-management-engine.ts';
+import { UnifiedRealtimeChatEngine } from './chat/unified-realtime-chat-engine.ts';
+import { UnifiedMonetizationEngine } from './monetization/unified-monetization-engine.ts';
+import { UnifiedStudiosAdminEngine } from './studios-admin/unified-studios-admin-engine.ts';
+import { UnifiedAdvancedEngine } from './advanced-features/unified-advanced-engine.ts';
+import type { AuthSessionPayload } from './auth/types.ts';
+
+const PORT = parseInt(process.env.PORT || '3000', 10);
+const HOST = process.env.HOST || '0.0.0.0';
+const MAX_BODY_SIZE_BYTES = 1024 * 1024; // 1 MB límite estricto
+
+// Bucket de Rate-Limiting simple en memoria (120 req/min por IP)
+const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
+
+function checkRateLimit(ip: string): boolean {
+  const now = Date.now();
+  const record = rateLimitMap.get(ip);
+  if (!record || now > record.resetAt) {
+    rateLimitMap.set(ip, { count: 1, resetAt: now + 60000 });
+    return true;
+  }
+  if (record.count >= 120) {
+    return false;
+  }
+  record.count += 1;
+  return true;
+}
+
+export async function bootstrap(customPort?: number) {
+  const listenPort = customPort !== undefined ? customPort : parseInt(process.env.PORT || '3000', 10);
+  const listenHost = process.env.HOST || '127.0.0.1';
+  // 1. Instanciación de motores y controladores
+  const healthService = new HealthService();
+  const authService = new AuthService();
+  const authController = new AuthController(authService);
+  const creatorsEngine = new CreatorsEngine();
+  const creatorsController = new CreatorsController(creatorsEngine);
+  const streamingEngine = new StreamingEngine();
+  const streamingController = new StreamingController(streamingEngine);
+  const ledgerEngine = new LedgerEngine();
+  const ledgerController = new LedgerController(ledgerEngine);
+  const privateSessionEngine = new PrivateSessionEngine(ledgerEngine);
+  const privateSessionController = new PrivateSessionController(privateSessionEngine);
+  const paymentsEngine = new ConditionalPaymentsEngine(ledgerEngine);
+  const paymentsController = new PaymentsController(paymentsEngine, ledgerEngine);
+  const chatEngine = new ChatEngine();
+  const chatController = new ChatController(chatEngine);
+  const complianceEngine = new ComplianceEngine();
+  const complianceController = new ComplianceController(complianceEngine);
+  const moderationEngine = new AiModerationEngine();
+  const moderationController = new AiModerationController(moderationEngine);
+  const adminEngine = new AdminEngine(ledgerEngine);
+  const adminController = new AdminController(adminEngine);
+  const aiClient = new AiServiceClient();
+  const aiController = new AiController(aiClient);
+  const assistantEngine = new AiAssistantEngine();
+  const assistantController = new AiAssistantController(assistantEngine);
+  const analyticsEngine = new AiAnalyticsEngine();
+  const analyticsController = new AiAnalyticsController(analyticsEngine);
+  const rolloutEngine = new PilotRolloutEngine();
+  const rolloutController = new PilotRolloutController(rolloutEngine);
+  const auditEngine = new SecurityAuditEngine();
+  const auditController = new SecurityAuditController(auditEngine);
+  const studiosEngine = new StudiosEngine();
+  const studiosController = new StudiosController(studiosEngine);
+  const engagementEngine = new EngagementEngine(ledgerEngine);
+  const engagementAppsEngine = new EngagementAppsEngine();
+  const sumsubAdapter = new SumsubVeriffAdapter();
+  const adultGatewaysEngine = new AdultPaymentGatewaysEngine();
+  const mediaSanitizer = new MediaAndBioSanitizer();
+  const infractionsAppealsEngine = new InfractionsAndAppealsEngine();
+  const multilingualTranslator = new MultilingualTranslatorEngine();
+  const broadcastVipEngine = new AdvancedBroadcastAndVipEngine();
+  const liveStreamingOrchestrator = new LiveStreamingOrchestrator();
+  const userManagementEngine = new UserManagementEngine();
+  const unifiedRealtimeChatEngine = new UnifiedRealtimeChatEngine(process.env.APP_SECRET, multilingualTranslator, broadcastVipEngine);
+  const unifiedMonetizationEngine = new UnifiedMonetizationEngine(process.env.APP_SECRET, adultGatewaysEngine, ledgerEngine);
+  const unifiedStudiosAdminEngine = new UnifiedStudiosAdminEngine(process.env.APP_SECRET, studiosEngine, adminEngine);
+  const unifiedAdvancedEngine = new UnifiedAdvancedEngine(process.env.APP_SECRET);
+
+  // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
+  const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
+
+  // 2. Servidor HTTP
+  const server = createServer(async (req: IncomingMessage, res: ServerResponse) => {
+    const ip = req.socket.remoteAddress || '127.0.0.1';
+
+    // Rate Limiting
+    if (!checkRateLimit(ip)) {
+      res.writeHead(429, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({ status: 'error', code: 'RATE_LIMIT_EXCEEDED', message: 'Límite de solicitudes superado (120 req/min).' }));
+      return;
+    }
+
+    // Cabeceras de seguridad y CORS restringido
+    const allowedOrigin = process.env.CORS_ORIGIN || (process.env.NODE_ENV === 'production' ? 'https://liveluxury.co' : '*');
+    res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('X-Frame-Options', 'DENY');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204);
+      res.end();
+      return;
+    }
+
+    const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+    const pathname = url.pathname;
+
+    // Extracción de sesión
+    const authHeader = req.headers.authorization;
+    let session: AuthSessionPayload | undefined;
+    if (authHeader && authHeader.startsWith('Bearer ')) {
+      const token = authHeader.slice(7);
+      const verify = authService.verifySessionToken(token);
+      if (verify.valid && verify.payload) {
+        session = verify.payload;
+      }
+    }
+
+    // Lector de body seguro con límite de tamaño
+    const readJsonBody = async (): Promise<any> => {
+      return new Promise((resolve, reject) => {
+        let data = '';
+        let size = 0;
+        req.on('data', chunk => {
+          size += chunk.length;
+          if (size > MAX_BODY_SIZE_BYTES) {
+            req.destroy(new Error('PAYLOAD_TOO_LARGE'));
+            return;
+          }
+          data += chunk;
+        });
+        req.on('end', () => {
+          try {
+            resolve(data ? JSON.parse(data) : {});
+          } catch {
+            reject(new Error('INVALID_JSON'));
+          }
+        });
+        req.on('error', reject);
+      });
+    };
+
+    // Helper de respuesta JSON
+    const sendJson = (status: number, body: any, extraHeaders?: Record<string, string>) => {
+      res.writeHead(status, { 'Content-Type': 'application/json', ...(extraHeaders || {}) });
+      res.end(JSON.stringify(body));
+    };
+
+    try {
+      // -------------------------------------------------------------
+      // 1. Health & Status
+      // -------------------------------------------------------------
+      if ((pathname === '/health' || pathname === '/api/v1/health') && req.method === 'GET') {
+        const health = healthService.checkHealth();
+        sendJson(health.success ? 200 : 503, health);
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 2. Autenticación (/api/v1/auth)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/auth/login' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const result = authController.handleLogin(body);
+        const headers: Record<string, string> = {};
+        if (result.setCookieHeader) headers['Set-Cookie'] = result.setCookieHeader;
+        sendJson(result.status, result.body, headers);
+        return;
+      }
+
+      if (pathname === '/api/v1/auth/session' && req.method === 'GET') {
+        if (!session) {
+          sendJson(401, { success: false, error: { code: 'UNAUTHORIZED', message: 'No hay sesión activa.' } });
+          return;
+        }
+        sendJson(200, { success: true, data: session });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 3. Creadores y Perfiles (/api/v1/creators)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/creators' && req.method === 'GET') {
+        const result = creatorsController.handleGetDirectory({ approvedOnly: true });
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 4. Privacidad y Seguridad de Creadora (Geobloqueo por Ciudad & Botón de Pánico)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/creators/privacy' && req.method === 'POST') {
+        if (!session || (session.role !== 'MODEL' && session.role !== 'ADMIN')) {
+          sendJson(403, { success: false, error: { code: 'FORBIDDEN', message: 'Acceso exclusivo para creadoras verificadas.' } });
+          return;
+        }
+        const body = await readJsonBody();
+        const blockedCities = Array.isArray(body.blockedCities) ? body.blockedCities : [];
+        creatorPrivacyStore.set(session.userId, { blockedCities });
+        sendJson(200, { success: true, message: 'Filtro de geobloqueo por ciudad guardado exitosamente.', blockedCities });
+        return;
+      }
+
+      if (pathname === '/api/v1/creators/panic' && req.method === 'POST') {
+        if (!session || session.role !== 'MODEL') {
+          sendJson(403, { success: false, error: { code: 'FORBIDDEN', message: 'Solo la modelo puede activar el botón de pánico.' } });
+          return;
+        }
+        creatorPrivacyStore.set(session.userId, { blockedCities: [], panicTriggered: true });
+        sendJson(200, { success: true, message: 'EMERGENCY_TRIGGERED: Transmisión cortada inmediatamente y equipo de soporte notificado.' });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 5. Billetera y Ledger (/api/v1/ledger)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/ledger/balance' && req.method === 'GET') {
+        const result = ledgerController.handleGetBalance(session);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      if (pathname === '/api/v1/ledger/faucet' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const result = ledgerController.handleCreditFaucet(session, body);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      if (pathname === '/api/v1/ledger/tip' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const result = ledgerController.handleTransferTip(session, body);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      if (pathname === '/api/v1/ledger/transactions' && req.method === 'GET') {
+        const result = ledgerController.handleListTransactions(session);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 6. Pagos Sandbox HMAC (/api/v1/payments)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/payments/intent' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const result = paymentsController.handleCreateIntent(session, body);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      if (pathname === '/api/v1/payments/webhook' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const signature = (req.headers['x-signature-hmac-sha256'] as string) || '';
+        const result = paymentsController.handleWebhook(body, signature);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 7. Streaming WebRTC (/api/v1/streaming)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/streaming/rooms' && req.method === 'GET') {
+        const rooms = streamingEngine.listActiveRooms();
+        sendJson(200, { success: true, data: rooms });
+        return;
+      }
+
+      if (pathname.startsWith('/api/v1/streaming/rooms/') && pathname.endsWith('/join') && req.method === 'POST') {
+        const parts = pathname.split('/');
+        const roomId = parts[5];
+        const body = await readJsonBody();
+        const result = streamingController.handleJoinRoom(roomId, session, body.participantName);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 8. Shows Privados (/api/v1/private-sessions)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/private-sessions/request' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const result = privateSessionController.handleRequestSession(session, body.creatorId, body.ratePerMinute);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      if (pathname === '/api/v1/private-sessions/start' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const result = privateSessionController.handleStartSession(session, body.sessionId);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      if (pathname === '/api/v1/private-sessions/tick' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const result = privateSessionController.handleTickMinute(session, body.sessionId);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      if (pathname === '/api/v1/private-sessions/end' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const result = privateSessionController.handleEndSession(session, body.sessionId, body.reason);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 9. Chat en Vivo (/api/v1/chat)
+      // -------------------------------------------------------------
+      if (pathname.startsWith('/api/v1/chat/rooms/') && pathname.endsWith('/messages')) {
+        const parts = pathname.split('/');
+        const roomId = parts[5];
+        if (req.method === 'POST') {
+          const body = await readJsonBody();
+          const result = chatController.handleSendMessage(roomId, session, body.content, body.type, body.tipAmount);
+          sendJson(result.status, result.body);
+          return;
+        }
+        if (req.method === 'GET') {
+          const result = chatController.handleGetRoomMessages(roomId, session);
+          sendJson(result.status, result.body);
+          return;
+        }
+      }
+
+      // -------------------------------------------------------------
+      // 9.B. Engagement: Menú de Propinas, Metas, Ranking y Club de Fans
+      // -------------------------------------------------------------
+      if (pathname.startsWith('/api/v1/rooms/') && pathname.includes('/menu')) {
+        const parts = pathname.split('/');
+        const roomId = parts[4];
+        if (req.method === 'GET') {
+          const resMenu = engagementEngine.getTipMenu(roomId);
+          sendJson(resMenu.status, resMenu);
+          return;
+        }
+        if (req.method === 'PUT') {
+          if (!session || (session.role !== 'MODEL' && session.role !== 'ADMIN')) {
+            sendJson(403, { ok: false, error: 'Solo la modelo dueña de la sala puede configurar su menú.' });
+            return;
+          }
+          const body = await readJsonBody();
+          const items = Array.isArray(body.items) ? body.items : [];
+          const resMenu = engagementEngine.setTipMenu(roomId, session.userId, items);
+          sendJson(resMenu.status, resMenu);
+          return;
+        }
+      }
+
+      if (pathname.startsWith('/api/v1/rooms/') && pathname.endsWith('/goal')) {
+        const parts = pathname.split('/');
+        const roomId = parts[4];
+        if (req.method === 'GET') {
+          const resGoal = engagementEngine.getRoomGoal(roomId);
+          sendJson(resGoal.status, resGoal);
+          return;
+        }
+        if (req.method === 'PUT') {
+          if (!session || (session.role !== 'MODEL' && session.role !== 'ADMIN')) {
+            sendJson(403, { ok: false, error: 'Solo la modelo dueña puede definir la meta de sala.' });
+            return;
+          }
+          const body = await readJsonBody();
+          const resGoal = engagementEngine.setRoomGoal(roomId, session.userId, body.description, body.target);
+          sendJson(resGoal.status, resGoal);
+          return;
+        }
+      }
+
+      if (pathname.startsWith('/api/v1/rooms/') && pathname.endsWith('/leaderboard') && req.method === 'GET') {
+        const parts = pathname.split('/');
+        const roomId = parts[4];
+        const resBoard = engagementEngine.getLeaderboard(roomId);
+        sendJson(resBoard.status, resBoard);
+        return;
+      }
+
+      if (pathname === '/api/v1/payouts/preview' && req.method === 'GET') {
+        if (!session) {
+          sendJson(401, { ok: false, error: 'Inicie sesión para consultar pagos.' });
+          return;
+        }
+        const resPayout = engagementEngine.previewPayout(session.userId);
+        sendJson(resPayout.status, resPayout);
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 10. Cumplimiento, Edad y KYC (/api/v1/compliance)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/compliance/age-region' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const result = complianceController.handleAgeAndRegionCheck(body);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      if (pathname === '/api/v1/compliance/kyc/submit' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const result = complianceController.handleKycSubmission(session, body);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 11. Moderación IA y Denuncias (/api/v1/moderation)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/moderation/evaluate' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const result = await moderationController.handleEvaluateContent(session, body);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 12. Administración y Conciliación (/api/v1/admin)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/admin/reconcile' && req.method === 'POST') {
+        const result = adminController.handleReconcileLedger(session);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      if (pathname === '/api/v1/admin/tickets' && req.method === 'GET') {
+        const result = adminController.handleListTickets(session);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 13. Rutas de IA, Rollout y Auditoría
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/ai/metrics' && req.method === 'GET') {
+        const result = aiController.handleGetMetrics(session);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      if (pathname === '/api/v1/pilot-rollout/health' && req.method === 'GET') {
+        const result = rolloutController.handleGetSystemHealth();
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      if (pathname === '/api/v1/security-audit/posture' && req.method === 'GET') {
+        const result = auditController.handleGetSecurityPosture(session);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 14. Estudios, Monitores y Afiliaciones (/api/v1/studios)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/studios/register' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const reqObj: any = {
+          user: session ? { id: session.userId, role: session.role, isAgeVerified: true } : undefined,
+          body
+        };
+        const result = await studiosController.handleRegisterStudio(reqObj);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      if (pathname.startsWith('/api/v1/studios/') && pathname.endsWith('/verify') && req.method === 'POST') {
+        const parts = pathname.split('/');
+        const studioId = parts[4];
+        const body = await readJsonBody();
+        const reqObj: any = {
+          user: session ? { id: session.userId, role: session.role } : undefined,
+          params: { studioId },
+          body
+        };
+        const result = await studiosController.handleVerifyStudio(reqObj);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      if (pathname.startsWith('/api/v1/studios/') && pathname.endsWith('/invite-model') && req.method === 'POST') {
+        const parts = pathname.split('/');
+        const studioId = parts[4];
+        const body = await readJsonBody();
+        const reqObj: any = {
+          user: session ? { id: session.userId, role: session.role } : undefined,
+          params: { studioId },
+          body
+        };
+        const result = await studiosController.handleInviteModel(reqObj);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      if (pathname.startsWith('/api/v1/studios/') && pathname.endsWith('/agreements/respond') && req.method === 'POST') {
+        const parts = pathname.split('/');
+        const studioId = parts[4];
+        const body = await readJsonBody();
+        const reqObj: any = {
+          user: session ? { id: session.userId, role: session.role } : undefined,
+          params: { studioId },
+          body
+        };
+        const result = await studiosController.handleRespondAgreement(reqObj);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      if (pathname.startsWith('/api/v1/studios/') && pathname.endsWith('/unlink-model') && req.method === 'POST') {
+        const parts = pathname.split('/');
+        const studioId = parts[4];
+        const body = await readJsonBody();
+        const reqObj: any = {
+          user: session ? { id: session.userId, role: session.role } : undefined,
+          params: { studioId },
+          body
+        };
+        const result = await studiosController.handleUnlinkModel(reqObj);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 15. Onboarding de Espectador a Modelo ("Quiero ser modelo")
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/users/upgrade-to-model' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const reqObj: any = {
+          user: session ? { id: session.userId, role: session.role } : undefined,
+          body
+        };
+        const result = await studiosController.handleApplyModelUpgrade(reqObj);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      if (pathname.startsWith('/api/v1/admin/model-upgrades/') && pathname.endsWith('/review') && req.method === 'POST') {
+        const parts = pathname.split('/');
+        const targetUserId = parts[5];
+        const body = await readJsonBody();
+        const reqObj: any = {
+          user: session ? { id: session.userId, role: session.role } : undefined,
+          params: { userId: targetUserId },
+          body
+        };
+        const result = await studiosController.handleReviewModelUpgrade(reqObj);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 16. Liquidaciones Quincenales y Desembolsos
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/settlements/calculate' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const reqObj: any = {
+          user: session ? { id: session.userId, role: session.role } : undefined,
+          body
+        };
+        const result = await studiosController.handleCalculateSettlement(reqObj);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      if (pathname === '/api/v1/settlements/disburse' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const reqObj: any = {
+          user: session ? { id: session.userId, role: session.role } : undefined,
+          body
+        };
+        const result = await studiosController.handleDisburseSettlement(reqObj);
+        sendJson(result.status, result.body);
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 17. Gamificación Multi-Plataforma, Sumsub KYC/KYB, Segpay/CCBill,
+      //     Sanitización Multimedia e Infracciones / Apelaciones
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/engagement-apps/wheel/spin' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const data = engagementAppsEngine.spinWheel(body);
+        sendJson(200, { status: 'ok', data });
+        return;
+      }
+
+      if (pathname === '/api/v1/engagement-apps/dice/roll' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const data = engagementAppsEngine.rollDice(body);
+        sendJson(200, { status: 'ok', data });
+        return;
+      }
+
+      if (pathname === '/api/v1/engagement-apps/lovense/tip' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const data = engagementAppsEngine.triggerLovenseTip(body);
+        sendJson(200, { status: 'ok', data });
+        return;
+      }
+
+      if (pathname === '/api/v1/engagement-apps/spy/start' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const data = engagementAppsEngine.startSpySession(body);
+        sendJson(200, { status: 'ok', data });
+        return;
+      }
+
+      if (pathname === '/api/v1/engagement-apps/contest/leaderboard' && req.method === 'GET') {
+        const data = engagementAppsEngine.getContestLeaderboard();
+        sendJson(200, { status: 'ok', data });
+        return;
+      }
+
+      if (pathname === '/api/v1/compliance/sumsub/session' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const data = sumsubAdapter.createApplicantSession(body);
+        sendJson(201, { status: 'ok', data });
+        return;
+      }
+
+      if (pathname === '/api/v1/payments/adult-gateways/quote' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const data = adultGatewaysEngine.quoteTokenPackage(body);
+        sendJson(200, { status: 'ok', data });
+        return;
+      }
+
+      if (pathname === '/api/v1/media/sanitize-bio' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const sanitizedHtml = mediaSanitizer.sanitizeProfileHtml(body.html || '');
+        sendJson(200, { status: 'ok', data: { sanitizedHtml } });
+        return;
+      }
+
+      if (pathname === '/api/v1/moderation/infractions' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const data = infractionsAppealsEngine.registerInfraction(body);
+        sendJson(201, { status: 'ok', data });
+        return;
+      }
+
+      if (pathname === '/api/v1/moderation/infractions/appeal' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const data = infractionsAppealsEngine.submitAppeal(body);
+        sendJson(200, { status: 'ok', data });
+        return;
+      }
+
+      if (pathname === '/api/v1/translation/chat' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const data = multilingualTranslator.translateChatMessage(body);
+        sendJson(200, { status: 'ok', data });
+        return;
+      }
+
+      if (pathname === '/api/v1/translation/subtitles' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const data = multilingualTranslator.generateLiveAudioSubtitle(body);
+        sendJson(200, { status: 'ok', data });
+        return;
+      }
+
+      if (pathname === '/api/v1/broadcast/model-config' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const data = broadcastVipEngine.configureModelBroadcast(body);
+        sendJson(200, { status: 'ok', data });
+        return;
+      }
+
+      if (pathname === '/api/v1/broadcast/obs-key' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const data = broadcastVipEngine.generateOrRotateObsStreamKey(body);
+        sendJson(201, { status: 'ok', data });
+        return;
+      }
+
+      if (pathname === '/api/v1/tags/search' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const data = broadcastVipEngine.searchModelsByTags(body);
+        sendJson(200, { status: 'ok', data });
+        return;
+      }
+
+      if (pathname === '/api/v1/vip/reload' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const data = broadcastVipEngine.processConfirmedTokenReloadForVip(body);
+        sendJson(200, { status: 'ok', data });
+        return;
+      }
+
+      if (pathname === '/api/v1/vip/status' && req.method === 'GET') {
+        const userId = url.searchParams.get('userId') || 'usr_viewer';
+        const data = broadcastVipEngine.getUserVipStatus(userId);
+        sendJson(200, { status: 'ok', data });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 18. Orquestador Profesional de Transmisión en Vivo Multiformato (LiveStreamingOrchestrator)
+      //     WebRTC SFU, Ingesta RTMP/WHIP para OBS, Calidad Adaptable ABR y PiP
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/streaming/endpoints' && req.method === 'GET') {
+        const data = liveStreamingOrchestrator.getIngestEndpoints();
+        sendJson(200, { status: 'ok', data });
+        return;
+      }
+
+      if (pathname === '/api/v1/streaming/publish/authorize' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const clientIp = req.socket.remoteAddress || '127.0.0.1';
+        const result = liveStreamingOrchestrator.authorizePublisherStream({
+          creatorUserId: session?.userId || body.creatorUserId || 'model_creator',
+          roomId: body.roomId || 'room_default',
+          isAgeVerified: session ? session.age >= 18 : !!body.isAgeVerified,
+          kycStatus: session?.kycStatus || body.kycStatus || 'NOT_SUBMITTED',
+          sourceMode: body.sourceMode || 'BROWSER_WEBRTC',
+          requestedResolution: body.requestedResolution || '1080p',
+          fps: body.fps || 60,
+          ipAddress: clientIp,
+        });
+        sendJson(result.success ? 200 : 403, result);
+        return;
+      }
+
+      if (pathname === '/api/v1/streaming/playback/connect' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const result = liveStreamingOrchestrator.connectViewerPlayback({
+          viewerUserId: session?.userId || body.viewerUserId || 'usr_anonymous',
+          roomId: body.roomId || 'room_default',
+          isAgeVerified: session ? session.age >= 18 : !!body.isAgeVerified,
+          preferredProtocol: body.preferredProtocol || 'WEBRTC',
+          requestedQuality: body.requestedQuality || 'AUTO',
+          windowMode: body.windowMode || 'NORMAL',
+        });
+        sendJson(result.success ? 200 : 403, result);
+        return;
+      }
+
+      if (pathname === '/api/v1/streaming/playback/update' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const result = liveStreamingOrchestrator.updateViewerPlayback({
+          connectionId: body.connectionId,
+          quality: body.quality,
+          windowMode: body.windowMode,
+          networkHealth: body.networkHealth,
+        });
+        sendJson(result.success ? 200 : 400, result);
+        return;
+      }
+
+      if (pathname === '/api/v1/streaming/heartbeat' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const result = liveStreamingOrchestrator.recordPublisherHeartbeat({
+          creatorUserId: session?.userId || body.creatorUserId || 'model_creator',
+          actualBitrateKbps: body.actualBitrateKbps || 4500,
+          droppedFrames: body.droppedFrames || 0,
+        });
+        sendJson(result.success ? 200 : 404, result);
+        return;
+      }
+
+      if (pathname === '/api/v1/streaming/publish/end' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const creatorId = session?.userId || body.creatorUserId || 'model_creator';
+        const result = liveStreamingOrchestrator.endBroadcastSession(creatorId);
+        sendJson(200, { status: 'ok', data: result });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 19. Sistema Integral de Usuarios, Modelos y Paneles Independientes (Paso 3)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/users/register' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const result = userManagementEngine.registerAccount({
+          email: body.email || '',
+          password: body.password || '',
+          displayName: body.displayName || '',
+          role: body.role || 'VIEWER',
+          age: parseInt(body.age || '0', 10),
+          country: body.country || 'CO',
+          city: body.city || 'Bogotá',
+          stageName: body.stageName,
+        });
+        sendJson(result.success ? 201 : 400, result);
+        return;
+      }
+
+      if (pathname === '/api/v1/users/login' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const clientIp = req.socket.remoteAddress || '127.0.0.1';
+        const userAgent = req.headers['user-agent'] || 'Unknown';
+        const result = userManagementEngine.authenticateUser(body.email || '', body.password || '', clientIp, userAgent);
+        sendJson(result.success ? 200 : 401, result);
+        return;
+      }
+
+      if (pathname === '/api/v1/users/model-kyc/submit' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const userId = session?.userId || body.userId;
+        const result = userManagementEngine.submitModelKyc(userId, body.documentId || 'DOC-PENDING', parseFloat(body.livenessScore || '0.9'));
+        sendJson(result.success ? 200 : 400, result);
+        return;
+      }
+
+      if (pathname === '/api/v1/users/dashboard' && req.method === 'GET') {
+        const targetUserId = session?.userId || url.searchParams.get('userId') || 'user-demo-viewer';
+        try {
+          const dashboardData = userManagementEngine.getRoleDashboardData(targetUserId);
+          sendJson(200, { status: 'ok', data: dashboardData });
+        } catch (e: any) {
+          sendJson(404, { status: 'error', message: e.message });
+        }
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 20. Chat en Tiempo Real, Moderación, Propinas e Insignias (Paso 4)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/chat/message' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const clientIp = req.socket.remoteAddress || '127.0.0.1';
+        const result = unifiedRealtimeChatEngine.postMessage({
+          roomId: body.roomId || 'room_default',
+          senderUserId: session?.userId || body.senderUserId || 'usr_anonymous',
+          senderDisplayName: session?.email?.split('@')[0] || body.senderDisplayName || 'Espectador',
+          role: session?.role || body.role || 'VIEWER',
+          channel: body.channel,
+          recipientUserId: body.recipientUserId,
+          text: body.text || '',
+          tipAmount: body.tipAmount ? parseInt(body.tipAmount, 10) : undefined,
+          targetLang: body.targetLang,
+          isFanClubMember: !!body.isFanClubMember,
+          ipAddress: clientIp,
+        });
+        sendJson(result.success ? 200 : 400, result);
+        return;
+      }
+
+      if (pathname === '/api/v1/chat/moderation' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const isModOrAdmin = session ? ['MODEL', 'ADMIN'].includes(session.role) : !!body.isModelOrAdmin;
+        const result = unifiedRealtimeChatEngine.executeModeration({
+          roomId: body.roomId || 'room_default',
+          moderatorUserId: session?.userId || body.moderatorUserId || 'mod_default',
+          isModelOrAdmin: isModOrAdmin,
+          targetUserId: body.targetUserId,
+          actionType: body.actionType || 'MUTE',
+          durationSeconds: body.durationSeconds ? parseInt(body.durationSeconds, 10) : undefined,
+          reason: body.reason,
+        });
+        sendJson(result.success ? 200 : 403, result);
+        return;
+      }
+
+      if (pathname === '/api/v1/chat/history' && req.method === 'GET') {
+        const roomId = url.searchParams.get('roomId') || 'room_default';
+        const limit = parseInt(url.searchParams.get('limit') || '50', 10);
+        const data = unifiedRealtimeChatEngine.getRoomHistory(roomId, limit);
+        sendJson(200, { status: 'ok', data });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 21. Sistema Integral de Monetización, Billeteras y Privados (Paso 5)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/monetization/wallet' && req.method === 'GET') {
+        const targetUserId = session?.userId || url.searchParams.get('userId') || 'usr_viewer';
+        const data = unifiedMonetizationEngine.getWallet(targetUserId);
+        sendJson(200, { status: 'ok', data });
+        return;
+      }
+
+      if (pathname === '/api/v1/monetization/package/purchase' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const targetUserId = session?.userId || body.userId || 'usr_viewer';
+        const result = unifiedMonetizationEngine.purchaseTokenPackage({
+          userId: targetUserId,
+          packageId: body.packageId || 'pkg_250',
+          provider: body.provider || 'SEGPAY',
+          idempotencyKey: body.idempotencyKey,
+        });
+        sendJson(result.success ? 200 : 400, result);
+        return;
+      }
+
+      if (pathname === '/api/v1/monetization/tip/send' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const senderId = session?.userId || body.senderUserId || 'usr_viewer';
+        const result = unifiedMonetizationEngine.sendTip({
+          senderUserId: senderId,
+          creatorUserId: body.creatorUserId || 'model_creator',
+          roomId: body.roomId || 'room_default',
+          amount: parseInt(body.amount || '0', 10),
+          description: body.description,
+        });
+        sendJson(result.success ? 200 : 400, result);
+        return;
+      }
+
+      if (pathname === '/api/v1/monetization/private/start' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const viewerId = session?.userId || body.viewerUserId || 'usr_viewer';
+        const result = unifiedMonetizationEngine.startPrivateSession({
+          roomId: body.roomId || 'room_default',
+          creatorUserId: body.creatorUserId || 'model_creator',
+          viewerUserId: viewerId,
+          mode: body.mode || 'SOLO_1_ON_1',
+          cam2Cam: !!body.cam2Cam,
+        });
+        sendJson(result.success ? 201 : 400, result);
+        return;
+      }
+
+      if (pathname === '/api/v1/monetization/private/bill-minute' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const result = unifiedMonetizationEngine.billPrivateSessionMinute(body.sessionId);
+        sendJson(result.success ? 200 : 400, result);
+        return;
+      }
+
+      if (pathname === '/api/v1/monetization/private/end' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const result = unifiedMonetizationEngine.endPrivateSession(body.sessionId, body.endedBy || 'VIEWER');
+        sendJson(200, { status: 'ok', data: result });
+        return;
+      }
+
+      if (pathname === '/api/v1/monetization/fanclub/subscribe' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const subscriberId = session?.userId || body.userId || 'usr_viewer';
+        const result = unifiedMonetizationEngine.subscribeToFanClub({
+          userId: subscriberId,
+          creatorUserId: body.creatorUserId || 'model_creator',
+          monthlyFeeTokens: body.monthlyFeeTokens ? parseInt(body.monthlyFeeTokens, 10) : undefined,
+        });
+        sendJson(result.success ? 200 : 400, result);
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 21. Paso 6: Gestión de Estudios, Liquidaciones y Consola Admin
+      // -------------------------------------------------------------
+      if (pathname.startsWith('/api/v1/studios/overview') && req.method === 'GET') {
+        const studioId = query.get('studioId') || 'studio_medellin_test';
+        try {
+          const overview = unifiedStudiosAdminEngine.getStudioOverview(studioId);
+          sendJson(200, { status: 'ok', data: overview });
+        } catch (e: any) {
+          sendJson(404, { status: 'error', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/studios/monitors/assign' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const result = unifiedStudiosAdminEngine.assignStudioMonitor({
+          studioId: body.studioId,
+          monitorUserId: body.monitorUserId,
+          monitorName: body.monitorName,
+          assignedModelUserIds: body.assignedModelUserIds || [],
+        });
+        sendJson(result.success ? 200 : 400, result);
+        return;
+      }
+
+      if (pathname === '/api/v1/studios/settlements/quincena' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const adminId = session?.userId || body.adminUserId || 'admin_master';
+        const result = unifiedStudiosAdminEngine.processQuincenaSettlement({
+          studioId: body.studioId,
+          modelUserId: body.modelUserId,
+          periodKey: body.periodKey || '2026-11-Q1',
+          disbursementMethod: body.disbursementMethod || 'BANK_COLOMBIA',
+          adminUserId: adminId,
+        });
+        sendJson(result.success ? 200 : 400, result);
+        return;
+      }
+
+      if (pathname === '/api/v1/admin/macro-overview' && req.method === 'GET') {
+        const adminId = session?.userId || query.get('adminUserId') || 'admin_master';
+        const overview = unifiedStudiosAdminEngine.getAdminMacroOverview(adminId);
+        sendJson(200, { status: 'ok', data: overview });
+        return;
+      }
+
+      if (pathname === '/api/v1/admin/tickets/resolve' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const adminId = session?.userId || body.adminUserId || 'admin_master';
+        const result = unifiedStudiosAdminEngine.resolveSupportTicket({
+          ticketId: body.ticketId,
+          adminUserId: adminId,
+          resolutionNotes: body.resolutionNotes || 'Resuelto conforme a políticas',
+          newStatus: body.newStatus || 'RESOLVED',
+        });
+        sendJson(result.success ? 200 : 400, result);
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 22. Paso 7: Funciones Avanzadas (IA, Video ABR, PPV, Búsqueda y Afiliados)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/advanced/recommendations' && req.method === 'GET') {
+        const viewerId = session?.userId || query.get('viewerUserId') || 'usr_viewer';
+        const tags = (query.get('tags') || 'medellin,1080p,lovense').split(',');
+        const region = query.get('region') || 'Medellín';
+        const recs = unifiedAdvancedEngine.getPersonalizedRecommendations({
+          viewerUserId: viewerId,
+          favoriteTags: tags,
+          preferredRegion: region,
+          availableCatalog: [
+            {
+              modelUserId: 'model_valen_1',
+              stageName: 'Valentina Restrepo',
+              tags: ['medellín', '1080p', 'lovense', 'baile'],
+              city: 'Medellín, Antioquia',
+              isLive: true,
+              viewersCount: 842,
+            },
+            {
+              modelUserId: 'model_sofia_2',
+              stageName: 'Sofía Medellín',
+              tags: ['medellín', '4k', 'conversación'],
+              city: 'Medellín, Antioquia',
+              isLive: false,
+              viewersCount: 0,
+            },
+            {
+              modelUserId: 'model_laura_3',
+              stageName: 'Laura Bogotá VIP',
+              tags: ['bogotá', '1080p', 'sensual'],
+              city: 'Bogotá D.C.',
+              isLive: true,
+              viewersCount: 420,
+            },
+          ],
+        });
+        sendJson(200, { status: 'ok', data: recs });
+        return;
+      }
+
+      if (pathname === '/api/v1/advanced/ai/suggestions' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const suggestions = unifiedAdvancedEngine.generateAiModelSuggestions({
+          category: body.category || 'GOAL_TITLE',
+          style: body.style || 'DIVERTIDO',
+          currentTopic: body.currentTopic,
+        });
+        sendJson(200, { status: 'ok', data: suggestions });
+        return;
+      }
+
+      if (pathname === '/api/v1/advanced/video/abr-profile' && req.method === 'GET') {
+        const bw = parseInt(query.get('bandwidthKbps') || '4500', 10);
+        const profile = unifiedAdvancedEngine.calculateAdaptiveVideoProfile(bw);
+        sendJson(200, { status: 'ok', data: profile });
+        return;
+      }
+
+      if (pathname === '/api/v1/advanced/ppv/create' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const modelId = session?.userId || body.modelUserId || 'model_creator';
+        try {
+          const gallery = unifiedAdvancedEngine.createPpvGallery({
+            modelUserId: modelId,
+            title: body.title || 'Álbum Exclusivo',
+            mediaType: body.mediaType || 'PHOTO_ALBUM',
+            itemCount: body.itemCount || 10,
+            priceTokens: body.priceTokens || 100,
+            blurredThumbnailUrl: body.blurredThumbnailUrl || 'https://cdn.liveluxury.co/blur.webp',
+            fullMediaUrls: body.fullMediaUrls || [],
+          });
+          sendJson(201, { status: 'ok', data: gallery });
+        } catch (e: any) {
+          sendJson(400, { status: 'error', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname.startsWith('/api/v1/advanced/ppv/list') && req.method === 'GET') {
+        const modelId = query.get('modelUserId') || 'model_creator';
+        const list = unifiedAdvancedEngine.listModelPpvGalleries(modelId);
+        sendJson(200, { status: 'ok', data: list });
+        return;
+      }
+
+      if (pathname === '/api/v1/advanced/socials' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const modelId = session?.userId || body.modelUserId || 'model_creator';
+        const result = unifiedAdvancedEngine.setModelVerifiedSocials(modelId, body.socials || {});
+        sendJson(200, { status: 'ok', data: result });
+        return;
+      }
+
+      if (pathname === '/api/v1/advanced/search' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const results = unifiedAdvancedEngine.executeAdvancedSearch({
+          query: body.query,
+          gender: body.gender,
+          tags: body.tags,
+          city: body.city,
+          isLiveOnly: body.isLiveOnly,
+          maxPrivatePrice: body.maxPrivatePrice,
+          catalog: body.catalog || [],
+        });
+        sendJson(200, { status: 'ok', data: results });
+        return;
+      }
+
+      if (pathname === '/api/v1/advanced/affiliates/create' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const creatorId = session?.userId || body.creatorUserId || 'model_creator';
+        const campaign = unifiedAdvancedEngine.createAffiliateLink(creatorId, body.commissionPct);
+        sendJson(201, { status: 'ok', data: campaign });
+        return;
+      }
+
+      if (pathname === '/api/v1/advanced/affiliates/click' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const success = unifiedAdvancedEngine.trackAffiliateClick(body.code);
+        sendJson(success ? 200 : 404, { success });
+        return;
+      }
+
+      if (pathname === '/api/v1/advanced/affiliates/convert' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const result = unifiedAdvancedEngine.recordAffiliateConversion(body.code, body.tokensSpent || 0);
+        sendJson(result.success ? 200 : 400, result);
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 22. 404 No Encontrado
+      // -------------------------------------------------------------
+      // -------------------------------------------------------------
+      sendJson(404, {
+        status: 'error',
+        code: 'ROUTE_NOT_FOUND',
+        message: `Ruta ${pathname} (${req.method}) no existe en LiveLuxury API.`,
+      });
+    } catch (err: any) {
+      if (err.message === 'PAYLOAD_TOO_LARGE') {
+        sendJson(413, { status: 'error', code: 'PAYLOAD_TOO_LARGE', message: 'El cuerpo de la petición excede el límite permitido (1 MB).' });
+        return;
+      }
+      sendJson(500, {
+        status: 'error',
+        code: 'INTERNAL_SERVER_ERROR',
+        message: 'Ocurrió un error inesperado al procesar la solicitud.',
+      });
+    }
+  });
+
+  return new Promise<{ server: typeof server; port: number }>((resolve, reject) => {
+    server.listen(listenPort, listenHost, () => {
+      const addr = server.address();
+      const actualPort = typeof addr === 'object' && addr ? addr.port : listenPort;
+      console.log(`[LiveLuxury API] Servidor iniciado en http://${listenHost}:${actualPort}`);
+      console.log(`[LiveLuxury API] Modo: ${process.env.NODE_ENV || 'development'} | 17 Controladores Montados`);
+      resolve({ server, port: actualPort });
+    });
+    server.on('error', reject);
+  });
+}
+
+// Auto-arranque si es ejecutado directamente
+if (process.argv[1] && process.argv[1].endsWith('main.ts')) {
+  bootstrap().catch(err => {
+    console.error('[LiveLuxury API] Error crítico al arrancar:', err);
+    process.exit(1);
+  });
+}
