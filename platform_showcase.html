@@ -413,36 +413,28 @@
 
   <!-- ========================================================================= -->
   <!-- ========================================================================= -->
-  <!-- BARRA DE NAVEGACIÓN PRINCIPAL: ARQUITECTURA EXACTA DE CHATURBATE / ES.CHATURBATE -->
+  <!-- BARRA DE NAVEGACIÓN PRINCIPAL: ARQUITECTURA EXACTA DE CHATURBATE / STRIPCHAT -->
   <!-- ========================================================================= -->
   <nav class="bg-[#101018] border-b border-[#211A35] px-4 py-0 sticky top-[53px] z-40">
     <div class="max-w-[1700px] mx-auto flex items-center justify-between text-xs overflow-x-auto custom-scrollbar">
       
-      <!-- Menú Principal Idéntico a Chaturbate: DESTACADAS, MUJERES, HOMBRES, PAREJAS, TRANS, ETIQUETAS, ESPIAR CÁMARAS, SIGUIENDO -->
+      <!-- Menú Principal Idéntico a la Arquitectura Requerida: INICIO, DESCUBRIR, ETIQUETAS, SHOWS PRIVADOS, SIGUIENDO (1/15) -->
       <div class="flex items-center space-x-1 font-semibold tracking-wide uppercase">
-        <button onclick="switchMainTab('inicio')" id="tab-nav-inicio" class="main-nav-tab px-3.5 py-2.5 text-[#F5F5FA] font-bold border-b-2 border-[#EC4899] transition" title="Cámaras destacadas en vivo">
-          ⭐ DESTACADAS
+        <button onclick="switchMainTab('inicio')" id="tab-nav-inicio" class="main-nav-tab px-4 py-3 text-zinc-400 hover:text-[#F5F5FA] transition cursor-pointer" title="Sala de Transmisión Principal en Vivo de Valentina Restrepo (#view-room)">
+          INICIO
         </button>
-        <button onclick="switchMainTab('mujeres')" id="tab-nav-mujeres" class="main-nav-tab px-3 py-2.5 text-zinc-400 hover:text-[#F5F5FA] transition" title="Cámaras de mujeres en vivo">
-          💃 MUJERES
+        <button onclick="switchMainTab('descubrir')" id="tab-nav-descubrir" class="main-nav-tab px-4 py-3 text-[#F5F5FA] font-bold border-b-2 border-[#EC4899] transition cursor-pointer" title="Directorio completo de modelos en vivo en Colombia con contador de salas activas">
+          DESCUBRIR
         </button>
-        <button onclick="switchMainTab('hombres')" id="tab-nav-hombres" class="main-nav-tab px-3 py-2.5 text-zinc-400 hover:text-[#F5F5FA] transition" title="Cámaras de hombres en vivo">
-          🏋️ HOMBRES
+        <button onclick="switchMainTab('etiquetas')" id="tab-nav-etiquetas" class="main-nav-tab px-4 py-3 text-zinc-400 hover:text-[#F5F5FA] transition cursor-pointer" title="Explorador de Nube de Etiquetas Moderadas">
+          ETIQUETAS
         </button>
-        <button onclick="switchMainTab('parejas')" id="tab-nav-parejas" class="main-nav-tab px-3 py-2.5 text-zinc-400 hover:text-[#F5F5FA] transition" title="Cámaras de parejas en vivo">
-          💋 PAREJAS
+        <button onclick="switchMainTab('privados')" id="tab-nav-privados" class="main-nav-tab px-4 py-3 text-zinc-400 hover:text-[#F5F5FA] transition cursor-pointer" title="Directorio de shows privados con filtros activos">
+          SHOWS PRIVADOS
         </button>
-        <button onclick="switchMainTab('trans')" id="tab-nav-trans" class="main-nav-tab px-3 py-2.5 text-zinc-400 hover:text-[#F5F5FA] transition" title="Cámaras trans en vivo">
-          ✨ TRANS
-        </button>
-        <button onclick="switchMainTab('etiquetas')" id="tab-nav-etiquetas" class="main-nav-tab px-3 py-2.5 text-zinc-400 hover:text-[#F5F5FA] transition" title="Directorio oficial de etiquetas">
-          🏷️ ETIQUETAS
-        </button>
-        <button onclick="switchMainTab('espiar')" id="tab-nav-espiar" class="main-nav-tab px-3 py-2.5 text-zinc-400 hover:text-[#F5F5FA] transition" title="Espiar shows privados en vivo (Spy on Cams)">
-          🕵️ ESPIAR CÁMARAS
-        </button>
-        <button onclick="switchMainTab('siguiendo')" id="tab-nav-siguiendo" class="main-nav-tab px-3 py-2.5 text-zinc-400 hover:text-[#F5F5FA] transition" title="Modelos que sigues (conectadas y offline)">
-          ⭐ SIGUIENDO (1/15)
+        <button onclick="switchMainTab('siguiendo')" id="tab-nav-siguiendo" class="main-nav-tab px-4 py-3 text-zinc-400 hover:text-[#F5F5FA] transition cursor-pointer flex items-center gap-1.5" title="Filtra exclusivamente tus modelos seguidas (Valentina Restrepo)">
+          <span>SIGUIENDO</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded-full bg-[#EC4899]/20 text-[#EC4899] font-bold">1/15</span>
         </button>
       </div>
 
@@ -450,8 +442,8 @@
       <div class="relative shrink-0 ml-4 py-1.5 flex items-center gap-2">
         <span class="text-[10px] font-bold text-zinc-500 uppercase tracking-wider hidden lg:inline">Módulos:</span>
         <select id="platform-tool-select" onchange="handlePlatformTool(this.value)" class="bg-[#211A35] border border-[#342752] text-[#F5F5FA] text-[11px] font-semibold rounded-lg px-2.5 py-1 focus:outline-none focus:border-[#8B5CF6] cursor-pointer shadow-sm">
-          <option value="discover">🎥 Directorio Chaturbate</option>
-          <option value="room">⚡ Vista: Sala de Transmisión</option>
+          <option value="discover">🎥 Directorio Modelos (Descubrir)</option>
+          <option value="room">⚡ Vista: Sala de Transmisión (Inicio)</option>
           <option value="landing">🛡️ Portada / Age Gate (18+)</option>
           <option value="studio">📹 Creator Studio (Modelo)</option>
           <option value="agency">🏢 Panel de Estudios & Liquidaciones</option>
@@ -467,51 +459,60 @@
   </nav>
 
   <!-- ========================================================================= -->
-  <!-- SUB-BARRA DE FILTROS AVANZADOS ESTILO CHATURBATE (REGIONES, HD, EDAD, APPS) -->
+  <!-- SUB-BARRA DE CATEGORÍAS (TODOS, CHICAS, PAREJAS, CHICOS, TRANS) + FILTROS -->
   <!-- ========================================================================= -->
-  <div class="bg-[#151022] border-b border-[#211A35]/80 px-4 py-1.5 sticky top-[95px] z-30 shadow-md">
-    <div class="max-w-[1700px] mx-auto flex flex-wrap items-center justify-between text-xs gap-2">
+  <div class="bg-[#0e0a18] border-b border-[#211A35] px-4 py-1.5 sticky top-[95px] z-30 shadow-md">
+    <div class="max-w-[1700px] mx-auto flex flex-wrap items-center justify-between text-xs gap-3">
       
-      <!-- Filtros Rápidos de Chaturbate: Todas, Nuevas, Maduras (+30), En Concurso, Lovense, Con Apps -->
-      <div class="flex items-center space-x-2 sm:space-x-3 text-[11px] font-medium overflow-x-auto custom-scrollbar py-0.5">
-        <span class="text-zinc-500 font-bold uppercase text-[10px]">Filtro:</span>
-        <button onclick="filterSubTab('all')" id="subfilter-all" class="subfilter-pill px-2.5 py-1 rounded-lg bg-[#211A35] text-white font-bold border border-[#8B5CF6]/50">
-          Todas
+      <!-- Categorías de Género con selección activa: Todos, Chicas, Parejas, Chicos, Trans -->
+      <div class="flex items-center space-x-5 text-xs font-semibold overflow-x-auto custom-scrollbar py-1">
+        <button onclick="filterGenre('all')" id="genre-all" class="genre-pill text-zinc-400 hover:text-white pb-0.5 transition cursor-pointer">
+          Todos
         </button>
-        <button onclick="filterSubTab('new')" id="subfilter-new" class="subfilter-pill px-2.5 py-1 rounded-lg bg-[#181325] text-zinc-300 hover:text-white border border-[#2b2146]">
-          🆕 Nuevas
+        <button onclick="filterGenre('chicas')" id="genre-chicas" class="genre-pill text-[#F5F5FA] font-bold border-b-2 border-[#EC4899] pb-0.5 transition cursor-pointer">
+          Chicas
         </button>
-        <button onclick="filterSubTab('hd')" id="subfilter-hd" class="subfilter-pill px-2.5 py-1 rounded-lg bg-[#181325] text-emerald-400 font-bold border border-emerald-500/30">
-          🎥 HD 1080p / 4K
+        <button onclick="filterGenre('parejas')" id="genre-parejas" class="genre-pill text-zinc-400 hover:text-white pb-0.5 transition cursor-pointer">
+          Parejas
         </button>
-        <button onclick="filterSubTab('lovense')" id="subfilter-lovense" class="subfilter-pill px-2.5 py-1 rounded-lg bg-[#181325] text-pink-400 font-bold border border-pink-500/30">
-          💗 Con Lovense
+        <button onclick="filterGenre('chicos')" id="genre-chicos" class="genre-pill text-zinc-400 hover:text-white pb-0.5 transition cursor-pointer">
+          Chicos
         </button>
-        <button onclick="filterSubTab('apps')" id="subfilter-apps" class="subfilter-pill px-2.5 py-1 rounded-lg bg-[#181325] text-amber-300 font-bold border border-amber-500/30">
-          🎡 Con Apps & Juegos
-        </button>
-        <button onclick="filterSubTab('mature')" id="subfilter-mature" class="subfilter-pill px-2.5 py-1 rounded-lg bg-[#181325] text-zinc-300 hover:text-white border border-[#2b2146]">
-          👑 Maduras (+25)
-        </button>
-        <button onclick="filterSubTab('contest')" id="subfilter-contest" class="subfilter-pill px-2.5 py-1 rounded-lg bg-[#181325] text-amber-400 hover:text-white border border-amber-400/30">
-          🏆 En Concurso
+        <button onclick="filterGenre('trans')" id="genre-trans" class="genre-pill text-zinc-400 hover:text-white pb-0.5 transition cursor-pointer">
+          Trans
         </button>
       </div>
 
-      <!-- Selector Geográfico Regional (Colombia / Medellín / Bogotá / Cali / Costa / Suramérica) -->
-      <div class="flex items-center gap-2 text-[11px]">
-        <span class="text-zinc-500 hidden md:inline">Región:</span>
-        <select onchange="filterByRegion(this.value)" id="cb-region-select" class="bg-[#181325] border border-[#2b2146] text-zinc-200 text-[11px] rounded-lg px-2 py-1 focus:outline-none focus:border-[#8B5CF6]">
-          <option value="all">🇨🇴 Colombia (Todas las regiones)</option>
-          <option value="medellin">Medellín / Antioquia</option>
-          <option value="bogota">Bogotá D.C.</option>
-          <option value="cali">Cali / Valle del Cauca</option>
-          <option value="barranquilla">Barranquilla / Costa Caribe</option>
-          <option value="suramerica">🌎 Resto de Suramérica</option>
-        </select>
-        <div class="hidden sm:flex items-center gap-1.5 text-zinc-400 pl-2 border-l border-[#211A35]">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span class="text-white font-bold" id="cb-active-rooms-count">42</span> salas en vivo
+      <!-- Filtros Secundarios y Región -->
+      <div class="flex items-center gap-2.5 text-[11px] overflow-x-auto py-0.5">
+        <div class="flex items-center space-x-1.5">
+          <button onclick="filterSubTab('all')" id="subfilter-all" class="subfilter-pill px-2.5 py-0.5 rounded-lg bg-[#211A35] text-white font-bold border border-[#8B5CF6]/50">
+            Todas
+          </button>
+          <button onclick="filterSubTab('new')" id="subfilter-new" class="subfilter-pill px-2.5 py-0.5 rounded-lg bg-[#181325] text-zinc-300 hover:text-white border border-[#2b2146]">
+            🆕 Nuevas
+          </button>
+          <button onclick="filterSubTab('hd')" id="subfilter-hd" class="subfilter-pill px-2.5 py-0.5 rounded-lg bg-[#181325] text-emerald-400 font-bold border border-emerald-500/30">
+            🎥 1080p/4K
+          </button>
+          <button onclick="filterSubTab('lovense')" id="subfilter-lovense" class="subfilter-pill px-2.5 py-0.5 rounded-lg bg-[#181325] text-pink-400 font-bold border border-pink-500/30">
+            💗 Lovense
+          </button>
+        </div>
+
+        <!-- Selector Geográfico Regional (Colombia) -->
+        <div class="flex items-center gap-2">
+          <select onchange="filterByRegion(this.value)" id="cb-region-select" class="bg-[#181325] border border-[#2b2146] text-zinc-200 text-[11px] rounded-lg px-2 py-1 focus:outline-none focus:border-[#8B5CF6]">
+            <option value="all">🇨🇴 Colombia (Todas)</option>
+            <option value="medellin">Medellín</option>
+            <option value="bogota">Bogotá D.C.</option>
+            <option value="cali">Cali</option>
+            <option value="barranquilla">Barranquilla</option>
+          </select>
+          <div class="hidden sm:flex items-center gap-1.5 text-zinc-400 pl-2 border-l border-[#211A35]">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span class="text-white font-bold" id="cb-active-rooms-count">42</span> salas en vivo
+          </div>
         </div>
       </div>
 
@@ -1201,6 +1202,9 @@
                 <button onclick="toggleLiveAudioSubtitles()" id="btn-live-subtitles" class="px-2 py-1 rounded-md bg-[#191328]/90 border border-[#342752] text-[10px] font-bold text-zinc-300 hover:text-white transition" title="Subtítulos traducidos de voz en vivo (Whisper IA)">
                   🔤 CC: OFF
                 </button>
+                <button onclick="toggleStreamDiagnosticsHUD()" id="btn-stream-diag" class="px-2 py-1 rounded-md bg-[#191328]/90 border border-emerald-500/40 text-[10px] font-bold text-emerald-400 hover:text-white transition flex items-center gap-1" title="Panel de Diagnóstico Técnico de Transmisión (FPS, Bitrate, Latencia, Jitter)">
+                  📊 Stats
+                </button>
                 <button onclick="setPlayerWindowMode('PIP_FLOATING')" class="px-2 py-1 rounded-md bg-[#191328]/90 border border-[#342752] text-[10px] font-bold text-cyan-300 hover:text-white transition" title="Modo Ventana Flotante (Picture-in-Picture)">
                   🖼️ PiP
                 </button>
@@ -1213,6 +1217,24 @@
                 <button onclick="toggleMute(this)" class="px-2 py-1 rounded-md bg-[#191328]/90 border border-[#342752] text-[10px] text-zinc-300 hover:text-white transition">
                   🔊
                 </button>
+              </div>
+            </div>
+
+            <!-- OVERLAY DE DIAGNÓSTICO TÉCNICO EN VIVO (FPS, BITRATE, LATENCIA, JITTER, CODEC) -->
+            <div id="stream-diagnostics-hud" class="hidden absolute top-14 right-3 z-30 p-3 rounded-xl bg-black/95 border border-emerald-500/60 text-[10px] font-mono text-zinc-300 shadow-2xl space-y-1.5 backdrop-blur-md max-w-xs">
+              <div class="flex items-center justify-between gap-4 border-b border-emerald-500/30 pb-1">
+                <strong class="text-emerald-400 font-bold flex items-center gap-1">● WebRTC SFU Live Telemetry</strong>
+                <button onclick="toggleStreamDiagnosticsHUD()" class="text-zinc-500 hover:text-white font-bold px-1">✕</button>
+              </div>
+              <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-[9.5px]">
+                <div>FPS efectivos: <span class="text-white font-bold" id="diag-fps">60.0 fps</span></div>
+                <div>Bitrate: <span class="text-white font-bold" id="diag-bitrate">4,520 kbps</span></div>
+                <div>Resolución: <span class="text-cyan-300 font-bold" id="diag-resolution">1920x1080p60</span></div>
+                <div>Latencia SFU: <span class="text-emerald-400 font-bold" id="diag-latency">142 ms</span></div>
+                <div>Packet Loss: <span class="text-emerald-400 font-bold" id="diag-loss">0.00%</span></div>
+                <div>Jitter red: <span class="text-white font-bold" id="diag-jitter">2.1 ms</span></div>
+                <div>Codec Video: <span class="text-amber-300 font-bold" id="diag-codec">H.264 High</span></div>
+                <div>Buffer Health: <span class="text-emerald-400 font-bold" id="diag-buffer">99.8% (Óptimo)</span></div>
               </div>
             </div>
 
@@ -2522,6 +2544,26 @@
               <strong class="text-white text-sm">🎥 Configuración avanzada de cámara y transmisión</strong>
               <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Hardware Validado</span>
             </div>
+
+            <!-- SELECTORES DE DISPOSITIVOS DE CAPTURA REAL -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pb-1 border-b border-[#2b2146]">
+              <div>
+                <label class="text-[10px] text-zinc-400 block mb-1">📷 Cámara de Entrada</label>
+                <select id="model-camera-device-select" onchange="showSystemChatNotice('📷 Dispositivo de cámara cambiado a: ' + this.options[this.selectedIndex].text)" class="w-full bg-[#101018] border border-[#342752] rounded-lg px-2 py-1.5 text-white">
+                  <option value="cam_main" selected>Logitech Brio 4K Ultra HD (Principal)</option>
+                  <option value="cam_sec">Sony Alpha A6400 (Cam Link 4K)</option>
+                  <option value="cam_obs">OBS Virtual Camera (Software)</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] text-zinc-400 block mb-1">🎙️ Micrófono de Entrada</label>
+                <select id="model-mic-device-select" onchange="showSystemChatNotice('🎙️ Dispositivo de audio cambiado a: ' + this.options[this.selectedIndex].text)" class="w-full bg-[#101018] border border-[#342752] rounded-lg px-2 py-1.5 text-emerald-300">
+                  <option value="mic_shure" selected>Shure MV7 USB Podcast Mic</option>
+                  <option value="mic_rodes">Rode Wireless GO II</option>
+                  <option value="mic_builtin">Micrófono Integrado HD</option>
+                </select>
+              </div>
+            </div>
             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
               <div>
                 <label class="text-[10px] text-zinc-400 block mb-1">Resolución Real</label>
@@ -2751,6 +2793,20 @@
             <button onclick="simulateQuincenaDiscountPurchase()" class="w-full py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-xs font-black border border-amber-400/40 transition">
               🔥 Campaña Quincena Días 15 y 30 (-20% OFF + 15% Bono = +575 TEST)
             </button>
+          </div>
+
+          <!-- OPCIÓN DE PRIVACIDAD DE RANGO VIP EN SALAS -->
+          <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-2">
+            <div class="flex items-center justify-between">
+              <div>
+                <strong class="text-white text-xs block">🛡️ Privacidad de Rango VIP en Salas</strong>
+                <span class="text-[11px] text-zinc-400">Oculta tu saldo e insignia financiera en los chats públicos</span>
+              </div>
+              <label class="flex items-center gap-2 cursor-pointer bg-[#101018] px-3 py-1.5 rounded-xl border border-[#342752]">
+                <input type="checkbox" id="privacy-hide-vip-toggle" onchange="toggleVipPrivacy(this.checked)" class="rounded text-[#EC4899] focus:ring-[#8B5CF6]">
+                <span class="text-xs font-bold text-zinc-300">Ocultar Rango</span>
+              </label>
+            </div>
           </div>
 
           <!-- FLUJO "QUIERO SER MODELO" (CONVERSIÓN DE ESPECTADOR CON SUMSUB KYC) -->
@@ -3620,45 +3676,12 @@
       const titleElem = document.getElementById('discover-header-title');
 
       if (tab === 'inicio') {
+        switchView('room');
+        showSystemChatNotice('✨ Conectado a la Sala de Transmisión Principal en Vivo de Valentina Restrepo (WebRTC 1080p60).');
+      } else if (tab === 'descubrir') {
         switchView('discover');
         cards.forEach(c => c.classList.remove('hidden'));
-        if (titleElem) titleElem.innerHTML = `⭐ Cámaras Destacadas en Vivo <span class="text-xs px-2.5 py-0.5 rounded-full gradient-luxury text-white">42 SALAS EN COLOMBIA</span>`;
-      } else if (tab === 'mujeres') {
-        switchView('discover');
-        let count = 0;
-        cards.forEach(c => {
-          const match = c.classList.contains('genre-chicas');
-          c.classList.toggle('hidden', !match);
-          if (match) count++;
-        });
-        if (titleElem) titleElem.innerHTML = `💃 Cámaras de Mujeres en Vivo <span class="text-xs px-2.5 py-0.5 rounded-full gradient-luxury text-white">${count} SALAS ACTIVAS</span>`;
-      } else if (tab === 'hombres') {
-        switchView('discover');
-        let count = 0;
-        cards.forEach(c => {
-          const match = c.classList.contains('genre-chicos');
-          c.classList.toggle('hidden', !match);
-          if (match) count++;
-        });
-        if (titleElem) titleElem.innerHTML = `🏋️ Cámaras de Hombres en Vivo <span class="text-xs px-2.5 py-0.5 rounded-full gradient-luxury text-white">${count} SALAS ACTIVAS</span>`;
-      } else if (tab === 'parejas') {
-        switchView('discover');
-        let count = 0;
-        cards.forEach(c => {
-          const match = c.classList.contains('genre-parejas');
-          c.classList.toggle('hidden', !match);
-          if (match) count++;
-        });
-        if (titleElem) titleElem.innerHTML = `💋 Transmisiones en Pareja en Vivo <span class="text-xs px-2.5 py-0.5 rounded-full gradient-luxury text-white">${count} SALAS ACTIVAS</span>`;
-      } else if (tab === 'trans') {
-        switchView('discover');
-        let count = 0;
-        cards.forEach(c => {
-          const match = c.classList.contains('genre-trans');
-          c.classList.toggle('hidden', !match);
-          if (match) count++;
-        });
-        if (titleElem) titleElem.innerHTML = `✨ Transmisiones Trans en Vivo <span class="text-xs px-2.5 py-0.5 rounded-full gradient-luxury text-white">${count} SALAS ACTIVAS</span>`;
+        if (titleElem) titleElem.innerHTML = `⭐ Directorio Completo de Modelos en Vivo en Colombia <span class="text-xs px-2.5 py-0.5 rounded-full gradient-luxury text-white">42 SALAS ACTIVAS</span>`;
       } else if (tab === 'etiquetas') {
         switchView('cb-tags');
       } else if (tab === 'espiar' || tab === 'privados') {
@@ -3756,7 +3779,7 @@
     }
 
     function filterByTagSlug(tag) {
-      switchMainTab('inicio');
+      switchMainTab('descubrir');
       const cards = document.querySelectorAll('.model-card-item');
       let visibleCount = 0;
       cards.forEach(card => {
@@ -3779,7 +3802,7 @@
     }
 
     function executeGlobalSearch(query) {
-      switchMainTab('inicio');
+      switchMainTab('descubrir');
       const q = (query || '').trim().toLowerCase().replace(/^#/, '');
       const cards = document.querySelectorAll('.model-card-item');
       let matchCount = 0;
@@ -3843,6 +3866,17 @@
         activePill.className = 'genre-pill text-[#F5F5FA] font-bold border-b-2 border-[#EC4899] pb-0.5 transition cursor-pointer';
       }
 
+      // Sincronizar pestaña superior a DESCUBRIR
+      const descTab = document.getElementById('tab-nav-descubrir');
+      if (descTab) {
+        document.querySelectorAll('.main-nav-tab').forEach(t => {
+          t.classList.remove('border-b-2', 'border-[#EC4899]', 'text-white', 'text-[#F5F5FA]', 'font-bold');
+          t.classList.add('text-zinc-400');
+        });
+        descTab.classList.remove('text-zinc-400');
+        descTab.classList.add('border-b-2', 'border-[#EC4899]', 'text-[#F5F5FA]', 'font-bold');
+      }
+
       const tagsPanel = document.getElementById('discover-tags-cloud-panel');
       const followingBanner = document.getElementById('discover-following-banner');
       if (tagsPanel) tagsPanel.classList.add('hidden');
@@ -3851,7 +3885,7 @@
       const cards = document.querySelectorAll('.model-card-item');
       let visibleCount = 0;
       cards.forEach(card => {
-        if (genre === 'all') {
+        if (genre === 'all' || genre === 'todos') {
           card.classList.remove('hidden');
           visibleCount += 1;
         } else {
@@ -3864,11 +3898,12 @@
       const titleElem = document.getElementById('discover-header-title');
       if (titleElem) {
         const labels = {
-          all: '🌟 Todos los Creadores en Vivo',
-          chicas: '💃 Categoría: Chicas en Vivo',
-          parejas: '💋 Categoría: Parejas en Vivo',
-          chicos: '🏋️‍♂️ Categoría: Chicos en Vivo',
-          trans: '✨ Categoría: Trans en Vivo'
+          all: '🌟 Todas las Transmisiones en Vivo',
+          todos: '🌟 Todas las Transmisiones en Vivo',
+          chicas: '💃 Transmisiones de Chicas en Vivo',
+          parejas: '💋 Transmisiones de Parejas en Vivo',
+          chicos: '🏋️‍♂️ Transmisiones de Chicos en Vivo',
+          trans: '✨ Transmisiones Trans en Vivo'
         };
         titleElem.innerHTML = `${labels[genre] || 'Directorio'} <span class="text-xs px-2.5 py-0.5 rounded-full gradient-luxury text-white">${visibleCount} SALAS ACTIVAS</span>`;
       }
@@ -3879,6 +3914,30 @@
     // 3. Selector de Herramientas de Plataforma
     function handlePlatformTool(viewName) {
       switchView(viewName);
+    }
+
+    function toggleStreamDiagnosticsHUD() {
+      const hud = document.getElementById('stream-diagnostics-hud');
+      if (!hud) return;
+      const isHidden = hud.classList.contains('hidden');
+      hud.classList.toggle('hidden', !isHidden);
+      const btn = document.getElementById('btn-stream-diag');
+      if (btn) {
+        btn.classList.toggle('bg-emerald-500/20', isHidden);
+        btn.classList.toggle('border-emerald-400', isHidden);
+      }
+      if (isHidden) {
+        showSystemChatNotice('📊 Telemetría WebRTC SFU en tiempo real activada en pantalla.');
+      }
+    }
+
+    function toggleVipPrivacy(hide) {
+      try {
+        localStorage.setItem('liveluxury_hide_vip', hide ? 'true' : 'false');
+      } catch (e) {}
+      showSystemChatNotice(hide 
+        ? '🔒 Privacidad activada: Tu nivel VIP y saldo ahora están ocultos en salas públicas.' 
+        : '🔓 Privacidad desactivada: Tu nivel VIP se mostrará normalmente en el chat de la sala.');
     }
 
     // 4. Cambiador de Vistas Internas
