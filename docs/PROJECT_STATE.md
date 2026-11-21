@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Fase actual: **28 (FINALIZADA)**. Subtarea completada: **28 (AI Autonomous Development Center 9.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente fase)**. Estado: **COMPLETADO (Fases 0 a 28)**.
+Fase actual: **29 (FINALIZADA)**. Subtarea completada: **29 (Self-Healing Platform 10.0)**. Subtarea siguiente: **Creator OS 6.0 Desktop UI Alignment**. Estado: **COMPLETADO (Fases 0 a 29)**.
 
 Alcance: Colombia mercado principal (internacional bloqueado por defecto), público y privado por minuto, frontend premium independiente (espectador, modelo, admin).
 
@@ -386,13 +386,27 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (13) Suite de 15 pruebas unitarias aprobadas en [apps/api/src/ai-dev-center/ai-dev-center-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/ai-dev-center/ai-dev-center-engine.test.ts);
   (14) Interfaz interactiva (#view-ai-dev-center) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con sincronización en artefactos y paquete limpio;
   (15) Total plataforma: **755 pruebas automatizadas aprobadas (750 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D162` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Self-Healing Platform 10.0: Recuperación Automática, Inteligencia Artificial y Servidores de Alta Disponibilidad (Fase 29 - Módulos 1 a 40 - D163):
+  (1) Matriz diferencial de 40 módulos en [docs/FASE_29_MATRIZ_SELF_HEALING.md](file:///d:/proyectos/webcams/docs/FASE_29_MATRIZ_SELF_HEALING.md) y manual de procedimientos de emergencia ante desastres en [docs/FASE_29_DISASTER_RECOVERY_RUNBOOK.md](file:///d:/proyectos/webcams/docs/FASE_29_DISASTER_RECOVERY_RUNBOOK.md);
+  (2) Implementación de `SelfHealingEngine` en [apps/api/src/self-healing/self-healing-engine.ts](file:///d:/proyectos/webcams/apps/api/src/self-healing/self-healing-engine.ts);
+  (3) Real-Time Health Monitor & Command Center 10.0 supervisando 8 subsistemas críticos (Streaming SFU, Edge WebRTC, Gateway Pagos, Transacciones Ledger, PostgreSQL, WebSocket Cluster, CDN Media, Auth & KYC);
+  (4) Smart Circuit Breakers para dependencias externas y pasarelas de pago adultas (Segpay/CCBill) con estados CLOSED, OPEN y HALF_OPEN, previniendo cascadas de fallos;
+  (5) Streaming Failover Manager con conmutación en caliente entre nodos SFU (Bogotá Edge -> Virginia Backup) preservando tokens de sala y sesiones WebRTC sin recarga del espectador;
+  (6) OBS Disconnection Grace Buffer de 60 segundos con congelación automática e inmediata del cobro por minuto en shows privados, salvaguardando el dinero del espectador ante desconexiones locales de la modelo;
+  (7) Financial Recovery Guardian garantizando cero acreditaciones arbitrarias de tokens y conciliación estricta de partida doble;
+  (8) Chaos Engineering Lab con simulaciones en sandbox de caídas SFU, errores 503 en pagos y picos de latencia en base de datos;
+  (9) Registro criptográfico inmutable de incidentes y recuperaciones con encadenamiento de hashes SHA-256;
+  (10) Montaje de 8 endpoints REST en `apps/api/src/main.ts` (`/api/v1/self-healing/*`);
+  (11) Suite de 15 pruebas unitarias aprobadas en [apps/api/src/self-healing/self-healing-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/self-healing/self-healing-engine.test.ts);
+  (12) Interfaz interactiva (#view-self-healing) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con sincronización en artefactos y paquete limpio;
+  (13) Total plataforma: **770 pruebas automatizadas aprobadas (765 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D163` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (750 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (765 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **755 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **770 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.

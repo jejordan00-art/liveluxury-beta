@@ -78,6 +78,7 @@ import { CreatorOsEngine } from './creator-os/creator-os-engine.ts';
 import { IdentityShieldEngine } from './identity-shield/identity-shield-engine.ts';
 import { GlobalPlatformEngine } from './global-platform/global-platform-engine.ts';
 import { AiDevCenterEngine } from './ai-dev-center/ai-dev-center-engine.ts';
+import { SelfHealingEngine } from './self-healing/self-healing-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -177,6 +178,7 @@ export async function bootstrap(customPort?: number) {
   const identityShieldEngine = new IdentityShieldEngine(process.env.APP_SECRET);
   const globalPlatformEngine = new GlobalPlatformEngine(process.env.APP_SECRET);
   const aiDevCenterEngine = new AiDevCenterEngine(process.env.APP_SECRET);
+  const selfHealingEngine = new SelfHealingEngine(process.env.APP_SECRET);
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -4023,7 +4025,79 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 39. 404 No Encontrado
+      // 39. Fase 29: Self-Healing Platform 10.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/self-healing/overview' && req.method === 'GET') {
+        const overview = selfHealingEngine.getCommandCenterOverview();
+        sendJson(200, { status: 'ok', data: overview });
+        return;
+      }
+
+      if (pathname === '/api/v1/self-healing/incident/trigger' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const inc = selfHealingEngine.triggerIncident({
+          serviceId: body.serviceId || 'streaming_sfu',
+          severity: body.severity || 'SEV-2',
+          title: body.title || 'Alerta de Telemetría SRE',
+          description: body.description || '',
+          diagnosticCause: body.diagnosticCause
+        });
+        sendJson(201, { status: 'ok', data: inc });
+        return;
+      }
+
+      if (pathname === '/api/v1/self-healing/streaming/failover' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const res = selfHealingEngine.executeStreamingFailover(body.failingNodeId || 'sfu-bogota-01');
+          sendJson(200, { status: 'ok', data: res });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'FAILOVER_ERROR', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/self-healing/obs/disconnect' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = selfHealingEngine.handleObsDisconnection(body.roomId || 'room_test');
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/self-healing/obs/reconnect' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = selfHealingEngine.handleObsReconnected(body.roomId || 'room_test');
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/self-healing/financial/audit' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const check = selfHealingEngine.verifyFinancialLedgerIntegrity({
+          totalMintedTokens: body.totalMintedTokens || 100000,
+          totalUserBalances: body.totalUserBalances || 75000,
+          totalEscrowTokens: body.totalEscrowTokens || 5000,
+          totalPlatformFeesTokens: body.totalPlatformFeesTokens || 20000
+        });
+        sendJson(200, { status: 'ok', data: check });
+        return;
+      }
+
+      if (pathname === '/api/v1/self-healing/chaos/run' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const result = selfHealingEngine.runChaosExperiment(body.experimentType || 'SFU_CRASH');
+        sendJson(200, { status: 'ok', data: result });
+        return;
+      }
+
+      if (pathname === '/api/v1/self-healing/audit-trail' && req.method === 'GET') {
+        const trail = selfHealingEngine.getAuditTrail();
+        sendJson(200, { status: 'ok', data: trail });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 40. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {

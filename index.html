@@ -418,6 +418,7 @@
           <button onclick="switchView('identity-shield'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-rose-300 hover:text-white hover:bg-[#211A35] transition font-bold">🛡️ Identity Shield 7.0 (Fase 26)</button>
           <button onclick="switchView('global-platform'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-[#211A35] transition font-bold">🌍 Global Platform 8.0 (Fase 27)</button>
           <button onclick="switchView('ai-dev-center'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-purple-300 hover:text-white hover:bg-[#211A35] transition font-bold">🤖 AI Dev Center 9.0 (Fase 28)</button>
+          <button onclick="switchView('self-healing'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">🩺 Self-Healing 10.0 (Fase 29)</button>
         </div>
       </div>
 
@@ -504,6 +505,7 @@
           <option value="identity-shield">🛡️ Identity Shield 7.0 & Trust (Fase 26)</option>
           <option value="global-platform">🌍 Global Platform Intelligence 8.0 (Fase 27)</option>
           <option value="ai-dev-center">🤖 AI Autonomous Dev Center 9.0 (Fase 28)</option>
+          <option value="self-healing">🩺 Self-Healing Platform 10.0 (Fase 29)</option>
         </select>
       </div>
 
@@ -10240,67 +10242,38 @@
     <!-- ========================================================================= -->
     <section id="view-creator-os" class="view-panel hidden space-y-6">
       
-      <!-- Contenedor Maestro de Creator OS 6.0 (Escritorio Web Inmersivo) -->
-      <div id="creator-os-desktop-shell" class="bg-[#0c0d14] border-2 border-[#2b2146] rounded-3xl overflow-hidden shadow-2xl relative min-h-[820px] flex flex-col justify-between select-none">
+            <!-- Contenedor Maestro de Creator OS 6.0 (Escritorio Web Inmersivo) -->
+      <div id="creator-os-desktop-shell" class="bg-[#0b1322] border border-[#1e293b] rounded-3xl overflow-hidden shadow-2xl relative min-h-[720px] flex flex-col justify-between select-none">
         
         <!-- ========================================================================= -->
         <!-- BARRA SUPERIOR DEL SISTEMA (TOP OS BAR)                                    -->
         <!-- ========================================================================= -->
-        <div class="bg-[#12111f]/90 backdrop-blur-md border-b border-[#211A35] px-5 py-3 flex items-center justify-between text-xs z-30">
+        <div class="bg-[#0b1322]/95 px-6 py-4 flex items-center justify-between text-xs z-30 border-b border-[#162032]">
           
           <!-- Logo & Título del Sistema Operativo -->
           <div class="flex items-center gap-3">
-            <button onclick="toggleOsAppLauncherUI()" class="p-1.5 rounded-lg bg-[#211A35] hover:bg-[#342752] text-[#8B5CF6] transition flex items-center justify-center text-sm font-black shadow">
-              ⊞
+            <button onclick="toggleOsAppLauncherUI()" title="Lanzador de aplicaciones" class="text-sky-400 hover:text-white transition flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
             </button>
-            <div class="flex items-center gap-2">
-              <span class="font-extrabold text-white text-sm tracking-wide flex items-center gap-1.5">
-                Creator OS 6.0
-              </span>
-              <span class="px-2 py-0.5 rounded-full bg-[#8B5CF6]/20 text-[#C4B5FD] text-[10px] font-bold border border-[#8B5CF6]/40">
-                PRO WORKSPACE
-              </span>
-            </div>
+            <span class="font-bold text-white text-base tracking-wide flex items-center gap-2">
+              Creator OS 6.0
+            </span>
           </div>
 
-          <!-- Selector de Workspaces Inteligentes -->
-          <div class="hidden md:flex items-center gap-1.5 bg-[#19152b] p-1 rounded-xl border border-[#2b2146] text-[11px] font-semibold">
-            <button onclick="switchOsWorkspaceUI('ws_production')" id="os-ws-btn-ws_production" class="os-ws-pill px-3 py-1 rounded-lg bg-[#8B5CF6] text-white shadow font-bold transition">
-              🎥 Producción en Vivo
+          <!-- Indicadores de Estado: WiFi, Notificaciones, Configuración -->
+          <div class="flex items-center gap-4 text-slate-300">
+            <!-- WiFi -->
+            <button title="Conexión WebRTC SFU Activa (4,500 kbps)" class="text-emerald-400 hover:text-emerald-300 transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.393 9.393c5.857-5.857 15.355-5.857 21.214 0" /></svg>
             </button>
-            <button onclick="switchOsWorkspaceUI('ws_media')" id="os-ws-btn-ws_media" class="os-ws-pill px-3 py-1 rounded-lg text-zinc-400 hover:text-white transition">
-              🎨 Edición Multimedia
+            <!-- Notificaciones -->
+            <button onclick="toggleOsNotificationsUI()" title="Notificaciones" class="hover:text-white transition relative">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+              <span id="os-notif-badge" class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-pink-500"></span>
             </button>
-            <button onclick="switchOsWorkspaceUI('ws_finances')" id="os-ws-btn-ws_finances" class="os-ws-pill px-3 py-1 rounded-lg text-zinc-400 hover:text-white transition">
-              💎 Finanzas & Liquidaciones
-            </button>
-            <button onclick="switchOsWorkspaceUI('ws_studio')" id="os-ws-btn-ws_studio" class="os-ws-pill px-3 py-1 rounded-lg text-zinc-400 hover:text-white transition">
-              🏢 Estudio ERP
-            </button>
-          </div>
-
-          <!-- Indicadores de Estado y Acciones Rápidas -->
-          <div class="flex items-center gap-3">
-            <!-- Paleta de Comandos (Ctrl+K) -->
-            <button onclick="toggleCommandPaletteUI()" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#211A35] hover:bg-[#342752] text-zinc-300 font-mono text-[11px] border border-[#342752] transition">
-              <span>⌨️</span> <kbd class="text-[10px] bg-black/40 px-1 py-0.5 rounded text-[#C4B5FD]">Ctrl+K</kbd>
-            </button>
-
-            <!-- WiFi & Conectividad -->
-            <div class="flex items-center gap-1 text-emerald-400 text-[11px] font-mono">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
-              <span class="hidden sm:inline">1080p60 WebRTC</span>
-            </div>
-
-            <!-- Notificaciones OS -->
-            <button onclick="toggleOsNotificationsUI()" class="relative p-1.5 rounded-lg bg-[#211A35] hover:bg-[#342752] text-zinc-300 transition">
-              <span>🔔</span>
-              <span id="os-notif-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-pink-600 text-white font-bold text-[9px] flex items-center justify-center">2</span>
-            </button>
-
-            <!-- Ajustes OS -->
-            <button onclick="toggleOsSettingsModalUI()" class="p-1.5 rounded-lg bg-[#211A35] hover:bg-[#342752] text-zinc-300 transition">
-              <span>⚙️</span>
+            <!-- Configuración -->
+            <button onclick="toggleOsSettingsModalUI()" title="Configuración de Creator OS" class="hover:text-white transition">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
             </button>
           </div>
         </div>
@@ -10308,86 +10281,86 @@
         <!-- ========================================================================= -->
         <!-- ÁREA CENTRAL DEL ESCRITORIO (DESKTOP CANVAS & APPS GRID)                  -->
         <!-- ========================================================================= -->
-        <div id="creator-os-canvas" class="flex-1 p-6 relative overflow-hidden flex flex-col justify-between">
+        <div id="creator-os-canvas" class="flex-1 p-8 relative overflow-hidden flex flex-col justify-center items-center min-h-[580px]">
           
-          <!-- Cuadrícula Principal de Aplicaciones (Fiel a la Referencia Visual del Usuario) -->
-          <div id="os-hero-app-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto w-full pt-4 transition-all duration-300">
+          <!-- Cuadrícula Principal de 6 Aplicaciones (Fiel 1:1 a la Referencia Visual de Creator OS 6.0) -->
+          <div id="os-hero-app-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-4xl mx-auto w-full transition-all duration-300">
             
             <!-- App Card 1: Streaming Studio -->
-            <div onclick="openOsWindowUI('streaming-studio')" class="os-app-card group bg-[#161b2b]/80 hover:bg-[#1f263d] border border-[#232a42] hover:border-[#8B5CF6] rounded-2xl p-5 cursor-pointer transition-all duration-200 shadow-lg hover:shadow-[#8B5CF6]/10 flex items-start gap-4">
-              <div class="p-3.5 rounded-xl bg-[#212b48] text-cyan-400 group-hover:scale-110 transition text-2xl shrink-0">
-                ((●))
+            <div onclick="openOsWindowUI('streaming-studio')" class="os-app-card group bg-[#111827]/90 hover:bg-[#1a2338] border border-[#1f293d] hover:border-sky-500/60 rounded-2xl p-6 cursor-pointer transition-all duration-200 shadow-xl flex flex-col justify-between h-[135px]">
+              <div class="text-sky-400 group-hover:scale-105 transition">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.393 9.393c5.857-5.857 15.355-5.857 21.214 0" /></svg>
               </div>
-              <div class="space-y-1">
-                <h3 class="font-extrabold text-white text-base group-hover:text-cyan-300 transition">Streaming Studio</h3>
-                <p class="text-xs text-zinc-400">Producción en vivo</p>
+              <div>
+                <h3 class="font-bold text-white text-base tracking-tight group-hover:text-sky-300 transition">Streaming Studio</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Producción en vivo</p>
               </div>
             </div>
 
             <!-- App Card 2: Media Studio -->
-            <div onclick="openOsWindowUI('media-studio')" class="os-app-card group bg-[#161b2b]/80 hover:bg-[#1f263d] border border-[#232a42] hover:border-[#EC4899] rounded-2xl p-5 cursor-pointer transition-all duration-200 shadow-lg hover:shadow-[#EC4899]/10 flex items-start gap-4">
-              <div class="p-3.5 rounded-xl bg-[#212b48] text-pink-400 group-hover:scale-110 transition text-2xl shrink-0">
-                🎬
+            <div onclick="openOsWindowUI('media-studio')" class="os-app-card group bg-[#111827]/90 hover:bg-[#1a2338] border border-[#1f293d] hover:border-sky-500/60 rounded-2xl p-6 cursor-pointer transition-all duration-200 shadow-xl flex flex-col justify-between h-[135px]">
+              <div class="text-sky-400 group-hover:scale-105 transition">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z" /></svg>
               </div>
-              <div class="space-y-1">
-                <h3 class="font-extrabold text-white text-base group-hover:text-pink-300 transition">Media Studio</h3>
-                <p class="text-xs text-zinc-400">Fotos RAW y video</p>
+              <div>
+                <h3 class="font-bold text-white text-base tracking-tight group-hover:text-sky-300 transition">Media Studio</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Fotos RAW y video</p>
               </div>
             </div>
 
             <!-- App Card 3: Financial Center -->
-            <div onclick="openOsWindowUI('financial-center')" class="os-app-card group bg-[#161b2b]/80 hover:bg-[#1f263d] border border-[#232a42] hover:border-amber-500 rounded-2xl p-5 cursor-pointer transition-all duration-200 shadow-lg hover:shadow-amber-500/10 flex items-start gap-4">
-              <div class="p-3.5 rounded-xl bg-[#212b48] text-amber-400 group-hover:scale-110 transition text-2xl shrink-0">
-                💳
+            <div onclick="openOsWindowUI('financial-center')" class="os-app-card group bg-[#111827]/90 hover:bg-[#1a2338] border border-[#1f293d] hover:border-sky-500/60 rounded-2xl p-6 cursor-pointer transition-all duration-200 shadow-xl flex flex-col justify-between h-[135px]">
+              <div class="text-sky-400 group-hover:scale-105 transition">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" /></svg>
               </div>
-              <div class="space-y-1">
-                <h3 class="font-extrabold text-white text-base group-hover:text-amber-300 transition">Financial Center</h3>
-                <p class="text-xs text-zinc-400">Ingresos y reportes</p>
+              <div>
+                <h3 class="font-bold text-white text-base tracking-tight group-hover:text-sky-300 transition">Financial Center</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Ingresos y reportes</p>
               </div>
             </div>
 
             <!-- App Card 4: AI Copilot -->
-            <div onclick="openOsWindowUI('ai-copilot')" class="os-app-card group bg-[#161b2b]/80 hover:bg-[#1f263d] border border-[#232a42] hover:border-indigo-400 rounded-2xl p-5 cursor-pointer transition-all duration-200 shadow-lg hover:shadow-indigo-500/10 flex items-start gap-4">
-              <div class="p-3.5 rounded-xl bg-[#212b48] text-indigo-400 group-hover:scale-110 transition text-2xl shrink-0">
-                🤖
+            <div onclick="openOsWindowUI('ai-copilot')" class="os-app-card group bg-[#111827]/90 hover:bg-[#1a2338] border border-[#1f293d] hover:border-sky-500/60 rounded-2xl p-6 cursor-pointer transition-all duration-200 shadow-xl flex flex-col justify-between h-[135px]">
+              <div class="text-sky-400 group-hover:scale-105 transition">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
               </div>
-              <div class="space-y-1">
-                <h3 class="font-extrabold text-white text-base group-hover:text-indigo-300 transition">AI Copilot</h3>
-                <p class="text-xs text-zinc-400">Asistente inteligente</p>
+              <div>
+                <h3 class="font-bold text-white text-base tracking-tight group-hover:text-sky-300 transition">AI Copilot</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Asistente inteligente</p>
               </div>
             </div>
 
             <!-- App Card 5: Communication -->
-            <div onclick="openOsWindowUI('communication')" class="os-app-card group bg-[#161b2b]/80 hover:bg-[#1f263d] border border-[#232a42] hover:border-fuchsia-400 rounded-2xl p-5 cursor-pointer transition-all duration-200 shadow-lg hover:shadow-fuchsia-500/10 flex items-start gap-4">
-              <div class="p-3.5 rounded-xl bg-[#212b48] text-fuchsia-400 group-hover:scale-110 transition text-2xl shrink-0">
-                💬
+            <div onclick="openOsWindowUI('communication')" class="os-app-card group bg-[#111827]/90 hover:bg-[#1a2338] border border-[#1f293d] hover:border-sky-500/60 rounded-2xl p-6 cursor-pointer transition-all duration-200 shadow-xl flex flex-col justify-between h-[135px]">
+              <div class="text-sky-400 group-hover:scale-105 transition">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
               </div>
-              <div class="space-y-1">
-                <h3 class="font-extrabold text-white text-base group-hover:text-fuchsia-300 transition">Communication</h3>
-                <p class="text-xs text-zinc-400">Chat y comunidades</p>
+              <div>
+                <h3 class="font-bold text-white text-base tracking-tight group-hover:text-sky-300 transition">Communication</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Chat y comunidades</p>
               </div>
             </div>
 
             <!-- App Card 6: Creator Calendar -->
-            <div onclick="openOsWindowUI('creator-calendar')" class="os-app-card group bg-[#161b2b]/80 hover:bg-[#1f263d] border border-[#232a42] hover:border-emerald-400 rounded-2xl p-5 cursor-pointer transition-all duration-200 shadow-lg hover:shadow-emerald-500/10 flex items-start gap-4">
-              <div class="p-3.5 rounded-xl bg-[#212b48] text-emerald-400 group-hover:scale-110 transition text-2xl shrink-0">
-                📅
+            <div onclick="openOsWindowUI('creator-calendar')" class="os-app-card group bg-[#111827]/90 hover:bg-[#1a2338] border border-[#1f293d] hover:border-sky-500/60 rounded-2xl p-6 cursor-pointer transition-all duration-200 shadow-xl flex flex-col justify-between h-[135px]">
+              <div class="text-sky-400 group-hover:scale-105 transition">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
               </div>
-              <div class="space-y-1">
-                <h3 class="font-extrabold text-white text-base group-hover:text-emerald-300 transition">Creator Calendar</h3>
-                <p class="text-xs text-zinc-400">Eventos y tareas</p>
+              <div>
+                <h3 class="font-bold text-white text-base tracking-tight group-hover:text-sky-300 transition">Creator Calendar</h3>
+                <p class="text-xs text-slate-400 mt-0.5">Eventos y tareas</p>
               </div>
             </div>
 
           </div>
 
           <!-- ========================================================================= -->
-          <!-- CONTENEDOR FLOTANTE DE VENTANAS ACTIVAS (WINDOW MANAGER CANVAS)             -->
+          <!-- CONTENEDOR FLOTANTE DE VENTANAS ACTIVAS (OVERLAY WINDOW MANAGER)          -->
           <!-- ========================================================================= -->
-          <div id="os-window-canvas" class="relative w-full h-[540px] pointer-events-none mt-2">
+          <div id="os-window-canvas" class="absolute inset-0 pointer-events-none p-6 z-20">
             
             <!-- VENTANA 1: STREAMING STUDIO PRO -->
-            <div id="os-win-streaming-studio" class="os-window pointer-events-auto absolute top-2 left-4 w-[640px] bg-[#161426] border border-[#3b2d5c] rounded-2xl shadow-2xl overflow-hidden flex flex-col z-20 transition-transform">
+            <div id="os-win-streaming-studio" class="os-window pointer-events-auto absolute top-6 left-6 w-[640px] bg-[#161426] border border-[#3b2d5c] rounded-2xl shadow-2xl overflow-hidden flex flex-col z-20 hidden transition-transform">
               <div class="os-window-header bg-[#211A35] px-4 py-2.5 flex items-center justify-between border-b border-[#342752] cursor-move">
                 <div class="flex items-center gap-2 text-xs font-bold text-white">
                   <span>📡</span> Streaming Studio Pro (1080p60 WebRTC)
@@ -10419,34 +10392,36 @@
               </div>
             </div>
 
-            <!-- VENTANA 2: CREATOR AI COPILOT -->
-            <div id="os-win-ai-copilot" class="os-window pointer-events-auto absolute top-10 right-4 w-[420px] bg-[#161426] border border-[#3b2d5c] rounded-2xl shadow-2xl overflow-hidden flex flex-col z-30 transition-transform">
+            <!-- VENTANA 2: MEDIA STUDIO PRO -->
+            <div id="os-win-media-studio" class="os-window pointer-events-auto absolute top-8 left-12 w-[600px] bg-[#161426] border border-[#3b2d5c] rounded-2xl shadow-2xl overflow-hidden flex flex-col z-20 hidden transition-transform">
               <div class="os-window-header bg-[#211A35] px-4 py-2.5 flex items-center justify-between border-b border-[#342752] cursor-move">
                 <div class="flex items-center gap-2 text-xs font-bold text-white">
-                  <span>🤖</span> Creator AI Copilot
+                  <span>🎬</span> Media Studio Pro (RAW DNG & Video)
                 </div>
                 <div class="flex items-center gap-2">
-                  <button onclick="minimizeOsWindowUI('ai-copilot')" class="text-zinc-400 hover:text-white px-1.5 py-0.5 rounded hover:bg-white/10 font-bold">_</button>
-                  <button onclick="maximizeOsWindowUI('ai-copilot')" class="text-zinc-400 hover:text-white px-1.5 py-0.5 rounded hover:bg-white/10 font-bold">□</button>
-                  <button onclick="closeOsWindowUI('ai-copilot')" class="text-zinc-400 hover:text-red-400 px-1.5 py-0.5 rounded hover:bg-red-500/20 font-bold">✕</button>
+                  <button onclick="minimizeOsWindowUI('media-studio')" class="text-zinc-400 hover:text-white px-1.5 py-0.5 rounded hover:bg-white/10 font-bold">_</button>
+                  <button onclick="maximizeOsWindowUI('media-studio')" class="text-zinc-400 hover:text-white px-1.5 py-0.5 rounded hover:bg-white/10 font-bold">□</button>
+                  <button onclick="closeOsWindowUI('media-studio')" class="text-zinc-400 hover:text-red-400 px-1.5 py-0.5 rounded hover:bg-red-500/20 font-bold">✕</button>
                 </div>
               </div>
-              <div class="p-4 space-y-3 text-xs bg-[#100e1c] flex flex-col justify-between h-[340px]">
-                <div id="os-copilot-messages" class="space-y-2.5 overflow-y-auto custom-scrollbar flex-1 pr-1">
-                  <div class="p-2.5 rounded-xl bg-[#211A35] border border-purple-500/30 text-zinc-200">
-                    <span class="font-bold text-purple-300">Copilot:</span> ¡Hola Valeria! Estoy listo para ayudarte a administrar tus aplicaciones, eventos de sala y métricas. ¿Qué deseas hacer?
+              <div class="p-4 space-y-3 text-xs bg-[#100e1c]">
+                <div class="grid grid-cols-3 gap-2 text-[11px]">
+                  <div class="p-2.5 rounded-xl bg-[#1d1730] border border-pink-500/30 text-center">
+                    <div class="font-bold text-pink-300">Curvas de Tonos</div>
+                    <div class="text-[10px] text-zinc-400">RGB & Luminancia</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-[#1d1730] border border-purple-500/30 text-center">
+                    <div class="font-bold text-purple-300">LUTs 3D</div>
+                    <div class="text-[10px] text-zinc-400">Cinematográficos</div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-[#1d1730] border border-cyan-500/30 text-center">
+                    <div class="font-bold text-cyan-300">AI Denoise</div>
+                    <div class="text-[10px] text-zinc-400">Reducción de Ruido</div>
                   </div>
                 </div>
-                <div class="space-y-2 border-t border-[#2b2146] pt-2">
-                  <div class="flex flex-wrap gap-1.5 text-[10px]">
-                    <button onclick="sendOsCopilotPromptUI('Abre mis finanzas')" class="px-2 py-1 rounded bg-[#211A35] hover:bg-[#342752] text-amber-300 border border-amber-500/30">💎 Finanzas</button>
-                    <button onclick="sendOsCopilotPromptUI('Abre mi calendario')" class="px-2 py-1 rounded bg-[#211A35] hover:bg-[#342752] text-emerald-300 border border-emerald-500/30">📅 Calendario</button>
-                    <button onclick="sendOsCopilotPromptUI('Abre el editor de fotos')" class="px-2 py-1 rounded bg-[#211A35] hover:bg-[#342752] text-pink-300 border border-pink-500/30">🎨 Media Studio</button>
-                  </div>
-                  <div class="flex gap-2">
-                    <input id="os-copilot-input" type="text" placeholder="Escribe un comando o petición..." class="flex-1 bg-[#19152b] border border-[#342752] rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#8B5CF6]" onkeydown="if(event.key==='Enter') executeOsCopilotSubmitUI()" />
-                    <button onclick="executeOsCopilotSubmitUI()" class="px-3 py-2 rounded-xl bg-[#8B5CF6] hover:bg-purple-600 text-white font-bold transition">Enviar</button>
-                  </div>
+                <div class="flex justify-between items-center pt-2 border-t border-[#2b2146]">
+                  <span class="text-zinc-400 text-[11px]">Galería: 14 fotos RAW pendientes de publicación</span>
+                  <button onclick="switchView('media-studio')" class="px-3 py-1.5 rounded-lg bg-pink-600 hover:bg-pink-700 text-white font-bold transition">Abrir Editor Completo</button>
                 </div>
               </div>
             </div>
@@ -10483,7 +10458,77 @@
               </div>
             </div>
 
-            <!-- VENTANA 4: CREATOR CALENDAR -->
+            <!-- VENTANA 4: CREATOR AI COPILOT -->
+            <div id="os-win-ai-copilot" class="os-window pointer-events-auto absolute top-10 right-6 w-[420px] bg-[#161426] border border-[#3b2d5c] rounded-2xl shadow-2xl overflow-hidden flex flex-col z-30 hidden transition-transform">
+              <div class="os-window-header bg-[#211A35] px-4 py-2.5 flex items-center justify-between border-b border-[#342752] cursor-move">
+                <div class="flex items-center gap-2 text-xs font-bold text-white">
+                  <span>🤖</span> Creator AI Copilot
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="minimizeOsWindowUI('ai-copilot')" class="text-zinc-400 hover:text-white px-1.5 py-0.5 rounded hover:bg-white/10 font-bold">_</button>
+                  <button onclick="maximizeOsWindowUI('ai-copilot')" class="text-zinc-400 hover:text-white px-1.5 py-0.5 rounded hover:bg-white/10 font-bold">□</button>
+                  <button onclick="closeOsWindowUI('ai-copilot')" class="text-zinc-400 hover:text-red-400 px-1.5 py-0.5 rounded hover:bg-red-500/20 font-bold">✕</button>
+                </div>
+              </div>
+              <div class="p-4 space-y-3 text-xs bg-[#100e1c] flex flex-col justify-between h-[340px]">
+                <div id="os-copilot-messages" class="space-y-2.5 overflow-y-auto custom-scrollbar flex-1 pr-1">
+                  <div class="p-2.5 rounded-xl bg-[#211A35] border border-purple-500/30 text-zinc-200">
+                    <span class="font-bold text-purple-300">Copilot:</span> ¡Hola Valeria! Estoy listo para ayudarte a administrar tus aplicaciones, eventos de sala y métricas. ¿Qué deseas hacer?
+                  </div>
+                </div>
+                <div class="space-y-2 border-t border-[#2b2146] pt-2">
+                  <div class="flex flex-wrap gap-1.5 text-[10px]">
+                    <button onclick="sendOsCopilotPromptUI('Abre mis finanzas')" class="px-2 py-1 rounded bg-[#211A35] hover:bg-[#342752] text-amber-300 border border-amber-500/30">💎 Finanzas</button>
+                    <button onclick="sendOsCopilotPromptUI('Abre mi calendario')" class="px-2 py-1 rounded bg-[#211A35] hover:bg-[#342752] text-emerald-300 border border-emerald-500/30">📅 Calendario</button>
+                    <button onclick="sendOsCopilotPromptUI('Abre el editor de fotos')" class="px-2 py-1 rounded bg-[#211A35] hover:bg-[#342752] text-pink-300 border border-pink-500/30">🎨 Media Studio</button>
+                  </div>
+                  <div class="flex gap-2">
+                    <input id="os-copilot-input" type="text" placeholder="Escribe un comando o petición..." class="flex-1 bg-[#19152b] border border-[#342752] rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#8B5CF6]" onkeydown="if(event.key==='Enter') executeOsCopilotSubmitUI()" />
+                    <button onclick="executeOsCopilotSubmitUI()" class="px-3 py-2 rounded-xl bg-[#8B5CF6] hover:bg-purple-600 text-white font-bold transition">Enviar</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- VENTANA 5: COMMUNICATION & WHISPERS -->
+            <div id="os-win-communication" class="os-window pointer-events-auto absolute top-12 left-16 w-[540px] bg-[#161426] border border-[#3b2d5c] rounded-2xl shadow-2xl overflow-hidden flex flex-col z-20 hidden transition-transform">
+              <div class="os-window-header bg-[#211A35] px-4 py-2.5 flex items-center justify-between border-b border-[#342752] cursor-move">
+                <div class="flex items-center gap-2 text-xs font-bold text-white">
+                  <span>💬</span> Communication & Direct Whispers
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="minimizeOsWindowUI('communication')" class="text-zinc-400 hover:text-white px-1.5 py-0.5 rounded hover:bg-white/10 font-bold">_</button>
+                  <button onclick="maximizeOsWindowUI('communication')" class="text-zinc-400 hover:text-white px-1.5 py-0.5 rounded hover:bg-white/10 font-bold">□</button>
+                  <button onclick="closeOsWindowUI('communication')" class="text-zinc-400 hover:text-red-400 px-1.5 py-0.5 rounded hover:bg-red-500/20 font-bold">✕</button>
+                </div>
+              </div>
+              <div class="p-4 space-y-3 text-xs bg-[#100e1c]">
+                <div class="space-y-2">
+                  <div class="p-2.5 rounded-xl bg-[#19152b] border border-[#2b2146] flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                      <span class="font-bold text-white">Carlos_Bogota_VIP</span>
+                      <span class="text-[10px] text-zinc-400">"¿Cuándo es tu próximo show privado?"</span>
+                    </div>
+                    <span class="text-[10px] text-zinc-500">hace 5 min</span>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-[#19152b] border border-[#2b2146] flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                      <span class="font-bold text-white">JuanK_Med</span>
+                      <span class="text-[10px] text-zinc-400">"Te envié una propina de 100 tokens"</span>
+                    </div>
+                    <span class="text-[10px] text-zinc-500">hace 18 min</span>
+                  </div>
+                </div>
+                <div class="flex justify-between items-center pt-2 border-t border-[#2b2146]">
+                  <span class="text-zinc-400 text-[11px]">Chat Cifrado de Extremo a Extremo</span>
+                  <button onclick="showSystemChatNotice('💬 Bandeja de Whispers actualizada.')" class="px-3 py-1.5 rounded-lg bg-fuchsia-600 hover:bg-fuchsia-700 text-white font-bold transition">Ver Todos los Whispers</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- VENTANA 6: CREATOR CALENDAR -->
             <div id="os-win-creator-calendar" class="os-window pointer-events-auto absolute top-24 left-24 w-[520px] bg-[#161426] border border-[#3b2d5c] rounded-2xl shadow-2xl overflow-hidden flex flex-col z-10 hidden transition-transform">
               <div class="os-window-header bg-[#211A35] px-4 py-2.5 flex items-center justify-between border-b border-[#342752] cursor-move">
                 <div class="flex items-center gap-2 text-xs font-bold text-white">
@@ -10508,6 +10553,42 @@
               </div>
             </div>
 
+            <!-- VENTANA 7: FILE MANAGER -->
+            <div id="os-win-file-manager" class="os-window pointer-events-auto absolute top-14 left-20 w-[520px] bg-[#161426] border border-[#3b2d5c] rounded-2xl shadow-2xl overflow-hidden flex flex-col z-20 hidden transition-transform">
+              <div class="os-window-header bg-[#211A35] px-4 py-2.5 flex items-center justify-between border-b border-[#342752] cursor-move">
+                <div class="flex items-center gap-2 text-xs font-bold text-white">
+                  <span>📁</span> Explorador de Archivos (Creator Drive)
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="minimizeOsWindowUI('file-manager')" class="text-zinc-400 hover:text-white px-1.5 py-0.5 rounded hover:bg-white/10 font-bold">_</button>
+                  <button onclick="maximizeOsWindowUI('file-manager')" class="text-zinc-400 hover:text-white px-1.5 py-0.5 rounded hover:bg-white/10 font-bold">□</button>
+                  <button onclick="closeOsWindowUI('file-manager')" class="text-zinc-400 hover:text-red-400 px-1.5 py-0.5 rounded hover:bg-red-500/20 font-bold">✕</button>
+                </div>
+              </div>
+              <div class="p-4 space-y-3 text-xs bg-[#100e1c]">
+                <div class="grid grid-cols-2 gap-2 text-[11px]">
+                  <div class="p-2.5 rounded-xl bg-[#19152b] border border-[#2b2146] flex items-center gap-2">
+                    <span class="text-lg">📁</span>
+                    <div>
+                      <div class="font-bold text-white">Grabaciones_Shows/</div>
+                      <div class="text-[10px] text-zinc-400">6 archivos (12.4 GB)</div>
+                    </div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-[#19152b] border border-[#2b2146] flex items-center gap-2">
+                    <span class="text-lg">📁</span>
+                    <div>
+                      <div class="font-bold text-white">Fotos_RAW_DNG/</div>
+                      <div class="text-[10px] text-zinc-400">48 fotos (2.8 GB)</div>
+                    </div>
+                  </div>
+                </div>
+                <div class="flex justify-between items-center pt-2 border-t border-[#2b2146]">
+                  <span class="text-zinc-400 text-[11px]">Almacenamiento: 15.2 GB / 100 GB</span>
+                  <button onclick="showSystemChatNotice('📁 Sincronización en la nube completada.')" class="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white font-bold transition">Subir Archivo</button>
+                </div>
+              </div>
+            </div>
+
           </div>
 
         </div>
@@ -10515,46 +10596,49 @@
         <!-- ========================================================================= -->
         <!-- BARRA DE TAREAS & DOCK INFERIOR (TASKBAR DOCK)                             -->
         <!-- ========================================================================= -->
-        <div class="bg-[#12111f]/95 backdrop-blur-md border-t border-[#211A35] px-6 py-2.5 flex items-center justify-between text-xs z-30">
+        <div class="bg-[#0b1322]/95 px-6 py-3 flex items-center justify-between text-xs z-30 border-t border-[#162032]">
           
           <!-- Accesos Rápidos del Dock -->
           <div class="flex items-center gap-3">
-            <button onclick="toggleOsAppLauncherUI()" title="Lanzador de Apps" class="p-2 rounded-xl bg-[#211A35] hover:bg-[#342752] text-[#8B5CF6] text-sm font-black transition shadow">
-              ⊞
+            <button onclick="toggleOsAppLauncherUI()" title="Lanzador de aplicaciones" class="text-slate-300 hover:text-white transition p-1.5 rounded-lg hover:bg-slate-800/50">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" /></svg>
             </button>
-            <button onclick="openOsWindowUI('file-manager')" title="Explorador de Archivos" class="p-2 rounded-xl bg-[#19152b] hover:bg-[#2b2146] text-cyan-300 transition text-sm">
-              📁
+            <button onclick="openOsWindowUI('file-manager')" title="Explorador de Archivos" class="text-slate-300 hover:text-white transition p-1.5 rounded-lg hover:bg-slate-800/50">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" /></svg>
             </button>
-            <button onclick="openOsWindowUI('streaming-studio')" title="Streaming Studio" class="p-2 rounded-xl bg-[#19152b] hover:bg-[#2b2146] text-purple-300 transition text-sm">
-              🖥️
+            <button onclick="openOsWindowUI('streaming-studio')" title="Streaming Studio" class="text-slate-300 hover:text-white transition p-1.5 rounded-lg hover:bg-slate-800/50">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" /></svg>
             </button>
-            <button onclick="openOsWindowUI('communication')" title="Mensajería & Whispers" class="p-2 rounded-xl bg-[#19152b] hover:bg-[#2b2146] text-fuchsia-300 transition text-sm">
-              💬
+            <button onclick="openOsWindowUI('communication')" title="Comunicación & Mensajes" class="text-slate-300 hover:text-white transition p-1.5 rounded-lg hover:bg-slate-800/50">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
             </button>
           </div>
 
           <!-- Ventanas Activas en Ejecución -->
           <div id="os-dock-active-windows" class="hidden sm:flex items-center gap-2">
-            <button onclick="focusOsWindowUI('streaming-studio')" id="dock-btn-streaming-studio" class="px-3 py-1.5 rounded-xl bg-[#211A35] border border-cyan-500/40 text-cyan-300 font-bold flex items-center gap-1.5 transition">
+            <button onclick="focusOsWindowUI('streaming-studio')" id="dock-btn-streaming-studio" class="hidden px-2.5 py-1 rounded-lg bg-[#192338] border border-sky-500/40 text-sky-300 font-bold text-[11px] flex items-center gap-1.5 transition">
               <span>📡</span> Streaming Studio
             </button>
-            <button onclick="focusOsWindowUI('ai-copilot')" id="dock-btn-ai-copilot" class="px-3 py-1.5 rounded-xl bg-[#211A35] border border-indigo-500/40 text-indigo-300 font-bold flex items-center gap-1.5 transition">
+            <button onclick="focusOsWindowUI('media-studio')" id="dock-btn-media-studio" class="hidden px-2.5 py-1 rounded-lg bg-[#192338] border border-pink-500/40 text-pink-300 font-bold text-[11px] flex items-center gap-1.5 transition">
+              <span>🎬</span> Media Studio
+            </button>
+            <button onclick="focusOsWindowUI('financial-center')" id="dock-btn-financial-center" class="hidden px-2.5 py-1 rounded-lg bg-[#192338] border border-amber-500/40 text-amber-300 font-bold text-[11px] flex items-center gap-1.5 transition">
+              <span>💳</span> Financial Center
+            </button>
+            <button onclick="focusOsWindowUI('ai-copilot')" id="dock-btn-ai-copilot" class="hidden px-2.5 py-1 rounded-lg bg-[#192338] border border-indigo-500/40 text-indigo-300 font-bold text-[11px] flex items-center gap-1.5 transition">
               <span>🤖</span> AI Copilot
             </button>
-            <button onclick="focusOsWindowUI('financial-center')" id="dock-btn-financial-center" class="hidden px-3 py-1.5 rounded-xl bg-[#19152b] hover:bg-[#211A35] text-amber-300 font-bold flex items-center gap-1.5 transition">
-              <span>💎</span> Financial Center
+            <button onclick="focusOsWindowUI('communication')" id="dock-btn-communication" class="hidden px-2.5 py-1 rounded-lg bg-[#192338] border border-fuchsia-500/40 text-fuchsia-300 font-bold text-[11px] flex items-center gap-1.5 transition">
+              <span>💬</span> Communication
+            </button>
+            <button onclick="focusOsWindowUI('creator-calendar')" id="dock-btn-creator-calendar" class="hidden px-2.5 py-1 rounded-lg bg-[#192338] border border-emerald-500/40 text-emerald-300 font-bold text-[11px] flex items-center gap-1.5 transition">
+              <span>📅</span> Creator Calendar
             </button>
           </div>
 
           <!-- Información del Workspace & Reloj COT -->
-          <div class="flex items-center gap-4 text-zinc-400">
-            <span class="text-xs font-semibold text-zinc-300 hidden md:inline">Espacio de trabajo</span>
-            <div class="font-mono text-xs font-bold text-white bg-[#19152b] px-3 py-1 rounded-lg border border-[#2b2146]">
-              <span id="os-live-clock">16:05:00 COT</span>
-            </div>
-            <button onclick="triggerDeviceEmergencyStopUI()" class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white font-extrabold text-[11px] shadow transition">
-              Alt+X
-            </button>
+          <div class="flex items-center gap-4 text-slate-400">
+            <span class="text-xs font-semibold text-slate-300">Espacio de trabajo</span>
           </div>
 
         </div>
@@ -11562,6 +11646,302 @@
             Enviar
           </button>
         </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- FASE 29: SELF-HEALING PLATFORM 10.0 — INFRAESTRUCTURA AUTORRECUPERABLE    -->
+    <!-- ========================================================================= -->
+    <section id="view-self-healing" class="view-panel hidden space-y-6">
+
+      <!-- Header & KPIs de Alta Disponibilidad y SRE -->
+      <div class="bg-[#131120] border-2 border-[#2b2146] rounded-2xl p-6 shadow-xl relative overflow-hidden">
+        <div class="absolute -right-16 -top-16 w-64 h-64 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#2b2146] pb-4 mb-5">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                🩺 FASE 29 — SELF-HEALING PLATFORM 10.0
+              </span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                RPO = 0s &bull; RTO &lt; 15m
+              </span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                Circuit Breakers Activos
+              </span>
+            </div>
+            <h2 class="text-2xl font-black text-white mt-1">Centro de Autorrecuperación, Alta Disponibilidad & Chaos SRE</h2>
+            <p class="text-xs text-zinc-400">Supervisión en tiempo real de nodos WebRTC SFU, conmutación transparente sin recarga, circuit breakers y resguardo financiero absoluto.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="runChaosSimulationUI('SFU_CRASH')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-cyan-600 text-white text-xs font-bold shadow-lg shadow-emerald-900/30 hover:brightness-110 transition flex items-center gap-1.5">
+              <span>⚡</span> Simular Caída de SFU & Failover
+            </button>
+            <button onclick="refreshSelfHealingUI()" class="px-3 py-2 rounded-xl bg-[#211A35] hover:bg-[#2b2146] text-zinc-300 hover:text-white text-xs font-semibold border border-purple-500/20 transition">
+              🔄 Actualizar
+            </button>
+          </div>
+        </div>
+
+        <!-- 5 Tarjetas KPI del Self-Healing Command Center -->
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+          <div class="p-3.5 rounded-xl bg-[#1b172c] border border-purple-500/20">
+            <p class="text-[11px] text-zinc-400 font-medium">Salud del Sistema</p>
+            <p class="text-xl font-bold text-emerald-400 mt-1" id="kpi-heal-status">OPERATIVO</p>
+            <span class="text-[10px] text-emerald-400 font-semibold">● 8/8 Servicios Activos</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#1b172c] border border-purple-500/20">
+            <p class="text-[11px] text-zinc-400 font-medium">RPO Objetivo</p>
+            <p class="text-xl font-bold text-white mt-1" id="kpi-heal-rpo">0 Segundos</p>
+            <span class="text-[10px] text-cyan-300 font-semibold">Cero Pérdida en Ledger</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#1b172c] border border-purple-500/20">
+            <p class="text-[11px] text-zinc-400 font-medium">RTO Objetivo</p>
+            <p class="text-xl font-bold text-cyan-400 mt-1" id="kpi-heal-rto">&lt; 15 Minutos</p>
+            <span class="text-[10px] text-emerald-400 font-semibold">Failover en &lt; 50ms</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#1b172c] border border-purple-500/20">
+            <p class="text-[11px] text-zinc-400 font-medium">Circuit Breakers</p>
+            <p class="text-xl font-bold text-purple-400 mt-1" id="kpi-heal-cb">8 CLOSED</p>
+            <span class="text-[10px] text-zinc-400">Degradación Suave Lista</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#1b172c] border border-purple-500/20">
+            <p class="text-[11px] text-zinc-400 font-medium">Búfer de Gracia OBS</p>
+            <p class="text-xl font-bold text-amber-400 mt-1" id="kpi-heal-obs">60 Segundos</p>
+            <span class="text-[10px] text-amber-300 font-semibold">Pausa Segura de Cobro</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fila 1: Monitor de Salud en Tiempo Real & Streaming Failover -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Panel 1: Monitor de Servicios & Circuit Breakers (Módulos 1, 2, 23) -->
+        <div class="bg-[#131120] border border-[#2b2146] rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#2b2146] pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🩺</span>
+              <div>
+                <h3 class="font-bold text-white text-sm">Monitor de Servicios & Circuit Breakers</h3>
+                <p class="text-[11px] text-zinc-400">Liveness, latencia y estados de circuito con degradación controlada.</p>
+              </div>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
+              8 Sondas SRE
+            </span>
+          </div>
+
+          <div class="space-y-2.5" id="services-health-container">
+            <!-- Servicio 1: Streaming SFU -->
+            <div class="p-3 rounded-xl bg-[#1b172c] border border-purple-500/20 flex justify-between items-center text-xs">
+              <div>
+                <strong class="text-white">WebRTC SFU Cluster</strong>
+                <div class="text-[11px] text-zinc-400">Bogotá Edge &bull; Latencia: <span class="text-emerald-400" id="sfu-latency-val">38ms</span></div>
+              </div>
+              <div class="text-right">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300" id="sfu-status-pill">OPERATIVO</span>
+                <div class="text-[10px] text-zinc-400 mt-0.5">CB: CLOSED</div>
+              </div>
+            </div>
+
+            <!-- Servicio 2: Backend REST & WebSockets -->
+            <div class="p-3 rounded-xl bg-[#1b172c] border border-purple-500/20 flex justify-between items-center text-xs">
+              <div>
+                <strong class="text-white">Backend Core API & WebSockets</strong>
+                <div class="text-[11px] text-zinc-400">18 Controladores &bull; Latencia: <span class="text-cyan-300">12ms</span></div>
+              </div>
+              <div class="text-right">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300">OPERATIVO</span>
+                <div class="text-[10px] text-zinc-400 mt-0.5">CB: CLOSED</div>
+              </div>
+            </div>
+
+            <!-- Servicio 3: Base de Datos PostgreSQL -->
+            <div class="p-3 rounded-xl bg-[#1b172c] border border-purple-500/20 flex justify-between items-center text-xs">
+              <div>
+                <strong class="text-white">PostgreSQL ACID Ledger</strong>
+                <div class="text-[11px] text-zinc-400">Bloqueo FOR UPDATE &bull; Latencia: <span class="text-emerald-400">8ms</span></div>
+              </div>
+              <div class="text-right">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300">OPERATIVO</span>
+                <div class="text-[10px] text-zinc-400 mt-0.5">CB: CLOSED</div>
+              </div>
+            </div>
+
+            <!-- Servicio 4: Pasarela de Pagos Segpay -->
+            <div class="p-3 rounded-xl bg-[#1b172c] border border-purple-500/20 flex justify-between items-center text-xs">
+              <div>
+                <strong class="text-white">Segpay High-Risk Gateway</strong>
+                <div class="text-[11px] text-zinc-400">Adquirencia Europa &bull; Latencia: <span class="text-amber-300">120ms</span></div>
+              </div>
+              <div class="text-right">
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300" id="segpay-status-pill">OPERATIVO</span>
+                <div class="text-[10px] text-zinc-400 mt-0.5" id="segpay-cb-pill">CB: CLOSED</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <button onclick="tripCircuitBreakerTestUI()" class="flex-1 py-2 bg-[#211A35] hover:bg-[#2b2146] text-amber-300 text-xs font-semibold rounded-xl border border-amber-500/20">
+              ⚡ Forzar Fallo en Pasarela & Abrir Circuit Breaker
+            </button>
+          </div>
+          <p id="circuit-breaker-log" class="text-[11px] text-zinc-400 font-mono"></p>
+        </div>
+
+        <!-- Panel 2: Streaming Failover & OBS Grace Recovery (Módulos 7, 8, 9) -->
+        <div class="bg-[#131120] border border-[#2b2146] rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#2b2146] pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">📡</span>
+              <div>
+                <h3 class="font-bold text-white text-sm">Streaming Failover & Búfer de Gracia OBS</h3>
+                <p class="text-[11px] text-zinc-400">Conmutación de nodo sin recarga y pausa preventiva de cobros.</p>
+              </div>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-bold">
+              WebRTC WHIP / SFU
+            </span>
+          </div>
+
+          <!-- Nodos SFU Primario y Secundario -->
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3 rounded-xl bg-[#0c0d14] border border-[#2b2146] text-xs font-mono space-y-1" id="node-bogota-box">
+              <div class="flex justify-between items-center text-[10px]">
+                <strong class="text-white">sfu-bogota-01</strong>
+                <span class="text-emerald-400 font-bold" id="node-bogota-status">ACTIVO (PRIMARIO)</span>
+              </div>
+              <div class="text-[11px] text-zinc-400">Salas: <span class="text-white" id="node-bogota-rooms">14 activas</span></div>
+              <div class="text-[11px] text-zinc-400">CPU: <span class="text-cyan-300">32%</span> &bull; Lat: 38ms</div>
+            </div>
+
+            <div class="p-3 rounded-xl bg-[#0c0d14] border border-[#2b2146] text-xs font-mono space-y-1" id="node-virginia-box">
+              <div class="flex justify-between items-center text-[10px]">
+                <strong class="text-white">sfu-virginia-01</strong>
+                <span class="text-zinc-500 font-bold" id="node-virginia-status">RESPALDO (STANDBY)</span>
+              </div>
+              <div class="text-[11px] text-zinc-400">Salas: <span class="text-white" id="node-virginia-rooms">0 activas</span></div>
+              <div class="text-[11px] text-zinc-400">CPU: <span class="text-cyan-300">12%</span> &bull; Lat: 52ms</div>
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <button onclick="executeStreamingFailoverUI()" class="flex-1 py-2.5 bg-gradient-to-r from-cyan-600 to-purple-600 text-white font-bold text-xs rounded-xl hover:brightness-110 shadow">
+              🔄 Ejecutar Failover Transparente a Virginia
+            </button>
+          </div>
+
+          <!-- Simulador de Microcorte OBS -->
+          <div class="p-3.5 bg-[#1b172c] border border-amber-500/20 rounded-xl space-y-2">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-bold text-amber-300 flex items-center gap-1.5">
+                <span>📹</span> Simulador de Microcorte OBS de Modelo
+              </span>
+              <span id="obs-grace-pill" class="text-[10px] px-2 py-0.5 rounded bg-zinc-800 text-zinc-400 font-bold">NORMAL</span>
+            </div>
+            <p class="text-[11px] text-zinc-400">Si la modelo sufre una caída de WiFi, la sala entra en gracia por 60s y los cobros privados se pausan automáticamente.</p>
+            <div class="flex gap-2">
+              <button onclick="simulateObsDisconnectUI()" class="flex-1 py-1.5 bg-[#211A35] hover:bg-[#2b2146] text-rose-300 text-xs font-semibold rounded-lg border border-rose-500/20">
+                🛑 Simular Corte OBS
+              </button>
+              <button onclick="simulateObsReconnectUI()" class="flex-1 py-1.5 bg-[#211A35] hover:bg-[#2b2146] text-emerald-300 text-xs font-semibold rounded-lg border border-emerald-500/20">
+                ✔ Reconectar OBS en Búfer
+              </button>
+            </div>
+            <div id="obs-simulation-log" class="text-[11px] text-zinc-400 font-mono"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Fila 2: Financial Recovery Guardian & Chaos Engineering Lab -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Panel 3: Financial Recovery Guardian & Consistencia (Módulo 14) -->
+        <div class="bg-[#131120] border border-[#2b2146] rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#2b2146] pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">⚖️</span>
+              <div>
+                <h3 class="font-bold text-white text-sm">Financial Recovery Guardian & Auditoría</h3>
+                <p class="text-[11px] text-zinc-400">Invariante inviolable: Cero saldos arbitrarios y verificación de doble entrada.</p>
+              </div>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
+              Ledger Inmutable
+            </span>
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-[#0c0d14] border border-[#2b2146] text-xs font-mono space-y-1.5 text-zinc-300">
+            <div class="flex justify-between items-center text-[11px] text-zinc-500 border-b border-[#1f1a33] pb-1">
+              <span>ECUACIÓN CONTABLE DE AUDITORÍA</span>
+              <span id="financial-audit-badge" class="text-emerald-400 font-bold">AUDITED_OK (0 DISCREPANCIAS)</span>
+            </div>
+            <div class="space-y-1 text-[11px]">
+              <div>• Tokens Emitidos Totales: <strong class="text-white">100,000 TEST</strong></div>
+              <div>• Billeteras de Usuarios: <span class="text-cyan-300">75,000 TEST</span></div>
+              <div>• Custodia / Escrow Privados: <span class="text-amber-300">5,000 TEST</span></div>
+              <div>• Comisión Retenida Plataforma: <span class="text-purple-300">20,000 TEST</span></div>
+              <div class="border-t border-[#1f1a33] pt-1 text-emerald-400">
+                Total Circulante: 100,000 TEST == 100,000 TEST (Cuadre 100% Exacto)
+              </div>
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <button onclick="auditFinancialLedgerLiveUI()" class="flex-1 py-2 bg-[#211A35] hover:bg-[#2b2146] text-emerald-300 text-xs font-semibold rounded-xl border border-emerald-500/20">
+              📊 Ejecutar Auditoría de Doble Entrada
+            </button>
+            <button onclick="attemptIllegalArbitraryCreditUI()" class="flex-1 py-2 bg-gradient-to-r from-rose-600 to-red-700 text-white font-bold text-xs rounded-xl hover:brightness-110 shadow">
+              🚫 Probar Guardrail: Inyección Arbitraria
+            </button>
+          </div>
+          <div id="financial-guardian-log" class="text-[11px] text-zinc-400 font-mono"></div>
+        </div>
+
+        <!-- Panel 4: Chaos Engineering Lab & Incident Runbooks (Módulos 26, 27, 30) -->
+        <div class="bg-[#131120] border border-[#2b2146] rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#2b2146] pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🧪</span>
+              <div>
+                <h3 class="font-bold text-white text-sm">Chaos Engineering Lab & Runbooks</h3>
+                <p class="text-[11px] text-zinc-400">Simulación controlada de fallos para validar autorrecuperación en milisegundos.</p>
+              </div>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 font-bold">
+              Sandbox Resiliencia
+            </span>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">Experimento Chaos a Ejecutar</label>
+              <select id="chaos-select-experiment" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white">
+                <option value="SFU_CRASH">Caída Repentina de Nodo WebRTC SFU Bogotá</option>
+                <option value="PAYMENT_GATEWAY_503">Error 503 Recurrente en Pasarela Segpay</option>
+                <option value="DB_CONNECTION_SPIKE">Pico de Saturación de Conexiones en PostgreSQL</option>
+              </select>
+            </div>
+
+            <button onclick="runSelectedChaosExperimentUI()" class="w-full py-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-xs rounded-xl hover:brightness-110 shadow">
+              ⚡ Disparar Inyección de Fallo & Ejecutar Runbook
+            </button>
+
+            <!-- Consola de Resultados Chaos -->
+            <div id="chaos-results-box" class="p-3.5 rounded-xl bg-[#0c0d14] border border-[#2b2146] text-xs font-mono space-y-1.5 text-zinc-300">
+              <div class="flex justify-between items-center text-[11px] text-zinc-500 border-b border-[#1f1a33] pb-1">
+                <span>DIAGNÓSTICO Y REMEDIACIÓN SRE</span>
+                <span id="chaos-status-pill" class="text-zinc-500 font-bold">LISTO PARA EXPERIMENTO</span>
+              </div>
+              <div id="chaos-log-content" class="text-zinc-400 text-[11px]">
+                Seleccione un fallo y presione Disparar para observar el ciclo: Detección ➔ Clasificación SEV ➔ Runbook ➔ Verificación.
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
 
     </section>
