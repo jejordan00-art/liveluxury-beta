@@ -83,6 +83,7 @@ import { PlatformMasterControlEngine } from './master-control/master-control-eng
 import { ultimateValidationEngine } from './validation/ultimate-validation-engine.ts';
 import { productionLaunchEngine } from './launch/production-launch-engine.ts';
 import { aiGrowthAcquisitionEngine } from './growth/ai-growth-acquisition-engine.ts';
+import { creatorAcademyEngine } from './academy/creator-academy-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -4438,7 +4439,124 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 42. 404 No Encontrado
+      // 42. FASE 34: CREATOR ACADEMY & STUDIO CERTIFICATION 15.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/academy/overview' && req.method === 'GET') {
+        const overview = creatorAcademyEngine.getOverview();
+        sendJson(200, { status: 'ok', data: overview });
+        return;
+      }
+
+      if (pathname === '/api/v1/academy/courses' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const category = urlObj.searchParams.get('category') as any;
+        const level = urlObj.searchParams.get('level') as any;
+        const role = urlObj.searchParams.get('role') || undefined;
+        const courses = creatorAcademyEngine.getCourses({ category, level, role });
+        sendJson(200, { status: 'ok', data: courses });
+        return;
+      }
+
+      if (pathname.startsWith('/api/v1/academy/courses/') && req.method === 'GET') {
+        const courseId = pathname.replace('/api/v1/academy/courses/', '');
+        const course = creatorAcademyEngine.getCourseById(courseId);
+        if (!course) {
+          sendJson(404, { status: 'error', message: 'Curso no encontrado' });
+          return;
+        }
+        sendJson(200, { status: 'ok', data: course });
+        return;
+      }
+
+      if (pathname === '/api/v1/academy/enroll' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = creatorAcademyEngine.enrollStudent(
+          body.studentId || 'USR-DEFAULT',
+          body.studentPublicName || 'Estudiante',
+          body.courseId || ''
+        );
+        sendJson(res.success ? 200 : 400, { status: res.success ? 'ok' : 'error', data: res.enrollment, error: res.error });
+        return;
+      }
+
+      if (pathname === '/api/v1/academy/dashboard' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const studentId = urlObj.searchParams.get('studentId') || 'USR-MOD-101';
+        const dash = creatorAcademyEngine.getStudentDashboard(studentId);
+        sendJson(200, { status: 'ok', data: dash });
+        return;
+      }
+
+      if (pathname === '/api/v1/academy/lessons/complete' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = creatorAcademyEngine.completeLessonProgress(
+          body.studentId || 'USR-DEFAULT',
+          body.courseId || '',
+          body.lessonId || ''
+        );
+        sendJson(res.success ? 200 : 400, { status: res.success ? 'ok' : 'error', data: res.enrollment, error: res.error });
+        return;
+      }
+
+      if (pathname.startsWith('/api/v1/academy/quizzes/') && req.method === 'GET') {
+        const courseId = pathname.replace('/api/v1/academy/quizzes/', '');
+        const quiz = creatorAcademyEngine.getQuizByCourseId(courseId);
+        if (!quiz) {
+          sendJson(404, { status: 'error', message: 'Evaluación no encontrada para este curso' });
+          return;
+        }
+        sendJson(200, { status: 'ok', data: quiz });
+        return;
+      }
+
+      if (pathname === '/api/v1/academy/quizzes/submit' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = creatorAcademyEngine.submitQuiz(
+          body.studentId || 'USR-DEFAULT',
+          body.studentPublicName || 'Estudiante',
+          body.quizId || '',
+          body.answers || {}
+        );
+        sendJson(res.success ? 200 : 400, {
+          status: res.success ? 'ok' : 'error',
+          data: { attempt: res.attempt, certificate: res.certificate },
+          error: res.error,
+        });
+        return;
+      }
+
+      if (pathname === '/api/v1/academy/labs/evaluate' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = creatorAcademyEngine.evaluatePracticeLab(
+          body.studentId || 'USR-DEFAULT',
+          body.exerciseId || '',
+          body.inputs || {}
+        );
+        sendJson(res.success ? 200 : 400, { status: res.success ? 'ok' : 'error', data: res.submission });
+        return;
+      }
+
+      if (pathname === '/api/v1/academy/certificates/verify' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const certId = urlObj.searchParams.get('id') || '';
+        const verifyRes = creatorAcademyEngine.verifyCertificate(certId);
+        sendJson(200, { status: 'ok', data: verifyRes });
+        return;
+      }
+
+      if (pathname === '/api/v1/academy/ai-tutor/ask' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const response = creatorAcademyEngine.askAiTutor(
+          body.studentId || 'USR-DEFAULT',
+          body.query || '',
+          body.contextCourseId
+        );
+        sendJson(200, { status: 'ok', data: response });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 43. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {

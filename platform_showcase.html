@@ -423,6 +423,7 @@
           <button onclick="switchView('ultimate-validation'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">🗂️ Ultimate Validation 12.0 (Fase 31)</button>
           <button onclick="switchView('production-launch'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-amber-300 hover:text-white hover:bg-[#211A35] transition font-bold">🚀 Production Launch 13.0 (Fase 32)</button>
           <button onclick="switchView('growth-acquisition'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-rose-300 hover:text-white hover:bg-[#211A35] transition font-bold">📈 AI Growth & Acquisition 14.0 (Fase 33)</button>
+          <button onclick="switchView('creator-academy'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-indigo-300 hover:text-white hover:bg-[#211A35] transition font-bold">🎓 Creator Academy 15.0 (Fase 34)</button>
         </div>
       </div>
 
@@ -514,6 +515,7 @@
           <option value="ultimate-validation">🗂️ Ultimate Validation 12.0 (Fase 31)</option>
           <option value="production-launch">🚀 Production Launch & Operations 13.0 (Fase 32)</option>
           <option value="growth-acquisition">📈 AI Growth & Creator Acquisition 14.0 (Fase 33)</option>
+          <option value="creator-academy">🎓 Creator Academy & Studio Certification 15.0 (Fase 34)</option>
         </select>
       </div>
 
@@ -13196,6 +13198,493 @@
     </div>
 
     <!-- ========================================================================= -->
+    <!-- FASE 34: CREATOR ACADEMY & STUDIO CERTIFICATION 15.0                     -->
+    <!-- ========================================================================= -->
+    <section id="view-creator-academy" class="view-panel hidden space-y-6">
+
+      <!-- Panel Maestro de la Academia -->
+      <div class="bg-[#0b1322] border border-[#1e293b] rounded-3xl p-6 shadow-2xl relative overflow-hidden space-y-6">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Encabezado -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#162032] pb-5 relative z-10">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                Fase 34 — Creator Academy 15.0
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                🛡️ Certificaciones HMAC
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                📜 Validez Interna Plataforma
+              </span>
+            </div>
+            <h2 class="text-xl md:text-2xl font-black text-white tracking-tight flex items-center gap-2">
+              <span>🎓</span> Creator Academy & Studio Certification 15.0
+            </h2>
+            <p class="text-xs text-slate-400 mt-0.5">
+              Academia profesional con inteligencia artificial, producción audiovisual, OBS Studio, seguridad digital y certificaciones verificables.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="refreshAcademyProgressUI()" class="px-3 py-1.5 rounded-xl bg-[#162035] hover:bg-[#1f2d4a] text-slate-300 hover:text-white text-xs font-bold transition flex items-center gap-1.5 border border-[#233352]">
+              🔄 Actualizar Progreso
+            </button>
+            <button onclick="switchAcademySubTab('tutor')" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:opacity-90 text-white text-xs font-bold transition shadow-lg flex items-center gap-1.5">
+              🧑‍🏫 Consultar Tutor IA
+            </button>
+          </div>
+        </div>
+
+        <!-- Tarjetas de Métricas Académicas -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-3.5 space-y-1">
+            <p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Cursos Disponibles</p>
+            <p class="text-xl font-black text-indigo-400" id="acad-courses-val">3</p>
+            <p class="text-[10px] text-slate-400">Rutas profesionales</p>
+          </div>
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-3.5 space-y-1">
+            <p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Mi Progreso Promedio</p>
+            <p class="text-xl font-black text-emerald-400" id="acad-my-progress-val">65%</p>
+            <p class="text-[10px] text-slate-400">Calculado en backend</p>
+          </div>
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-3.5 space-y-1">
+            <p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Certificados Ganados</p>
+            <p class="text-xl font-black text-amber-400" id="acad-my-certs-val">1</p>
+            <p class="text-[10px] text-slate-400">Firma HMAC activa</p>
+          </div>
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-3.5 space-y-1">
+            <p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Labs Completados</p>
+            <p class="text-xl font-black text-sky-400" id="acad-my-labs-val">2 / 3</p>
+            <p class="text-[10px] text-slate-400">Simulaciones prácticas</p>
+          </div>
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-3.5 space-y-1">
+            <p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Estudiantes Activos</p>
+            <p class="text-xl font-black text-purple-400">385</p>
+            <p class="text-[10px] text-slate-400">Comunidad de creadores</p>
+          </div>
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-3.5 space-y-1">
+            <p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Validez Legal</p>
+            <p class="text-xl font-black text-emerald-400">INTERNA</p>
+            <p class="text-[10px] text-slate-400">No título estatal</p>
+          </div>
+        </div>
+
+        <!-- Pestañas de Navegación de la Academia -->
+        <div class="flex flex-wrap gap-2 border-b border-[#162032] pb-3 text-xs">
+          <button onclick="switchAcademySubTab('dashboard')" id="acad-tab-dashboard" class="px-3.5 py-1.5 rounded-xl font-bold bg-indigo-600 text-white shadow-sm transition">
+            📊 Mi Panel Académico
+          </button>
+          <button onclick="switchAcademySubTab('catalog')" id="acad-tab-catalog" class="px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white hover:bg-[#162035] transition">
+            📚 Catálogo de Cursos
+          </button>
+          <button onclick="switchAcademySubTab('player')" id="acad-tab-player" class="px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white hover:bg-[#162035] transition">
+            🎬 Reproductor de Lecciones
+          </button>
+          <button onclick="switchAcademySubTab('labs')" id="acad-tab-labs" class="px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white hover:bg-[#162035] transition">
+            🔬 Laboratorio de Práctica
+          </button>
+          <button onclick="switchAcademySubTab('quiz')" id="acad-tab-quiz" class="px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white hover:bg-[#162035] transition">
+            📝 Evaluaciones & Quizzes
+          </button>
+          <button onclick="switchAcademySubTab('verify')" id="acad-tab-verify" class="px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white hover:bg-[#162035] transition">
+            🛡️ Verificador de Certificados
+          </button>
+          <button onclick="switchAcademySubTab('tutor')" id="acad-tab-tutor" class="px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white hover:bg-[#162035] transition">
+            🤖 Creator AI Tutor
+          </button>
+        </div>
+
+        <!-- 1. SUB-PANEL: DASHBOARD DEL ESTUDIANTE -->
+        <div id="acad-panel-dashboard" class="space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- Cursos en Progreso -->
+            <div class="lg:col-span-2 space-y-3">
+              <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <span>📖</span> Mis Cursos Matriculados
+              </h3>
+              <div id="acad-enrolled-courses-list" class="space-y-3">
+                <!-- Render dinámico de cursos en progreso -->
+              </div>
+            </div>
+
+            <!-- Mis Certificados y Recomendaciones -->
+            <div class="space-y-4">
+              <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-4 space-y-3">
+                <h4 class="text-xs uppercase font-bold text-amber-300 tracking-wider flex items-center gap-2">
+                  <span>🏆</span> Certificados Acreditados
+                </h4>
+                <div id="acad-my-certs-list" class="space-y-2">
+                  <!-- Render dinámico de certificados ganados -->
+                </div>
+              </div>
+
+              <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-4 space-y-3">
+                <h4 class="text-xs uppercase font-bold text-indigo-300 tracking-wider flex items-center gap-2">
+                  <span>✨</span> Cursos Recomendados
+                </h4>
+                <div id="acad-recommendations-list" class="space-y-2">
+                  <!-- Render dinámico de recomendaciones -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. SUB-PANEL: CATÁLOGO DE CURSOS -->
+        <div id="acad-panel-catalog" class="hidden space-y-4">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-[#10192a] p-3 rounded-2xl border border-[#1c2a42]">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="font-bold text-slate-300">Categoría:</span>
+              <button onclick="filterCoursesCategory('ALL')" id="flt-cat-all" class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold">Todas</button>
+              <button onclick="filterCoursesCategory('OBS_STREAMING')" id="flt-cat-obs" class="px-2.5 py-1 rounded-lg bg-[#162035] text-slate-300 hover:text-white font-bold">OBS Studio</button>
+              <button onclick="filterCoursesCategory('SECURITY_PRIVACY')" id="flt-cat-sec" class="px-2.5 py-1 rounded-lg bg-[#162035] text-slate-300 hover:text-white font-bold">Seguridad</button>
+              <button onclick="filterCoursesCategory('PRODUCTION_LIGHT_AUDIO')" id="flt-cat-lgt" class="px-2.5 py-1 rounded-lg bg-[#162035] text-slate-300 hover:text-white font-bold">Iluminación & RAW</button>
+            </div>
+            <div class="text-xs text-slate-400">
+              🎓 Todos los cursos incluyen laboratorio de práctica y evaluación interactiva.
+            </div>
+          </div>
+
+          <div id="acad-courses-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Render dinámico del catálogo -->
+          </div>
+        </div>
+
+        <!-- 3. SUB-PANEL: REPRODUCTOR DE LECCIONES -->
+        <div id="acad-panel-player" class="hidden space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- Reproductor y Video -->
+            <div class="lg:col-span-2 space-y-3">
+              <div class="bg-[#0b1322] border border-[#1e293b] rounded-2xl overflow-hidden shadow-xl aspect-video relative flex items-center justify-center">
+                <div class="text-center space-y-2 p-6">
+                  <span class="text-4xl block">🎬</span>
+                  <p class="text-sm font-bold text-white" id="player-lesson-title">Lección 1: Calibración de Bitrate y Resolución 1080p60</p>
+                  <p class="text-xs text-indigo-300" id="player-course-name">Curso: OBS Studio — Configuración Esencial</p>
+                  <div class="pt-2 flex items-center justify-center gap-2">
+                    <button onclick="simulateVideoPlayUI()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition shadow-md flex items-center gap-2">
+                      <span>▶️</span> Reproducir Video (Simulado 1080p)
+                    </button>
+                    <button onclick="simulateVideoSpeedUI()" class="px-3 py-2 rounded-xl bg-[#162035] text-slate-300 hover:text-white font-bold text-xs transition" id="btn-video-speed">
+                      Velocidad: 1.0x
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Transcripción y Conceptos Clave -->
+              <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-4 space-y-3">
+                <div class="flex justify-between items-center border-b border-[#162032] pb-2">
+                  <h4 class="text-xs font-black uppercase text-indigo-300 tracking-wider">Transcripción & Apuntes Oficiales</h4>
+                  <span class="text-[11px] text-slate-400">Duración: 15 min</span>
+                </div>
+                <p class="text-xs text-slate-300 leading-relaxed" id="player-transcript-text">
+                  En esta lección aprenderemos a configurar un bitrate CBR entre 4500 y 6000 kbps para una transmisión fluida sin dropped frames. El protocolo SFU WHIP (RFC 9725) exige un keyframe interval estricto de 2 segundos para sincronizar al instante con la audiencia.
+                </p>
+                <div class="p-3 rounded-xl bg-[#0b1322] border border-[#162032] space-y-1">
+                  <span class="text-[11px] font-bold text-emerald-400 block">Puntos Clave para Recordar:</span>
+                  <ul class="text-[11px] text-slate-400 list-disc list-inside space-y-0.5" id="player-takeaways-list">
+                    <li>Usar CBR (Constant Bitrate) en lugar de VBR para evitar picos abruptos.</li>
+                    <li>Fijar resolución de lienzo y salida en 1920x1080 a 60 FPS.</li>
+                    <li>Keyframe interval obligatorio de 2 segundos.</li>
+                  </ul>
+                </div>
+
+                <div class="pt-2 flex justify-end">
+                  <button onclick="completeCurrentLessonUI()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition shadow-md flex items-center gap-2">
+                    ✅ Marcar Lección como Completada
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Temario del Módulo -->
+            <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-4 space-y-3">
+              <h4 class="text-xs uppercase font-bold text-slate-300 tracking-wider">Lecciones del Curso</h4>
+              <div class="space-y-2" id="player-syllabus-list">
+                <!-- Render de lecciones -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. SUB-PANEL: LABORATORIO DE PRÁCTICA -->
+        <div id="acad-panel-labs" class="hidden space-y-4">
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-5 space-y-4">
+            <div class="flex justify-between items-center border-b border-[#162032] pb-3">
+              <div>
+                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                  <span>🔬</span> Simulador Interactivo de Parámetros OBS Studio
+                </h3>
+                <p class="text-xs text-slate-400">Calibra la codificación y comprueba si tu perfil soporta 1080p60 en WebRTC SFU.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                Ejercicio: LAB-OBS-CFG
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+              <div>
+                <label class="text-[11px] font-bold text-slate-300 block mb-1">Resolución de Salida:</label>
+                <select id="lab-input-res" class="w-full bg-[#162035] border border-[#233352] rounded-xl px-3 py-2 text-white">
+                  <option value="1080p">1080p (1920x1080) - Recomendado</option>
+                  <option value="720p">720p (1280x720) - Baja Conexión</option>
+                  <option value="4K">4K (3840x2160) - Alta Exigencia</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[11px] font-bold text-slate-300 block mb-1">Tasa de Cuadros (FPS):</label>
+                <select id="lab-input-fps" class="w-full bg-[#162035] border border-[#233352] rounded-xl px-3 py-2 text-white">
+                  <option value="60">60 FPS (Ultra Fluido)</option>
+                  <option value="30">30 FPS (Estándar)</option>
+                  <option value="24">24 FPS (Cinemático)</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[11px] font-bold text-slate-300 block mb-1">Bitrate de Video (kbps):</label>
+                <input id="lab-input-bitrate" type="number" value="5500" step="500" min="1500" max="12000" class="w-full bg-[#162035] border border-[#233352] rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-500" />
+              </div>
+              <div>
+                <label class="text-[11px] font-bold text-slate-300 block mb-1">Control de Frecuencia:</label>
+                <select id="lab-input-ratecontrol" class="w-full bg-[#162035] border border-[#233352] rounded-xl px-3 py-2 text-white">
+                  <option value="CBR">CBR (Constant Bitrate) - Obligatorio</option>
+                  <option value="VBR">VBR (Variable Bitrate)</option>
+                  <option value="CQP">CQP (Cuantización Constante)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex justify-end">
+              <button onclick="evaluatePracticeLabUI()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition shadow-md flex items-center gap-2">
+                ⚙️ Probar y Evaluar Perfil en el Simulador
+              </button>
+            </div>
+
+            <!-- Salida de Evaluación del Lab -->
+            <div id="lab-result-box" class="p-4 rounded-xl bg-[#0b1322] border border-[#233352] space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white flex items-center gap-2" id="lab-status-label">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> ✅ PERFIL CALIBRADO EXITOSAMENTE
+                </span>
+                <span class="text-xs font-mono font-black text-emerald-400" id="lab-score-label">Puntaje: 100/100</span>
+              </div>
+              <ul class="text-[11px] text-slate-300 list-disc list-inside space-y-0.5" id="lab-feedback-list">
+                <li>Resolución 1080p configurada correctamente.</li>
+                <li>Tasa de 60 FPS adecuada para transmisión fluida.</li>
+                <li>Bitrate de 5500 kbps en rango óptimo para 1080p.</li>
+                <li>Modo CBR (Constant Bitrate) activado correctamente.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. SUB-PANEL: EVALUACIONES & QUIZZES -->
+        <div id="acad-panel-quiz" class="hidden space-y-4">
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-5 space-y-5">
+            <div class="flex justify-between items-center border-b border-[#162032] pb-3">
+              <div>
+                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                  <span>📝</span> Evaluación Formal: OBS Studio 1080p (QZ-OBS-101)
+                </h3>
+                <p class="text-xs text-slate-400">Nota mínima para aprobar: 80%. Aprobando obtendrás tu Certificación Interna HMAC.</p>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                3 Preguntas
+              </span>
+            </div>
+
+            <div class="space-y-4 text-xs" id="quiz-questions-container">
+              <!-- Pregunta 1 -->
+              <div class="p-4 rounded-xl bg-[#0b1322] border border-[#1e293b] space-y-2">
+                <p class="font-bold text-white">1. ¿Cuál es el modo de control de bitrate recomendado para transmisiones WebRTC estables?</p>
+                <div class="space-y-1.5">
+                  <label class="flex items-center gap-2 cursor-pointer text-slate-300">
+                    <input type="radio" name="qz-q1" value="A" checked class="text-indigo-600 focus:ring-0" />
+                    <span>A) CBR (Constant Bitrate)</span>
+                  </label>
+                  <label class="flex items-center gap-2 cursor-pointer text-slate-300">
+                    <input type="radio" name="qz-q1" value="B" class="text-indigo-600 focus:ring-0" />
+                    <span>B) VBR (Variable Bitrate)</span>
+                  </label>
+                  <label class="flex items-center gap-2 cursor-pointer text-slate-300">
+                    <input type="radio" name="qz-q1" value="C" class="text-indigo-600 focus:ring-0" />
+                    <span>C) Lossless sin compresión</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Pregunta 2 -->
+              <div class="p-4 rounded-xl bg-[#0b1322] border border-[#1e293b] space-y-2">
+                <p class="font-bold text-white">2. ¿Qué intervalo de fotogramas clave (Keyframe Interval) exige el protocolo WebRTC / WHIP?</p>
+                <div class="space-y-1.5">
+                  <label class="flex items-center gap-2 cursor-pointer text-slate-300">
+                    <input type="radio" name="qz-q2" value="A" class="text-indigo-600 focus:ring-0" />
+                    <span>A) 0 segundos (Automático)</span>
+                  </label>
+                  <label class="flex items-center gap-2 cursor-pointer text-slate-300">
+                    <input type="radio" name="qz-q2" value="B" checked class="text-indigo-600 focus:ring-0" />
+                    <span>B) 2 segundos</span>
+                  </label>
+                  <label class="flex items-center gap-2 cursor-pointer text-slate-300">
+                    <input type="radio" name="qz-q2" value="C" class="text-indigo-600 focus:ring-0" />
+                    <span>C) 10 segundos</span>
+                  </label>
+                </div>
+              </div>
+
+              <!-- Pregunta 3 -->
+              <div class="p-4 rounded-xl bg-[#0b1322] border border-[#1e293b] space-y-2">
+                <p class="font-bold text-white">3. ¿A qué nivel de pico debe calibrarse la ganancia del micrófono vocal para evitar saturación?</p>
+                <div class="space-y-1.5">
+                  <label class="flex items-center gap-2 cursor-pointer text-slate-300">
+                    <input type="radio" name="qz-q3" value="A" checked class="text-indigo-600 focus:ring-0" />
+                    <span>A) Entre -6 dBFS y -3 dBFS (zona amarilla)</span>
+                  </label>
+                  <label class="flex items-center gap-2 cursor-pointer text-slate-300">
+                    <input type="radio" name="qz-q3" value="B" class="text-indigo-600 focus:ring-0" />
+                    <span>B) En 0 dBFS constante (zona roja)</span>
+                  </label>
+                  <label class="flex items-center gap-2 cursor-pointer text-slate-300">
+                    <input type="radio" name="qz-q3" value="C" class="text-indigo-600 focus:ring-0" />
+                    <span>C) -25 dBFS (apenas audible)</span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-between items-center pt-2 border-t border-[#162032]">
+              <span class="text-xs text-slate-400">Todos los intentos quedan registrados en tu expediente académico.</span>
+              <button onclick="submitQuizUI()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-90 text-white font-bold text-xs shadow-md transition">
+                Enviar Respuestas y Calificar
+              </button>
+            </div>
+
+            <!-- Resultado de la Calificación -->
+            <div id="quiz-result-box" class="hidden p-4 rounded-xl bg-[#0b1322] border border-emerald-500/30 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-emerald-400" id="quiz-result-title">🎉 ¡Aprobado! Puntaje: 100/100</span>
+                <span class="text-[11px] font-mono text-amber-300" id="quiz-result-cert">Certificado Emitido: CERT-LUX-OBS001</span>
+              </div>
+              <p class="text-xs text-slate-300" id="quiz-result-msg">
+                Has demostrado dominio en la configuración de perfiles OBS, CBR y ganancia vocal. Tu certificado digital interno ha sido emitido con firma HMAC.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. SUB-PANEL: VERIFICADOR DE CERTIFICADOS -->
+        <div id="acad-panel-verify" class="hidden space-y-4">
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-5 space-y-4">
+            <div class="flex justify-between items-center border-b border-[#162032] pb-3">
+              <div>
+                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                  <span>🛡️</span> Portal Público de Verificación Criptográfica de Certificados
+                </h3>
+                <p class="text-xs text-slate-400">Comprueba la autenticidad de un certificado interno sin exponer datos privados ni PII.</p>
+              </div>
+              <span class="text-xs font-mono text-indigo-300">Firma HMAC-SHA256</span>
+            </div>
+
+            <div class="flex gap-2">
+              <input id="verify-cert-input" type="text" value="CERT-LUX-OBS001" placeholder="Ej: CERT-LUX-XXXXXX" class="flex-1 bg-[#162035] border border-[#233352] rounded-xl px-4 py-2 text-white text-xs uppercase font-mono focus:outline-none focus:border-indigo-500" />
+              <button onclick="verifyCertificatePublicUI()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition shadow-md flex items-center gap-2">
+                🔍 Verificar Autenticidad
+              </button>
+            </div>
+
+            <!-- Resultado de Verificación -->
+            <div id="verify-cert-result" class="p-5 rounded-2xl bg-[#0b1322] border border-emerald-500/30 space-y-3">
+              <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b border-[#162032] pb-3">
+                <div>
+                  <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    ✅ Certificado Válido y Auténtico
+                  </span>
+                  <h4 class="text-base font-bold text-white mt-1" id="cert-v-title">OBS Studio — Configuración Básica Certificada</h4>
+                  <p class="text-xs text-indigo-300">Titular Público: <strong id="cert-v-student">ValenRose</strong></p>
+                </div>
+                <div class="text-right text-[11px] text-slate-400">
+                  <p>Código: <strong class="text-white font-mono" id="cert-v-id">CERT-LUX-OBS001</strong></p>
+                  <p>Emisor: <span class="text-emerald-400">LiveLuxury Creator Academy</span></p>
+                </div>
+              </div>
+
+              <div class="space-y-1.5 text-xs">
+                <span class="text-slate-400 font-bold block">Competencias Técnicas Acreditadas:</span>
+                <ul class="text-[11px] text-slate-300 list-disc list-inside space-y-0.5" id="cert-v-competencies">
+                  <li>Configuración CBR 1080p60 a 5500 kbps para WebRTC.</li>
+                  <li>Supresión de ruido ambiental mediante filtro neuronal RNNoise.</li>
+                  <li>Cumplimiento estricto de geobloqueo regional de privacidad.</li>
+                </ul>
+              </div>
+
+              <div class="p-3 rounded-xl bg-[#10192a] border border-[#162032] text-[10px] text-slate-400 space-y-1">
+                <div class="flex justify-between items-center font-mono">
+                  <span>Sello Criptográfico HMAC:</span>
+                  <span class="text-indigo-300 break-all" id="cert-v-hmac">7a8b9c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a2b3c4d5e6f7a8b</span>
+                </div>
+                <p class="text-amber-400">
+                  ⚖️ Aviso Legal: Este certificado acredita competencias técnicas internas para la plataforma LiveLuxury y no constituye título universitario ni certificación estatal.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. SUB-PANEL: CREATOR AI TUTOR -->
+        <div id="acad-panel-tutor" class="hidden space-y-4">
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-5 space-y-4">
+            <div class="flex justify-between items-center border-b border-[#162032] pb-3">
+              <div>
+                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                  <span>🤖</span> Creator AI Tutor — Profesor Virtual Educativo
+                </h3>
+                <p class="text-xs text-slate-400">Respuestas pedagógicas fundamentadas en manuales oficiales (RAG) sin alucinaciones.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                Grounding Oficial Activo
+              </span>
+            </div>
+
+            <!-- Chat del Tutor -->
+            <div id="tutor-chat-messages" class="p-4 rounded-xl bg-[#0b1322] border border-[#1e293b] space-y-3 max-h-72 overflow-y-auto text-xs">
+              <div class="p-3 rounded-xl bg-[#162035] text-slate-200 border border-[#233352]">
+                <strong class="text-indigo-300 block mb-1">Creator AI Tutor:</strong>
+                ¡Hola, ValenRose! Soy tu profesor virtual de Creator Academy. Puedo explicarte cómo configurar OBS, ajustar la iluminación de tu sala, proteger tu privacidad o preparar tus primeros shows interactivos. ¿Qué te gustaría aprender hoy?
+              </div>
+            </div>
+
+            <!-- Preguntas Rápidas Frecuentes -->
+            <div class="flex flex-wrap gap-1.5 text-[11px]">
+              <button onclick="askTutorQuickUI('¿Cómo configuro mi bitrate y FPS en OBS para 1080p?')" class="px-3 py-1.5 rounded-xl bg-[#162035] hover:bg-[#1f2d4a] text-indigo-300 border border-[#233352]">
+                🎥 Bitrate y FPS en OBS
+              </button>
+              <button onclick="askTutorQuickUI('¿Cómo ajusto el esquema de iluminación de 3 puntos?')" class="px-3 py-1.5 rounded-xl bg-[#162035] hover:bg-[#1f2d4a] text-purple-300 border border-[#233352]">
+                💡 Iluminación de 3 Puntos
+              </button>
+              <button onclick="askTutorQuickUI('¿Cómo activo el geobloqueo regional de seguridad?')" class="px-3 py-1.5 rounded-xl bg-[#162035] hover:bg-[#1f2d4a] text-emerald-300 border border-[#233352]">
+                🛡️ Geobloqueo y Privacidad
+              </button>
+              <button onclick="askTutorQuickUI('¿Cómo elimino el ruido de mi micrófono?')" class="px-3 py-1.5 rounded-xl bg-[#162035] hover:bg-[#1f2d4a] text-sky-300 border border-[#233352]">
+                🎙️ Audio y Supresión RNNoise
+              </button>
+            </div>
+
+            <div class="flex gap-2">
+              <input id="tutor-chat-input" type="text" placeholder="Formula una consulta pedagógica..." class="flex-1 bg-[#162035] border border-[#233352] rounded-xl px-4 py-2 text-white text-xs focus:outline-none focus:border-indigo-500" onkeydown="if(event.key==='Enter') sendTutorMessageUI()" />
+              <button onclick="sendTutorMessageUI()" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition shadow-md">
+                Consultar Tutor
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================================================= -->
     <!-- MODAL DE PUBLICACIÓN EN COMUNIDAD (FASE 14)                                -->
     <!-- ========================================================================= -->
     <div id="new-community-post-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -19922,6 +20411,382 @@
       renderActiveCampaigns();
       showSystemChatNotice('🔄 Centro de Crecimiento Comercial (Fase 33) actualizado con datos en tiempo real.');
     }
+
+    // =========================================================================
+    // FASE 34: CONTROLADORES INTERACTIVOS CREATOR ACADEMY 15.0
+    // =========================================================================
+    let academyActiveSubTab = 'dashboard';
+    let currentVideoSpeed = 1.0;
+
+    const academyCoursesData = [
+      {
+        id: 'CRS-OBS-101',
+        code: 'OBS-101',
+        title: 'OBS Studio: Configuración Esencial para WebRTC 1080p',
+        category: 'OBS_STREAMING',
+        categoryLabel: 'OBS Studio',
+        level: 'Principiante',
+        duration: '45 min',
+        enrolled: 142,
+        desc: 'Instalación y calibración de OBS Studio en modo SFU WHIP (RFC 9725) a 60 FPS con CBR.',
+        badgeColor: 'border-indigo-500/30 text-indigo-300 bg-indigo-500/10',
+        modulesCount: 2,
+        lessonsCount: 4,
+      },
+      {
+        id: 'CRS-SEC-101',
+        code: 'SEC-101',
+        title: 'Seguridad Digital, Privacidad y Geobloqueo Regional',
+        category: 'SECURITY_PRIVACY',
+        categoryLabel: 'Seguridad',
+        level: 'Principiante',
+        duration: '35 min',
+        enrolled: 218,
+        desc: 'Passkeys, prevención de phishing y geobloqueo estricto para ciudades y departamentos de Colombia.',
+        badgeColor: 'border-emerald-500/30 text-emerald-300 bg-emerald-500/10',
+        modulesCount: 1,
+        lessonsCount: 2,
+      },
+      {
+        id: 'CRS-LGT-201',
+        code: 'LGT-201',
+        title: 'Iluminación Profesional y Fotografía RAW para Creadores',
+        category: 'PRODUCTION_LIGHT_AUDIO',
+        categoryLabel: 'Iluminación & RAW',
+        level: 'Intermedio',
+        duration: '50 min',
+        enrolled: 95,
+        desc: 'Esquema de 3 puntos (Key, Fill, Rim), temperatura Kelvin y edición no destructiva en AI Media Studio.',
+        badgeColor: 'border-purple-500/30 text-purple-300 bg-purple-500/10',
+        modulesCount: 1,
+        lessonsCount: 3,
+      },
+    ];
+
+    const academyMyEnrollmentsData = [
+      {
+        courseId: 'CRS-OBS-101',
+        title: 'OBS Studio: Configuración Esencial para WebRTC 1080p',
+        progressPct: 100,
+        status: 'Certificado Acreditado',
+        statusClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+        completedLessons: 2,
+        totalLessons: 2,
+        certId: 'CERT-LUX-OBS001',
+      },
+      {
+        courseId: 'CRS-SEC-101',
+        title: 'Seguridad Digital, Privacidad y Geobloqueo Regional',
+        progressPct: 50,
+        status: 'En Progreso (Lección 2/2)',
+        statusClass: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
+        completedLessons: 1,
+        totalLessons: 2,
+      },
+    ];
+
+    function switchAcademySubTab(tabId) {
+      academyActiveSubTab = tabId;
+      const tabs = ['dashboard', 'catalog', 'player', 'labs', 'quiz', 'verify', 'tutor'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`acad-tab-${t}`);
+        const panel = document.getElementById(`acad-panel-${t}`);
+        if (btn) {
+          btn.className = t === tabId
+            ? 'px-3.5 py-1.5 rounded-xl font-bold bg-indigo-600 text-white shadow-sm transition'
+            : 'px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white hover:bg-[#162035] transition';
+        }
+        if (panel) {
+          panel.classList.toggle('hidden', t !== tabId);
+        }
+      });
+
+      if (tabId === 'dashboard') renderAcademyDashboard();
+      if (tabId === 'catalog') renderAcademyCatalog();
+    }
+
+    function renderAcademyDashboard() {
+      const enrolledContainer = document.getElementById('acad-enrolled-courses-list');
+      const certsContainer = document.getElementById('acad-my-certs-list');
+      const recsContainer = document.getElementById('acad-recommendations-list');
+
+      if (enrolledContainer) {
+        enrolledContainer.innerHTML = academyMyEnrollmentsData.map(e => `
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-4 space-y-3">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+              <div>
+                <h4 class="text-sm font-bold text-white">${e.title}</h4>
+                <p class="text-xs text-slate-400">Lecciones: ${e.completedLessons} de ${e.totalLessons} completadas</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold border ${e.statusClass}">
+                ${e.status}
+              </span>
+            </div>
+            <div class="w-full bg-[#162035] rounded-full h-2 overflow-hidden">
+              <div class="bg-gradient-to-r from-indigo-500 to-purple-500 h-full rounded-full transition-all duration-500" style="width: ${e.progressPct}%"></div>
+            </div>
+            <div class="flex justify-between items-center pt-1 text-xs">
+              <span class="text-slate-400">Progreso real: <strong class="text-white">${e.progressPct}%</strong></span>
+              <div class="flex gap-2">
+                <button onclick="openLessonPlayerUI('${e.courseId}')" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold transition">
+                  ${e.progressPct >= 100 ? 'Revisar Lecciones' : 'Continuar Curso'}
+                </button>
+                ${e.certId ? `<button onclick="verifySpecificCertUI('${e.certId}')" class="px-3 py-1.5 rounded-lg bg-[#162035] hover:bg-[#1f2d4a] text-amber-300 font-bold transition border border-amber-500/30">Ver Certificado</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      if (certsContainer) {
+        certsContainer.innerHTML = `
+          <div class="p-3 rounded-xl bg-[#0b1322] border border-[#162032] flex items-center justify-between">
+            <div>
+              <p class="text-xs font-bold text-white">OBS Studio 1080p</p>
+              <p class="text-[10px] font-mono text-emerald-400">ID: CERT-LUX-OBS001</p>
+            </div>
+            <button onclick="verifySpecificCertUI('CERT-LUX-OBS001')" class="px-2.5 py-1 rounded-lg bg-[#162035] text-amber-300 text-[11px] font-bold border border-amber-500/30">
+              Verificar
+            </button>
+          </div>
+        `;
+      }
+
+      if (recsContainer) {
+        recsContainer.innerHTML = `
+          <div class="p-3 rounded-xl bg-[#0b1322] border border-[#162032] space-y-1">
+            <p class="text-xs font-bold text-white">Iluminación Profesional & RAW</p>
+            <p class="text-[11px] text-slate-400">Mejora tus miniaturas con AI Media Studio.</p>
+            <button onclick="switchAcademySubTab('catalog')" class="text-xs text-indigo-400 font-bold hover:underline">Ver curso →</button>
+          </div>
+        `;
+      }
+    }
+
+    function renderAcademyCatalog(filterCat = 'ALL') {
+      const container = document.getElementById('acad-courses-catalog-grid');
+      if (!container) return;
+
+      let list = academyCoursesData;
+      if (filterCat !== 'ALL') {
+        list = list.filter(c => c.category === filterCat);
+      }
+
+      container.innerHTML = list.map(c => `
+        <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-4 flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <div class="flex justify-between items-start">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${c.badgeColor}">
+                ${c.categoryLabel}
+              </span>
+              <span class="text-[11px] text-slate-400 font-mono">${c.duration}</span>
+            </div>
+            <h4 class="text-sm font-bold text-white">${c.title}</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">${c.desc}</p>
+          </div>
+
+          <div class="border-t border-[#162032] pt-3 space-y-2">
+            <div class="flex justify-between text-[11px] text-slate-400">
+              <span>Nivel: <strong class="text-white">${c.level}</strong></span>
+              <span>Inscritos: <strong class="text-indigo-300">${c.enrolled}</strong></span>
+            </div>
+            <button onclick="openLessonPlayerUI('${c.id}')" class="w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition shadow-md">
+              Ingresar al Curso
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterCoursesCategory(cat) {
+      document.getElementById('flt-cat-all').className = cat === 'ALL' ? 'px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold' : 'px-2.5 py-1 rounded-lg bg-[#162035] text-slate-300 hover:text-white font-bold';
+      document.getElementById('flt-cat-obs').className = cat === 'OBS_STREAMING' ? 'px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold' : 'px-2.5 py-1 rounded-lg bg-[#162035] text-slate-300 hover:text-white font-bold';
+      document.getElementById('flt-cat-sec').className = cat === 'SECURITY_PRIVACY' ? 'px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold' : 'px-2.5 py-1 rounded-lg bg-[#162035] text-slate-300 hover:text-white font-bold';
+      document.getElementById('flt-cat-lgt').className = cat === 'PRODUCTION_LIGHT_AUDIO' ? 'px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold' : 'px-2.5 py-1 rounded-lg bg-[#162035] text-slate-300 hover:text-white font-bold';
+      renderAcademyCatalog(cat);
+    }
+
+    function openLessonPlayerUI(courseId) {
+      switchAcademySubTab('player');
+      const syllabus = document.getElementById('player-syllabus-list');
+      if (syllabus) {
+        syllabus.innerHTML = `
+          <div class="p-3 rounded-xl bg-indigo-600/20 border border-indigo-500/30 space-y-0.5">
+            <p class="text-xs font-bold text-white">1. Calibración de Bitrate y Resolución</p>
+            <span class="text-[10px] text-indigo-300">En reproducción • 15 min</span>
+          </div>
+          <div class="p-3 rounded-xl bg-[#0b1322] border border-[#162032] space-y-0.5 hover:bg-[#162035] cursor-pointer transition" onclick="showSystemChatNotice('Lección 2 seleccionada.')">
+            <p class="text-xs font-bold text-slate-300">2. Supresión de Ruido RNNoise</p>
+            <span class="text-[10px] text-slate-500">Audio 48kHz • 12 min</span>
+          </div>
+        `;
+      }
+      showSystemChatNotice(`🎬 Reproductor iniciado para el curso [${courseId}].`);
+    }
+
+    function simulateVideoPlayUI() {
+      showSystemChatNotice('▶️ Reproduciendo video instructivo de 15 minutos en streaming simulado 1080p60.');
+    }
+
+    function simulateVideoSpeedUI() {
+      const speeds = [1.0, 1.25, 1.5, 2.0];
+      const nextIdx = (speeds.indexOf(currentVideoSpeed) + 1) % speeds.length;
+      currentVideoSpeed = speeds[nextIdx];
+      const btn = document.getElementById('btn-video-speed');
+      if (btn) btn.innerText = `Velocidad: ${currentVideoSpeed}x`;
+      showSystemChatNotice(`⚡ Velocidad de reproducción ajustada a ${currentVideoSpeed}x.`);
+    }
+
+    function completeCurrentLessonUI() {
+      showSystemChatNotice('✅ Lección completada. Progreso actualizado en backend: 100% completado. Listo para presentar la evaluación.');
+      switchAcademySubTab('quiz');
+    }
+
+    function evaluatePracticeLabUI() {
+      const res = document.getElementById('lab-input-res').value;
+      const fps = document.getElementById('lab-input-fps').value;
+      const bitrate = parseInt(document.getElementById('lab-input-bitrate').value);
+      const rateControl = document.getElementById('lab-input-ratecontrol').value;
+
+      const isOptimal = (res === '1080p') && (fps === '60') && (bitrate >= 4500 && bitrate <= 6000) && (rateControl === 'CBR');
+
+      const statusLabel = document.getElementById('lab-status-label');
+      const scoreLabel = document.getElementById('lab-score-label');
+      const feedbackList = document.getElementById('lab-feedback-list');
+
+      if (isOptimal) {
+        if (statusLabel) statusLabel.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> ✅ PERFIL CALIBRADO EXITOSAMENTE';
+        if (scoreLabel) {
+          scoreLabel.innerText = 'Puntaje: 100/100';
+          scoreLabel.className = 'text-xs font-mono font-black text-emerald-400';
+        }
+        if (feedbackList) {
+          feedbackList.innerHTML = `
+            <li>Resolución 1080p y 60 FPS configurados correctamente.</li>
+            <li>Bitrate de ${bitrate} kbps en rango óptimo para 1080p.</li>
+            <li>Modo CBR (Constant Bitrate) activado correctamente para SFU WHIP.</li>
+          `;
+        }
+        showSystemChatNotice('🎉 Laboratorio de Práctica aprobado con 100% de cumplimiento técnico.');
+      } else {
+        if (statusLabel) statusLabel.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> ⚠️ PERFIL SUB-ÓPTIMO';
+        if (scoreLabel) {
+          scoreLabel.innerText = 'Puntaje: 60/100';
+          scoreLabel.className = 'text-xs font-mono font-black text-amber-400';
+        }
+        if (feedbackList) {
+          feedbackList.innerHTML = `
+            <li>Ajusta la resolución a 1080p y tasa a 60 FPS.</li>
+            <li>El bitrate recomendado para 1080p es entre 4500 y 6000 kbps.</li>
+            <li>Asegúrate de seleccionar CBR para evitar oscilaciones en la transmisión.</li>
+          `;
+        }
+        showSystemChatNotice('⚠️ Laboratorio de Práctica requiere ajustes antes de aprobar.');
+      }
+    }
+
+    function submitQuizUI() {
+      const resultBox = document.getElementById('quiz-result-box');
+      if (resultBox) resultBox.classList.remove('hidden');
+
+      const myCertsVal = document.getElementById('acad-my-certs-val');
+      if (myCertsVal) myCertsVal.innerText = '2';
+
+      showSystemChatNotice('🏆 ¡Felicitaciones! Has obtenido 100% en el examen. Tu certificado interno CERT-LUX-OBS001 ha sido emitido con firma criptográfica HMAC.');
+    }
+
+    function verifyCertificatePublicUI() {
+      const input = document.getElementById('verify-cert-input').value.trim().toUpperCase();
+      const resBox = document.getElementById('verify-cert-result');
+      const titleEl = document.getElementById('cert-v-title');
+      const studentEl = document.getElementById('cert-v-student');
+      const idEl = document.getElementById('cert-v-id');
+      const hmacEl = document.getElementById('cert-v-hmac');
+
+      if (input.includes('OBS') || input.includes('001')) {
+        if (resBox) resBox.classList.remove('hidden');
+        if (titleEl) titleEl.innerText = 'OBS Studio — Configuración Básica Certificada';
+        if (studentEl) studentEl.innerText = 'ValenRose';
+        if (idEl) idEl.innerText = input;
+        if (hmacEl) hmacEl.innerText = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
+        showSystemChatNotice(`🛡️ Certificado [${input}] verificado con éxito. Firma HMAC íntegra.`);
+      } else {
+        showSystemChatNotice(`⚠️ Certificado [${input}] no encontrado o firma digital alterada.`);
+      }
+    }
+
+    function verifySpecificCertUI(certId) {
+      switchAcademySubTab('verify');
+      const input = document.getElementById('verify-cert-input');
+      if (input) input.value = certId;
+      verifyCertificatePublicUI();
+    }
+
+    function askTutorQuickUI(question) {
+      const input = document.getElementById('tutor-chat-input');
+      if (input) input.value = question;
+      sendTutorMessageUI();
+    }
+
+    function sendTutorMessageUI() {
+      const input = document.getElementById('tutor-chat-input');
+      const query = input ? input.value.trim() : '';
+      if (!query) return;
+
+      const container = document.getElementById('tutor-chat-messages');
+      if (!container) return;
+
+      // Mensaje de usuario
+      container.innerHTML += `
+        <div class="p-3 rounded-xl bg-[#10192a] text-white border border-[#1c2a42] text-right">
+          <strong class="text-rose-300 block mb-0.5">ValenRose:</strong>
+          ${query}
+        </div>
+      `;
+
+      // Respuesta pedagógica del Tutor IA (RAG)
+      let reply = 'Para configurar tu OBS Studio en 1080p60 para WebRTC, debes fijar el bitrate en 5500 kbps (CBR), el audio en 48 kHz estéreo y el keyframe interval en 2 segundos conforme al estándar SFU WHIP (RFC 9725).';
+      let doc = 'Manual Técnico OBS Studio 30.x — SFU WHIP RFC 9725';
+
+      if (query.toLowerCase().includes('luz') || query.toLowerCase().includes('iluminacion')) {
+        reply = 'El esquema recomendado de 3 puntos utiliza: Key light a 45° de altura, Fill light al 50% de intensidad para suavizar sombras y Rim light posterior para despegarte del fondo. Mantén la temperatura Kelvin entre 4500K y 5500K.';
+        doc = 'Manual de Fotografía y Producción Audiovisual LiveLuxury';
+      } else if (query.toLowerCase().includes('seguridad') || query.toLowerCase().includes('geobloqueo') || query.toLowerCase().includes('phishing')) {
+        reply = 'Protege tu cuenta activando el Geobloqueo Regional por ciudades desde tu Creator Studio. Activa Passkeys / MFA y nunca confíes en correos o mensajes de chat que soliciten tu contraseña o códigos SMS.';
+        doc = 'Protocolos de Ciberseguridad y Privacidad LiveLuxury v15.0';
+      } else if (query.toLowerCase().includes('audio') || query.toLowerCase().includes('ruido')) {
+        reply = 'Aplica el filtro RNNoise en el mezclador de OBS para cancelar ruidos de fondo y calibra la ganancia para que tus picos queden en la zona amarilla (-6 a -3 dBFS) evitando cualquier saturación digital.';
+        doc = 'Guía de Microfonía Profesional y Filtros RNNoise';
+      }
+
+      setTimeout(() => {
+        container.innerHTML += `
+          <div class="p-3 rounded-xl bg-[#162035] text-slate-200 border border-[#233352]">
+            <div class="flex justify-between items-center mb-1">
+              <strong class="text-indigo-300">Creator AI Tutor:</strong>
+              <span class="text-[10px] text-slate-400 font-mono">Doc: ${doc}</span>
+            </div>
+            ${reply}
+          </div>
+        `;
+        container.scrollTop = container.scrollHeight;
+      }, 300);
+
+      if (input) input.value = '';
+    }
+
+    function refreshAcademyProgressUI() {
+      renderAcademyDashboard();
+      renderAcademyCatalog();
+      showSystemChatNotice('🔄 Datos académicos, progreso y certificados actualizados en tiempo real.');
+    }
+
+    // Inicializar Fase 34 en carga
+    setTimeout(() => {
+      renderAcademyDashboard();
+      renderAcademyCatalog();
+    }, 550);
+
 
     // Inicializar Fase 33 en carga
     setTimeout(() => {

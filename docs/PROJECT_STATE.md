@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Fase actual: **33 (FINALIZADA)**. Subtarea completada: **33 (AI Growth & Creator Acquisition 14.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 33 - 830 tests pasando)**.
+Fase actual: **34 (FINALIZADA)**. Subtarea completada: **34 (Creator Academy & Studio Certification 15.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 34 - 845 tests pasando)**.
 
 Alcance: Colombia mercado principal (internacional bloqueado por defecto), público y privado por minuto, frontend premium independiente (espectador, modelo, admin).
 
@@ -442,13 +442,22 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (6) Montaje de 13 endpoints REST en `apps/api/src/main.ts` (`/api/v1/growth-acquisition/*`);
   (7) Interfaz gráfica interactiva AI Growth Command Center 14.0 (#view-growth-acquisition) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con 6 paneles: Embudos de Conversión, CRM Creadores con Consentimiento Habeas Data, Campañas & Ad Compliance Checker, Referidos Criptográficos & Simulador Antifraude, Experimentación A/B y FinOps CAC/LTV;
   (8) Total plataforma: **830 pruebas automatizadas aprobadas (825 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D167` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Creator Academy & Studio Certification 15.0: Academia Profesional, LMS Interactivo, Certificaciones Internas HMAC, Labs Prácticos y Tutor IA RAG (Fase 34 - D168):
+  (1) Especificación maestra de arquitectura LMS y gobernanza pedagógica en [docs/FASE_34_CREATOR_ACADEMY_LMS.md](file:///d:/proyectos/webcams/docs/FASE_34_CREATOR_ACADEMY_LMS.md);
+  (2) Catálogo curricular y 10 certificaciones oficiales internas en [docs/FASE_34_CURRICULUM_AND_CERTIFICATIONS.md](file:///d:/proyectos/webcams/docs/FASE_34_CURRICULUM_AND_CERTIFICATIONS.md) con validez interna declarada (no oficial estatal);
+  (3) Documentación técnica del Creator AI Tutor y laboratorios de práctica en [docs/FASE_34_AI_TUTOR_AND_PRACTICE_LABS.md](file:///d:/proyectos/webcams/docs/FASE_34_AI_TUTOR_AND_PRACTICE_LABS.md);
+  (4) Implementación de `CreatorAcademyEngine` en [apps/api/src/academy/creator-academy-engine.ts](file:///d:/proyectos/webcams/apps/api/src/academy/creator-academy-engine.ts);
+  (5) Suite de 15 pruebas unitarias rigurosas aprobadas en [apps/api/src/academy/creator-academy-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/academy/creator-academy-engine.test.ts);
+  (6) Montaje de 11 endpoints REST en [apps/api/src/main.ts](file:///d:/proyectos/webcams/apps/api/src/main.ts) (`/api/v1/academy/*`);
+  (7) Interfaz gráfica interactiva Creator Academy Command Center 15.0 (#view-creator-academy) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con 7 paneles: Mi Panel Académico, Catálogo de Cursos, Reproductor de Lecciones con Transcripción, Simulador de Práctica OBS/Geobloqueo, Evaluaciones & Quizzes, Verificador Criptográfico HMAC y Creator AI Tutor RAG;
+  (8) Total plataforma: **845 pruebas automatizadas aprobadas (840 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D168` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (825 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (840 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **830 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **845 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
