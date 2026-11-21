@@ -175,13 +175,26 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (11) Suite de 9 pruebas unitarias aprobadas en [apps/api/src/communication/smart-communication-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/communication/smart-communication-engine.test.ts);
   (12) Integración en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) con vista dedicada `#view-communication`, modal de publicaciones comunitarias y bandeja de entrada en tiempo real;
   (13) Total plataforma: **569 pruebas automatizadas aprobadas (564 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D148` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Viewer Experience Intelligence, Multiview 2X/4X, Recomendación Explicable y Consumo Responsable (Fase 15 - Módulos 1 a 28 - D149):
+  (1) Matriz maestra de 28 módulos en [docs/FASE_15_MATRIZ_VIEWER_EXPERIENCE.md](file:///d:/proyectos/webcams/docs/FASE_15_MATRIZ_VIEWER_EXPERIENCE.md) auditando la experiencia de espectador de Chaturbate, Stripchat, CamSoda, MyFreeCams y XLove;
+  (2) Implementación de `ViewerExperienceEngine` en [apps/api/src/viewer-experience/viewer-experience-engine.ts](file:///d:/proyectos/webcams/apps/api/src/viewer-experience/viewer-experience-engine.ts);
+  (3) Perfiles de visualización (calidad predeterminada, auto-theatre, data saver, densidad de tarjetas, modo incógnito y ocultamiento de insignia VIP);
+  (4) Multiview profesional 2X (DUAL_SPLIT) y 4X (QUAD_GRID) con gestión de audio primario único (`primaryAudioRoomId`) y perfiles ABR secundarios a 720p;
+  (5) Discovery Engine 3.0 con recomendaciones transparentes y explicables ("¿Por qué veo esta recomendación?");
+  (6) Colecciones privadas de favoritos con carpetas temáticas;
+  (7) Control de gastos y límites voluntarios diarios/mensuales con alertas al 80% y bloqueo temporal al 100%;
+  (8) Asistente técnico con IA para espectadores (diagnóstico de conexión, audio en multiview, modo incógnito);
+  (9) Montaje de 8 endpoints REST en `apps/api/src/main.ts` (`/api/v1/viewer-experience/*`);
+  (10) Suite de 9 pruebas unitarias aprobadas en [apps/api/src/viewer-experience/viewer-experience-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/viewer-experience/viewer-experience-engine.test.ts);
+  (11) Integración interactiva en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) con vista dedicada `#view-viewer-exp`, sincronización en `index.html` y actualización de paquete limpio;
+  (12) Total plataforma: **578 pruebas automatizadas aprobadas (573 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D149` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (564 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (573 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **569 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **578 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.

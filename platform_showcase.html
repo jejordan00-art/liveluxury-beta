@@ -404,6 +404,7 @@
           <button onclick="switchView('growth'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">🚀 Growth Command Center (Fase 10)</button>
           <button onclick="switchView('trust-safety'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-rose-300 hover:text-white hover:bg-[#211A35] transition font-bold">🛡️ Trust & Safety Command Center (Fase 13)</button>
           <button onclick="switchView('communication'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-fuchsia-300 hover:text-white hover:bg-[#211A35] transition font-bold">💬 Smart Communication & Comunidades (Fase 14)</button>
+          <button onclick="switchView('viewer-exp'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-[#211A35] transition font-bold">👁️ Experiencia Espectador & Multiview (Fase 15)</button>
         </div>
       </div>
 
@@ -6143,6 +6144,424 @@
     </section>
 
     <!-- ========================================================================= -->
+    <!-- 19. VISTA: VIEWER EXPERIENCE INTELLIGENCE & MULTIVIEW (FASE 15)            -->
+    <!-- ========================================================================= -->
+    <section id="view-viewer-exp" class="view-panel hidden space-y-6">
+      <div class="bg-[#191328] border border-[#2b2146] rounded-2xl p-6 space-y-6 shadow-xl">
+        <!-- HEADER PRINCIPAL -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#2b2146] pb-4">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span> VIEWER EXPERIENCE ENGINE ACTIVO
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                FASE 15 • MULTIVIEW 2X / 4X
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                RECOMENDACIÓN EXPLICABLE
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                LÍMITES VOLUNTARIOS DE CONSUMO
+              </span>
+            </div>
+            <h3 class="font-black text-xl text-white mt-1 flex items-center gap-2">
+              👁️ Viewer Experience Intelligence & Multiview Hub
+            </h3>
+            <p class="text-xs text-zinc-400">
+              Streaming multicámara ultra-baja latencia WebRTC, conmutación inteligente de audio primario, descubrimiento personalizado transparente y consumo responsable
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="switchMultiviewGrid('2x')" id="btn-grid-2x" class="px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-lg shadow-cyan-600/20">
+              <span>🪟</span> Multiview 2X
+            </button>
+            <button onclick="switchMultiviewGrid('4x')" id="btn-grid-4x" class="px-3 py-1.5 rounded-xl bg-[#211A35] hover:bg-[#2c2347] text-zinc-300 font-bold text-xs border border-[#3b2d5c] transition flex items-center gap-1.5">
+              <span>⊞</span> Multiview 4X
+            </button>
+          </div>
+        </div>
+
+        <!-- HUD DE MÉTRICAS CLAVE -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="bg-[#120d1f] p-4 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Calidad del Reproductor</p>
+            <p class="text-xl font-black text-cyan-400 mt-1">1080p60 WebRTC</p>
+            <p class="text-[10px] text-emerald-400 mt-0.5">⚡ Latencia ultra-baja: 280 ms</p>
+          </div>
+          <div class="bg-[#120d1f] p-4 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Modo Multiview Activo</p>
+            <p class="text-xl font-black text-purple-400 mt-1" id="multiview-status-text">2 Salas Simultáneas</p>
+            <p class="text-[10px] text-purple-300 mt-0.5" id="multiview-audio-status">🔊 Audio: Sala 1 (Valeria)</p>
+          </div>
+          <div class="bg-[#120d1f] p-4 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Límite Diario Voluntario</p>
+            <p class="text-xl font-black text-amber-400 mt-1" id="hud-daily-spend">850 / 2,000 TK</p>
+            <div class="w-full bg-zinc-800 rounded-full h-1.5 mt-1 overflow-hidden">
+              <div class="bg-amber-400 h-1.5 rounded-full" style="width: 42.5%"></div>
+            </div>
+            <p class="text-[9px] text-zinc-400 mt-1">42.5% consumido • Sin alertas</p>
+          </div>
+          <div class="bg-[#120d1f] p-4 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Colecciones Privadas</p>
+            <p class="text-xl font-black text-fuchsia-400 mt-1">4 Carpetas</p>
+            <p class="text-[10px] text-zinc-400 mt-0.5">⭐ 18 modelos guardadas</p>
+          </div>
+        </div>
+
+        <!-- SECCIÓN 1: REPRODUCTOR MULTIVIEW INTELIGENTE -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-sm text-white flex items-center gap-2">
+              <span class="text-cyan-400">📺</span> Centro de Reproducción Multiview en Vivo
+            </h4>
+            <div class="flex items-center gap-2 text-xs">
+              <span class="text-zinc-400 text-[11px]">Control de Audio:</span>
+              <span class="px-2 py-0.5 bg-cyan-500/20 text-cyan-300 rounded font-semibold text-[10px]">Un solo canal de audio activo para evitar saturación</span>
+            </div>
+          </div>
+
+          <!-- GRID DE SALAS MULTIVIEW -->
+          <div id="multiview-grid-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- SALA 1 -->
+            <div id="mv-card-room-1" class="bg-[#120d1f] border-2 border-cyan-500/80 rounded-xl overflow-hidden shadow-lg relative group transition-all">
+              <div class="aspect-video bg-zinc-950 relative flex items-center justify-center overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Valeria Goddess" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40"></div>
+                <!-- Badge de Audio Primario -->
+                <div id="audio-badge-room-1" class="absolute top-3 left-3 bg-cyan-500 text-zinc-950 font-black text-[10px] px-2 py-0.5 rounded-full flex items-center gap-1 shadow-md">
+                  <span class="w-1.5 h-1.5 rounded-full bg-zinc-950 animate-ping"></span>
+                  <span>🔊 AUDIO PRIMARIO ACTIVO</span>
+                </div>
+                <!-- Indicador de Calidad y Latencia -->
+                <div class="absolute top-3 right-3 bg-black/60 backdrop-blur-sm text-white text-[10px] font-mono px-2 py-0.5 rounded flex items-center gap-1.5">
+                  <span class="text-emerald-400 font-bold">1080p60</span>
+                  <span class="text-zinc-400">•</span>
+                  <span class="text-cyan-300">240ms</span>
+                </div>
+                <!-- Barra de Información Inferior -->
+                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
+                  <div>
+                    <p class="font-bold text-sm drop-shadow">Valeria_Goddess</p>
+                    <p class="text-[11px] text-zinc-300 drop-shadow">⭐ Top #1 • Cosplay & Interactive Toy</p>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="setPrimaryAudioUI('room-1', 'Valeria_Goddess')" class="px-2 py-1 bg-cyan-600/90 hover:bg-cyan-500 text-zinc-950 font-bold text-[10px] rounded transition">
+                      Activo
+                    </button>
+                    <button onclick="addModelToCollectionUI('Valeria_Goddess')" class="p-1 bg-black/50 hover:bg-black/80 text-fuchsia-300 rounded text-xs transition" title="Guardar en Colección Privada">
+                      ⭐
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SALA 2 -->
+            <div id="mv-card-room-2" class="bg-[#120d1f] border border-[#2b2146] hover:border-cyan-500/50 rounded-xl overflow-hidden shadow-lg relative group transition-all">
+              <div class="aspect-video bg-zinc-950 relative flex items-center justify-center overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80" alt="Camila Sweet" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40"></div>
+                <!-- Badge de Audio Silenciado -->
+                <div id="audio-badge-room-2" class="absolute top-3 left-3 bg-black/60 backdrop-blur-sm text-zinc-400 text-[10px] px-2 py-0.5 rounded-full flex items-center gap-1">
+                  <span>🔇 Silenciado (ABR secundario 720p)</span>
+                </div>
+                <!-- Indicador de Calidad y Latencia -->
+                <div class="absolute top-3 right-3 bg-black/60 backdrop-blur-sm text-white text-[10px] font-mono px-2 py-0.5 rounded flex items-center gap-1.5">
+                  <span class="text-cyan-400 font-bold">720p60</span>
+                  <span class="text-zinc-400">•</span>
+                  <span class="text-cyan-300">290ms</span>
+                </div>
+                <!-- Barra de Información Inferior -->
+                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
+                  <div>
+                    <p class="font-bold text-sm drop-shadow">Camila_Sweet</p>
+                    <p class="text-[11px] text-zinc-300 drop-shadow">🔥 Show Acústico & Charla VIP</p>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="setPrimaryAudioUI('room-2', 'Camila_Sweet')" class="px-2.5 py-1 bg-[#2b2146] hover:bg-cyan-600 hover:text-zinc-950 text-cyan-300 font-bold text-[10px] rounded transition">
+                      🔊 Conmutar Audio
+                    </button>
+                    <button onclick="addModelToCollectionUI('Camila_Sweet')" class="p-1 bg-black/50 hover:bg-black/80 text-fuchsia-300 rounded text-xs transition" title="Guardar en Colección Privada">
+                      ⭐
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SALA 3 (Oculta por defecto en 2X) -->
+            <div id="mv-card-room-3" class="hidden bg-[#120d1f] border border-[#2b2146] hover:border-cyan-500/50 rounded-xl overflow-hidden shadow-lg relative group transition-all">
+              <div class="aspect-video bg-zinc-950 relative flex items-center justify-center overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=600&q=80" alt="Sofia Latina" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40"></div>
+                <div id="audio-badge-room-3" class="absolute top-3 left-3 bg-black/60 backdrop-blur-sm text-zinc-400 text-[10px] px-2 py-0.5 rounded-full flex items-center gap-1">
+                  <span>🔇 Silenciado (ABR 720p)</span>
+                </div>
+                <div class="absolute top-3 right-3 bg-black/60 backdrop-blur-sm text-white text-[10px] font-mono px-2 py-0.5 rounded flex items-center gap-1.5">
+                  <span class="text-cyan-400 font-bold">720p60</span>
+                  <span class="text-zinc-400">•</span>
+                  <span class="text-cyan-300">310ms</span>
+                </div>
+                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
+                  <div>
+                    <p class="font-bold text-sm drop-shadow">Sofia_Latina</p>
+                    <p class="text-[11px] text-zinc-300 drop-shadow">💃 Baile & Metas de Propina</p>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="setPrimaryAudioUI('room-3', 'Sofia_Latina')" class="px-2.5 py-1 bg-[#2b2146] hover:bg-cyan-600 hover:text-zinc-950 text-cyan-300 font-bold text-[10px] rounded transition">
+                      🔊 Conmutar Audio
+                    </button>
+                    <button onclick="addModelToCollectionUI('Sofia_Latina')" class="p-1 bg-black/50 hover:bg-black/80 text-fuchsia-300 rounded text-xs transition">
+                      ⭐
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SALA 4 (Oculta por defecto en 2X) -->
+            <div id="mv-card-room-4" class="hidden bg-[#120d1f] border border-[#2b2146] hover:border-cyan-500/50 rounded-xl overflow-hidden shadow-lg relative group transition-all">
+              <div class="aspect-video bg-zinc-950 relative flex items-center justify-center overflow-hidden">
+                <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=600&q=80" alt="Valentina VIP" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/40"></div>
+                <div id="audio-badge-room-4" class="absolute top-3 left-3 bg-black/60 backdrop-blur-sm text-zinc-400 text-[10px] px-2 py-0.5 rounded-full flex items-center gap-1">
+                  <span>🔇 Silenciado (ABR 720p)</span>
+                </div>
+                <div class="absolute top-3 right-3 bg-black/60 backdrop-blur-sm text-white text-[10px] font-mono px-2 py-0.5 rounded flex items-center gap-1.5">
+                  <span class="text-cyan-400 font-bold">720p60</span>
+                  <span class="text-zinc-400">•</span>
+                  <span class="text-cyan-300">275ms</span>
+                </div>
+                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
+                  <div>
+                    <p class="font-bold text-sm drop-shadow">Valentina_VIP</p>
+                    <p class="text-[11px] text-zinc-300 drop-shadow">💎 Sesión Exclusiva Token Party</p>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="setPrimaryAudioUI('room-4', 'Valentina_VIP')" class="px-2.5 py-1 bg-[#2b2146] hover:bg-cyan-600 hover:text-zinc-950 text-cyan-300 font-bold text-[10px] rounded transition">
+                      🔊 Conmutar Audio
+                    </button>
+                    <button onclick="addModelToCollectionUI('Valentina_VIP')" class="p-1 bg-black/50 hover:bg-black/80 text-fuchsia-300 rounded text-xs transition">
+                      ⭐
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN 2: MOTOR DE DESCUBRIMIENTO 3.0 & RECOMENDACIONES EXPLICABLES -->
+        <div class="space-y-4 pt-4 border-t border-[#2b2146]">
+          <div class="flex items-center justify-between">
+            <div>
+              <h4 class="font-bold text-sm text-white flex items-center gap-2">
+                <span class="text-emerald-400">✨</span> Recomendaciones Transparentes 3.0
+              </h4>
+              <p class="text-xs text-zinc-400">
+                Cada recomendación indica con transparencia la razón algorítmica por la que aparece en tu pantalla.
+              </p>
+            </div>
+            <span class="px-2.5 py-1 bg-emerald-500/10 text-emerald-400 text-[10px] font-bold rounded-lg border border-emerald-500/20">
+              ¿Por qué veo esta recomendación? ℹ️
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+            <!-- CARD 1 -->
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-3 space-y-2.5 hover:border-purple-500/40 transition">
+              <div class="relative aspect-video rounded-lg overflow-hidden bg-zinc-900">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" class="w-full h-full object-cover">
+                <span class="absolute top-2 left-2 bg-emerald-500 text-zinc-950 text-[9px] font-black px-1.5 py-0.5 rounded">EN VIVO</span>
+              </div>
+              <div>
+                <p class="font-bold text-xs text-white">Valeria_Goddess</p>
+                <!-- Razón Explicable -->
+                <div class="mt-1.5 p-1.5 rounded bg-emerald-950/40 border border-emerald-800/40 text-[10px] text-emerald-300 space-y-0.5">
+                  <p class="font-bold flex items-center gap-1"><span>🌐</span> Idioma nativo: Español</p>
+                  <p class="text-zinc-400 text-[9px]">Coincide con tu categoría favorita 'Cosplay'</p>
+                </div>
+              </div>
+              <button onclick="addModelToCollectionUI('Valeria_Goddess')" class="w-full py-1.5 bg-[#211A35] hover:bg-[#2c2347] text-zinc-300 font-semibold text-[10px] rounded border border-[#3b2d5c] transition">
+                + Guardar en Colección
+              </button>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-3 space-y-2.5 hover:border-purple-500/40 transition">
+              <div class="relative aspect-video rounded-lg overflow-hidden bg-zinc-900">
+                <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80" class="w-full h-full object-cover">
+                <span class="absolute top-2 left-2 bg-emerald-500 text-zinc-950 text-[9px] font-black px-1.5 py-0.5 rounded">EN VIVO</span>
+              </div>
+              <div>
+                <p class="font-bold text-xs text-white">Isabella_Fit</p>
+                <!-- Razón Explicable -->
+                <div class="mt-1.5 p-1.5 rounded bg-blue-950/40 border border-blue-800/40 text-[10px] text-blue-300 space-y-0.5">
+                  <p class="font-bold flex items-center gap-1"><span>🔍</span> Búsqueda reciente</p>
+                  <p class="text-zinc-400 text-[9px]">Buscaste 'Fitness & Tatuajes' hoy</p>
+                </div>
+              </div>
+              <button onclick="addModelToCollectionUI('Isabella_Fit')" class="w-full py-1.5 bg-[#211A35] hover:bg-[#2c2347] text-zinc-300 font-semibold text-[10px] rounded border border-[#3b2d5c] transition">
+                + Guardar en Colección
+              </button>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-3 space-y-2.5 hover:border-purple-500/40 transition">
+              <div class="relative aspect-video rounded-lg overflow-hidden bg-zinc-900">
+                <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" class="w-full h-full object-cover">
+                <span class="absolute top-2 left-2 bg-purple-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded">NUEVO TALENTO</span>
+              </div>
+              <div>
+                <p class="font-bold text-xs text-white">Luciana_New</p>
+                <!-- Razón Explicable -->
+                <div class="mt-1.5 p-1.5 rounded bg-purple-950/40 border border-purple-800/40 text-[10px] text-purple-300 space-y-0.5">
+                  <p class="font-bold flex items-center gap-1"><span>🚀</span> Impulso a Nuevos Creadores</p>
+                  <p class="text-zinc-400 text-[9px]">Modelo verificada en sus primeros 30 días</p>
+                </div>
+              </div>
+              <button onclick="addModelToCollectionUI('Luciana_New')" class="w-full py-1.5 bg-[#211A35] hover:bg-[#2c2347] text-zinc-300 font-semibold text-[10px] rounded border border-[#3b2d5c] transition">
+                + Guardar en Colección
+              </button>
+            </div>
+
+            <!-- CARD 4 -->
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-3 space-y-2.5 hover:border-purple-500/40 transition">
+              <div class="relative aspect-video rounded-lg overflow-hidden bg-zinc-900">
+                <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80" class="w-full h-full object-cover">
+                <span class="absolute top-2 left-2 bg-amber-500 text-zinc-950 text-[9px] font-black px-1.5 py-0.5 rounded">EVENTO ESPECIAL</span>
+              </div>
+              <div>
+                <p class="font-bold text-xs text-white">Mariana_Sensual</p>
+                <!-- Razón Explicable -->
+                <div class="mt-1.5 p-1.5 rounded bg-amber-950/40 border border-amber-800/40 text-[10px] text-amber-300 space-y-0.5">
+                  <p class="font-bold flex items-center gap-1"><span>📅</span> Show programado</p>
+                  <p class="text-zinc-400 text-[9px]">Inicio a las 21:00 COT • Token Party</p>
+                </div>
+              </div>
+              <button onclick="addModelToCollectionUI('Mariana_Sensual')" class="w-full py-1.5 bg-[#211A35] hover:bg-[#2c2347] text-zinc-300 font-semibold text-[10px] rounded border border-[#3b2d5c] transition">
+                + Guardar en Colección
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN 3: CONTROL DE GASTO RESPONSABLE & ASISTENTE IA EN PARALELO -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4 border-t border-[#2b2146]">
+          <!-- CONTROL DE GASTOS Y LÍMITES VOLUNTARIOS -->
+          <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-sm text-white flex items-center gap-2">
+                <span class="text-amber-400">🛡️</span> Límites Voluntarios de Consumo de Tokens
+              </h4>
+              <span class="text-[10px] text-zinc-400 font-mono">Control de Usuario</span>
+            </div>
+            <p class="text-xs text-zinc-400">
+              Establece topes máximos de tokens para proteger tu presupuesto. Si alcanzas el 80% te alertaremos; al 100% las propinas se pausan automáticamente.
+            </p>
+
+            <div class="space-y-3">
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-zinc-300 font-semibold">Límite Diario Voluntario:</span>
+                  <span class="text-amber-400 font-mono font-bold" id="lbl-daily-limit">2,000 Tokens</span>
+                </div>
+                <input type="range" id="input-daily-limit" min="200" max="10000" step="100" value="2000" oninput="document.getElementById('lbl-daily-limit').textContent = this.value + ' Tokens'" class="w-full accent-amber-400 cursor-pointer">
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-zinc-300 font-semibold">Límite Mensual Voluntario:</span>
+                  <span class="text-amber-400 font-mono font-bold" id="lbl-monthly-limit">25,000 Tokens</span>
+                </div>
+                <input type="range" id="input-monthly-limit" min="1000" max="100000" step="1000" value="25000" oninput="document.getElementById('lbl-monthly-limit').textContent = this.value + ' Tokens'" class="w-full accent-amber-400 cursor-pointer">
+              </div>
+
+              <div class="pt-2 space-y-2">
+                <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
+                  <input type="checkbox" id="chk-spend-alert" checked class="rounded accent-amber-400">
+                  <span>Notificar al alcanzar el 80% del límite diario o mensual</span>
+                </label>
+                <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
+                  <input type="checkbox" id="chk-spend-lockout" checked class="rounded accent-amber-400">
+                  <span>Bloquear compras impulsivas adicionales durante 12 horas al llegar al 100%</span>
+                </label>
+                <label class="flex items-center gap-2 text-xs text-zinc-300 cursor-pointer">
+                  <input type="checkbox" id="chk-hide-vip" checked class="rounded accent-purple-400">
+                  <span>Modo Privado: Ocultar mi rango VIP en la lista pública de espectadores</span>
+                </label>
+              </div>
+
+              <div class="flex items-center gap-3 pt-2">
+                <button onclick="saveSpendLimitUI()" class="px-4 py-2 bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs rounded-xl transition shadow-lg shadow-amber-500/20">
+                  Guardar Preferencias de Gasto
+                </button>
+                <span id="spend-limit-feedback" class="text-xs text-emerald-400 font-semibold hidden">
+                  ✓ Preferencias actualizadas correctamente
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ASISTENTE TÉCNICO CON IA PARA ESPECTADORES -->
+          <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-5 space-y-4 flex flex-col justify-between">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between">
+                <h4 class="font-bold text-sm text-white flex items-center gap-2">
+                  <span class="text-cyan-400">🤖</span> Asistente Técnico Audiovisual & Navegación (IA)
+                </h4>
+                <span class="px-2 py-0.5 bg-cyan-500/20 text-cyan-300 rounded text-[9px] font-bold">ONLINE</span>
+              </div>
+              <p class="text-xs text-zinc-400">
+                Consulta sobre resolución, problemas de audio en Multiview, configuración WebRTC o navegación privada.
+              </p>
+
+              <!-- Pill queries rápidos -->
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <button onclick="askPresetAiViewer('¿Cómo optimizar mi conexión si tengo cortes de video?')" class="text-[10px] px-2 py-1 rounded bg-[#211A35] hover:bg-[#2b2146] text-zinc-300 border border-[#3b2d5c] transition">
+                  📶 Cortes de video
+                </button>
+                <button onclick="askPresetAiViewer('¿Cómo conmuto el audio entre salas en el Multiview?')" class="text-[10px] px-2 py-1 rounded bg-[#211A35] hover:bg-[#2b2146] text-zinc-300 border border-[#3b2d5c] transition">
+                  🔊 Audio en Multiview
+                </button>
+                <button onclick="askPresetAiViewer('¿Cómo ocultar mi insignia VIP para navegar anónimo?')" class="text-[10px] px-2 py-1 rounded bg-[#211A35] hover:bg-[#2b2146] text-zinc-300 border border-[#3b2d5c] transition">
+                  🕵️ Navegación Incógnita
+                </button>
+              </div>
+
+              <!-- Ventana de Respuesta del Asistente -->
+              <div id="ai-viewer-response-box" class="p-3 rounded-lg bg-[#191328] border border-[#2b2146] min-h-[90px] text-xs text-zinc-300 flex items-start gap-2.5">
+                <span class="text-lg">💡</span>
+                <p id="ai-viewer-response-text" class="text-zinc-300 leading-relaxed">
+                  Hola, soy tu asistente técnico. Pregúntame sobre la latencia de transmisión, resolución 1080p60 WebRTC, atajos de teclado o configuración de límites de consumo.
+                </p>
+              </div>
+            </div>
+
+            <!-- Input de Consulta -->
+            <div class="flex gap-2 pt-2">
+              <input type="text" id="ai-viewer-query-input" placeholder="Escribe tu consulta técnica o de navegación..." class="flex-1 bg-[#191328] border border-[#2b2146] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500">
+              <button onclick="askAiViewerAssistantUI()" class="px-3.5 py-2 bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs rounded-xl transition">
+                Consultar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- NOTA DE CUMPLIMIENTO Y BLINDAJE DE PRIVACIDAD -->
+        <div class="bg-[#120d1f] p-3 rounded-xl border border-[#211A35] flex items-center justify-between text-xs text-zinc-400">
+          <div class="flex items-center gap-2">
+            <span class="text-cyan-400 font-bold">🔒 Privacidad Garantizada:</span>
+            <span>Tus carpetas de colecciones, favoritos y límites de consumo son estrictamente privados y no son visibles para modelos ni otros espectadores.</span>
+          </div>
+          <span class="text-emerald-400 font-mono text-[11px]">Auditado RBAC Fase 15 ✓</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
     <!-- MODAL DE PUBLICACIÓN EN COMUNIDAD (FASE 14)                                -->
     <!-- ========================================================================= -->
     <div id="new-community-post-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -9777,6 +10196,100 @@
       if (!text) return;
       alert(`✓ Mensaje interno enviado al equipo de la sede Poblado: "${text}"`);
       input.value = '';
+    }
+
+    // =========================================================================
+    // FUNCIONALIDADES FASE 15: VIEWER EXPERIENCE & MULTIVIEW
+    // =========================================================================
+    let currentMultiviewMode = '2x';
+    let currentPrimaryAudioRoom = 'room-1';
+
+    function switchMultiviewGrid(mode) {
+      currentMultiviewMode = mode;
+      const btn2x = document.getElementById('btn-grid-2x');
+      const btn4x = document.getElementById('btn-grid-4x');
+      const room3 = document.getElementById('mv-card-room-3');
+      const room4 = document.getElementById('mv-card-room-4');
+      const statusText = document.getElementById('multiview-status-text');
+
+      if (mode === '4x') {
+        btn4x.className = 'px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-lg shadow-cyan-600/20';
+        btn2x.className = 'px-3 py-1.5 rounded-xl bg-[#211A35] hover:bg-[#2c2347] text-zinc-300 font-bold text-xs border border-[#3b2d5c] transition flex items-center gap-1.5';
+        if (room3) room3.classList.remove('hidden');
+        if (room4) room4.classList.remove('hidden');
+        if (statusText) statusText.textContent = '4 Salas Simultáneas (Quad)';
+      } else {
+        btn2x.className = 'px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-lg shadow-cyan-600/20';
+        btn4x.className = 'px-3 py-1.5 rounded-xl bg-[#211A35] hover:bg-[#2c2347] text-zinc-300 font-bold text-xs border border-[#3b2d5c] transition flex items-center gap-1.5';
+        if (room3) room3.classList.add('hidden');
+        if (room4) room4.classList.add('hidden');
+        if (statusText) statusText.textContent = '2 Salas Simultáneas';
+      }
+    }
+
+    function setPrimaryAudioUI(roomId, modelName) {
+      currentPrimaryAudioRoom = roomId;
+      const rooms = ['room-1', 'room-2', 'room-3', 'room-4'];
+      rooms.forEach(r => {
+        const card = document.getElementById(`mv-card-${r}`);
+        const badge = document.getElementById(`audio-badge-${r}`);
+        if (!card || !badge) return;
+        if (r === roomId) {
+          card.className = 'bg-[#120d1f] border-2 border-cyan-500/80 rounded-xl overflow-hidden shadow-lg relative group transition-all';
+          badge.className = 'absolute top-3 left-3 bg-cyan-500 text-zinc-950 font-black text-[10px] px-2 py-0.5 rounded-full flex items-center gap-1 shadow-md';
+          badge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-zinc-950 animate-ping"></span><span>🔊 AUDIO PRIMARIO ACTIVO</span>';
+        } else {
+          card.className = 'bg-[#120d1f] border border-[#2b2146] hover:border-cyan-500/50 rounded-xl overflow-hidden shadow-lg relative group transition-all';
+          badge.className = 'absolute top-3 left-3 bg-black/60 backdrop-blur-sm text-zinc-400 text-[10px] px-2 py-0.5 rounded-full flex items-center gap-1';
+          badge.innerHTML = '<span>🔇 Silenciado (ABR secundario 720p)</span>';
+        }
+      });
+      const audioStatus = document.getElementById('multiview-audio-status');
+      if (audioStatus) audioStatus.textContent = `🔊 Audio: ${modelName || roomId}`;
+    }
+
+    function saveSpendLimitUI() {
+      const daily = document.getElementById('input-daily-limit').value;
+      const feedback = document.getElementById('spend-limit-feedback');
+      const hudSpend = document.getElementById('hud-daily-spend');
+      if (hudSpend) hudSpend.textContent = `850 / ${Number(daily).toLocaleString()} TK`;
+      if (feedback) {
+        feedback.classList.remove('hidden');
+        setTimeout(() => feedback.classList.add('hidden'), 3500);
+      }
+    }
+
+    function askPresetAiViewer(query) {
+      const input = document.getElementById('ai-viewer-query-input');
+      if (input) input.value = query;
+      askAiViewerAssistantUI();
+    }
+
+    function askAiViewerAssistantUI() {
+      const input = document.getElementById('ai-viewer-query-input');
+      const responseText = document.getElementById('ai-viewer-response-text');
+      const query = (input ? input.value : '').toLowerCase().trim();
+      if (!query) return;
+
+      let reply = 'Para una experiencia óptima, te sugerimos utilizar Google Chrome o Safari con aceleración por hardware WebRTC habilitada. La plataforma ajusta automáticamente la tasa de bits mediante ABR dinámico.';
+
+      if (query.includes('corte') || query.includes('video') || query.includes('lenta') || query.includes('buffer')) {
+        reply = '⚡ Diagnóstico de red: Si detectas fluctuaciones en la transmisión, activa el modo "Ahorro de Datos" o reduce temporalmente la resolución a 720p. Nuestro backend conmuta el códec a VP9/AV1 adaptativo para reducir el jitter sin pérdida de sincronía.';
+      } else if (query.includes('audio') || query.includes('multiview') || query.includes('sala')) {
+        reply = '🔊 En el modo Multiview (2X o 4X), la plataforma asigna un único canal de audio primario para evitar saturación acústica en tus altavoces. Haz clic en "Conmutar Audio" en cualquier recuadro para escuchar esa transmisión al instante.';
+      } else if (query.includes('incógnito') || query.includes('vip') || query.includes('anónimo') || query.includes('ocultar')) {
+        reply = '🕵️ Privacidad total: Puedes activar la casilla "Ocultar mi rango VIP en la lista pública de espectadores". Esto te permite conservar tus beneficios de propinas y acceso exclusivo mientras mantienes tu seudónimo en anonimato total frente a terceros.';
+      } else if (query.includes('talento') || query.includes('nuevo')) {
+        reply = '🚀 La insignia "Nuevo Talento" destaca a creadores con verificación de identidad (KYC) aprobada en sus primeros 30 días en la plataforma, asegurando visibilidad equitativa y rotación transparente de nuevas transmisiones.';
+      }
+
+      if (responseText) {
+        responseText.innerHTML = `<span class="text-cyan-300 font-bold block mb-1">Respuesta del Asistente:</span>${reply}`;
+      }
+    }
+
+    function addModelToCollectionUI(modelName) {
+      alert(`⭐ ¡"${modelName}" ha sido guardada en tu Colección Privada de Favoritos!\nPuedes clasificarla en carpetas temáticas desde tu panel de usuario.`);
     }
 
     // Inicializar catálogo del marketplace en la carga

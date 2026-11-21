@@ -64,6 +64,7 @@ import { GrowthEngine } from './growth/growth-engine.ts';
 import { PremiumMonetizationEngine } from './monetization-pro/premium-monetization-engine.ts';
 import { TrustAndSafetyEngine } from './trust-safety/trust-safety-engine.ts';
 import { SmartCommunicationEngine } from './communication/smart-communication-engine.ts';
+import { ViewerExperienceEngine } from './viewer-experience/viewer-experience-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -149,6 +150,7 @@ export async function bootstrap(customPort?: number) {
   const premiumMonetizationEngine = new PremiumMonetizationEngine(process.env.APP_SECRET);
   const trustAndSafetyEngine = new TrustAndSafetyEngine(process.env.APP_SECRET);
   const smartCommunicationEngine = new SmartCommunicationEngine(process.env.APP_SECRET);
+  const viewerExperienceEngine = new ViewerExperienceEngine(process.env.APP_SECRET);
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -2337,6 +2339,118 @@ export async function bootstrap(customPort?: number) {
           content: body.content,
         });
         sendJson(201, { status: 'ok', data: msg });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 33. Viewer Experience Intelligence (Fase 15)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/viewer-experience/preferences' && req.method === 'GET') {
+        const viewerId = query.viewerId || session?.userId || 'viewer_carlos';
+        const prefs = viewerExperienceEngine.getViewerPreferences(viewerId);
+        sendJson(200, { status: 'ok', data: prefs });
+        return;
+      }
+
+      if (pathname === '/api/v1/viewer-experience/preferences' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const viewerId = body.viewerId || session?.userId || 'viewer_carlos';
+        const updated = viewerExperienceEngine.updateViewerPreferences(viewerId, body);
+        sendJson(200, { status: 'ok', data: updated });
+        return;
+      }
+
+      if (pathname === '/api/v1/viewer-experience/multiview' && req.method === 'GET') {
+        const viewerId = query.viewerId || session?.userId || 'viewer_carlos';
+        const sessionMv = viewerExperienceEngine.getMultiviewSession(viewerId);
+        sendJson(200, { status: 'ok', data: sessionMv });
+        return;
+      }
+
+      if (pathname === '/api/v1/viewer-experience/multiview' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const viewerId = body.viewerId || session?.userId || 'viewer_carlos';
+        try {
+          const sessionMv = viewerExperienceEngine.createOrUpdateMultiview(
+            viewerId,
+            body.gridMode || 'DUAL_SPLIT',
+            body.roomIds || ['valentina_cams'],
+            body.primaryAudioRoomId,
+            body.layoutName
+          );
+          sendJson(200, { status: 'ok', data: sessionMv });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'MULTIVIEW_CONFIG_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/viewer-experience/multiview/audio' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const viewerId = body.viewerId || session?.userId || 'viewer_carlos';
+        const updated = viewerExperienceEngine.setPrimaryAudioStream(viewerId, body.primaryRoomId);
+        sendJson(200, { status: 'ok', data: updated });
+        return;
+      }
+
+      if (pathname === '/api/v1/viewer-experience/collections' && req.method === 'GET') {
+        const viewerId = query.viewerId || session?.userId || 'viewer_carlos';
+        const cols = viewerExperienceEngine.getFavoriteCollections(viewerId);
+        sendJson(200, { status: 'ok', data: cols });
+        return;
+      }
+
+      if (pathname === '/api/v1/viewer-experience/collections' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const viewerId = body.viewerId || session?.userId || 'viewer_carlos';
+        try {
+          const col = viewerExperienceEngine.createFavoriteCollection(viewerId, body.name, body.modelIds);
+          sendJson(201, { status: 'ok', data: col });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'COLLECTION_CREATION_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/viewer-experience/collections/add-model' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const viewerId = body.viewerId || session?.userId || 'viewer_carlos';
+        try {
+          const updated = viewerExperienceEngine.addModelToCollection(viewerId, body.collectionId, body.modelId);
+          sendJson(200, { status: 'ok', data: updated });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'COLLECTION_UPDATE_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/viewer-experience/recommendations/explainable' && req.method === 'GET') {
+        const viewerId = query.viewerId || session?.userId || 'viewer_carlos';
+        const recs = viewerExperienceEngine.generateExplainableRecommendations(viewerId);
+        sendJson(200, { status: 'ok', data: recs });
+        return;
+      }
+
+      if (pathname === '/api/v1/viewer-experience/spend-limits' && req.method === 'GET') {
+        const viewerId = query.viewerId || session?.userId || 'viewer_carlos';
+        const limits = viewerExperienceEngine.getSpendStatus(viewerId);
+        sendJson(200, { status: 'ok', data: limits });
+        return;
+      }
+
+      if (pathname === '/api/v1/viewer-experience/spend-limits' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const viewerId = body.viewerId || session?.userId || 'viewer_carlos';
+        const updated = viewerExperienceEngine.setSpendLimits(viewerId, body.dailyTokenLimit, body.monthlyTokenLimit);
+        sendJson(200, { status: 'ok', data: updated });
+        return;
+      }
+
+      if (pathname === '/api/v1/viewer-experience/ai-assistant/query' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const viewerId = body.viewerId || session?.userId || 'viewer_carlos';
+        const advice = viewerExperienceEngine.queryAiViewerAssistant(viewerId, body.query || '');
+        sendJson(200, { status: 'ok', data: advice });
         return;
       }
 
