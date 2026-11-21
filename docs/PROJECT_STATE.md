@@ -73,13 +73,22 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (5) Suite de 9 pruebas unitarias aprobadas en [apps/api/src/ai-copilot/model-studio-copilot.test.ts](file:///d:/proyectos/webcams/apps/api/src/ai-copilot/model-studio-copilot.test.ts);
   (6) Integración en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) con interfaces conversacionales en Creator Studio (`#studio-panel-ai-metrics`) y Panel de Estudios (`#view-agency`);
   (7) Total plataforma: **488 pruebas automatizadas aprobadas (483 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D139` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Expansión Internacional, Multidivisa, Cumplimiento y Protección Anti-Ripping (Fase 6 - Módulos 3, 5, 6 - D140):
+  (1) Matriz maestra de 20 módulos de infraestructura multirregión y escala global en [docs/FASE_6_MATRIZ_EXPANSION_INTERNACIONAL.md](file:///d:/proyectos/webcams/docs/FASE_6_MATRIZ_EXPANSION_INTERNACIONAL.md);
+  (2) Implementación de `InternationalExpansionEngine` en [apps/api/src/international/international-expansion-engine.ts](file:///d:/proyectos/webcams/apps/api/src/international/international-expansion-engine.ts) con 6 divisas oficiales (USD base, COP, EUR, MXN, BRL, GBP), conversión transparente sin costos ocultos y tasas auditadas por bancos centrales;
+  (3) Matriz de cumplimiento legal regional (Colombia Ley 679/1336, 18 U.S.C. 2257/2257A y GDPR Art. 8) con bloqueo preventivo estricto por defecto para territorios no autorizados (Regla 7);
+  (4) Centro de protección de contenido con tokens de marca de agua dinámica sobre video (Viewer Mask + Room + Timestamp UTC) para disuadir grabaciones externas y canal prioritario de retirada urgente DMCA / 2257 con congelación preventiva inmediata (SLA < 2 horas);
+  (5) Montaje de 5 endpoints REST en `apps/api/src/main.ts` (`/api/v1/international/currencies`, `/convert`, `/compliance/countries`, `/content-protection/watermark-token`, `/takedown/request`);
+  (6) Suite de 9 pruebas unitarias aprobadas en [apps/api/src/international/international-expansion-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/international/international-expansion-engine.test.ts);
+  (7) Integración en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) con selector multidivisa en el encabezado, visualización de equivalente fiat en tiempo real y marca de agua dinámica en el reproductor;
+  (8) Total plataforma: **497 pruebas automatizadas aprobadas (492 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D140` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (483 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (492 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **488 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **497 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.

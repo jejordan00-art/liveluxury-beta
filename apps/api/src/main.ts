@@ -55,6 +55,7 @@ import { UnifiedStudiosAdminEngine } from './studios-admin/unified-studios-admin
 import { UnifiedAdvancedEngine } from './advanced-features/unified-advanced-engine.ts';
 import { AppsMarketplaceEngine } from './apps-marketplace/apps-marketplace-engine.ts';
 import { ModelAndStudioAiCopilotEngine } from './ai-copilot/model-studio-copilot.ts';
+import { InternationalExpansionEngine } from './international/international-expansion-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -131,6 +132,7 @@ export async function bootstrap(customPort?: number) {
   const unifiedAdvancedEngine = new UnifiedAdvancedEngine(process.env.APP_SECRET);
   const appsMarketplaceEngine = new AppsMarketplaceEngine();
   const modelStudioCopilotEngine = new ModelAndStudioAiCopilotEngine(process.env.APP_SECRET);
+  const internationalExpansionEngine = new InternationalExpansionEngine(process.env.APP_SECRET);
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -1307,7 +1309,61 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 24. 404 No Encontrado
+      // 24. Expansión Internacional, Multidivisa y Protección (Fase 6 - Módulos 3, 5, 6)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/international/currencies' && req.method === 'GET') {
+        const currencies = internationalExpansionEngine.getSupportedCurrencies();
+        sendJson(200, { status: 'ok', data: currencies });
+        return;
+      }
+
+      if (pathname === '/api/v1/international/convert' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const result = internationalExpansionEngine.convertTokensToCurrency(body.tokens || 0, body.targetCurrency || 'USD');
+          sendJson(200, { status: 'ok', data: result });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'CURRENCY_CONVERSION_ERROR', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/international/compliance/countries' && req.method === 'GET') {
+        const countryCode = url.searchParams.get('countryCode') || 'CO';
+        const compliance = internationalExpansionEngine.getCountryCompliance(countryCode);
+        sendJson(200, { status: 'ok', data: compliance });
+        return;
+      }
+
+      if (pathname === '/api/v1/international/content-protection/watermark-token' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const token = internationalExpansionEngine.generateWatermarkToken({
+          viewerUserId: session?.userId || body.viewerUserId || 'usr_viewer_anon',
+          viewerUsername: session?.username || body.viewerUsername || 'Espectador_CO',
+          roomId: body.roomId || 'room_valentina_live',
+        });
+        sendJson(200, { status: 'ok', data: token });
+        return;
+      }
+
+      if (pathname === '/api/v1/international/takedown/request' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const claim = internationalExpansionEngine.submitUrgentTakedownClaim({
+            claimantName: body.claimantName,
+            claimantEmail: body.claimantEmail,
+            infringingUrl: body.infringingUrl,
+            workDescription: body.workDescription || '',
+          });
+          sendJson(201, { status: 'ok', data: claim });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'TAKEDOWN_REQUEST_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 25. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {

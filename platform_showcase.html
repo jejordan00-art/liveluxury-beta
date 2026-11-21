@@ -231,13 +231,24 @@
           </svg>
         </button>
 
-        <!-- Indicador de Tokens con Ficha + Botón Fucsia '+' Dark Luxury -->
+        <!-- Selector de Moneda Internacional (Fase 6 - Módulo 3) -->
+        <select id="global-currency-selector" onchange="changeGlobalDisplayCurrency(this.value)" class="bg-[#181325] border border-[#2b2146] rounded-xl px-2 py-1 text-[11px] text-emerald-300 font-bold focus:outline-none focus:border-[#8B5CF6]" title="Moneda de visualización internacional">
+          <option value="COP" selected>🇨🇴 COP</option>
+          <option value="USD">🇺🇸 USD</option>
+          <option value="EUR">🇪🇺 EUR</option>
+          <option value="MXN">🇲🇽 MXN</option>
+          <option value="BRL">🇧🇷 BRL</option>
+          <option value="GBP">🇬🇧 GBP</option>
+        </select>
+
+        <!-- Indicador de Tokens con Ficha + Equivalente Fiat + Botón '+' Dark Luxury -->
         <div class="flex items-center gap-1.5 bg-[#181325] border border-[#2b2146] rounded-full pl-2.5 pr-1 py-0.5 shadow-sm">
           <svg class="w-4 h-4 text-[#8B5CF6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <ellipse cx="12" cy="12" rx="9" ry="6"></ellipse>
             <path d="M3 12v3c0 3.3 4 6 9 6s9-2.7 9-6v-3"></path>
           </svg>
           <span id="global-tokens" class="text-xs font-bold font-mono text-[#F5F5FA]">1,250</span>
+          <span id="global-tokens-fiat" class="text-[10px] font-mono text-emerald-400 font-semibold">(≈ COL$ 271,875)</span>
           <!-- Botón '+' con gradiente Dark Luxury (Violeta a Fucsia) -->
           <button onclick="quickFaucet(100)" title="Añadir créditos TEST" class="w-5 h-5 rounded-full gradient-luxury hover:opacity-90 text-white text-xs font-black flex items-center justify-center transition shadow-sm glow-fuchsia">
             +
@@ -1246,6 +1257,13 @@
 
             <!-- OVERLAY FLOTANTE DE REACCIÓN LOVENSE / CAÑÓN CAMSODA -->
             <div id="live-reaction-overlay" class="hidden absolute top-24 left-1/2 -translate-x-1/2 z-30 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#EC4899]/95 via-[#8B5CF6]/95 to-amber-500/95 text-white font-black text-xs shadow-2xl border border-white/30 animate-bounce text-center">
+            </div>
+
+            <!-- MARCA DE AGUA DINÁMICA ANTI-RIPPING (Fase 6 - Módulo 6) -->
+            <div id="stream-watermark-overlay" class="pointer-events-none absolute inset-0 z-20 flex items-center justify-center overflow-hidden select-none">
+              <span id="stream-watermark-text" class="text-white/[0.14] font-mono text-[11px] sm:text-xs font-black uppercase rotate-[-22deg] tracking-widest whitespace-nowrap">
+                ID: Esp***_CO • room_valentina_live • 22:30 UTC • Anti-Rip Protected
+              </span>
             </div>
 
             <div id="stream-canvas" class="text-center space-y-2.5 p-6">
@@ -4097,10 +4115,43 @@
 
     // Manejo de saldo y Ledger
     let currentBalance = 1250;
+    let currentDisplayCurrency = 'COP';
+    const CURRENCY_RATES = {
+      'COP': { rate: 4350, symbol: 'COL$' },
+      'USD': { rate: 1.0, symbol: '$' },
+      'EUR': { rate: 0.92, symbol: '€' },
+      'MXN': { rate: 18.5, symbol: 'MX$' },
+      'BRL': { rate: 5.4, symbol: 'R$' },
+      'GBP': { rate: 0.79, symbol: '£' },
+    };
 
     function updateBalanceDisplay() {
-      document.getElementById('global-tokens').innerText = currentBalance.toLocaleString();
+      const tokensEl = document.getElementById('global-tokens');
+      const fiatEl = document.getElementById('global-tokens-fiat');
+      if (tokensEl) tokensEl.innerText = currentBalance.toLocaleString();
+      if (fiatEl) {
+        const cur = CURRENCY_RATES[currentDisplayCurrency] || CURRENCY_RATES['COP'];
+        const usdVal = currentBalance * 0.05;
+        const fiatVal = usdVal * cur.rate;
+        fiatEl.innerText = `(≈ ${cur.symbol} ${Math.round(fiatVal).toLocaleString()})`;
+      }
     }
+
+    function changeGlobalDisplayCurrency(cur) {
+      currentDisplayCurrency = cur;
+      updateBalanceDisplay();
+      showSystemChatNotice(`🌐 Moneda de visualización cambiada a: ${cur}. Tasas auditadas y transparentes.`);
+    }
+
+    function refreshWatermarkOverlay() {
+      const wmk = document.getElementById('stream-watermark-text');
+      if (wmk) {
+        const d = new Date();
+        const timeStr = d.toISOString().substring(11, 19);
+        wmk.innerText = `ID: Esp***_CO • room_valentina_live • ${timeStr} UTC • Anti-Rip Protected`;
+      }
+    }
+    setInterval(refreshWatermarkOverlay, 30000);
 
     function recordLedger(asiento, origen, destino, monto) {
       const tbody = document.getElementById('ledger-history-table');
