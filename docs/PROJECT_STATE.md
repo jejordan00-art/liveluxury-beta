@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Fase actual: **32 (FINALIZADA)**. Subtarea completada: **32 (Production Launch & Operations 13.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 32 - 815 tests pasando)**.
+Fase actual: **33 (FINALIZADA)**. Subtarea completada: **33 (AI Growth & Creator Acquisition 14.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 33 - 830 tests pasando)**.
 
 Alcance: Colombia mercado principal (internacional bloqueado por defecto), público y privado por minuto, frontend premium independiente (espectador, modelo, admin).
 
@@ -433,13 +433,22 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (7) Montaje de 13 endpoints REST en `apps/api/src/main.ts` (`/api/v1/production-launch/*`);
   (8) Interfaz gráfica interactiva Production Launch Command Center 13.0 (#view-production-launch) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con 6 paneles: Matriz 26 Componentes, Planes Cloud, Launch Blockers, Closed Beta Center, Aprobación Dual PAM y Calculadora FinOps;
   (9) Total plataforma: **815 pruebas automatizadas aprobadas (810 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D166` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- AI Growth & Creator Acquisition 14.0: Captación Internacional de Creadores y Estudios, Marketing Inteligente, Referidos Blindados y FinOps (Fase 33 - D167):
+  (1) Especificación maestra de arquitectura y gobernanza de crecimiento en [docs/FASE_33_AI_GROWTH_ACQUISITION.md](file:///d:/proyectos/webcams/docs/FASE_33_AI_GROWTH_ACQUISITION.md);
+  (2) Matriz de cumplimiento publicitario y motor de referidos en [docs/FASE_33_MARKET_COMPLIANCE_AND_REFERRALS.md](file:///d:/proyectos/webcams/docs/FASE_33_MARKET_COMPLIANCE_AND_REFERRALS.md) clasificando canales mainstream prohibitivos (Google, Meta, TikTok) vs redes adultas reguladas 18+ (TrafficJunky, ExoClick, JuicyAds) y prevención de auto-referidos/colisiones IP;
+  (3) Playbook de conversión y retención de creadores en [docs/FASE_33_CREATOR_FUNNEL_PLAYBOOK.md](file:///d:/proyectos/webcams/docs/FASE_33_CREATOR_FUNNEL_PLAYBOOK.md) con embudos modelo, estudio y espectador, Academia de Creadores y KPIs;
+  (4) Implementación de `AiGrowthAcquisitionEngine` en [apps/api/src/growth/ai-growth-acquisition-engine.ts](file:///d:/proyectos/webcams/apps/api/src/growth/ai-growth-acquisition-engine.ts);
+  (5) Suite de 15 pruebas unitarias rigurosas aprobadas en [apps/api/src/growth/ai-growth-acquisition-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/growth/ai-growth-acquisition-engine.test.ts);
+  (6) Montaje de 13 endpoints REST en `apps/api/src/main.ts` (`/api/v1/growth-acquisition/*`);
+  (7) Interfaz gráfica interactiva AI Growth Command Center 14.0 (#view-growth-acquisition) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con 6 paneles: Embudos de Conversión, CRM Creadores con Consentimiento Habeas Data, Campañas & Ad Compliance Checker, Referidos Criptográficos & Simulador Antifraude, Experimentación A/B y FinOps CAC/LTV;
+  (8) Total plataforma: **830 pruebas automatizadas aprobadas (825 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D167` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (810 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (825 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **815 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **830 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.

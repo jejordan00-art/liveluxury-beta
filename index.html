@@ -422,6 +422,7 @@
           <button onclick="switchView('master-control'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-sky-300 hover:text-white hover:bg-[#211A35] transition font-bold">🎛️ Master Control 11.0 (Fase 30)</button>
           <button onclick="switchView('ultimate-validation'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">🗂️ Ultimate Validation 12.0 (Fase 31)</button>
           <button onclick="switchView('production-launch'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-amber-300 hover:text-white hover:bg-[#211A35] transition font-bold">🚀 Production Launch 13.0 (Fase 32)</button>
+          <button onclick="switchView('growth-acquisition'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-rose-300 hover:text-white hover:bg-[#211A35] transition font-bold">📈 AI Growth & Acquisition 14.0 (Fase 33)</button>
         </div>
       </div>
 
@@ -512,6 +513,7 @@
           <option value="master-control">🎛️ Platform Master Control 11.0 (Fase 30)</option>
           <option value="ultimate-validation">🗂️ Ultimate Validation 12.0 (Fase 31)</option>
           <option value="production-launch">🚀 Production Launch & Operations 13.0 (Fase 32)</option>
+          <option value="growth-acquisition">📈 AI Growth & Creator Acquisition 14.0 (Fase 33)</option>
         </select>
       </div>
 
@@ -12715,6 +12717,485 @@
     </section>
 
     <!-- ========================================================================= -->
+    <!-- FASE 33: AI GROWTH & CREATOR ACQUISITION 14.0 — COMMAND CENTER            -->
+    <!-- ========================================================================= -->
+    <section id="view-growth-acquisition" class="view-panel hidden space-y-6">
+
+      <!-- Panel Maestro de Crecimiento y Adquisición -->
+      <div class="bg-[#0b1322] border border-[#1e293b] rounded-3xl p-6 shadow-2xl relative overflow-hidden space-y-6">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-rose-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Encabezado -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#162032] pb-5 relative z-10">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/30">
+                Fase 33 — Motor Comercial 14.0
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                🛡️ Antifraude Activo
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                ⚖️ Regla 7 Sandbox
+              </span>
+            </div>
+            <h2 class="text-xl md:text-2xl font-black text-white tracking-tight flex items-center gap-2">
+              <span>📈</span> AI Growth & Creator Acquisition 14.0
+            </h2>
+            <p class="text-xs text-slate-400 mt-0.5">
+              Captación ética de creadores y estudios, embudos de conversión, validador de compliance publicitario, referidos blindados y FinOps.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="refreshGrowthOverviewUI()" class="px-3 py-1.5 rounded-xl bg-[#162035] hover:bg-[#1f2d4a] text-slate-300 hover:text-white text-xs font-bold transition flex items-center gap-1.5 border border-[#233352]">
+              🔄 Actualizar Datos
+            </button>
+            <button onclick="openNewLeadModalUI()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:opacity-90 text-white text-xs font-bold transition shadow-lg flex items-center gap-1.5">
+              ➕ Registrar Lead (Habeas Data)
+            </button>
+          </div>
+        </div>
+
+        <!-- Tarjetas de Métricas Macro -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-3.5 space-y-1">
+            <p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Health Score</p>
+            <p class="text-xl font-black text-emerald-400" id="growth-score-val">94.8%</p>
+            <p class="text-[10px] text-slate-400">Excelente salud</p>
+          </div>
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-3.5 space-y-1">
+            <p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Campañas Activas</p>
+            <p class="text-xl font-black text-rose-400" id="growth-campaigns-val">3</p>
+            <p class="text-[10px] text-slate-400">Redes adultas 18+</p>
+          </div>
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-3.5 space-y-1">
+            <p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Creadores Activos</p>
+            <p class="text-xl font-black text-sky-400" id="growth-creators-val">64</p>
+            <p class="text-[10px] text-slate-400">Este mes (+22%)</p>
+          </div>
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-3.5 space-y-1">
+            <p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">CAC Creador</p>
+            <p class="text-xl font-black text-purple-400">$32.81</p>
+            <p class="text-[10px] text-slate-400">LTV: $4,250 USD</p>
+          </div>
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-3.5 space-y-1">
+            <p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Fraude Bloqueado</p>
+            <p class="text-xl font-black text-amber-400" id="growth-fraud-val">0</p>
+            <p class="text-[10px] text-slate-400">Colisiones IP/Canvas</p>
+          </div>
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-3.5 space-y-1">
+            <p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Payback</p>
+            <p class="text-xl font-black text-emerald-400">1.4 m</p>
+            <p class="text-[10px] text-slate-400">Retorno de inversión</p>
+          </div>
+        </div>
+
+        <!-- Pestañas de Navegación del Módulo -->
+        <div class="flex flex-wrap gap-2 border-b border-[#162032] pb-3 text-xs">
+          <button onclick="switchGrowthSubTab('overview')" id="growth-tab-overview" class="px-3.5 py-1.5 rounded-xl font-bold bg-rose-600 text-white shadow-sm transition">
+            📊 Embudos de Conversión
+          </button>
+          <button onclick="switchGrowthSubTab('crm')" id="growth-tab-crm" class="px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white hover:bg-[#162035] transition">
+            👥 CRM Creadores & Estudios
+          </button>
+          <button onclick="switchGrowthSubTab('campaigns')" id="growth-tab-campaigns" class="px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white hover:bg-[#162035] transition">
+            🎯 Campañas & Ad Compliance
+          </button>
+          <button onclick="switchGrowthSubTab('referrals')" id="growth-tab-referrals" class="px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white hover:bg-[#162035] transition">
+            🤝 Referidos & Anti-Fraude
+          </button>
+          <button onclick="switchGrowthSubTab('ab-testing')" id="growth-tab-ab-testing" class="px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white hover:bg-[#162035] transition">
+            🧪 Experimentación A/B
+          </button>
+          <button onclick="switchGrowthSubTab('finops')" id="growth-tab-finops" class="px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white hover:bg-[#162035] transition">
+            💰 FinOps & Métricas CAC/LTV
+          </button>
+        </div>
+
+        <!-- 1. SUB-PANEL: OVERVIEW & EMBUDOS -->
+        <div id="growth-panel-overview" class="space-y-4">
+          <div class="flex justify-between items-center bg-[#10192a] p-3 rounded-2xl border border-[#1c2a42]">
+            <div class="flex items-center gap-2">
+              <span class="text-sm font-bold text-white">Seleccionar Embudo Operativo:</span>
+              <div class="inline-flex rounded-xl bg-[#0b1322] p-1 border border-[#162032] text-xs">
+                <button onclick="changeGrowthFunnel('MODEL')" id="btn-funnel-model" class="px-3 py-1 rounded-lg bg-rose-600 text-white font-bold transition">Modelos</button>
+                <button onclick="changeGrowthFunnel('STUDIO')" id="btn-funnel-studio" class="px-3 py-1 rounded-lg text-slate-400 hover:text-white font-bold transition">Estudios B2B</button>
+                <button onclick="changeGrowthFunnel('VIEWER')" id="btn-funnel-viewer" class="px-3 py-1 rounded-lg text-slate-400 hover:text-white font-bold transition">Espectadores</button>
+              </div>
+            </div>
+            <div class="text-xs text-slate-400">
+              Conversión Global: <span id="funnel-overall-pct" class="font-black text-emerald-400">30.8%</span>
+            </div>
+          </div>
+
+          <div id="funnel-stages-container" class="space-y-2.5">
+            <!-- Renderizado dinámico de etapas del embudo -->
+          </div>
+        </div>
+
+        <!-- 2. SUB-PANEL: CRM CREADORES & ESTUDIOS -->
+        <div id="growth-panel-crm" class="hidden space-y-4">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-[#10192a] p-3 rounded-2xl border border-[#1c2a42]">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="font-bold text-slate-300">Filtrar:</span>
+              <button onclick="filterLeadsByRole('ALL')" id="flt-lead-all" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold">Todos</button>
+              <button onclick="filterLeadsByRole('MODEL')" id="flt-lead-models" class="px-2.5 py-1 rounded-lg bg-[#162035] text-slate-300 hover:text-white font-bold">Modelos</button>
+              <button onclick="filterLeadsByRole('STUDIO')" id="flt-lead-studios" class="px-2.5 py-1 rounded-lg bg-[#162035] text-slate-300 hover:text-white font-bold">Estudios</button>
+            </div>
+            <div class="text-xs text-slate-400">
+              ⚖️ Todos los contactos cuentan con autorización previa verificada de Habeas Data.
+            </div>
+          </div>
+
+          <div id="crm-leads-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+            <!-- Renderizado dinámico de tarjetas de leads -->
+          </div>
+        </div>
+
+        <!-- 3. SUB-PANEL: CAMPAÑAS & AD COMPLIANCE CHECKER -->
+        <div id="growth-panel-campaigns" class="hidden space-y-5">
+          <!-- Validador Interactivo de Políticas -->
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-4 space-y-4">
+            <div class="flex justify-between items-center border-b border-[#162032] pb-3">
+              <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <span>🛡️</span> Validador de Cumplimiento Publicitario (Ad Compliance Checker)
+              </h3>
+              <span class="text-[11px] text-slate-400">Clasificador de Redes & Políticas Adultas</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div>
+                <label class="text-[11px] font-bold text-slate-300 block mb-1">Plataforma Publicitaria:</label>
+                <select id="ad-compliance-platform" class="w-full bg-[#162035] border border-[#233352] rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-rose-500">
+                  <option value="ExoClick Adult Network">ExoClick Adult Network (Adulto Especializado)</option>
+                  <option value="TrafficJunky Network">TrafficJunky Network (Adulto Especializado)</option>
+                  <option value="JuicyAds Premium">JuicyAds Premium (Adulto Especializado)</option>
+                  <option value="Google Ads (Search/Display)">Google Ads (Mainstream - Restrictivo)</option>
+                  <option value="Meta Ads (Facebook/Instagram)">Meta Ads (Mainstream - Restrictivo)</option>
+                  <option value="TikTok Ads">TikTok Ads (Mainstream - Restrictivo)</option>
+                  <option value="SEO Orgánico / ASO Propio">SEO Orgánico / Landing Propia (+18)</option>
+                </select>
+              </div>
+              <div class="md:col-span-2">
+                <label class="text-[11px] font-bold text-slate-300 block mb-1">Texto del Anuncio / Copy:</label>
+                <input id="ad-compliance-copy" type="text" value="Únete a LiveLuxury Colombia. Plataforma exclusiva para creadores mayores de edad (+18). RTA regulado." class="w-full bg-[#162035] border border-[#233352] rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-rose-500" />
+              </div>
+            </div>
+
+            <div class="flex justify-end">
+              <button onclick="testAdPlatformComplianceUI()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition shadow-sm flex items-center gap-2">
+                🔍 Evaluar Cumplimiento y Políticas
+              </button>
+            </div>
+
+            <!-- Resultado de Compliance -->
+            <div id="compliance-result-box" class="p-4 rounded-xl bg-[#0b1322] border border-[#233352] space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white flex items-center gap-2" id="compliance-status-label">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> PERMITIDO Y VERIFICADO
+                </span>
+                <span class="text-xs font-mono font-black text-emerald-400" id="compliance-score-label">Puntaje: 100/100</span>
+              </div>
+              <p class="text-xs text-slate-300" id="compliance-action-label">
+                Campaña autorizada para publicación con monitoreo continuo.
+              </p>
+              <ul class="text-[11px] text-slate-400 list-disc list-inside space-y-0.5" id="compliance-findings-list">
+                <li>Red publicitaria adulta regulada y compatible con transmisiones interactivas.</li>
+                <li>Cumple: Incluye aviso obligatorio para mayores de 18 años (+18).</li>
+                <li>Cumple: Incluye etiqueta RTA (Restricted to Adults) y marco de protección.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Listado de Campañas Activas -->
+          <div class="space-y-3">
+            <h4 class="text-xs uppercase font-bold text-slate-400 tracking-wider">Campañas en Curso</h4>
+            <div id="active-campaigns-grid" class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <!-- Renderizado dinámico de campañas -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. SUB-PANEL: REFERIDOS & ANTI-FRAUDE -->
+        <div id="growth-panel-referrals" class="hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Generador de Código -->
+            <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-4 space-y-3">
+              <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <span>🔗</span> Generador de Enlace de Afiliado Firmado
+              </h3>
+              <p class="text-xs text-slate-400">
+                Genera un código con firma HMAC vinculado a la billetera contable del creador o estudio.
+              </p>
+              <div class="space-y-2.5">
+                <div>
+                  <label class="text-[11px] font-bold text-slate-300 block mb-1">Tipo de Afiliado:</label>
+                  <select id="ref-gen-role" class="w-full bg-[#162035] border border-[#233352] rounded-xl px-3 py-2 text-white text-xs">
+                    <option value="MODEL">Creador / Modelo (5% comisión tokens)</option>
+                    <option value="STUDIO">Estudio B2B (2% volumen bruto)</option>
+                    <option value="VIEWER">Espectador VIP (25 tokens de bono)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-[11px] font-bold text-slate-300 block mb-1">Código Personalizado (Slug):</label>
+                  <input id="ref-gen-code" type="text" placeholder="Ej: LUX-MEDELLIN-VIP" class="w-full bg-[#162035] border border-[#233352] rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-rose-500 uppercase" />
+                </div>
+                <button onclick="generateReferralCodeUI()" class="w-full py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition">
+                  Generar Enlace Criptográfico
+                </button>
+              </div>
+              <div id="ref-generated-result" class="hidden p-3 rounded-xl bg-[#0b1322] border border-[#233352] text-xs text-slate-300 space-y-1">
+                <span class="font-bold text-emerald-400 block">Enlace Creado con Éxito:</span>
+                <code class="text-[11px] text-rose-300 break-all select-all block bg-[#162035] p-2 rounded-lg" id="ref-link-display">https://liveluxury.co/join?ref=LUX-VALEN</code>
+              </div>
+            </div>
+
+            <!-- Simulador de Antifraude y Atribución -->
+            <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-4 space-y-3">
+              <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <span>🛡️</span> Simulador de Verificación Antifraude
+              </h3>
+              <p class="text-xs text-slate-400">
+                Prueba los filtros de auto-referido, colisión de IP, fingerprint de hardware y umbral de transmisión.
+              </p>
+              <div class="space-y-2">
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  <div>
+                    <label class="text-[10px] text-slate-400">Código de Referido:</label>
+                    <input id="sim-ref-code" type="text" value="LUX-VALEN" class="w-full bg-[#162035] border border-[#233352] rounded-lg px-2.5 py-1.5 text-white uppercase" />
+                  </div>
+                  <div>
+                    <label class="text-[10px] text-slate-400">ID Usuario Referido:</label>
+                    <input id="sim-ref-user" type="text" value="USR-NEW-MOD-882" class="w-full bg-[#162035] border border-[#233352] rounded-lg px-2.5 py-1.5 text-white" />
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  <div>
+                    <label class="text-[10px] text-slate-400">Horas Transmitidas:</label>
+                    <input id="sim-ref-hours" type="number" value="12" class="w-full bg-[#162035] border border-[#233352] rounded-lg px-2.5 py-1.5 text-white" />
+                  </div>
+                  <div>
+                    <label class="text-[10px] text-slate-400">Escenario de Prueba:</label>
+                    <select id="sim-ref-scenario" class="w-full bg-[#162035] border border-[#233352] rounded-lg px-2 py-1.5 text-white">
+                      <option value="CLEAN">Limpio (Legítimo y Calificado)</option>
+                      <option value="SELF_REFERRAL">Auto-referido (Mismo ID)</option>
+                      <option value="IP_COLLISION">Colisión de IP / Subred</option>
+                      <option value="LOW_HOURS">Horas Insuficientes (< 10h)</option>
+                    </select>
+                  </div>
+                </div>
+                <button onclick="simulateReferralCheckUI()" class="w-full py-2 rounded-xl bg-[#1e293b] hover:bg-[#283852] text-white font-bold text-xs transition border border-[#334155]">
+                  Ejecutar Prueba de Atribución y Fraude
+                </button>
+              </div>
+              <div id="sim-ref-output" class="p-3 rounded-xl bg-[#0b1322] border border-[#233352] text-xs space-y-1">
+                <span class="font-bold text-emerald-400" id="sim-status-title">✅ Atribución Aprobada</span>
+                <p class="text-[11px] text-slate-300" id="sim-status-desc">Calificado: Modelo ha completado 12 horas de transmisión verificada.</p>
+                <p class="text-[10px] font-mono text-slate-400" id="sim-status-ledger">Ref. Contable: TX-LEDGER-A938F1</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. SUB-PANEL: EXPERIMENTACIÓN A/B -->
+        <div id="growth-panel-ab-testing" class="hidden space-y-4">
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-4 space-y-4">
+            <div class="flex justify-between items-center border-b border-[#162032] pb-3">
+              <div>
+                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                  <span>🧪</span> Experimento Activo: EXP-LANDING-01
+                </h3>
+                <p class="text-xs text-slate-400">Landing Creadores: Calculadora de Ingresos (A) vs Enfoque Tecnológico Creator OS (B)</p>
+              </div>
+              <div class="text-right">
+                <span class="text-xs font-black text-emerald-400" id="ab-significance-pct">98.4% Significancia</span>
+                <p class="text-[10px] text-slate-400">Variante Ganadora: <strong class="text-rose-400" id="ab-winner-key">Variante B</strong></p>
+              </div>
+            </div>
+
+            <!-- Variantes -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Variante A -->
+              <div class="bg-[#0b1322] border border-[#1e293b] rounded-xl p-4 space-y-3">
+                <div class="flex justify-between items-center">
+                  <span class="text-xs font-bold text-white">Variante A: Calculadora Quincenal</span>
+                  <span class="text-[11px] font-mono text-slate-400">50% Tráfico</span>
+                </div>
+                <div class="space-y-1 text-xs">
+                  <div class="flex justify-between text-slate-400">
+                    <span>Visitantes: <strong class="text-white" id="ab-vis-a">2,840</strong></span>
+                    <span>Conversiones: <strong class="text-white" id="ab-conv-a">512</strong></span>
+                  </div>
+                  <div class="w-full bg-[#162035] rounded-full h-2 overflow-hidden">
+                    <div class="bg-slate-400 h-full rounded-full" id="ab-bar-a" style="width: 18.03%;"></div>
+                  </div>
+                  <p class="text-[11px] text-slate-400 text-right">Tasa: <strong class="text-slate-200" id="ab-rate-a">18.03%</strong></p>
+                </div>
+                <button onclick="recordAbConversionUI('A')" class="w-full py-1.5 rounded-lg bg-[#162035] hover:bg-[#1f2d4a] text-slate-300 hover:text-white font-bold text-xs transition">
+                  + Simular Conversión (A)
+                </button>
+              </div>
+
+              <!-- Variante B -->
+              <div class="bg-[#0b1322] border-2 border-rose-500/40 rounded-xl p-4 space-y-3 relative">
+                <span class="absolute -top-2.5 right-3 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-rose-600 text-white shadow-sm">
+                  ⭐ Variante Ganadora
+                </span>
+                <div class="flex justify-between items-center">
+                  <span class="text-xs font-bold text-white">Variante B: Creator OS & DIAN</span>
+                  <span class="text-[11px] font-mono text-slate-400">50% Tráfico</span>
+                </div>
+                <div class="space-y-1 text-xs">
+                  <div class="flex justify-between text-slate-400">
+                    <span>Visitantes: <strong class="text-white" id="ab-vis-b">2,810</strong></span>
+                    <span>Conversiones: <strong class="text-white" id="ab-conv-b">624</strong></span>
+                  </div>
+                  <div class="w-full bg-[#162035] rounded-full h-2 overflow-hidden">
+                    <div class="bg-rose-500 h-full rounded-full" id="ab-bar-b" style="width: 22.21%;"></div>
+                  </div>
+                  <p class="text-[11px] text-slate-400 text-right">Tasa: <strong class="text-rose-400" id="ab-rate-b">22.21%</strong> (+23.2% uplift)</p>
+                </div>
+                <button onclick="recordAbConversionUI('B')" class="w-full py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition shadow-sm">
+                  + Simular Conversión (B)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. SUB-PANEL: FINOPS & CAC/LTV -->
+        <div id="growth-panel-finops" class="hidden space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- FinOps Creadores -->
+            <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between border-b border-[#162032] pb-2">
+                <h4 class="text-xs font-black uppercase text-slate-300 tracking-wider">Economía Unitaria: Creadores</h4>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/20 text-purple-300">Margen 98.8%</span>
+              </div>
+              <div class="space-y-2 text-xs">
+                <div class="flex justify-between py-1 border-b border-[#162032]/50">
+                  <span class="text-slate-400">Costo de Adquisición Blended (CAC):</span>
+                  <span class="font-bold text-white">$32.81 USD</span>
+                </div>
+                <div class="flex justify-between py-1 border-b border-[#162032]/50">
+                  <span class="text-slate-400">Valor de Vida Estimado (LTV 12m):</span>
+                  <span class="font-bold text-emerald-400">$4,250.00 USD</span>
+                </div>
+                <div class="flex justify-between py-1 border-b border-[#162032]/50">
+                  <span class="text-slate-400">Ratio LTV / CAC:</span>
+                  <span class="font-black text-purple-400">129.5x</span>
+                </div>
+                <div class="flex justify-between py-1">
+                  <span class="text-slate-400">Período de Recuperación (Payback):</span>
+                  <span class="font-bold text-sky-400">1.4 Meses</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- FinOps Espectadores -->
+            <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-4 space-y-3">
+              <div class="flex items-center justify-between border-b border-[#162032] pb-2">
+                <h4 class="text-xs font-black uppercase text-slate-300 tracking-wider">Economía Unitaria: Espectadores</h4>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/20 text-sky-300">Escalabilidad B2C</span>
+              </div>
+              <div class="space-y-2 text-xs">
+                <div class="flex justify-between py-1 border-b border-[#162032]/50">
+                  <span class="text-slate-400">Costo de Adquisición Blended (CAC):</span>
+                  <span class="font-bold text-white">$1.51 USD</span>
+                </div>
+                <div class="flex justify-between py-1 border-b border-[#162032]/50">
+                  <span class="text-slate-400">Valor de Vida Estimado (LTV 6m):</span>
+                  <span class="font-bold text-emerald-400">$48.00 USD</span>
+                </div>
+                <div class="flex justify-between py-1 border-b border-[#162032]/50">
+                  <span class="text-slate-400">Ratio LTV / CAC:</span>
+                  <span class="font-black text-sky-400">31.8x</span>
+                </div>
+                <div class="flex justify-between py-1">
+                  <span class="text-slate-400">Moneda & Regla 7:</span>
+                  <span class="font-bold text-amber-300">Tokens Sandbox Inmutables</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Auditoría Contable y Regla 7 -->
+          <div class="p-4 rounded-2xl bg-[#0b1322] border border-amber-500/20 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">⚖️</span>
+              <div>
+                <p class="font-bold text-amber-300">Salvaguarda de Integridad Financiera (Regla 7 y Regla 5)</p>
+                <p class="text-[11px] text-slate-400">Toda remuneración por referidos se concilia con el libro mayor de doble entrada (Ledger Engine) sin habilitar pasarelas de dinero real fiduciario no autorizadas.</p>
+              </div>
+            </div>
+            <span class="px-3 py-1 rounded-xl bg-amber-500/10 text-amber-300 border border-amber-500/30 font-bold whitespace-nowrap">
+              Libro Mayor Inmutable
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Modal Registro de Lead Asistido (Habeas Data) -->
+    <div id="modal-new-lead" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+      <div class="bg-[#0b1322] border border-[#1e293b] rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+        <div class="flex justify-between items-center border-b border-[#162032] pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">➕</span>
+            <h3 class="font-bold text-sm text-white">Registrar Nuevo Lead (Captación Asistida)</h3>
+          </div>
+          <button onclick="closeNewLeadModalUI()" class="text-slate-400 hover:text-white p-1">✕</button>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Tipo de Candidato:</label>
+              <select id="modal-lead-type" class="w-full bg-[#162035] border border-[#233352] rounded-xl px-3 py-2 text-white">
+                <option value="MODEL">Creador / Modelo</option>
+                <option value="STUDIO">Estudio Profesional (B2B)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Nombre Completo:</label>
+              <input id="modal-lead-name" type="text" placeholder="Ej: Isabella Gómez" class="w-full bg-[#162035] border border-[#233352] rounded-xl px-3 py-2 text-white" />
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Correo Electrónico:</label>
+              <input id="modal-lead-email" type="email" placeholder="contacto@ejemplo.com" class="w-full bg-[#162035] border border-[#233352] rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Ciudad (Colombia):</label>
+              <input id="modal-lead-city" type="text" value="Medellín" class="w-full bg-[#162035] border border-[#233352] rounded-xl px-3 py-2 text-white" />
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-[#10192a] border border-[#1c2a42] space-y-1.5">
+            <label class="flex items-start gap-2 cursor-pointer">
+              <input type="checkbox" id="modal-lead-consent" checked class="mt-0.5 rounded border-[#233352] bg-[#162035] text-rose-600 focus:ring-0" />
+              <span class="text-[11px] text-slate-300 leading-tight">
+                <strong>Consentimiento Explícito (Ley 1581 / Habeas Data):</strong> El candidato ha autorizado el contacto para onboarding y verificación de identidad 18+.
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-2 border-t border-[#162032]">
+          <button onclick="closeNewLeadModalUI()" class="flex-1 py-2 rounded-xl bg-[#162035] hover:bg-[#1e2c47] text-slate-300 font-bold text-xs transition">
+            Cancelar
+          </button>
+          <button onclick="submitNewLeadUI()" class="flex-1 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs shadow-md transition">
+            Guardar y Pre-evaluar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
     <!-- MODAL DE PUBLICACIÓN EN COMUNIDAD (FASE 14)                                -->
     <!-- ========================================================================= -->
     <div id="new-community-post-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -18952,6 +19433,503 @@
       if (ingestEl) ingestEl.innerText = `$${ingest.toFixed(2)}`;
       if (ledgerEl) ledgerEl.innerText = `$${ledger.toFixed(2)}`;
     }
+
+    // =========================================================================
+    // FASE 33: CONTROLADORES INTERACTIVOS AI GROWTH & CREATOR ACQUISITION 14.0
+    // =========================================================================
+    let growthActiveSubTab = 'overview';
+    let currentFunnelType = 'MODEL';
+    let leadFilterRole = 'ALL';
+
+    const growthLeadsData = [
+      {
+        id: 'LEAD-COL-001',
+        type: 'MODEL',
+        fullName: 'Valentina Restrepo',
+        stageName: 'ValenRose',
+        city: 'Medellín',
+        status: 'IDENTITY_VERIFIED',
+        statusLabel: 'KYC Aprobado',
+        statusClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+        channel: 'SEO Orgánico',
+        hardwareReady: true,
+        recruiter: 'Carolina M. (Growth)',
+        notes: 'Cámara 1080p60 lista. En cola para primer stream.',
+      },
+      {
+        id: 'LEAD-COL-002',
+        type: 'STUDIO',
+        fullName: 'Estudios El Poblado S.A.S.',
+        stageName: 'ElPobladoStudio',
+        city: 'Medellín',
+        status: 'OBS_SETUP_DONE',
+        statusLabel: 'Creator OS Instalado',
+        statusClass: 'bg-purple-500/20 text-purple-300 border-purple-500/30',
+        channel: 'Referido B2B',
+        hardwareReady: true,
+        recruiter: 'Andrés V. (Studio Partner)',
+        notes: '6 habitaciones equipadas con SFU WHIP y certificados 2257.',
+      },
+      {
+        id: 'LEAD-COL-003',
+        type: 'MODEL',
+        fullName: 'Mariana Duarte',
+        stageName: 'MariDuarte',
+        city: 'Bogotá',
+        status: 'FIRST_STREAM_COMPLETED',
+        statusLabel: 'Primer Stream OK',
+        statusClass: 'bg-sky-500/20 text-sky-300 border-sky-500/30',
+        channel: 'ExoClick Adult Network',
+        hardwareReady: true,
+        recruiter: 'Carolina M. (Growth)',
+        notes: 'Completó 2h de prueba con excelente calidad.',
+      },
+    ];
+
+    const growthCampaignsData = [
+      {
+        name: 'Captación Creadores Q4',
+        platform: 'ExoClick Adult Network',
+        audience: 'Modelos 18+',
+        budget: '$1,500',
+        spent: '$680',
+        conversions: '42 creadores',
+        cpa: '$16.19',
+        roas: '4.8x',
+      },
+      {
+        name: 'Estudios Profesionales B2B',
+        platform: 'TrafficJunky Network',
+        audience: 'Estudios',
+        budget: '$2,500',
+        spent: '$1,120',
+        conversions: '8 sedes',
+        cpa: '$140.00',
+        roas: '6.2x',
+      },
+      {
+        name: 'Audiencia VIP Internacional',
+        platform: 'JuicyAds Premium',
+        audience: 'Espectadores',
+        budget: '$2,000',
+        spent: '$940',
+        conversions: '315 fans',
+        cpa: '$2.98',
+        roas: '3.9x',
+      },
+    ];
+
+    const funnelStagesCatalog = {
+      MODEL: {
+        overall: '30.8%',
+        stages: [
+          { name: '1. Visita Landing & Consentimiento', count: 1250, pct: '100.0%', drop: '0.0%' },
+          { name: '2. Registro Inicial Completado', count: 980, pct: '78.4%', drop: '21.6%' },
+          { name: '3. Identity Shield KYC Aprobado', count: 750, pct: '76.5%', drop: '23.5%' },
+          { name: '4. Creator OS & OBS Configurado', count: 520, pct: '69.3%', drop: '30.7%' },
+          { name: '5. Primer Stream de Prueba (15m)', count: 430, pct: '82.7%', drop: '17.3%' },
+          { name: '6. Creador Monetizado Activo', count: 385, pct: '89.5%', drop: '10.5%' },
+        ],
+      },
+      STUDIO: {
+        overall: '20.6%',
+        stages: [
+          { name: '1. Demostración B2B Solicitada', count: 68, pct: '100.0%', drop: '0.0%' },
+          { name: '2. Verificación Jurídica RUT/DIAN', count: 42, pct: '61.8%', drop: '38.2%' },
+          { name: '3. Firma de Contrato de Estudio', count: 26, pct: '61.9%', drop: '38.1%' },
+          { name: '4. Habitaciones Creator OS Instaladas', count: 18, pct: '69.2%', drop: '30.8%' },
+          { name: '5. Estudio en Operación Recurrente', count: 14, pct: '77.8%', drop: '22.2%' },
+        ],
+      },
+      VIEWER: {
+        overall: '14.3%',
+        stages: [
+          { name: '1. Tráfico Entrante Calificado (+18)', count: 18500, pct: '100.0%', drop: '0.0%' },
+          { name: '2. Age Gate Aceptado', count: 15900, pct: '85.9%', drop: '14.1%' },
+          { name: '3. Registro de Cuenta Gratuito', count: 7200, pct: '45.3%', drop: '54.7%' },
+          { name: '4. Interacción en Chat / Sala Pública', count: 4600, pct: '63.9%', drop: '36.1%' },
+          { name: '5. Primera Adquisición de Tokens (Sandbox)', count: 2640, pct: '57.4%', drop: '42.6%' },
+        ],
+      },
+    };
+
+    function switchGrowthSubTab(tabId) {
+      growthActiveSubTab = tabId;
+      const tabs = ['overview', 'crm', 'campaigns', 'referrals', 'ab-testing', 'finops'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`growth-tab-${t}`);
+        const panel = document.getElementById(`growth-panel-${t}`);
+        if (btn) {
+          btn.className = t === tabId
+            ? 'px-3.5 py-1.5 rounded-xl font-bold bg-rose-600 text-white shadow-sm transition'
+            : 'px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white hover:bg-[#162035] transition';
+        }
+        if (panel) {
+          panel.classList.toggle('hidden', t !== tabId);
+        }
+      });
+
+      if (tabId === 'overview') renderGrowthFunnel(currentFunnelType);
+      if (tabId === 'crm') renderGrowthLeads();
+      if (tabId === 'campaigns') renderActiveCampaigns();
+    }
+
+    function changeGrowthFunnel(type) {
+      currentFunnelType = type;
+      ['model', 'studio', 'viewer'].forEach(t => {
+        const btn = document.getElementById(`btn-funnel-${t}`);
+        if (btn) {
+          btn.className = t.toUpperCase() === type
+            ? 'px-3 py-1 rounded-lg bg-rose-600 text-white font-bold transition'
+            : 'px-3 py-1 rounded-lg text-slate-400 hover:text-white font-bold transition';
+        }
+      });
+      renderGrowthFunnel(type);
+    }
+
+    function renderGrowthFunnel(type) {
+      const data = funnelStagesCatalog[type] || funnelStagesCatalog.MODEL;
+      const container = document.getElementById('funnel-stages-container');
+      const overallEl = document.getElementById('funnel-overall-pct');
+      if (overallEl) overallEl.innerText = data.overall;
+      if (!container) return;
+
+      container.innerHTML = data.stages.map((st, idx) => {
+        const pctVal = parseFloat(st.pct);
+        return `
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-xl p-3 flex flex-col md:flex-row items-start md:items-center justify-between gap-3">
+            <div class="space-y-1 w-full md:w-1/3">
+              <span class="text-xs font-bold text-white">${st.name}</span>
+              <div class="flex items-center gap-2 text-[11px] text-slate-400">
+                <span>Leads: <strong class="text-rose-400">${st.count.toLocaleString()}</strong></span>
+                <span>• Caída: <strong class="text-slate-400">${st.drop}</strong></span>
+              </div>
+            </div>
+            <div class="w-full md:w-2/3 flex items-center gap-3">
+              <div class="flex-1 bg-[#162035] rounded-full h-3 overflow-hidden">
+                <div class="bg-gradient-to-r from-rose-500 to-pink-500 h-full rounded-full transition-all duration-500" style="width: ${pctVal}%"></div>
+              </div>
+              <span class="text-xs font-mono font-bold text-rose-300 w-16 text-right">${st.pct}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderGrowthLeads() {
+      const container = document.getElementById('crm-leads-list');
+      if (!container) return;
+
+      let list = growthLeadsData;
+      if (leadFilterRole !== 'ALL') {
+        list = list.filter(l => l.type === leadFilterRole);
+      }
+
+      container.innerHTML = list.map(l => `
+        <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-4 space-y-3 relative overflow-hidden">
+          <div class="flex justify-between items-start">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">${l.type === 'STUDIO' ? '🏢 Estudio B2B' : '💃 Creador / Modelo'}</span>
+              <h4 class="text-sm font-bold text-white">${l.fullName}</h4>
+              <p class="text-xs text-rose-300 font-medium">@${l.stageName} • ${l.city}</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${l.statusClass}">
+              ${l.statusLabel}
+            </span>
+          </div>
+
+          <p class="text-[11px] text-slate-300 bg-[#0b1322] p-2.5 rounded-xl border border-[#162032]">
+            ${l.notes}
+          </p>
+
+          <div class="flex items-center justify-between text-[10px] text-slate-400 border-t border-[#162032] pt-2">
+            <span>Canal: <strong class="text-slate-300">${l.channel}</strong></span>
+            <span>Hardware: <strong class="text-emerald-400">${l.hardwareReady ? 'Listo 1080p' : 'Pendiente'}</strong></span>
+          </div>
+
+          <div class="flex gap-2 pt-1">
+            <button onclick="advanceGrowthLeadUI('${l.id}')" class="flex-1 py-1.5 rounded-lg bg-[#162035] hover:bg-[#1f2d4a] text-slate-300 hover:text-white font-bold text-[11px] transition">
+              ➡️ Avanzar Etapa
+            </button>
+            <button onclick="showSystemChatNotice('📋 Lead [${l.id}] verificado con consentimiento de Habeas Data firmado.')" class="px-2.5 py-1.5 rounded-lg bg-[#0b1322] text-slate-400 hover:text-white text-[11px] border border-[#162032]">
+              Ver Ficha
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterLeadsByRole(role) {
+      leadFilterRole = role;
+      document.getElementById('flt-lead-all').className = role === 'ALL' ? 'px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold' : 'px-2.5 py-1 rounded-lg bg-[#162035] text-slate-300 hover:text-white font-bold';
+      document.getElementById('flt-lead-models').className = role === 'MODEL' ? 'px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold' : 'px-2.5 py-1 rounded-lg bg-[#162035] text-slate-300 hover:text-white font-bold';
+      document.getElementById('flt-lead-studios').className = role === 'STUDIO' ? 'px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold' : 'px-2.5 py-1 rounded-lg bg-[#162035] text-slate-300 hover:text-white font-bold';
+      renderGrowthLeads();
+    }
+
+    function openNewLeadModalUI() {
+      const modal = document.getElementById('modal-new-lead');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeNewLeadModalUI() {
+      const modal = document.getElementById('modal-new-lead');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function submitNewLeadUI() {
+      const type = document.getElementById('modal-lead-type').value;
+      const name = document.getElementById('modal-lead-name').value.trim();
+      const email = document.getElementById('modal-lead-email').value.trim();
+      const city = document.getElementById('modal-lead-city').value.trim();
+      const consent = document.getElementById('modal-lead-consent').checked;
+
+      if (!name || !email) {
+        showSystemChatNotice('⚠️ Nombre y correo electrónico son obligatorios para registrar el lead.');
+        return;
+      }
+      if (!consent) {
+        showSystemChatNotice('⛔ Error legal: Se requiere consentimiento explícito (Habeas Data) para procesar datos.');
+        return;
+      }
+
+      const newId = `LEAD-COL-00${growthLeadsData.length + 1}`;
+      growthLeadsData.unshift({
+        id: newId,
+        type: type,
+        fullName: name,
+        stageName: name.split(' ')[0],
+        city: city || 'Medellín',
+        status: 'CONSENT_VERIFIED',
+        statusLabel: 'Consentimiento OK',
+        statusClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+        channel: 'Portal Asistido',
+        hardwareReady: true,
+        recruiter: 'AI Growth Automation',
+        notes: 'Nuevo contacto pre-evaluado y listo para Identity Shield KYC.',
+      });
+
+      closeNewLeadModalUI();
+      renderGrowthLeads();
+      showSystemChatNotice(`✅ Lead [${newId}] registrado exitosamente con consentimiento de Habeas Data.`);
+    }
+
+    function advanceGrowthLeadUI(leadId) {
+      const lead = growthLeadsData.find(l => l.id === leadId);
+      if (!lead) return;
+
+      if (lead.status === 'CONSENT_VERIFIED') {
+        lead.status = 'KYC_PENDING';
+        lead.statusLabel = 'KYC en Proceso';
+        lead.statusClass = 'bg-amber-500/20 text-amber-300 border-amber-500/30';
+        lead.notes = 'Invitación biométrica enviada a Identity Shield 7.0.';
+      } else if (lead.status === 'KYC_PENDING') {
+        lead.status = 'IDENTITY_VERIFIED';
+        lead.statusLabel = 'KYC Aprobado';
+        lead.statusClass = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
+        lead.notes = 'Biometría 18+ y Cédula verificada con éxito.';
+      } else if (lead.status === 'IDENTITY_VERIFIED') {
+        lead.status = 'OBS_SETUP_DONE';
+        lead.statusLabel = 'Creator OS Configurado';
+        lead.statusClass = 'bg-purple-500/20 text-purple-300 border-purple-500/30';
+        lead.notes = 'Perfil OBS Studio calibrado en SFU WHIP 1080p60.';
+      } else if (lead.status === 'OBS_SETUP_DONE') {
+        lead.status = 'FIRST_STREAM_COMPLETED';
+        lead.statusLabel = 'Primer Stream OK';
+        lead.statusClass = 'bg-sky-500/20 text-sky-300 border-sky-500/30';
+        lead.notes = 'Primer stream de prueba completado exitosamente.';
+      } else {
+        lead.status = 'ACTIVE_CREATOR';
+        lead.statusLabel = 'Creador Activo';
+        lead.statusClass = 'bg-rose-500/20 text-rose-300 border-rose-500/30';
+        lead.notes = 'Creador regular transmitiendo en catálogo oficial.';
+      }
+
+      renderGrowthLeads();
+      showSystemChatNotice(`🚀 Lead [${leadId}] avanzado a la etapa [${lead.statusLabel}].`);
+    }
+
+    function testAdPlatformComplianceUI() {
+      const platform = document.getElementById('ad-compliance-platform').value;
+      const copy = document.getElementById('ad-compliance-copy').value;
+
+      const isMainstream = platform.includes('Google') || platform.includes('Meta') || platform.includes('TikTok');
+      const has18 = copy.includes('+18') || copy.includes('mayores') || copy.includes('adultos');
+
+      const statusLabel = document.getElementById('compliance-status-label');
+      const scoreLabel = document.getElementById('compliance-score-label');
+      const actionLabel = document.getElementById('compliance-action-label');
+      const findingsList = document.getElementById('compliance-findings-list');
+
+      if (isMainstream) {
+        if (statusLabel) statusLabel.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> BLOQUEADO POR POLÍTICA ADULTOS';
+        if (scoreLabel) {
+          scoreLabel.innerText = 'Puntaje: 15/100';
+          scoreLabel.className = 'text-xs font-mono font-black text-rose-400';
+        }
+        if (actionLabel) actionLabel.innerText = 'Prohibición estricta: Esta red publicitaria bloquea y suspende cuentas que promocionen servicios adultos. Dirigir tráfico exclusivamente a redes autorizadas.';
+        if (findingsList) findingsList.innerHTML = `
+          <li class="text-rose-300">Violación de directrices de contenido adulto en plataforma mainstream.</li>
+          <li class="text-rose-300">Riesgo crítico de baneo de dominio en ${platform}.</li>
+        `;
+        showSystemChatNotice(`⚠️ Compliance Alert: Plataforma [${platform}] rechaza anuncios para adultos.`);
+      } else {
+        if (statusLabel) statusLabel.innerHTML = '<span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> PERMITIDO Y VERIFICADO';
+        if (scoreLabel) {
+          scoreLabel.innerText = 'Puntaje: 100/100';
+          scoreLabel.className = 'text-xs font-mono font-black text-emerald-400';
+        }
+        if (actionLabel) actionLabel.innerText = 'Campaña autorizada para publicación con monitoreo continuo.';
+        if (findingsList) findingsList.innerHTML = `
+          <li class="text-emerald-300">Red publicitaria especializada regulada y compatible con transmisiones 18+.</li>
+          <li class="text-emerald-300">Cumple: Incluye aviso obligatorio para mayores de edad (+18).</li>
+          <li class="text-emerald-300">Cumple: Incluye etiquetado RTA (Restricted to Adults).</li>
+        `;
+        showSystemChatNotice(`✅ Campaña en [${platform}] autorizada con 100% de cumplimiento.`);
+      }
+    }
+
+    function renderActiveCampaigns() {
+      const container = document.getElementById('active-campaigns-grid');
+      if (!container) return;
+
+      container.innerHTML = growthCampaignsData.map(c => `
+        <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-4 space-y-3">
+          <div class="flex justify-between items-start">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-rose-400">${c.platform}</span>
+              <h5 class="text-sm font-bold text-white">${c.name}</h5>
+              <p class="text-xs text-slate-400">${c.audience}</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              Activa
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 text-xs py-1 border-t border-b border-[#162032]">
+            <div>
+              <span class="text-slate-400 block text-[10px]">Presupuesto / Gasto:</span>
+              <strong class="text-white">${c.spent} / ${c.budget}</strong>
+            </div>
+            <div>
+              <span class="text-slate-400 block text-[10px]">Conversiones:</span>
+              <strong class="text-sky-400">${c.conversions}</strong>
+            </div>
+            <div>
+              <span class="text-slate-400 block text-[10px]">CPA Promedio:</span>
+              <strong class="text-purple-400">${c.cpa}</strong>
+            </div>
+            <div>
+              <span class="text-slate-400 block text-[10px]">ROAS:</span>
+              <strong class="text-emerald-400">${c.roas}</strong>
+            </div>
+          </div>
+
+          <button onclick="showSystemChatNotice('📊 Métrica en tiempo real sincronizada para campaña [${c.name}].')" class="w-full py-1.5 rounded-lg bg-[#162035] hover:bg-[#1f2d4a] text-slate-300 hover:text-white font-bold text-xs transition">
+            Ver Telemetría de Campaña
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function generateReferralCodeUI() {
+      const role = document.getElementById('ref-gen-role').value;
+      let code = document.getElementById('ref-gen-code').value.trim().toUpperCase();
+      if (!code) {
+        code = `LUX-${role.substring(0, 3)}-${Math.floor(1000 + Math.random() * 9000)}`;
+      }
+
+      const resBox = document.getElementById('ref-generated-result');
+      const linkDisp = document.getElementById('ref-link-display');
+      if (resBox) resBox.classList.remove('hidden');
+      if (linkDisp) linkDisp.innerText = `https://liveluxury.co/join?ref=${code}`;
+
+      showSystemChatNotice(`🔗 Enlace de afiliado [${code}] generado y firmado criptográficamente.`);
+    }
+
+    function simulateReferralCheckUI() {
+      const scenario = document.getElementById('sim-ref-scenario').value;
+      const titleEl = document.getElementById('sim-status-title');
+      const descEl = document.getElementById('sim-status-desc');
+      const ledgerEl = document.getElementById('sim-status-ledger');
+      const fraudVal = document.getElementById('growth-fraud-val');
+
+      if (scenario === 'SELF_REFERRAL') {
+        if (titleEl) {
+          titleEl.innerText = '⛔ Fraude Detectado: Auto-referido';
+          titleEl.className = 'font-bold text-rose-400';
+        }
+        if (descEl) descEl.innerText = 'Rechazado: El ID de afiliado y el nuevo usuario coinciden. Intento bloqueado.';
+        if (ledgerEl) ledgerEl.innerText = 'Ref. Contable: BLOQUEADO (Sin emisión contable)';
+        if (fraudVal) fraudVal.innerText = (parseInt(fraudVal.innerText) + 1).toString();
+        showSystemChatNotice('🛡️ Antifraude: Intento de auto-referido bloqueado.');
+      } else if (scenario === 'IP_COLLISION') {
+        if (titleEl) {
+          titleEl.innerText = '⚠️ Alerta de Seguridad: Colisión de Red/IP';
+          titleEl.className = 'font-bold text-amber-400';
+        }
+        if (descEl) descEl.innerText = 'Puesto en revisión: Mismo IP y canvas fingerprint detectado entre afiliado y referido.';
+        if (ledgerEl) ledgerEl.innerText = 'Ref. Contable: EN_AUDITORIA_FORENSE';
+        if (fraudVal) fraudVal.innerText = (parseInt(fraudVal.innerText) + 1).toString();
+        showSystemChatNotice('🛡️ Antifraude: Colisión de IP detectada. Derivado a auditoría.');
+      } else if (scenario === 'LOW_HOURS') {
+        if (titleEl) {
+          titleEl.innerText = '⏳ Atribución en Espera de Calificación';
+          titleEl.className = 'font-bold text-sky-400';
+        }
+        if (descEl) descEl.innerText = 'Pendiente: Modelo ha transmitido 3h de las 10h obligatorias para liquidación de bonificación.';
+        if (ledgerEl) ledgerEl.innerText = 'Ref. Contable: PENDING_QUALIFICATION (Tokens retenidos)';
+        showSystemChatNotice('ℹ️ Referido registrado: Bonificación pendiente de completar 10 horas de transmisión.');
+      } else {
+        if (titleEl) {
+          titleEl.innerText = '✅ Atribución Aprobada y Calificada';
+          titleEl.className = 'font-bold text-emerald-400';
+        }
+        if (descEl) descEl.innerText = 'Calificado: Modelo ha completado 12 horas verificadas sin incidencias de seguridad.';
+        if (ledgerEl) ledgerEl.innerText = `Ref. Contable: TX-LEDGER-${Math.floor(100000 + Math.random() * 900000)}`;
+        showSystemChatNotice('🎉 Referido calificado: Comisión del 5% acreditada en el libro mayor de doble partida.');
+      }
+    }
+
+    function recordAbConversionUI(variantKey) {
+      const convA = document.getElementById('ab-conv-a');
+      const convB = document.getElementById('ab-conv-b');
+      const rateA = document.getElementById('ab-rate-a');
+      const rateB = document.getElementById('ab-rate-b');
+      const barA = document.getElementById('ab-bar-a');
+      const barB = document.getElementById('ab-bar-b');
+
+      if (variantKey === 'A') {
+        let val = parseInt(convA.innerText.replace(',', '')) + 1;
+        convA.innerText = val.toLocaleString();
+        let rate = ((val / 2841) * 100).toFixed(2);
+        rateA.innerText = `${rate}%`;
+        barA.style.width = `${rate}%`;
+        showSystemChatNotice('🧪 Conversión registrada para Variante A (Calculadora Quincenal).');
+      } else {
+        let val = parseInt(convB.innerText.replace(',', '')) + 1;
+        convB.innerText = val.toLocaleString();
+        let rate = ((val / 2811) * 100).toFixed(2);
+        rateB.innerText = `${rate}%`;
+        barB.style.width = `${rate}%`;
+        showSystemChatNotice('⭐ Conversión registrada para Variante B (Creator OS & DIAN). Uplift confirmado!');
+      }
+    }
+
+    function refreshGrowthOverviewUI() {
+      renderGrowthFunnel(currentFunnelType);
+      renderGrowthLeads();
+      renderActiveCampaigns();
+      showSystemChatNotice('🔄 Centro de Crecimiento Comercial (Fase 33) actualizado con datos en tiempo real.');
+    }
+
+    // Inicializar Fase 33 en carga
+    setTimeout(() => {
+      renderGrowthFunnel('MODEL');
+      renderGrowthLeads();
+      renderActiveCampaigns();
+    }, 500);
+
 
     // Inicializar componentes de lanzamiento en carga
     setTimeout(() => {

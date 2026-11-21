@@ -82,6 +82,7 @@ import { SelfHealingEngine } from './self-healing/self-healing-engine.ts';
 import { PlatformMasterControlEngine } from './master-control/master-control-engine.ts';
 import { ultimateValidationEngine } from './validation/ultimate-validation-engine.ts';
 import { productionLaunchEngine } from './launch/production-launch-engine.ts';
+import { aiGrowthAcquisitionEngine } from './growth/ai-growth-acquisition-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -4344,7 +4345,100 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 41. 404 No Encontrado
+      // 41. FASE 33: AI GROWTH & CREATOR ACQUISITION 14.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/growth-acquisition/overview' && req.method === 'GET') {
+        const overview = aiGrowthAcquisitionEngine.getCommandCenterOverview();
+        sendJson(200, { status: 'ok', data: overview });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth-acquisition/leads' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const status = urlObj.searchParams.get('status') as any;
+        const type = urlObj.searchParams.get('type') as any;
+        const leads = aiGrowthAcquisitionEngine.getCreatorLeads({ status, type });
+        sendJson(200, { status: 'ok', data: leads });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth-acquisition/leads' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = aiGrowthAcquisitionEngine.createCreatorLead(body);
+        sendJson(res.success ? 201 : 400, { status: res.success ? 'ok' : 'error', data: res.lead, error: res.error });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth-acquisition/leads/status' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = aiGrowthAcquisitionEngine.advanceLeadStatus(body.leadId || '', body.nextStatus, body.notes);
+        sendJson(res.success ? 200 : 400, { status: res.success ? 'ok' : 'error', data: res.lead, error: res.error });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth-acquisition/campaigns' && req.method === 'GET') {
+        const campaigns = aiGrowthAcquisitionEngine.getCampaigns();
+        sendJson(200, { status: 'ok', data: campaigns });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth-acquisition/campaigns' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = aiGrowthAcquisitionEngine.createCampaign(body);
+        sendJson(res.success ? 201 : 400, { status: res.success ? 'ok' : 'error', data: res.campaign, error: res.error });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth-acquisition/compliance/evaluate' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const report = aiGrowthAcquisitionEngine.evaluateAdPlatformCompliance(body.platform || '', body.adCopy || '', body.landingUrl || '');
+        sendJson(200, { status: 'ok', data: report });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth-acquisition/referrals/create' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const ref = aiGrowthAcquisitionEngine.createReferralCode(body.affiliateId || 'SYS-AFFILIATE', body.role || 'MODEL', body.customCode);
+        sendJson(201, { status: 'ok', data: ref });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth-acquisition/referrals/attribute' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = aiGrowthAcquisitionEngine.evaluateReferralAttribution(body.code || '', body.referredUserId || '', body.metadata || {});
+        sendJson(res.success ? 200 : 400, { status: res.success ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth-acquisition/experiments' && req.method === 'GET') {
+        const exps = aiGrowthAcquisitionEngine.getAbExperiments();
+        sendJson(200, { status: 'ok', data: exps });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth-acquisition/experiments/conversion' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = aiGrowthAcquisitionEngine.recordAbConversion(body.experimentId || '', body.variantKey || '');
+        sendJson(res.success ? 200 : 400, { status: res.success ? 'ok' : 'error', data: res.experiment, error: res.error });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth-acquisition/funnels' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const type = (urlObj.searchParams.get('type') || 'MODEL') as 'MODEL' | 'STUDIO' | 'VIEWER';
+        const funnel = aiGrowthAcquisitionEngine.getConversionFunnels(type);
+        sendJson(200, { status: 'ok', data: funnel });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth-acquisition/finops' && req.method === 'GET') {
+        const finops = aiGrowthAcquisitionEngine.getFinOpsGrowthMetrics();
+        sendJson(200, { status: 'ok', data: finops });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 42. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {
