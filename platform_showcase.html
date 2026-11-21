@@ -409,6 +409,7 @@
           <button onclick="switchView('readiness'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">🚀 Production Readiness Dashboard (Fase 17)</button>
           <button onclick="switchView('commercial-launch'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-amber-300 hover:text-white hover:bg-[#211A35] transition font-bold">🌐 Commercial Launch Command Center (Fase 18)</button>
           <button onclick="switchView('business-ops'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-[#211A35] transition font-bold">📈 Post-Launch Intelligence & Ops (Fase 19)</button>
+          <button onclick="switchView('innovation-lab'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-yellow-300 hover:text-white hover:bg-[#211A35] transition font-bold">💡 Innovation Lab & Next-Gen (Fase 20)</button>
         </div>
       </div>
 
@@ -486,6 +487,7 @@
           <option value="readiness">🚀 Production Readiness Dashboard (Fase 17)</option>
           <option value="commercial-launch">🌐 Commercial Launch Command Center (Fase 18)</option>
           <option value="business-ops">📈 Post-Launch Intelligence & Ops (Fase 19)</option>
+          <option value="innovation-lab">💡 Innovation Lab & Next-Gen Streaming (Fase 20)</option>
         </select>
       </div>
 
@@ -7970,6 +7972,528 @@
     </section>
 
     <!-- ========================================================================= -->
+    <!-- 24. VISTA: INNOVATION LAB & NEXT GENERATION STREAMING (FASE 20)            -->
+    <!-- ========================================================================= -->
+    <section id="view-innovation-lab" class="view-panel hidden space-y-6">
+      <div class="bg-[#191328] border border-[#2b2146] rounded-2xl p-6 space-y-6 shadow-xl">
+        <!-- HEADER PRINCIPAL -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#2b2146] pb-4">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-yellow-500/20 text-yellow-300 border border-yellow-500/30 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-yellow-400 animate-pulse"></span> INNOVATION LAB & NEXT-GEN
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                FASE 20 • TECNOLOGÍA EXCLUSIVA
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                LIVE EXPERIENCE BUILDER
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                QUALITY AUTOPILOT
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-pink-500/20 text-pink-300 border border-pink-500/30">
+                USC 2257 RIGHTS
+              </span>
+            </div>
+            <h3 class="font-black text-xl text-white mt-1 flex items-center gap-2">
+              💡 Innovation Lab & Next-Generation Streaming Command
+            </h3>
+            <p class="text-xs text-zinc-400">
+              Centro de I+D de funcionalidades diferenciales: editor visual de experiencias, piloto automático de calidad WebRTC, espacio inteligente de creadoras, simulador offline y gestión criptográfica de derechos
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1.5 rounded-xl bg-purple-950/40 border border-purple-500/40 text-xs text-purple-300 font-bold flex items-center gap-1.5">
+              <span>🔬</span> SANDBOX DE INNOVACIÓN ACTIVO
+            </span>
+          </div>
+        </div>
+
+        <!-- HUD DE MÉTRICAS CLAVE DEL INNOVATION LAB -->
+        <div class="grid grid-cols-2 md:grid-cols-6 gap-3">
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Proyectos I+D</p>
+            <p class="text-lg md:text-xl font-black text-white mt-0.5">6 Activos</p>
+            <p class="text-[10px] text-emerald-400">5 en Producción</p>
+          </div>
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Componentes Vivos</p>
+            <p class="text-lg md:text-xl font-black text-cyan-400 mt-0.5" id="inn-hud-components">3 Overlays</p>
+            <p class="text-[10px] text-zinc-400">Metas + Encuestas</p>
+          </div>
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Autopilot WebRTC</p>
+            <p class="text-lg md:text-xl font-black text-emerald-400 mt-0.5" id="inn-hud-autopilot">1080p60</p>
+            <p class="text-[10px] text-purple-300">Modo Automático</p>
+          </div>
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Content Rights 2257</p>
+            <p class="text-lg md:text-xl font-black text-pink-400 mt-0.5">100% KYC</p>
+            <p class="text-[10px] text-zinc-400">HMAC Certificado</p>
+          </div>
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Simulador Offline</p>
+            <p class="text-lg md:text-xl font-black text-amber-400 mt-0.5">Listo</p>
+            <p class="text-[10px] text-zinc-400">Sandbox Aislado</p>
+          </div>
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Smart Discovery</p>
+            <p class="text-lg md:text-xl font-black text-white mt-0.5">3 Colecciones</p>
+            <p class="text-[10px] text-cyan-300">Reactivo en Vivo</p>
+          </div>
+        </div>
+
+        <!-- 1. INNOVATION COMMAND CENTER (I+D & FEATURE FLAGS) -->
+        <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#2b2146] pb-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-lg">⚙️</span>
+                <h4 class="font-bold text-sm text-white">Innovation Command Center — Proyectos & Feature Flags</h4>
+              </div>
+              <p class="text-xs text-zinc-400">Ciclo de vida gobernado: IDEA → INVESTIGACIÓN → PROTOTIPO → PRUEBAS → VALIDACIÓN → APROBACIÓN → PRODUCCIÓN</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              6 FEATURE FLAGS ACTIVOS
+            </span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-[#2b2146] text-zinc-400 text-[11px]">
+                  <th class="py-2.5 px-3">Código</th>
+                  <th class="py-2.5 px-3">Iniciativa de Innovación</th>
+                  <th class="py-2.5 px-3">Categoría</th>
+                  <th class="py-2.5 px-3 text-center">Estado de Ciclo</th>
+                  <th class="py-2.5 px-3 text-center">Feature Flag</th>
+                  <th class="py-2.5 px-3 text-center">Rollout %</th>
+                  <th class="py-2.5 px-3 text-right">Prioridad</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#211A35] text-zinc-300">
+                <tr class="hover:bg-[#191328]/60 transition">
+                  <td class="py-2.5 px-3 font-mono font-bold text-purple-300">INN-01</td>
+                  <td class="py-2.5 px-3 font-bold text-white">Live Experience Builder (Editor Drag & Drop)</td>
+                  <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px]">INTERACTIVE_UX</span></td>
+                  <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">PRODUCCIÓN</span></td>
+                  <td class="py-2.5 px-3 text-center">
+                    <button onclick="toggleFeatureFlagUI('INN-01')" id="btn-flag-INN-01" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">ACTIVO ✓</button>
+                  </td>
+                  <td class="py-2.5 px-3 text-center font-mono font-bold text-emerald-400">100%</td>
+                  <td class="py-2.5 px-3 text-right font-bold text-amber-400">10 / 10</td>
+                </tr>
+                <tr class="hover:bg-[#191328]/60 transition">
+                  <td class="py-2.5 px-3 font-mono font-bold text-purple-300">INN-02</td>
+                  <td class="py-2.5 px-3 font-bold text-white">Stream Quality Autopilot (Optimización WebRTC)</td>
+                  <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px]">STREAMING_TECH</span></td>
+                  <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">PRODUCCIÓN</span></td>
+                  <td class="py-2.5 px-3 text-center">
+                    <button onclick="toggleFeatureFlagUI('INN-02')" id="btn-flag-INN-02" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">ACTIVO ✓</button>
+                  </td>
+                  <td class="py-2.5 px-3 text-center font-mono font-bold text-emerald-400">100%</td>
+                  <td class="py-2.5 px-3 text-right font-bold text-amber-400">9 / 10</td>
+                </tr>
+                <tr class="hover:bg-[#191328]/60 transition">
+                  <td class="py-2.5 px-3 font-mono font-bold text-purple-300">INN-03</td>
+                  <td class="py-2.5 px-3 font-bold text-white">AI Creator Workspace (Productividad & HITL)</td>
+                  <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px]">CREATOR_PROD</span></td>
+                  <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">PRODUCCIÓN</span></td>
+                  <td class="py-2.5 px-3 text-center">
+                    <button onclick="toggleFeatureFlagUI('INN-03')" id="btn-flag-INN-03" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">ACTIVO ✓</button>
+                  </td>
+                  <td class="py-2.5 px-3 text-center font-mono font-bold text-emerald-400">100%</td>
+                  <td class="py-2.5 px-3 text-right font-bold text-amber-400">9 / 10</td>
+                </tr>
+                <tr class="hover:bg-[#191328]/60 transition">
+                  <td class="py-2.5 px-3 font-mono font-bold text-purple-300">INN-04</td>
+                  <td class="py-2.5 px-3 font-bold text-white">Streaming Experience Simulator (Laboratorio Offline)</td>
+                  <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px]">STREAMING_TECH</span></td>
+                  <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">PRODUCCIÓN</span></td>
+                  <td class="py-2.5 px-3 text-center">
+                    <button onclick="toggleFeatureFlagUI('INN-04')" id="btn-flag-INN-04" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">ACTIVO ✓</button>
+                  </td>
+                  <td class="py-2.5 px-3 text-center font-mono font-bold text-emerald-400">100%</td>
+                  <td class="py-2.5 px-3 text-right font-bold text-amber-400">8 / 10</td>
+                </tr>
+                <tr class="hover:bg-[#191328]/60 transition">
+                  <td class="py-2.5 px-3 font-mono font-bold text-purple-300">INN-05</td>
+                  <td class="py-2.5 px-3 font-bold text-white">Content Rights Manager (Manifiesto Criptográfico 2257)</td>
+                  <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 text-[10px]">RIGHTS_PRIVACY</span></td>
+                  <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">PRODUCCIÓN</span></td>
+                  <td class="py-2.5 px-3 text-center">
+                    <button onclick="toggleFeatureFlagUI('INN-05')" id="btn-flag-INN-05" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">ACTIVO ✓</button>
+                  </td>
+                  <td class="py-2.5 px-3 text-center font-mono font-bold text-emerald-400">100%</td>
+                  <td class="py-2.5 px-3 text-right font-bold text-amber-400">10 / 10</td>
+                </tr>
+                <tr class="hover:bg-[#191328]/60 transition">
+                  <td class="py-2.5 px-3 font-mono font-bold text-purple-300">INN-06</td>
+                  <td class="py-2.5 px-3 font-bold text-white">Live Multilingual Subtitles (Whisper con Consentimiento)</td>
+                  <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-yellow-500/20 text-yellow-300 text-[10px]">AI_EXPERIENCE</span></td>
+                  <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">VALIDACIÓN</span></td>
+                  <td class="py-2.5 px-3 text-center">
+                    <button onclick="toggleFeatureFlagUI('INN-06')" id="btn-flag-INN-06" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">ROLLOUT 50%</button>
+                  </td>
+                  <td class="py-2.5 px-3 text-center font-mono font-bold text-amber-300">50%</td>
+                  <td class="py-2.5 px-3 text-right font-bold text-amber-400">7 / 10</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. PRIORIDAD 1: LIVE EXPERIENCE BUILDER -->
+        <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#2b2146] pb-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-lg">🎨</span>
+                <h4 class="font-bold text-sm text-white">Live Experience Builder — Editor Visual de Experiencias Interactivas</h4>
+              </div>
+              <p class="text-xs text-zinc-400">Diseña componentes visuales sobre la transmisión: metas colectivas, encuestas, cronómetros y overlays para WebRTC y OBS</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="addExperienceComponentUI('GOAL')" class="px-2.5 py-1 rounded-lg bg-[#211A35] hover:bg-[#342752] text-pink-300 text-[11px] font-bold border border-pink-500/30 transition">
+                + Meta Colectiva
+              </button>
+              <button onclick="addExperienceComponentUI('POLL')" class="px-2.5 py-1 rounded-lg bg-[#211A35] hover:bg-[#342752] text-cyan-300 text-[11px] font-bold border border-cyan-500/30 transition">
+                + Encuesta en Vivo
+              </button>
+              <button onclick="addExperienceComponentUI('COUNTDOWN')" class="px-2.5 py-1 rounded-lg bg-[#211A35] hover:bg-[#342752] text-amber-300 text-[11px] font-bold border border-amber-500/30 transition">
+                + Cronómetro
+              </button>
+              <button onclick="saveExperienceTemplateUI()" class="px-3 py-1 rounded-xl gradient-luxury text-white text-[11px] font-bold shadow-md glow-fuchsia">
+                💾 Guardar Plantilla
+              </button>
+            </div>
+          </div>
+
+          <!-- LIENZO VISUAL DEL STREAM (16:9) CON OVERLAYS DRAG & DROP -->
+          <div class="relative w-full aspect-video max-w-4xl mx-auto bg-black rounded-2xl overflow-hidden border-2 border-[#342752] shadow-2xl flex items-center justify-center">
+            <!-- Mock video feed de fondo -->
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=80" alt="Video stream preview" class="absolute inset-0 w-full h-full object-cover opacity-60">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30 pointer-events-none"></div>
+
+            <!-- Overlays interactivos en el lienzo -->
+            <div id="experience-canvas-overlay" class="absolute inset-0 p-4 flex flex-col justify-between pointer-events-auto">
+              <!-- Top bar: Meta Colectiva -->
+              <div id="canvas-comp-goal" class="bg-[#191328]/90 border border-pink-500/50 rounded-xl p-3 max-w-xs shadow-xl backdrop-blur-md">
+                <div class="flex justify-between items-center text-xs mb-1">
+                  <strong class="text-white flex items-center gap-1.5"><span>🎯</span> Meta: Baile Sensual</strong>
+                  <span class="text-pink-400 font-bold font-mono">320 / 500 TEST</span>
+                </div>
+                <div class="w-full bg-zinc-800 rounded-full h-2">
+                  <div class="bg-gradient-to-r from-purple-500 to-[#EC4899] h-2 rounded-full" style="width: 64%;"></div>
+                </div>
+              </div>
+
+              <!-- Middle: Encuesta en vivo -->
+              <div id="canvas-comp-poll" class="bg-[#191328]/90 border border-cyan-500/50 rounded-xl p-3 max-w-xs shadow-xl backdrop-blur-md">
+                <p class="text-xs font-bold text-white mb-2">📊 ¿Qué canción bailamos?</p>
+                <div class="space-y-1.5 text-[11px]">
+                  <div class="flex justify-between items-center bg-[#211A35] px-2 py-1 rounded">
+                    <span class="text-zinc-300">1. Reggaetón</span>
+                    <span class="font-bold text-cyan-300">45 votos</span>
+                  </div>
+                  <div class="flex justify-between items-center bg-[#211A35] px-2 py-1 rounded">
+                    <span class="text-zinc-300">2. Salsa</span>
+                    <span class="font-bold text-zinc-400">28 votos</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Bottom: Cronómetro de Show Privado -->
+              <div id="canvas-comp-countdown" class="self-end bg-[#191328]/90 border border-amber-500/50 rounded-xl px-4 py-2 shadow-xl backdrop-blur-md flex items-center gap-2">
+                <span class="text-amber-400 text-sm">⏱️</span>
+                <div>
+                  <p class="text-[9px] text-zinc-400 uppercase font-semibold">Próximo Privado en:</p>
+                  <p class="text-xs font-mono font-bold text-white">28:45 min</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. PRIORIDAD 2: STREAM QUALITY AUTOPILOT -->
+        <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#2b2146] pb-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-lg">⚡</span>
+                <h4 class="font-bold text-sm text-white">Stream Quality Autopilot — Optimización Adaptativa WebRTC</h4>
+              </div>
+              <p class="text-xs text-zinc-400">Monitoreo continuo de FPS, bitrate y degradación inteligente sin interrumpir shows</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-zinc-400 font-semibold">Modo de Operación:</span>
+              <button onclick="switchAutopilotModeUI('AUTOMATIC')" id="btn-autopilot-auto" class="px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition">
+                ● AUTOMÁTICO (Seguro)
+              </button>
+              <button onclick="switchAutopilotModeUI('ASSISTED')" id="btn-autopilot-assisted" class="px-3 py-1 rounded-lg bg-[#211A35] text-zinc-400 border border-[#342752] text-xs font-bold transition">
+                ○ ASISTIDO (Confirmar)
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-5 gap-3 text-xs">
+            <div class="bg-[#191328] p-3 rounded-xl border border-[#2b2146]">
+              <p class="text-[10px] text-zinc-400 uppercase font-semibold">Tasa de Cuadros (FPS)</p>
+              <p class="text-lg font-black text-white mt-0.5" id="autopilot-fps">60 FPS</p>
+              <p class="text-[9px] text-emerald-400">Estable sin caídas</p>
+            </div>
+            <div class="bg-[#191328] p-3 rounded-xl border border-[#2b2146]">
+              <p class="text-[10px] text-zinc-400 uppercase font-semibold">Bitrate de Video</p>
+              <p class="text-lg font-black text-cyan-400 mt-0.5" id="autopilot-bitrate">4,500 kbps</p>
+              <p class="text-[9px] text-zinc-400">1080p Full HD</p>
+            </div>
+            <div class="bg-[#191328] p-3 rounded-xl border border-[#2b2146]">
+              <p class="text-[10px] text-zinc-400 uppercase font-semibold">Pérdida de Paquetes</p>
+              <p class="text-lg font-black text-emerald-400 mt-0.5" id="autopilot-packet-loss">0.1%</p>
+              <p class="text-[9px] text-emerald-400">Rango óptimo (&lt; 2%)</p>
+            </div>
+            <div class="bg-[#191328] p-3 rounded-xl border border-[#2b2146]">
+              <p class="text-[10px] text-zinc-400 uppercase font-semibold">Latencia RTT</p>
+              <p class="text-lg font-black text-purple-300 mt-0.5" id="autopilot-rtt">42 ms</p>
+              <p class="text-[9px] text-zinc-400">WebRTC SFU directo</p>
+            </div>
+            <div class="bg-[#191328] p-3 rounded-xl border border-[#2b2146]">
+              <p class="text-[10px] text-zinc-400 uppercase font-semibold">Congelamientos</p>
+              <p class="text-lg font-black text-white mt-0.5" id="autopilot-freezes">0</p>
+              <p class="text-[9px] text-emerald-400">Cero buffer detectado</p>
+            </div>
+          </div>
+
+          <!-- BANNER DE DECISIÓN Y TEST DE SIMULACIÓN -->
+          <div class="bg-[#191328] p-4 rounded-xl border border-[#342752] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <div>
+              <p class="font-bold text-white flex items-center gap-1.5" id="autopilot-decision-title">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Estado: Óptimo • Parámetros en Rango Seguro
+              </p>
+              <p class="text-zinc-400 text-[11px] mt-0.5" id="autopilot-decision-detail">
+                La transmisión opera en 1080p60 a 4500 kbps con degradación automática activa si la red se congestiona.
+              </p>
+            </div>
+            <button onclick="simulateNetworkDegradationUI()" class="shrink-0 px-3.5 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold border border-amber-500/40 transition">
+              ⚡ Simular Congestión de Red (12% Packet Loss)
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. PRIORIDAD 3: AI CREATOR WORKSPACE -->
+        <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-5 space-y-4">
+          <div class="flex justify-between items-center border-b border-[#2b2146] pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">💼</span>
+              <h4 class="font-bold text-sm text-white">AI Creator Workspace — Espacio Inteligente de Creadoras</h4>
+            </div>
+            <span class="text-xs font-bold text-cyan-300">Confirmación Humana (HITL) Obligatoria</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <!-- TAREAS PENDIENTES -->
+            <div class="bg-[#191328] p-4 rounded-xl border border-[#2b2146] space-y-3">
+              <strong class="text-white block border-b border-[#2b2146] pb-2">📋 Tareas de Transmisión</strong>
+              <div class="space-y-2">
+                <div class="p-2 rounded-lg bg-[#211A35] flex items-start justify-between gap-2">
+                  <div>
+                    <p class="font-semibold text-zinc-200">1. Balance de Blancos WebRTC</p>
+                    <span class="text-[10px] text-emerald-400">✓ Completado</span>
+                  </div>
+                </div>
+                <div id="ws-task-2" class="p-2 rounded-lg bg-[#211A35] flex items-start justify-between gap-2">
+                  <div>
+                    <p class="font-semibold text-zinc-200">2. Meta Colectiva de 500 TEST</p>
+                    <span class="text-[10px] text-amber-300">Pendiente de activación</span>
+                  </div>
+                  <button onclick="completeWorkspaceTaskUI('TASK-2')" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Completar</button>
+                </div>
+                <div id="ws-task-3" class="p-2 rounded-lg bg-[#211A35] flex items-start justify-between gap-2">
+                  <div>
+                    <p class="font-semibold text-zinc-200">3. Publicar en Club de Fans VIP</p>
+                    <span class="text-[10px] text-purple-300">Requiere aprobación HITL</span>
+                  </div>
+                  <button onclick="completeWorkspaceTaskUI('TASK-3')" class="px-2 py-0.5 rounded bg-[#8B5CF6]/20 text-purple-300 text-[10px] font-bold">Aprobar</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- CALENDARIO DE EVENTOS -->
+            <div class="bg-[#191328] p-4 rounded-xl border border-[#2b2146] space-y-3">
+              <strong class="text-white block border-b border-[#2b2146] pb-2">📅 Próximos Eventos & Shows</strong>
+              <div class="p-3 rounded-lg bg-[#211A35] border border-purple-500/30 space-y-1.5">
+                <div class="flex justify-between items-center">
+                  <span class="text-xs font-bold text-white">Gala Privada VIP</span>
+                  <span class="px-1.5 py-0.2 rounded bg-purple-500/20 text-purple-300 text-[9px]">EN 48 HORAS</span>
+                </div>
+                <p class="text-[11px] text-zinc-400">Duración: 120 min • Entrada: 50 TEST</p>
+                <p class="text-[10px] text-emerald-400 font-bold">18 Invitados Confirmados</p>
+              </div>
+            </div>
+
+            <!-- ASISTENTE IA SUGERENCIAS -->
+            <div class="bg-[#191328] p-4 rounded-xl border border-[#2b2146] space-y-3">
+              <strong class="text-white block border-b border-[#2b2146] pb-2">🤖 Sugerencias del Asistente IA</strong>
+              <ul class="space-y-2 text-[11px] text-zinc-300">
+                <li class="flex items-start gap-1.5">
+                  <span class="text-purple-400">•</span>
+                  <span>Horario pico identificado para tu audiencia de Europa: 13:00 a 16:00 COT.</span>
+                </li>
+                <li class="flex items-start gap-1.5">
+                  <span class="text-purple-400">•</span>
+                  <span>El uso de la ruleta Spin the Wheel aumentó tus propinas un 28% en días pasados.</span>
+                </li>
+                <li class="flex items-start gap-1.5">
+                  <span class="text-purple-400">•</span>
+                  <span>Tienes 3 solicitudes de citas privadas pendientes en tu bandeja VIP.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. PRIORIDAD 4: STREAMING EXPERIENCE SIMULATOR -->
+        <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#2b2146] pb-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-lg">🧪</span>
+                <h4 class="font-bold text-sm text-white">Streaming Experience Simulator — Laboratorio Offline para Modelos</h4>
+              </div>
+              <p class="text-xs text-zinc-400">Ensaya transmisiones, overlays, alertas y chat simulado sin emitir públicamente ni afectar el ledger financiero</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="triggerSimulatorEventUI('CHAT')" class="px-2.5 py-1 rounded-lg bg-[#211A35] hover:bg-[#342752] text-zinc-300 text-[11px] font-bold border border-[#342752]">
+                💬 Simular Chat
+              </button>
+              <button onclick="triggerSimulatorEventUI('TIP')" class="px-2.5 py-1 rounded-lg bg-[#211A35] hover:bg-[#342752] text-pink-300 text-[11px] font-bold border border-pink-500/30">
+                💎 Simular Propina
+              </button>
+              <button onclick="triggerSimulatorEventUI('ALERT')" class="px-2.5 py-1 rounded-lg bg-[#211A35] hover:bg-[#342752] text-cyan-300 text-[11px] font-bold border border-cyan-500/30">
+                🚨 Simular Alerta Meta
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <!-- PANTALLA OFFLINE CON MARCA DE AGUA -->
+            <div class="md:col-span-2 relative aspect-video bg-black rounded-xl overflow-hidden border border-[#342752] flex items-center justify-center">
+              <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1000&q=80" alt="Synthetic model test" class="absolute inset-0 w-full h-full object-cover opacity-50">
+              <div class="absolute inset-0 bg-black/40 flex flex-col items-center justify-center p-4 text-center space-y-2">
+                <span class="px-3 py-1 rounded-full bg-amber-500/30 border border-amber-500 text-amber-300 font-bold text-xs uppercase tracking-wider animate-pulse">
+                  ⚠️ AMBIENTE DE SIMULACIÓN OFFLINE
+                </span>
+                <p class="text-[11px] text-zinc-300 max-w-md">
+                  Cámara y micrófono en loopback local. Ningún fotograma es transmitido a internet ni grabado en servidores públicos.
+                </p>
+              </div>
+            </div>
+
+            <!-- BANDEJA DE EVENTOS SINTÉTICOS -->
+            <div class="bg-[#191328] p-3 rounded-xl border border-[#2b2146] flex flex-col justify-between">
+              <div>
+                <strong class="text-white text-xs block border-b border-[#2b2146] pb-2 mb-2">Historial de Eventos de Prueba</strong>
+                <div class="space-y-2" id="simulator-events-log">
+                  <div class="p-2 rounded bg-[#211A35] text-[11px]">
+                    <span class="text-purple-300 font-bold">DemoViewer_Juan:</span>
+                    <span class="text-zinc-300"> ¡Hola! Probando cómo se ve el texto en tu overlay.</span>
+                  </div>
+                  <div class="p-2 rounded bg-pink-950/40 border border-pink-500/30 text-[11px]">
+                    <span class="text-pink-300 font-bold">TestBot_Fan25:</span>
+                    <span class="text-zinc-300"> Envió 25 TEST (Vibración simulada).</span>
+                  </div>
+                </div>
+              </div>
+              <p class="text-[9px] text-zinc-500 mt-2 border-t border-[#2b2146] pt-2">
+                * Todos los tokens y mensajes generados aquí son 100% sintéticos y aislados.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. PRIORIDAD 5: CONTENT RIGHTS MANAGER (USC 2257) -->
+        <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#2b2146] pb-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-lg">🛡️</span>
+                <h4 class="font-bold text-sm text-white">Content Rights Manager — Manifiesto Criptográfico USC 2257</h4>
+              </div>
+              <p class="text-xs text-zinc-400">Custodia digital inmutable de consentimientos, participantes verificados y derecho de revocación inmediata</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-mono bg-pink-500/20 text-pink-300 border border-pink-500/30">
+              FIRMAS CRIPTOGRÁFICAS HMAC SHA-256
+            </span>
+          </div>
+
+          <div class="space-y-3 text-xs" id="rights-manifests-container">
+            <div id="manifest-card-MEDIA-849201" class="bg-[#191328] border border-[#2b2146] rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="space-y-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-mono font-bold text-purple-300">ID: MEDIA-849201</span>
+                  <strong class="text-white">Sesión Fotográfica Estudio Medellín Vol. 1</strong>
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold" id="manifest-status-MEDIA-849201">PUBLICADO ✓</span>
+                  <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px]">VIP_CLUB_ONLY</span>
+                </div>
+                <p class="text-zinc-400 text-[11px]">
+                  Participante: <strong class="text-zinc-200">Valeria Restrepo (@valeria_evi)</strong> • KYC Biométrico: Aprobado (0.94) • USC 2257: Firmado
+                </p>
+                <p class="text-[10px] font-mono text-zinc-500">
+                  Firma HMAC: HMAC_SHA256_e7f3b890a12c4d5e6f7a8b9c0d1e2f3a
+                </p>
+              </div>
+              <button onclick="revokeContentRightsUI('MEDIA-849201')" id="btn-revoke-MEDIA-849201" class="shrink-0 px-3 py-1.5 rounded-xl bg-[#211A35] hover:bg-rose-950/40 text-rose-300 font-bold border border-rose-500/30 transition">
+                Revocar Derechos ✕
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. SMART LIVE DISCOVERY LAYER -->
+        <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#2b2146] pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">🔍</span>
+              <h4 class="font-bold text-sm text-white">Smart Live Discovery — Colecciones Reactivas en Tiempo Real</h4>
+            </div>
+            <span class="text-xs text-zinc-400">Recomendaciones explicables sin datos biométricos ni íntimos</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="bg-[#191328] p-3.5 rounded-xl border border-[#2b2146] space-y-2">
+              <span class="font-bold text-white block">⚡ Acaban de Conectarse (&lt; 15 min)</span>
+              <p class="text-[11px] text-zinc-400">4 salas iniciaron emisión recientemente en Colombia</p>
+              <div class="pt-2 border-t border-[#2b2146] flex items-center justify-between text-[11px]">
+                <span class="text-purple-300">Valeria Restrepo</span>
+                <span class="text-emerald-400 font-bold">1080p60 A+</span>
+              </div>
+            </div>
+
+            <div class="bg-[#191328] p-3.5 rounded-xl border border-[#2b2146] space-y-2">
+              <span class="font-bold text-white block">🎥 Transmisión Ultra-Estable (60 FPS)</span>
+              <p class="text-[11px] text-zinc-400">6 salas con bitrate superior a 4000 kbps y 0% packet loss</p>
+              <div class="pt-2 border-t border-[#2b2146] flex items-center justify-between text-[11px]">
+                <span class="text-cyan-300">Camila Rivas</span>
+                <span class="text-emerald-400 font-bold">1080p60 A+</span>
+              </div>
+            </div>
+
+            <div class="bg-[#191328] p-3.5 rounded-xl border border-[#2b2146] space-y-2">
+              <span class="font-bold text-white block">📅 Próximos Eventos Programados</span>
+              <p class="text-[11px] text-zinc-400">Shows especiales con reserva previa en las próximas 48 horas</p>
+              <div class="pt-2 border-t border-[#2b2146] flex items-center justify-between text-[11px]">
+                <span class="text-amber-300">Gala Privada VIP</span>
+                <span class="text-purple-300 font-bold">En 48 horas</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
     <!-- MODAL DE PUBLICACIÓN EN COMUNIDAD (FASE 14)                                -->
     <!-- ========================================================================= -->
     <div id="new-community-post-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -12218,6 +12742,188 @@
       if (title) title.textContent = '1 Alerta en Seguimiento';
       if (kpi) kpi.textContent = '1 Pendiente';
       showSystemChatNotice(`✓ Alerta comercial ${alertId} resuelta.`);
+    }
+
+    // =========================================================================
+    // FASE 20: INNOVATION LAB & NEXT GENERATION STREAMING FUNCTIONS
+    // =========================================================================
+    const innFeatureFlags = {
+      'INN-01': true,
+      'INN-02': true,
+      'INN-03': true,
+      'INN-04': true,
+      'INN-05': true,
+      'INN-06': true
+    };
+
+    function toggleFeatureFlagUI(projId) {
+      innFeatureFlags[projId] = !innFeatureFlags[projId];
+      const isEnabled = innFeatureFlags[projId];
+      const btn = document.getElementById(`btn-flag-${projId}`);
+      if (btn) {
+        if (isEnabled) {
+          btn.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+          btn.textContent = 'ACTIVO ✓';
+        } else {
+          btn.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-zinc-800 text-zinc-400 border border-zinc-700';
+          btn.textContent = 'INACTIVO ✕';
+        }
+      }
+      showSystemChatNotice(`⚙️ Feature Flag ${projId} ${isEnabled ? 'activado' : 'desactivado'} en Sandbox.`);
+    }
+
+    function addExperienceComponentUI(type) {
+      const goalComp = document.getElementById('canvas-comp-goal');
+      const pollComp = document.getElementById('canvas-comp-poll');
+      const cdComp = document.getElementById('canvas-comp-countdown');
+
+      if (type === 'GOAL' && goalComp) {
+        goalComp.classList.toggle('hidden');
+        showSystemChatNotice('🎯 Componente Meta Colectiva conmutado en el lienzo visual.');
+      } else if (type === 'POLL' && pollComp) {
+        pollComp.classList.toggle('hidden');
+        showSystemChatNotice('📊 Componente Encuesta en Vivo conmutado en el lienzo visual.');
+      } else if (type === 'COUNTDOWN' && cdComp) {
+        cdComp.classList.toggle('hidden');
+        showSystemChatNotice('⏱️ Componente Cronómetro conmutado en el lienzo visual.');
+      }
+    }
+
+    function saveExperienceTemplateUI() {
+      showSystemChatNotice('💾 Plantilla de Live Experience Builder guardada en Sandbox sin código inyectado.');
+    }
+
+    let currentAutopilotMode = 'AUTOMATIC';
+    function switchAutopilotModeUI(mode) {
+      currentAutopilotMode = mode;
+      const btnAuto = document.getElementById('btn-autopilot-auto');
+      const btnAssisted = document.getElementById('btn-autopilot-assisted');
+      const hud = document.getElementById('inn-hud-autopilot');
+
+      if (mode === 'AUTOMATIC') {
+        if (btnAuto) btnAuto.className = 'px-3 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-xs font-bold transition';
+        if (btnAssisted) btnAssisted.className = 'px-3 py-1 rounded-lg bg-[#211A35] text-zinc-400 border border-[#342752] text-xs font-bold transition';
+        if (hud) hud.textContent = '1080p60 (Auto)';
+        showSystemChatNotice('⚡ Stream Autopilot en modo AUTOMÁTICO: degradación y recuperación autónoma sin interrupción.');
+      } else {
+        if (btnAuto) btnAuto.className = 'px-3 py-1 rounded-lg bg-[#211A35] text-zinc-400 border border-[#342752] text-xs font-bold transition';
+        if (btnAssisted) btnAssisted.className = 'px-3 py-1 rounded-lg bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-xs font-bold transition';
+        if (hud) hud.textContent = '1080p60 (Asist)';
+        showSystemChatNotice('⚡ Stream Autopilot en modo ASISTIDO: recomendaciones para confirmación humana (HITL).');
+      }
+    }
+
+    function simulateNetworkDegradationUI() {
+      const fpsEl = document.getElementById('autopilot-fps');
+      const brEl = document.getElementById('autopilot-bitrate');
+      const lossEl = document.getElementById('autopilot-packet-loss');
+      const rttEl = document.getElementById('autopilot-rtt');
+      const titleEl = document.getElementById('autopilot-decision-title');
+      const detailEl = document.getElementById('autopilot-decision-detail');
+      const hud = document.getElementById('inn-hud-autopilot');
+
+      if (lossEl) lossEl.textContent = '12.4%';
+      if (fpsEl) fpsEl.textContent = '22 FPS';
+      if (rttEl) rttEl.textContent = '380 ms';
+
+      if (currentAutopilotMode === 'AUTOMATIC') {
+        if (brEl) brEl.textContent = '2,200 kbps (720p30)';
+        if (hud) hud.textContent = '720p30 Adapt';
+        if (titleEl) {
+          titleEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> Estado: Ajuste Automático Aplicado • 720p30 Activo';
+        }
+        if (detailEl) {
+          detailEl.textContent = 'Degradación adaptativa segura ejecutada: resolución reducida a 720p30 para evitar congelamiento de sala. Cero cortes.';
+        }
+        showSystemChatNotice('⚠️ Congestión simulada: Autopilot adaptó resolución a 720p30 automáticamente.');
+      } else {
+        if (titleEl) {
+          titleEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-purple-400 animate-pulse"></span> Estado: Recomendación Asistida Pendiente de Aprobación';
+        }
+        if (detailEl) {
+          detailEl.innerHTML = 'Se detectó pérdida de paquetes del 12.4%. <button onclick="simulateNetworkDegradationUI()" class="ml-2 px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">Aprobar Ajuste a 720p</button>';
+        }
+        showSystemChatNotice('⚠️ Congestión simulada: Autopilot requiere confirmación de la creadora en modo asistido.');
+      }
+
+      // Restaurar a óptimo tras 6 segundos
+      setTimeout(() => {
+        if (lossEl) lossEl.textContent = '0.1%';
+        if (fpsEl) fpsEl.textContent = '60 FPS';
+        if (brEl) brEl.textContent = '4,500 kbps';
+        if (rttEl) rttEl.textContent = '42 ms';
+        if (hud) hud.textContent = '1080p60';
+        if (titleEl) {
+          titleEl.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400"></span> Estado: Óptimo • Parámetros en Rango Seguro';
+        }
+        if (detailEl) {
+          detailEl.textContent = 'La transmisión opera en 1080p60 a 4500 kbps con degradación automática activa si la red se congestiona.';
+        }
+      }, 6000);
+    }
+
+    function completeWorkspaceTaskUI(taskId) {
+      const taskEl = document.getElementById(`ws-task-${taskId.replace('TASK-', '')}`);
+      if (taskEl) {
+        taskEl.innerHTML = `
+          <div>
+            <p class="font-semibold text-zinc-400 line-through">Tarea completada</p>
+            <span class="text-[10px] text-emerald-400">✓ Acción aprobada y verificada</span>
+          </div>
+        `;
+      }
+      showSystemChatNotice(`✓ Tarea de creadora ${taskId} completada con confirmación humana.`);
+    }
+
+    function triggerSimulatorEventUI(type) {
+      const log = document.getElementById('simulator-events-log');
+      if (!log) return;
+
+      const time = new Date().toLocaleTimeString();
+      let eventHtml = '';
+
+      if (type === 'CHAT') {
+        eventHtml = `
+          <div class="p-2 rounded bg-[#211A35] text-[11px] animate-fade-in">
+            <span class="text-purple-300 font-bold">Bot_Carlos (${time}):</span>
+            <span class="text-zinc-300"> ¡Excelente iluminación en tu cámara!</span>
+          </div>
+        `;
+      } else if (type === 'TIP') {
+        eventHtml = `
+          <div class="p-2 rounded bg-pink-950/40 border border-pink-500/30 text-[11px] animate-fade-in">
+            <span class="text-pink-300 font-bold">Bot_FanVIP (${time}):</span>
+            <span class="text-zinc-300"> Envió 50 TEST (Vibración alta nivel 3 Lovense).</span>
+          </div>
+        `;
+      } else if (type === 'ALERT') {
+        eventHtml = `
+          <div class="p-2 rounded bg-cyan-950/40 border border-cyan-500/30 text-[11px] animate-fade-in">
+            <span class="text-cyan-300 font-bold">Alerta (${time}):</span>
+            <span class="text-zinc-300"> ¡Meta de baile completada al 100%!</span>
+          </div>
+        `;
+      }
+
+      log.insertAdjacentHTML('afterbegin', eventHtml);
+      showSystemChatNotice(`🧪 Evento sintético "${type}" simulado en laboratorio offline.`);
+    }
+
+    function revokeContentRightsUI(mediaId) {
+      const card = document.getElementById(`manifest-card-${mediaId}`);
+      const statusBadge = document.getElementById(`manifest-status-${mediaId}`);
+      const btn = document.getElementById(`btn-revoke-${mediaId}`);
+
+      if (statusBadge) {
+        statusBadge.className = 'px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold';
+        statusBadge.textContent = 'DERECHOS REVOCADOS ✕';
+      }
+      if (btn) {
+        btn.disabled = true;
+        btn.className = 'shrink-0 px-3 py-1.5 rounded-xl bg-zinc-800 text-zinc-500 font-bold border border-zinc-700 cursor-not-allowed';
+        btn.textContent = 'Revocado';
+      }
+      showSystemChatNotice(`🛡️ Derechos de publicación de ${mediaId} revocados conforme a políticas USC 2257.`);
     }
 
     // Inicializar checklist de modelo en carga inicial

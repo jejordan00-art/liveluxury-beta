@@ -69,6 +69,7 @@ import { AiEnterpriseCommandCenterEngine } from './ai-enterprise/ai-enterprise-e
 import { ProductionReadinessEngine } from './readiness/production-readiness-engine.ts';
 import { CommercialLaunchEngine } from './launch/commercial-launch-engine.ts';
 import { BusinessOperationsEngine } from './business-intelligence/business-operations-engine.ts';
+import { InnovationLabEngine } from './innovation-lab/innovation-lab-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -159,6 +160,7 @@ export async function bootstrap(customPort?: number) {
   const productionReadinessEngine = new ProductionReadinessEngine();
   const commercialLaunchEngine = new CommercialLaunchEngine();
   const businessOperationsEngine = new BusinessOperationsEngine();
+  const innovationLabEngine = new InnovationLabEngine(process.env.APP_SECRET);
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -2723,6 +2725,130 @@ export async function bootstrap(customPort?: number) {
         const body = await parseJsonBody();
         const advice = businessOperationsEngine.queryAdvisor(body);
         sendJson(200, { status: 'ok', data: advice });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 35. INNOVATION LAB & NEXT GENERATION STREAMING (FASE 20)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/innovation-lab/projects' && req.method === 'GET') {
+        const projects = innovationLabEngine.listProjects();
+        sendJson(200, { status: 'ok', data: projects });
+        return;
+      }
+
+      if (pathname === '/api/v1/innovation-lab/projects' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const newProj = innovationLabEngine.createProject(
+          body.title,
+          body.category,
+          body.featureFlagKey,
+          body.description,
+          body.estimatedCostUsd,
+          body.priorityScore
+        );
+        sendJson(201, { status: 'ok', data: newProj });
+        return;
+      }
+
+      if (pathname === '/api/v1/innovation-lab/projects/state' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const updated = innovationLabEngine.advanceProjectState(body.id, body.newState);
+          sendJson(200, { status: 'ok', data: updated });
+        } catch (err: any) {
+          sendJson(404, { status: 'error', code: 'PROJECT_NOT_FOUND', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/innovation-lab/projects/flag' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const updated = innovationLabEngine.toggleFeatureFlag(body.id, body.enabled, body.rolloutPercentage);
+          sendJson(200, { status: 'ok', data: updated });
+        } catch (err: any) {
+          sendJson(404, { status: 'error', code: 'PROJECT_NOT_FOUND', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname?.startsWith('/api/v1/innovation-lab/experience-builder/templates/') && req.method === 'GET') {
+        const modelId = pathname.replace('/api/v1/innovation-lab/experience-builder/templates/', '');
+        const templates = innovationLabEngine.getExperienceTemplates(decodeURIComponent(modelId));
+        sendJson(200, { status: 'ok', data: templates });
+        return;
+      }
+
+      if (pathname === '/api/v1/innovation-lab/experience-builder/templates' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const saved = innovationLabEngine.saveExperienceTemplate(body.modelId, body.templateName, body.components);
+          sendJson(201, { status: 'ok', data: saved });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'TEMPLATE_INVALID', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/innovation-lab/stream-autopilot/evaluate' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const decision = innovationLabEngine.evaluateStreamQuality(body.telemetry, body.mode);
+        sendJson(200, { status: 'ok', data: decision });
+        return;
+      }
+
+      if (pathname?.startsWith('/api/v1/innovation-lab/creator-workspace/') && req.method === 'GET') {
+        const modelId = pathname.replace('/api/v1/innovation-lab/creator-workspace/', '');
+        const ws = innovationLabEngine.getCreatorWorkspace(decodeURIComponent(modelId));
+        sendJson(200, { status: 'ok', data: ws });
+        return;
+      }
+
+      if (pathname === '/api/v1/innovation-lab/creator-workspace/task/complete' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const ws = innovationLabEngine.completeWorkspaceTask(body.modelId, body.taskId);
+        sendJson(200, { status: 'ok', data: ws });
+        return;
+      }
+
+      if (pathname === '/api/v1/innovation-lab/simulator/start' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const session = innovationLabEngine.generateSimulatorSession(body.modelId);
+        sendJson(200, { status: 'ok', data: session });
+        return;
+      }
+
+      if (pathname === '/api/v1/innovation-lab/content-rights/register' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const manifest = innovationLabEngine.registerContentRightsManifest(
+            body.title,
+            body.creatorModelId,
+            body.participants,
+            body.licenseType
+          );
+          sendJson(201, { status: 'ok', data: manifest });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'RIGHTS_REGISTRATION_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/innovation-lab/content-rights/revoke' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const revoked = innovationLabEngine.revokeContentRights(body.mediaId, body.revocationReason);
+          sendJson(200, { status: 'ok', data: revoked });
+        } catch (err: any) {
+          sendJson(404, { status: 'error', code: 'MEDIA_NOT_FOUND', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/innovation-lab/smart-discovery/collections' && req.method === 'GET') {
+        const collections = innovationLabEngine.getSmartDiscoveryCollections();
+        sendJson(200, { status: 'ok', data: collections });
         return;
       }
 
