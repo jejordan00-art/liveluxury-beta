@@ -79,6 +79,7 @@ import { IdentityShieldEngine } from './identity-shield/identity-shield-engine.t
 import { GlobalPlatformEngine } from './global-platform/global-platform-engine.ts';
 import { AiDevCenterEngine } from './ai-dev-center/ai-dev-center-engine.ts';
 import { SelfHealingEngine } from './self-healing/self-healing-engine.ts';
+import { PlatformMasterControlEngine } from './master-control/master-control-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -179,6 +180,7 @@ export async function bootstrap(customPort?: number) {
   const globalPlatformEngine = new GlobalPlatformEngine(process.env.APP_SECRET);
   const aiDevCenterEngine = new AiDevCenterEngine(process.env.APP_SECRET);
   const selfHealingEngine = new SelfHealingEngine(process.env.APP_SECRET);
+  const masterControlEngine = new PlatformMasterControlEngine();
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -4093,6 +4095,102 @@ export async function bootstrap(customPort?: number) {
       if (pathname === '/api/v1/self-healing/audit-trail' && req.method === 'GET') {
         const trail = selfHealingEngine.getAuditTrail();
         sendJson(200, { status: 'ok', data: trail });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // FASE 30: PLATFORM MASTER CONTROL 11.0 (GOBERNANZA GLOBAL)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/master-control/overview' && req.method === 'GET') {
+        const overview = masterControlEngine.getPlatformMasterOverview();
+        sendJson(200, { status: 'ok', data: overview });
+        return;
+      }
+
+      if (pathname === '/api/v1/master-control/modules' && req.method === 'GET') {
+        const modules = masterControlEngine.getModules();
+        sendJson(200, { status: 'ok', data: modules });
+        return;
+      }
+
+      if (pathname === '/api/v1/master-control/modules/toggle' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = masterControlEngine.toggleModuleStatus(
+          body.moduleId || '',
+          body.status || 'OPERATIVO Y VERIFICADO',
+          body.adminId || 'SUPER_ADMIN',
+          body.justification || 'Ajuste administrativo'
+        );
+        sendJson(res.success ? 200 : 403, res);
+        return;
+      }
+
+      if (pathname === '/api/v1/master-control/feature-flags' && req.method === 'GET') {
+        const flags = masterControlEngine.getFeatureFlags();
+        sendJson(200, { status: 'ok', data: flags });
+        return;
+      }
+
+      if (pathname === '/api/v1/master-control/feature-flags/toggle' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = masterControlEngine.toggleFeatureFlag(
+          body.flagId || '',
+          Boolean(body.isEnabled),
+          body.adminId || 'SUPER_ADMIN',
+          body.role || 'SUPER_ADMIN',
+          body.justification || 'Control de Feature Flag'
+        );
+        sendJson(res.success ? 200 : 403, res);
+        return;
+      }
+
+      if (pathname === '/api/v1/master-control/approvals/pending' && req.method === 'GET') {
+        const pending = masterControlEngine.listPendingApprovals();
+        sendJson(200, { status: 'ok', data: pending });
+        return;
+      }
+
+      if (pathname === '/api/v1/master-control/approvals/request' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const reqItem = masterControlEngine.requestPrivilegedApproval(
+          body.actionType || 'DISABLE_NON_MANDATORY_MODULE',
+          body.requestedBy || 'ADMIN-OPERATOR',
+          body.targetResource || 'RESOURCE-GENERIC',
+          body.payload || {},
+          body.justification || 'Solicitud de operación sensible',
+          body.riskLevel || 'HIGH'
+        );
+        sendJson(201, { status: 'ok', data: reqItem });
+        return;
+      }
+
+      if (pathname === '/api/v1/master-control/approvals/resolve' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = masterControlEngine.resolveApproval(
+          body.approvalId || '',
+          body.resolverId || 'SUPER_ADMIN_2',
+          body.resolverRole || 'SUPER_ADMIN',
+          body.decision || 'APPROVED',
+          body.notes || 'Revisado y autorizado'
+        );
+        sendJson(res.success ? 200 : 403, res);
+        return;
+      }
+
+      if (pathname === '/api/v1/master-control/ai-assistant/query' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const reply = masterControlEngine.queryMasterAiAssistant(
+          body.prompt || '',
+          body.adminId || 'ADMIN-USER',
+          body.role || 'TECH_ADMIN'
+        );
+        sendJson(200, { status: 'ok', data: reply });
+        return;
+      }
+
+      if (pathname === '/api/v1/master-control/audit-trail' && req.method === 'GET') {
+        const audit = masterControlEngine.getAuditTrail();
+        sendJson(200, { status: 'ok', data: audit });
         return;
       }
 
