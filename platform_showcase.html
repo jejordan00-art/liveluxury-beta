@@ -407,6 +407,7 @@
           <button onclick="switchView('viewer-exp'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-[#211A35] transition font-bold">👁️ Experiencia Espectador & Multiview (Fase 15)</button>
           <button onclick="switchView('ai-enterprise'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-indigo-300 hover:text-white hover:bg-[#211A35] transition font-bold">🤖 AI Enterprise Command Center (Fase 16)</button>
           <button onclick="switchView('readiness'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">🚀 Production Readiness Dashboard (Fase 17)</button>
+          <button onclick="switchView('commercial-launch'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-amber-300 hover:text-white hover:bg-[#211A35] transition font-bold">🌐 Commercial Launch Command Center (Fase 18)</button>
         </div>
       </div>
 
@@ -482,6 +483,7 @@
           <option value="viewer-exp">👁️ Experiencia Espectador & Multiview (Fase 15)</option>
           <option value="ai-enterprise">🤖 AI Enterprise Command Center (Fase 16)</option>
           <option value="readiness">🚀 Production Readiness Dashboard (Fase 17)</option>
+          <option value="commercial-launch">🌐 Commercial Launch Command Center (Fase 18)</option>
         </select>
       </div>
 
@@ -7176,6 +7178,260 @@
     </section>
 
     <!-- ========================================================================= -->
+    <!-- 22. VISTA: COMMERCIAL LAUNCH COMMAND CENTER (FASE 18)                     -->
+    <!-- ========================================================================= -->
+    <section id="view-commercial-launch" class="view-panel hidden space-y-6">
+      <div class="bg-[#191328] border border-[#2b2146] rounded-2xl p-6 space-y-6 shadow-xl">
+        <!-- HEADER PRINCIPAL -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#2b2146] pb-4">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span> COMMERCIAL LAUNCH READY
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                FASE 18 • COMMERCIAL DEPLOYMENT
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                CCBILL & SEGPAY SANDBOX
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                STAGE C: BETA CERRADA
+              </span>
+            </div>
+            <h3 class="font-black text-xl text-white mt-1 flex items-center gap-2">
+              🌐 Commercial Launch Command Center & Deployment
+            </h3>
+            <p class="text-xs text-zinc-400">
+              Gestión de pasarelas de alto riesgo, hosting especializado en streaming adulto, invitaciones de beta cerrada y control de lanzamiento
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1.5 rounded-xl bg-amber-950/40 border border-amber-500/40 text-xs text-amber-300 font-bold flex items-center gap-1.5">
+              <span>🛡️</span> SANDBOX SEGURO ACTIVO
+            </span>
+          </div>
+        </div>
+
+        <!-- HUD DE MÉTRICAS CLAVE -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="bg-[#120d1f] p-4 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Estado Launch Gatekeeper</p>
+            <p class="text-base md:text-lg font-black text-emerald-400 mt-1">BETA CERRADA HABILITADA</p>
+            <p class="text-[10px] text-zinc-400 mt-0.5">Etapa C: Participantes verificados</p>
+          </div>
+          <div class="bg-[#120d1f] p-4 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Pasarelas de Pago Integradas</p>
+            <p class="text-xl font-black text-cyan-400 mt-1">CCBill & Segpay</p>
+            <p class="text-[10px] text-amber-300 mt-0.5">Modo Sandbox Seguro (0 cobro real)</p>
+          </div>
+          <div class="bg-[#120d1f] p-4 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Invitaciones Beta Activas</p>
+            <p class="text-xl font-black text-purple-400 mt-1" id="hud-beta-invs">3 Códigos (163 Usados)</p>
+            <p class="text-[10px] text-zinc-400 mt-0.5">Modelos, Espectadores & Estudios</p>
+          </div>
+          <div class="bg-[#120d1f] p-4 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Presupuesto Mensual Inicial</p>
+            <p class="text-xl font-black text-amber-400 mt-1">$270 USD / mes</p>
+            <p class="text-[10px] text-zinc-400 mt-0.5">Escenario A: Hetzner VPS + Bunny CDN</p>
+          </div>
+        </div>
+
+        <!-- SECCIÓN 1: PASARELAS DE PAGO DE ALTO RIESGO (CCBILL & SEGPAY) -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-sm text-white flex items-center gap-2">
+              <span class="text-amber-400">💳</span> Pasarelas Comerciales Adultas (Modo Sandbox Seguro)
+            </h4>
+            <span class="text-[10px] text-amber-300/80 font-mono">Regla 7: Cero Dinero Real Sin Aprobación</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- CCBILL -->
+            <div class="bg-[#120d1f] border border-[#2b2146] hover:border-amber-500/50 rounded-xl p-4 space-y-3 transition">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="text-lg">🏦</span>
+                  <span class="font-bold text-sm text-white">CCBill Gateway</span>
+                </div>
+                <span class="px-2 py-0.5 bg-amber-500/20 text-amber-300 rounded text-[9px] font-bold">SANDBOX ACTIVO</span>
+              </div>
+              <p class="text-xs text-zinc-300 leading-tight">
+                Líder global en entretenimiento adulto. Soporta cobros recurrentes de membresías, paquetes de tokens y compatibilidad total con live streaming.
+              </p>
+              <div class="grid grid-cols-3 gap-2 text-[10px] text-zinc-400 bg-[#191328] p-2 rounded-lg border border-[#2b2146]">
+                <div>Comisión: <strong class="text-white">11.5% + $0.50</strong></div>
+                <div>Monedas: <strong class="text-white">USD, EUR, COP</strong></div>
+                <div>Payout: <strong class="text-white">Semanal</strong></div>
+              </div>
+              <button onclick="simulateCommercialPaymentUI('CCBILL')" class="w-full py-2 bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-xs rounded-xl transition shadow-md shadow-amber-500/20">
+                Simular Pago Sandbox de 500 Tokens ($25 USD)
+              </button>
+            </div>
+
+            <!-- SEGPAY -->
+            <div class="bg-[#120d1f] border border-[#2b2146] hover:border-amber-500/50 rounded-xl p-4 space-y-3 transition">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="text-lg">💳</span>
+                  <span class="font-bold text-sm text-white">Segpay European & Global</span>
+                </div>
+                <span class="px-2 py-0.5 bg-amber-500/20 text-amber-300 rounded text-[9px] font-bold">SANDBOX ACTIVO</span>
+              </div>
+              <p class="text-xs text-zinc-300 leading-tight">
+                Especialista en monetización de contenido adulto y suscripciones fan club. Protocolos 3D-Secure y mitigación avanzada de contracargos.
+              </p>
+              <div class="grid grid-cols-3 gap-2 text-[10px] text-zinc-400 bg-[#191328] p-2 rounded-lg border border-[#2b2146]">
+                <div>Comisión: <strong class="text-white">12.0% + $0.40</strong></div>
+                <div>Monedas: <strong class="text-white">USD, EUR</strong></div>
+                <div>Payout: <strong class="text-white">Semanal</strong></div>
+              </div>
+              <button onclick="simulateCommercialPaymentUI('SEGPAY')" class="w-full py-2 bg-[#211A35] hover:bg-[#2c2347] text-amber-300 border border-[#3b2d5c] font-bold text-xs rounded-xl transition">
+                Simular Pago Sandbox de 500 Tokens ($25 USD)
+              </button>
+            </div>
+          </div>
+
+          <!-- NOTIFICACIÓN DE TRANSACCIÓN SANDBOX -->
+          <div id="commercial-sandbox-feedback" class="hidden p-3 rounded-lg bg-emerald-950/40 border border-emerald-500/50 text-xs text-emerald-300 flex items-center justify-between">
+            <span id="commercial-sandbox-feedback-text">✓ Transacción simulada procesada en Sandbox. Tokens acreditados en billetera.</span>
+            <span class="text-[10px] text-zinc-400 font-mono">CERO DINERO REAL</span>
+          </div>
+        </div>
+
+        <!-- SECCIÓN 2: GESTOR DE INVITACIONES PARA BETA CERRADA -->
+        <div class="space-y-3 pt-4 border-t border-[#2b2146]">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-sm text-white flex items-center gap-2">
+              <span class="text-purple-400">🎟️</span> Programa de Invitaciones para Beta Cerrada (Etapa C)
+            </h4>
+            <span class="text-[10px] text-zinc-400">Acceso restringido a participantes adultos verificados</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-3 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono font-bold text-cyan-300">BETA-COL-MODEL-2026</span>
+                <span class="px-1.5 py-0.5 bg-purple-500/20 text-purple-300 rounded text-[9px] font-bold">MODELO</span>
+              </div>
+              <p class="text-[11px] text-zinc-400">Cupo: 18 / 50 utilizados</p>
+              <div class="w-full bg-zinc-800 rounded-full h-1 mt-1">
+                <div class="bg-cyan-400 h-1 rounded-full" style="width: 36%"></div>
+              </div>
+            </div>
+
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-3 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono font-bold text-emerald-300">BETA-VIP-VIEWER-COL</span>
+                <span class="px-1.5 py-0.5 bg-emerald-500/20 text-emerald-300 rounded text-[9px] font-bold">ESPECTADOR</span>
+              </div>
+              <p class="text-[11px] text-zinc-400">Cupo: 142 / 500 utilizados</p>
+              <div class="w-full bg-zinc-800 rounded-full h-1 mt-1">
+                <div class="bg-emerald-400 h-1 rounded-full" style="width: 28.4%"></div>
+              </div>
+            </div>
+
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-3 space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-mono font-bold text-amber-300">STUDIO-PARTNER-MEDELLIN</span>
+                <span class="px-1.5 py-0.5 bg-amber-500/20 text-amber-300 rounded text-[9px] font-bold">ESTUDIO</span>
+              </div>
+              <p class="text-[11px] text-zinc-400">Cupo: 3 / 10 utilizados</p>
+              <div class="w-full bg-zinc-800 rounded-full h-1 mt-1">
+                <div class="bg-amber-400 h-1 rounded-full" style="width: 30%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Validador de código de invitación -->
+          <div class="flex gap-2 pt-1">
+            <input type="text" id="beta-invite-input" placeholder="Ingresa código de invitación (ej. BETA-COL-MODEL-2026)..." class="flex-1 bg-[#191328] border border-[#2b2146] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500 uppercase">
+            <button onclick="validateBetaInviteUI()" class="px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white font-bold text-xs rounded-xl transition">
+              Canjear Invitación
+            </button>
+          </div>
+          <p id="beta-invite-status" class="text-xs font-semibold hidden"></p>
+        </div>
+
+        <!-- SECCIÓN 3: COMPARADOR FINOPS DE HOSTING ESPECIALIZADO -->
+        <div class="space-y-3 pt-4 border-t border-[#2b2146]">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-sm text-white flex items-center gap-2">
+              <span class="text-cyan-400">☁️</span> Comparación de Escenarios FinOps de Hosting (Adult TOS Compatible)
+            </h4>
+            <span class="text-[10px] text-zinc-400 font-mono">Infraestructura Progresiva</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- ESCENARIO A -->
+            <div class="bg-[#120d1f] border-2 border-amber-500/60 rounded-xl p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 bg-amber-500/20 text-amber-300 rounded text-[9px] font-bold">RECOMENDADO ACTUAL</span>
+                <span class="text-sm font-black text-amber-400">$270 USD/mes</span>
+              </div>
+              <p class="font-bold text-xs text-white">Escenario A: Lanzamiento Inicial</p>
+              <p class="text-[11px] text-zinc-400">15 modelos activas simultáneas y 250 espectadores concurrentes.</p>
+              <ul class="text-[10px] text-zinc-300 space-y-1 pt-1 border-t border-[#2b2146]">
+                <li>• Hetzner Cloud VPS (8 vCPU / 32GB): $80 USD</li>
+                <li>• Bunny.net CDN Video: $45 USD</li>
+                <li>• Transcodificación ABR WebRTC: $30 USD</li>
+                <li>• Base de Datos & Almacenamiento PPV: $40 USD</li>
+                <li>• Verificación KYC (~40 creadores): $60 USD</li>
+                <li>• Multiagente IA Tokens: $15 USD</li>
+              </ul>
+            </div>
+
+            <!-- ESCENARIO B -->
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 bg-zinc-800 text-zinc-400 rounded text-[9px] font-bold">ETAPA D</span>
+                <span class="text-sm font-black text-white">$1,115 USD/mes</span>
+              </div>
+              <p class="font-bold text-xs text-white">Escenario B: Crecimiento Orgánico</p>
+              <p class="text-[11px] text-zinc-400">50 modelos activas simultáneas y 1,000 espectadores concurrentes.</p>
+              <ul class="text-[10px] text-zinc-400 space-y-1 pt-1 border-t border-[#2b2146]">
+                <li>• Cluster VPS dedicado: $320 USD</li>
+                <li>• Bunny Stream Ancho de Banda: $280 USD</li>
+                <li>• ABR Transcoding dedicado: $150 USD</li>
+                <li>• Postgres HA + Redis Cluster: $120 USD</li>
+                <li>• Verificación KYC Sumsub: $200 USD</li>
+                <li>• Multiagente IA: $45 USD</li>
+              </ul>
+            </div>
+
+            <!-- ESCENARIO C -->
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 bg-zinc-800 text-zinc-400 rounded text-[9px] font-bold">ETAPA E</span>
+                <span class="text-sm font-black text-white">$4,170 USD/mes</span>
+              </div>
+              <p class="font-bold text-xs text-white">Escenario C: Escala Empresarial Multi-Sede</p>
+              <p class="text-[11px] text-zinc-400">200 modelos activas simultáneas y 10,000 espectadores concurrentes.</p>
+              <ul class="text-[10px] text-zinc-400 space-y-1 pt-1 border-t border-[#2b2146]">
+                <li>• Servidores LeaseWeb Dedicados: $950 USD</li>
+                <li>• CDN Global Multi-Región: $1,650 USD</li>
+                <li>• Hardware Transcoding GPU: $600 USD</li>
+                <li>• Base de Datos Sharded: $350 USD</li>
+                <li>• KYC Veriff Enterprise: $500 USD</li>
+                <li>• Multiagente IA: $120 USD</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- NOTA FINAL DE BLOQUEOS COMERCIALES PENDIENTES -->
+        <div class="bg-[#120d1f] p-3 rounded-xl border border-[#211A35] flex items-center justify-between text-xs text-zinc-400">
+          <div class="flex items-center gap-2">
+            <span class="text-amber-400 font-bold">🔒 Política de Lanzamiento Ético y Legal:</span>
+            <span>No se habilitarán cobros reales con tarjeta de crédito en Colombia ni otros países sin la suscripción formal de los contratos mercantiles con CCBill/Segpay.</span>
+          </div>
+          <span class="text-emerald-400 font-mono text-[11px]">Auditado Fase 18 ✓</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
     <!-- MODAL DE PUBLICACIÓN EN COMUNIDAD (FASE 14)                                -->
     <!-- ========================================================================= -->
     <div id="new-community-post-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -11088,6 +11344,40 @@
         p.textContent = '1.15%';
         r.textContent = '88% • 4.9 GB';
         c.textContent = '$0.000690 USD';
+      }
+    }
+
+    // =========================================================================
+    // FUNCIONALIDADES FASE 18: COMMERCIAL LAUNCH & SANDBOX GATEWAYS
+    // =========================================================================
+    function simulateCommercialPaymentUI(provider) {
+      const fb = document.getElementById('commercial-sandbox-feedback');
+      const fbText = document.getElementById('commercial-sandbox-feedback-text');
+      if (!fb || !fbText) return;
+
+      fbText.textContent = `✓ Pago simulado en Sandbox con ${provider}: Se acreditaron 500 tokens (ID: SBX-${provider}-${Date.now().toString().slice(-4)}) sin cobro real a tarjeta.`;
+      fb.classList.remove('hidden');
+
+      setTimeout(() => {
+        fb.classList.add('hidden');
+      }, 5000);
+    }
+
+    function validateBetaInviteUI() {
+      const input = document.getElementById('beta-invite-input');
+      const status = document.getElementById('beta-invite-status');
+      if (!input || !status) return;
+
+      const code = input.value.trim().toUpperCase();
+      if (!code) return;
+
+      const validCodes = ['BETA-COL-MODEL-2026', 'BETA-VIP-VIEWER-COL', 'STUDIO-PARTNER-MEDELLIN'];
+      if (validCodes.includes(code)) {
+        status.className = 'text-xs font-semibold text-emerald-400 block pt-1';
+        status.textContent = `✓ Código ${code} verificado. Acceso autorizado para la Beta Cerrada de LiveLuxury Colombia.`;
+      } else {
+        status.className = 'text-xs font-semibold text-rose-400 block pt-1';
+        status.textContent = `✕ El código de invitación "${code}" no existe o ha expirado. Solicita una invitación al administrador.`;
       }
     }
 

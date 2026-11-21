@@ -67,6 +67,7 @@ import { SmartCommunicationEngine } from './communication/smart-communication-en
 import { ViewerExperienceEngine } from './viewer-experience/viewer-experience-engine.ts';
 import { AiEnterpriseCommandCenterEngine } from './ai-enterprise/ai-enterprise-engine.ts';
 import { ProductionReadinessEngine } from './readiness/production-readiness-engine.ts';
+import { CommercialLaunchEngine } from './launch/commercial-launch-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -155,6 +156,7 @@ export async function bootstrap(customPort?: number) {
   const viewerExperienceEngine = new ViewerExperienceEngine(process.env.APP_SECRET);
   const aiEnterpriseEngine = new AiEnterpriseCommandCenterEngine();
   const productionReadinessEngine = new ProductionReadinessEngine();
+  const commercialLaunchEngine = new CommercialLaunchEngine();
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -2570,7 +2572,73 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 33. 404 No Encontrado
+      // 33. FASE 18: COMMERCIAL LAUNCH & DEPLOYMENT
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/commercial-launch/dashboard' && req.method === 'GET') {
+        const dash = commercialLaunchEngine.getCommercialDashboard();
+        sendJson(200, { status: 'ok', data: dash });
+        return;
+      }
+
+      if (pathname === '/api/v1/commercial-launch/gatekeeper' && req.method === 'GET') {
+        const gk = commercialLaunchEngine.getGatekeeperStatus();
+        sendJson(200, { status: 'ok', data: gk });
+        return;
+      }
+
+      if (pathname === '/api/v1/commercial-launch/invitations' && req.method === 'GET') {
+        const invs = commercialLaunchEngine.listInvitations();
+        sendJson(200, { status: 'ok', data: invs });
+        return;
+      }
+
+      if (pathname === '/api/v1/commercial-launch/invitations' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const inv = commercialLaunchEngine.createInvitation(body);
+          sendJson(201, { status: 'ok', data: inv });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'INVITATION_CREATION_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/commercial-launch/invitations/redeem' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = commercialLaunchEngine.validateAndRedeemInvitation(body.code, body.accountType);
+        if (res.valid) {
+          sendJson(200, { status: 'ok', data: res });
+        } else {
+          sendJson(403, { status: 'error', code: 'INVITATION_INVALID', message: res.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/commercial-launch/gateways' && req.method === 'GET') {
+        const gateways = commercialLaunchEngine.listGateways();
+        sendJson(200, { status: 'ok', data: gateways });
+        return;
+      }
+
+      if (pathname === '/api/v1/commercial-launch/gateways/sandbox-payment' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const tx = commercialLaunchEngine.simulateSandboxPayment(body);
+          sendJson(200, { status: 'ok', data: tx });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'SANDBOX_PAYMENT_ERROR', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/commercial-launch/hosting-scenarios' && req.method === 'GET') {
+        const scenarios = commercialLaunchEngine.getHostingScenarios();
+        sendJson(200, { status: 'ok', data: scenarios });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 34. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {

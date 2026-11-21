@@ -211,13 +211,24 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (8) Suite de 10 pruebas unitarias aprobadas en [apps/api/src/readiness/production-readiness-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/readiness/production-readiness-engine.test.ts);
   (9) Interfaz visual de mando en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) (#view-readiness) sincronizada con `index.html` y paquete limpio;
   (10) Total plataforma: **598 pruebas automatizadas aprobadas (593 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D151` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Ultimate Commercial Launch & Deployment, Pasarelas CCBill/Segpay Sandbox, Beta Cerrada y Hosting FinOps (Fase 18 - Módulos 1 a 25 - D152):
+  (1) Marco de lanzamiento comercial en [docs/FASE_18_COMMERCIAL_LAUNCH_DEPLOYMENT.md](file:///d:/proyectos/webcams/docs/FASE_18_COMMERCIAL_LAUNCH_DEPLOYMENT.md);
+  (2) Implementación de `CommercialLaunchEngine` en [apps/api/src/launch/commercial-launch-engine.ts](file:///d:/proyectos/webcams/apps/api/src/launch/commercial-launch-engine.ts);
+  (3) Launch Gatekeeper dictaminando formalmente `READY_FOR_CLOSED_BETA` (Etapa C) con detalle de los 3 requisitos externos pendientes para Producción Pública;
+  (4) Gestor de invitaciones para Beta Cerrada con control de cupos y expiración para modelos, espectadores y estudios;
+  (5) Adaptadores desacoplados de pasarelas de alto riesgo (CCBill y Segpay) operando en modo Sandbox seguro con acreditación de tokens sin cobro a tarjetas de crédito (Regla 7);
+  (6) Análisis FinOps en 3 escenarios reales (A: $270 USD/mes, B: $1,115 USD/mes, C: $4,170 USD/mes);
+  (7) Montaje de 8 endpoints REST en `apps/api/src/main.ts` (`/api/v1/commercial-launch/*`);
+  (8) Suite de 9 pruebas unitarias aprobadas en [apps/api/src/launch/commercial-launch-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/launch/commercial-launch-engine.test.ts);
+  (9) Interfaz interactiva en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) (#view-commercial-launch) sincronizada con `index.html` y paquete limpio actualizado;
+  (10) Total plataforma: **607 pruebas automatizadas aprobadas (602 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D152` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (593 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (602 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **598 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **607 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
