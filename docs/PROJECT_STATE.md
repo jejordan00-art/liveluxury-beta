@@ -103,13 +103,23 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (8) Suite de 9 pruebas unitarias aprobadas en [apps/api/src/obs/obs-control-overlays-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/obs/obs-control-overlays-engine.test.ts);
   (9) Integración en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) dentro de Creator Studio (`#studio-panel-obs-center`) con conmutador de escenas 1-clic y simulador de alerta de propina en tiempo real;
   (10) Total plataforma: **515 pruebas automatizadas aprobadas (510 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D142` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Centro de Producción Studio Pro, Multicámara, Mezclador Multicanal y Director Óptico IA (Fase 8 - Módulos 1, 2, 3, 4, 5, 7, 18, 22, 23, 24 - D143):
+  (1) Matriz maestra de 25 módulos de producción audiovisual en [docs/FASE_8_MATRIZ_PRODUCCION_AUDIOVISUAL.md](file:///d:/proyectos/webcams/docs/FASE_8_MATRIZ_PRODUCCION_AUDIOVISUAL.md);
+  (2) Implementación de `StudioProProductionEngine` en [apps/api/src/production/studio-pro-production-engine.ts](file:///d:/proyectos/webcams/apps/api/src/production/studio-pro-production-engine.ts) con composición multicámara (`SOLO_MAIN`, `SPLIT_SCREEN` 50/50, `PICTURE_IN_PICTURE` y `MULTI_VIEW_4X`);
+  (3) Bus dual de emisión Preview/Program (A/B) con transiciones cinematográficas (`CUT` 0ms, `AUTO FADE` 300ms, `SLIDE` 400ms, `DISSOLVE` 500ms) y prevención de conmutaciones redundantes de bus idéntico;
+  (4) Mezclador de audio profesional de 3 canales (Micrófono Vocal, Micrófono Ambiental / Lovense, Audio de Alertas) con medidores de picos dBFS (-60 a +12 dB), limitador de clipping a -0.5 dBFS, puerta de ruido y compresor;
+  (5) AI Stream Director con diagnóstico óptico no invasivo sobre telemetría de cuadros (subexposición, sobreexposición, contraluz severo backlit y balance de color cálido/frío) recomendando correcciones físicas de iluminación;
+  (6) Montaje de 7 endpoints REST en `apps/api/src/main.ts` (`/api/v1/production/composition`, `/scene/preview`, `/transition/execute`, `/audio-mixer`, `/audio-mixer/channel`, `/ai-director/diagnose-optics`, `/studio-state`);
+  (7) Suite de 9 pruebas unitarias aprobadas en [apps/api/src/production/studio-pro-production-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/production/studio-pro-production-engine.test.ts);
+  (8) Integración en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) dentro de Creator Studio (`#studio-panel-studiopro`) con monitores duales Preview/Program, botones T-bar/Fade, vúmetros con alerta de clipping y diagnósticos ópticos interactivos;
+  (9) Total plataforma: **524 pruebas automatizadas aprobadas (519 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D143` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (510 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (519 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **515 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **524 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.

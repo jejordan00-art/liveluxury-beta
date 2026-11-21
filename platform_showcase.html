@@ -2103,6 +2103,9 @@
         <button onclick="switchStudioTab('obs-center')" id="studio-tab-obs-center" class="studio-subtab px-4 py-2 rounded-lg font-bold text-cyan-300 hover:text-white hover:bg-[#211A35] transition flex items-center gap-1.5">
           🎬 OBS Control & Overlays (Fase 7)
         </button>
+        <button onclick="switchStudioTab('studiopro')" id="studio-tab-studiopro" class="studio-subtab px-4 py-2 rounded-lg font-bold text-fuchsia-300 hover:text-white hover:bg-[#211A35] transition flex items-center gap-1.5">
+          🎛️ Studio Pro (Producción Fase 8)
+        </button>
       </div>
 
       <!-- Panel 1: Cámara & Retorno en Vivo -->
@@ -3091,6 +3094,308 @@
           <p class="text-[11px] text-zinc-400 pt-1">
             <strong>Diagnóstico Automático:</strong> Transmisión óptima a 1080p60. La red y la tarjeta gráfica operan dentro de los umbrales seguros recomendados para espectáculos de alta fidelidad.
           </p>
+        </div>
+
+      </div>
+
+      <!-- Panel 9: Studio Pro — Centro de Producción Audiovisual (Fase 8) -->
+      <div id="studio-panel-studiopro" class="studio-panel hidden space-y-6">
+        <!-- Header de Studio Pro -->
+        <div class="bg-[#191328] border border-[#2b2146] rounded-2xl p-5 shadow-xl flex flex-wrap justify-between items-center gap-3">
+          <div>
+            <h4 class="font-bold text-base text-white flex items-center gap-2">
+              <span>🎛️</span> Studio Pro — Consola de Producción Multicámara & Mezclador
+            </h4>
+            <p class="text-xs text-zinc-400">
+              Control de emisión dual (Previo / Programa), composición multicámara (Split/PiP), mezclador de audio multicanal e inteligencia audiovisual en vivo (Fase 8)
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="studiopro-program-badge" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">
+              🔴 AL AIRE: Show Principal (1080p60)
+            </span>
+            <span id="studiopro-preview-badge" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              🟢 PREVIO: Pantalla Dividida (50/50)
+            </span>
+          </div>
+        </div>
+
+        <!-- Monitor Dual: PREVIEW vs PROGRAM con Controles Centrales de Transición -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+          <!-- Monitor Izquierdo: PREVIEW (Verde) -->
+          <div class="lg:col-span-5 bg-[#140f21] border-2 border-emerald-500/50 rounded-2xl p-3.5 space-y-2 shadow-xl">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-bold text-emerald-400 flex items-center gap-1.5 font-mono">
+                <span>🟢</span> PREVIEW (Previo en Preparación)
+              </span>
+              <span id="preview-scene-title" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">
+                Multicámara Split (50/50)
+              </span>
+            </div>
+
+            <!-- Canvas de Previo -->
+            <div class="relative aspect-video bg-[#0a0710] rounded-xl overflow-hidden border border-[#2b2146] flex items-center justify-center">
+              <div id="studiopro-preview-canvas" class="w-full h-full flex divide-x divide-white/20">
+                <div class="w-1/2 h-full bg-[#1b152b] flex flex-col items-center justify-center p-2 text-center">
+                  <span class="text-2xl mb-1">📷</span>
+                  <span class="text-white text-[11px] font-bold">Cam 1: Brio 4K</span>
+                  <span class="text-[9px] text-zinc-400">Plano General</span>
+                </div>
+                <div class="w-1/2 h-full bg-[#241a3a] flex flex-col items-center justify-center p-2 text-center">
+                  <span class="text-2xl mb-1">🎥</span>
+                  <span class="text-white text-[11px] font-bold">Cam 2: Sony A6400</span>
+                  <span class="text-[9px] text-cyan-300">Close-Up Detalle</span>
+                </div>
+              </div>
+              <div class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/70 text-emerald-400 text-[9px] font-mono">
+                RESOLUCIÓN: 1080p60 • NO EN EL AIRE
+              </div>
+            </div>
+
+            <div class="flex justify-between items-center pt-1 text-xs">
+              <label class="text-[10px] text-zinc-400">Preparar en Previo:</label>
+              <select id="studiopro-preview-select" onchange="setStudioProPreview(this.value)" class="bg-[#211A35] border border-[#342752] rounded-lg px-2 py-1 text-xs text-white">
+                <option value="SCENE_MAIN_SOLO">1. Show Principal (Solo Cam 1)</option>
+                <option value="SCENE_MULTICAM_SPLIT" selected>2. Multicámara Pantalla Dividida (50/50)</option>
+                <option value="SCENE_MULTICAM_PIP">3. Multicámara Picture-in-Picture (PiP)</option>
+                <option value="SCENE_PRIVATE_VIP">4. Show Privado VIP (Cortina)</option>
+                <option value="SCENE_BRB_PAUSE">5. Pausa / Volvemos Pronto</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Controles Centrales de Transición A/B -->
+          <div class="lg:col-span-2 flex flex-col items-center justify-center gap-3 py-2">
+            <span class="text-[10px] uppercase font-bold text-zinc-500 tracking-wider">Transición</span>
+            
+            <button onclick="executeStudioProTransition('CUT', 0)" class="w-full py-2.5 rounded-xl bg-[#211A35] hover:bg-[#2c2247] border border-[#342752] text-white font-bold text-xs shadow transition flex items-center justify-center gap-1.5 active:scale-95">
+              <span>▶</span> CORTE (0ms)
+            </button>
+
+            <button onclick="executeStudioProTransition('FADE', 300)" class="w-full py-3 rounded-xl gradient-luxury hover:opacity-90 text-white font-black text-xs shadow-lg glow-fuchsia transition flex items-center justify-center gap-1.5 active:scale-95">
+              <span>⚡</span> AUTO FADE (300ms)
+            </button>
+
+            <button onclick="executeStudioProTransition('DISSOLVE', 500)" class="w-full py-2 rounded-xl bg-[#211A35] hover:bg-[#2c2247] border border-[#342752] text-cyan-300 font-bold text-xs transition flex items-center justify-center gap-1.5 active:scale-95">
+              <span>🌊</span> DISOLVER (500ms)
+            </button>
+
+            <div class="w-full text-center text-[10px] text-zinc-500 font-mono">
+              [BUS A/B ACTIVO]
+            </div>
+          </div>
+
+          <!-- Monitor Derecho: PROGRAM (Rojo) -->
+          <div class="lg:col-span-5 bg-[#140f21] border-2 border-[#EC4899] rounded-2xl p-3.5 space-y-2 shadow-xl">
+            <div class="flex justify-between items-center text-xs">
+              <span class="font-bold text-[#EC4899] flex items-center gap-1.5 font-mono">
+                <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span> PROGRAM (Señal en el Aire)
+              </span>
+              <span id="program-scene-title" class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-bold">
+                Show Principal (Solo Cam 1)
+              </span>
+            </div>
+
+            <!-- Canvas de Programa -->
+            <div class="relative aspect-video bg-[#0a0710] rounded-xl overflow-hidden border border-[#2b2146] flex items-center justify-center">
+              <div id="studiopro-program-canvas" class="w-full h-full bg-[#191328] flex flex-col items-center justify-center p-4 text-center">
+                <span class="text-3xl mb-1">💃</span>
+                <strong class="text-white text-sm">Valentina Restrepo (En Vivo)</strong>
+                <span class="text-xs text-emerald-400 font-mono">1080p60 • 6,000 kbps • 842 Espectadores</span>
+              </div>
+              <div class="absolute top-2 right-2 px-2 py-0.5 rounded bg-rose-600 text-white font-black text-[9px] tracking-wider animate-pulse">
+                ● EN DIRECTO
+              </div>
+              <div class="absolute bottom-2 left-2 px-2 py-0.5 rounded bg-black/70 text-zinc-300 text-[9px] font-mono">
+                MARCA DE AGUA ANTI-RIPPING ACTIVA
+              </div>
+            </div>
+
+            <div class="flex justify-between items-center pt-1 text-xs text-zinc-400">
+              <span>Salida: <strong class="text-white">WebRTC SFU + LL-HLS</strong></span>
+              <span class="text-emerald-400 font-bold">✓ 0 cuadros perdidos</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fila 2: Selector de Composición Multicámara & Dispositivos -->
+        <div class="p-5 rounded-2xl bg-[#191328] border border-[#2b2146] space-y-4 text-xs">
+          <div class="flex flex-wrap justify-between items-center gap-3 border-b border-[#2b2146] pb-2">
+            <div>
+              <strong class="text-white text-sm block">🎥 Sistema de Composición Multicámara en Tiempo Real</strong>
+              <span class="text-zinc-400 text-[11px]">Sincroniza múltiples sensores de video simultáneos sin sobrecargar la GPU</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px] font-bold font-mono">
+              Sincronización A/V: ±2ms
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+            <button onclick="setStudioProComposition('SOLO_MAIN')" id="comp-btn-SOLO_MAIN" class="p-3 rounded-xl bg-[#211A35] hover:bg-[#2b2146] border border-[#342752] text-left transition flex flex-col justify-between space-y-1">
+              <span class="text-xl">👤</span>
+              <strong class="text-white text-xs">Solo Principal (100%)</strong>
+              <span class="text-[10px] text-zinc-400">Encuadre estándar</span>
+            </button>
+
+            <button onclick="setStudioProComposition('SPLIT_SCREEN')" id="comp-btn-SPLIT_SCREEN" class="p-3 rounded-xl gradient-luxury border border-[#EC4899]/50 text-left transition flex flex-col justify-between space-y-1 shadow-md glow-fuchsia">
+              <span class="text-xl">👥</span>
+              <strong class="text-white text-xs">Pantalla Dividida (50/50)</strong>
+              <span class="text-[10px] text-zinc-200">2 cámaras en paralelo</span>
+            </button>
+
+            <button onclick="setStudioProComposition('PICTURE_IN_PICTURE')" id="comp-btn-PICTURE_IN_PICTURE" class="p-3 rounded-xl bg-[#211A35] hover:bg-[#2b2146] border border-[#342752] text-left transition flex flex-col justify-between space-y-1">
+              <span class="text-xl">🖼️</span>
+              <strong class="text-white text-xs">Picture-in-Picture (PiP)</strong>
+              <span class="text-[10px] text-zinc-400">Miniatura en esquina</span>
+            </button>
+
+            <button onclick="setStudioProComposition('MULTI_VIEW_4X')" id="comp-btn-MULTI_VIEW_4X" class="p-3 rounded-xl bg-[#211A35] hover:bg-[#2b2146] border border-[#342752] text-left transition flex flex-col justify-between space-y-1">
+              <span class="text-xl">🔲</span>
+              <strong class="text-white text-xs">Matriz Multiview 4X</strong>
+              <span class="text-[10px] text-zinc-400">Cuadrante 4 fuentes</span>
+            </button>
+          </div>
+
+          <!-- Asignación de Cámaras a Ranuras -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#2b2146]">
+            <div>
+              <label class="text-[10px] text-zinc-400 block mb-1 font-bold">Cámara Ranura 1 (Plano Principal):</label>
+              <select id="studiopro-cam1-select" class="w-full bg-[#101018] border border-[#342752] rounded-lg px-2.5 py-1.5 text-white font-semibold">
+                <option value="cam_logitech_brio" selected>Logitech Brio 4K (Sensor Gran Angular)</option>
+                <option value="cam_sony_a6400">Sony Alpha A6400 (Cam Link 4K)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] text-zinc-400 block mb-1 font-bold">Cámara Ranura 2 (Plano Secundario / Detalle):</label>
+              <select id="studiopro-cam2-select" class="w-full bg-[#101018] border border-[#342752] rounded-lg px-2.5 py-1.5 text-cyan-300 font-semibold">
+                <option value="cam_sony_a6400" selected>Sony Alpha A6400 (Close-Up Detalle 50mm)</option>
+                <option value="cam_logitech_brio">Logitech Brio 4K (Sensor Gran Angular)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fila 3: Mezclador Profesional de Audio Multicanal & AI Stream Director -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 text-xs">
+          <!-- Mezclador de Audio de 3 Canales con Vúmetros dBFS -->
+          <div class="lg:col-span-7 p-5 rounded-2xl bg-[#191328] border border-[#2b2146] space-y-4">
+            <div class="flex justify-between items-center border-b border-[#2b2146] pb-2">
+              <strong class="text-white text-sm flex items-center gap-2">
+                <span>🎚️</span> Mezclador Profesional de Audio (Web Audio API & OBS)
+              </strong>
+              <span id="audio-clipping-badge" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">
+                ✓ Sin Saturación (Headroom Seguro)
+              </span>
+            </div>
+
+            <div class="space-y-3">
+              <!-- Canal 1: Voz Principal -->
+              <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] space-y-2">
+                <div class="flex justify-between items-center">
+                  <strong class="text-white">🎤 Micrófono Creadora (Shure MV7)</strong>
+                  <div class="flex items-center gap-2">
+                    <span class="text-zinc-400 text-[10px] font-mono">Ganancia: +2.0 dB</span>
+                    <button onclick="toggleAudioMute('MIC_VOCAL')" id="mute-btn-MIC_VOCAL" class="px-2 py-0.5 rounded bg-emerald-600/30 text-emerald-300 text-[10px] font-bold">Activo</button>
+                  </div>
+                </div>
+                <!-- Vúmetro dBFS animado -->
+                <div class="flex items-center gap-2">
+                  <span class="text-[9px] text-zinc-500 font-mono w-10">-6 dBFS</span>
+                  <div class="flex-1 bg-[#101018] rounded-full h-3 overflow-hidden p-0.5 border border-[#342752]">
+                    <div id="vumeter-MIC_VOCAL" class="h-full rounded-full bg-gradient-to-r from-emerald-500 via-amber-400 to-rose-500 transition-all duration-150" style="width: 82%;"></div>
+                  </div>
+                  <span class="text-[9px] text-emerald-400 font-mono">NoiseGate ON</span>
+                </div>
+              </div>
+
+              <!-- Canal 2: Música / Ambiente -->
+              <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] space-y-2">
+                <div class="flex justify-between items-center">
+                  <strong class="text-zinc-300">🎵 Audio Ambiente / Música de Fondo</strong>
+                  <div class="flex items-center gap-2">
+                    <span class="text-zinc-400 text-[10px] font-mono">Fader: 40%</span>
+                    <button onclick="toggleAudioMute('MIC_ROOM')" id="mute-btn-MIC_ROOM" class="px-2 py-0.5 rounded bg-emerald-600/30 text-emerald-300 text-[10px] font-bold">Activo</button>
+                  </div>
+                </div>
+                <!-- Vúmetro dBFS animado -->
+                <div class="flex items-center gap-2">
+                  <span class="text-[9px] text-zinc-500 font-mono w-10">-18 dBFS</span>
+                  <div class="flex-1 bg-[#101018] rounded-full h-3 overflow-hidden p-0.5 border border-[#342752]">
+                    <div id="vumeter-MIC_ROOM" class="h-full rounded-full bg-emerald-500 transition-all duration-150" style="width: 48%;"></div>
+                  </div>
+                  <span class="text-[9px] text-zinc-400 font-mono">Atenuación Auto</span>
+                </div>
+              </div>
+
+              <!-- Canal 3: Efectos y Alertas de Propinas -->
+              <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] space-y-2">
+                <div class="flex justify-between items-center">
+                  <strong class="text-purple-300">🔔 Sonidos de Alertas y Propinas</strong>
+                  <div class="flex items-center gap-2">
+                    <span class="text-zinc-400 text-[10px] font-mono">Fader: 70%</span>
+                    <button onclick="toggleAudioMute('ALERT_AUDIO')" id="mute-btn-ALERT_AUDIO" class="px-2 py-0.5 rounded bg-emerald-600/30 text-emerald-300 text-[10px] font-bold">Activo</button>
+                  </div>
+                </div>
+                <!-- Vúmetro dBFS animado -->
+                <div class="flex items-center gap-2">
+                  <span class="text-[9px] text-zinc-500 font-mono w-10">-10 dBFS</span>
+                  <div class="flex-1 bg-[#101018] rounded-full h-3 overflow-hidden p-0.5 border border-[#342752]">
+                    <div id="vumeter-ALERT_AUDIO" class="h-full rounded-full bg-gradient-to-r from-emerald-500 to-amber-400 transition-all duration-150" style="width: 68%;"></div>
+                  </div>
+                  <span class="text-[9px] text-purple-300 font-mono">Compresor ON</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI Stream Director & Diagnóstico de Iluminación -->
+          <div class="lg:col-span-5 p-5 rounded-2xl bg-[#191328] border border-[#2b2146] space-y-3">
+            <div class="flex justify-between items-center border-b border-[#2b2146] pb-2">
+              <strong class="text-white text-sm flex items-center gap-2">
+                <span>🤖</span> AI Stream Director (Inteligencia Óptica)
+              </strong>
+              <span id="ai-director-badge" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">
+                100% Óptimo
+              </span>
+            </div>
+
+            <div class="space-y-2 text-[11px]">
+              <div class="p-3 rounded-xl bg-[#211A35] space-y-1">
+                <div class="flex justify-between">
+                  <span class="text-zinc-400">Nivel de Iluminación:</span>
+                  <strong class="text-white font-mono" id="ai-optics-lum">110 / 255 (Equilibrada)</strong>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-zinc-400">Relación de Contraste:</span>
+                  <strong class="text-emerald-400 font-mono" id="ai-optics-contrast">3.5:1 (Sin Sombras Duras)</strong>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-zinc-400">Temperatura de Color:</span>
+                  <strong class="text-amber-300 font-mono" id="ai-optics-temp">5,400 K (Luz Día Cálida)</strong>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-zinc-400">Índice de Nitidez Facial:</span>
+                  <strong class="text-cyan-300 font-mono" id="ai-optics-sharp">92 / 100 (Alta Definición)</strong>
+                </div>
+              </div>
+
+              <div id="ai-director-advice-box" class="p-3 rounded-xl bg-purple-950/30 border border-purple-500/40 text-purple-200 space-y-1">
+                <strong class="block text-white">Dictamen del Director Técnico:</strong>
+                <p id="ai-director-advice-text" class="text-zinc-300 leading-relaxed text-[11px]">
+                  "Iluminación frontal simétrica excelente. Los tonos de piel se capturan con fidelidad sin saturar el sensor de la cámara Brio 4K."
+                </p>
+              </div>
+
+              <div class="flex gap-2 pt-1">
+                <button onclick="simulateBacklightWarning()" class="flex-1 py-1.5 rounded-lg bg-amber-600/30 hover:bg-amber-600/50 border border-amber-500/40 text-amber-200 text-[10px] font-bold transition">
+                  ⚠️ Simular Contraluz
+                </button>
+                <button onclick="resetAiDirectorOptics()" class="flex-1 py-1.5 rounded-lg bg-[#211A35] hover:bg-[#2b2146] border border-[#342752] text-zinc-300 text-[10px] font-bold transition">
+                  ↺ Restablecer Óptica
+                </button>
+              </div>
+            </div>
+          </div>
         </div>
 
       </div>
@@ -7193,6 +7498,191 @@
         navigator.clipboard?.writeText(urlInput.value).catch(() => {});
       }
       showSystemChatNotice('📋 [Browser Source] URL firmada para OBS copiada. Configura tamaño 800x600 en OBS.');
+    }
+
+    // =========================================================================
+    // FASE 8: STUDIO PRO — CENTRO DE PRODUCCIÓN MULTICÁMARA & MEZCLADOR A/V
+    // =========================================================================
+    let studioProState = {
+      programSceneId: 'SCENE_MAIN_SOLO',
+      programTitle: 'Show Principal (Solo Cam 1)',
+      previewSceneId: 'SCENE_MULTICAM_SPLIT',
+      previewTitle: 'Multicámara Pantalla Dividida (50/50)',
+      compositionMode: 'SPLIT_SCREEN',
+    };
+
+    function setStudioProPreview(sceneId) {
+      const titles = {
+        SCENE_MAIN_SOLO: 'Show Principal (Solo Cam 1)',
+        SCENE_MULTICAM_SPLIT: 'Multicámara Pantalla Dividida (50/50)',
+        SCENE_MULTICAM_PIP: 'Multicámara Picture-in-Picture (PiP)',
+        SCENE_PRIVATE_VIP: 'Show Privado VIP (Cortina)',
+        SCENE_BRB_PAUSE: 'Pausa / Volvemos Pronto',
+      };
+      studioProState.previewSceneId = sceneId;
+      studioProState.previewTitle = titles[sceneId] || sceneId;
+
+      const titleEl = document.getElementById('preview-scene-title');
+      if (titleEl) titleEl.innerText = studioProState.previewTitle;
+
+      const previewCanvas = document.getElementById('studiopro-preview-canvas');
+      if (previewCanvas) {
+        if (sceneId === 'SCENE_MULTICAM_SPLIT') {
+          previewCanvas.className = 'w-full h-full flex divide-x divide-white/20';
+          previewCanvas.innerHTML = `
+            <div class="w-1/2 h-full bg-[#1b152b] flex flex-col items-center justify-center p-2 text-center">
+              <span class="text-2xl mb-1">📷</span>
+              <span class="text-white text-[11px] font-bold">Cam 1: Brio 4K</span>
+              <span class="text-[9px] text-zinc-400">Plano General</span>
+            </div>
+            <div class="w-1/2 h-full bg-[#241a3a] flex flex-col items-center justify-center p-2 text-center">
+              <span class="text-2xl mb-1">🎥</span>
+              <span class="text-white text-[11px] font-bold">Cam 2: Sony A6400</span>
+              <span class="text-[9px] text-cyan-300">Close-Up Detalle</span>
+            </div>
+          `;
+        } else if (sceneId === 'SCENE_MULTICAM_PIP') {
+          previewCanvas.className = 'w-full h-full relative bg-[#1b152b] flex items-center justify-center';
+          previewCanvas.innerHTML = `
+            <div class="flex flex-col items-center justify-center text-center">
+              <span class="text-3xl mb-1">📷</span>
+              <span class="text-white text-xs font-bold">Cam 1: Brio 4K (Fondo)</span>
+            </div>
+            <div class="absolute bottom-3 right-3 w-28 h-20 bg-[#241a3a] rounded-lg border-2 border-emerald-400 shadow-lg flex flex-col items-center justify-center text-center p-1">
+              <span class="text-sm">🎥</span>
+              <span class="text-[9px] text-white font-bold">Sony A6400 (PiP)</span>
+            </div>
+          `;
+        } else if (sceneId === 'SCENE_PRIVATE_VIP') {
+          previewCanvas.className = 'w-full h-full bg-purple-950/70 flex flex-col items-center justify-center p-4 text-center';
+          previewCanvas.innerHTML = `
+            <span class="text-3xl mb-1">🔒</span>
+            <strong class="text-amber-300 text-xs">Escena Privada VIP</strong>
+            <span class="text-[10px] text-zinc-300">Cortina lista para emitir</span>
+          `;
+        } else {
+          previewCanvas.className = 'w-full h-full bg-[#1b152b] flex flex-col items-center justify-center p-4 text-center';
+          previewCanvas.innerHTML = `
+            <span class="text-3xl mb-1">💃</span>
+            <strong class="text-white text-xs">${studioProState.previewTitle}</strong>
+            <span class="text-[10px] text-zinc-400">1080p60 Listo para conmutar</span>
+          `;
+        }
+      }
+
+      showSystemChatNotice(`🟢 [Studio Pro] Escena armada en Previo: "${studioProState.previewTitle}".`);
+    }
+
+    function executeStudioProTransition(type, durationMs) {
+      if (studioProState.previewSceneId === studioProState.programSceneId) {
+        showSystemChatNotice('⚠️ [Studio Pro] La escena en Previo es idéntica a la señal en Programa.');
+        return;
+      }
+
+      const tempId = studioProState.programSceneId;
+      const tempTitle = studioProState.programTitle;
+
+      studioProState.programSceneId = studioProState.previewSceneId;
+      studioProState.programTitle = studioProState.previewTitle;
+
+      studioProState.previewSceneId = tempId;
+      studioProState.previewTitle = tempTitle;
+
+      // Actualizar UI
+      document.getElementById('program-scene-title').innerText = studioProState.programTitle;
+      document.getElementById('preview-scene-title').innerText = studioProState.previewTitle;
+      document.getElementById('studiopro-program-badge').innerText = `🔴 AL AIRE: ${studioProState.programTitle}`;
+      document.getElementById('studiopro-preview-badge').innerText = `🟢 PREVIO: ${studioProState.previewTitle}`;
+
+      // Efecto visual en Program Canvas
+      const progCanvas = document.getElementById('studiopro-program-canvas');
+      if (progCanvas) {
+        progCanvas.classList.add('opacity-40');
+        setTimeout(() => {
+          progCanvas.classList.remove('opacity-40');
+          progCanvas.innerHTML = `
+            <span class="text-3xl mb-1">💃</span>
+            <strong class="text-white text-sm">${studioProState.programTitle}</strong>
+            <span class="text-xs text-emerald-400 font-mono">1080p60 • 6,000 kbps • 842 Espectadores</span>
+          `;
+        }, Math.max(50, durationMs / 2));
+      }
+
+      showSystemChatNotice(`⚡ [Studio Pro] Transición "${type}" ejecutada (${durationMs}ms). Programa ahora en: "${studioProState.programTitle}".`);
+    }
+
+    function setStudioProComposition(mode) {
+      ['SOLO_MAIN', 'SPLIT_SCREEN', 'PICTURE_IN_PICTURE', 'MULTI_VIEW_4X'].forEach(m => {
+        const btn = document.getElementById('comp-btn-' + m);
+        if (btn) {
+          btn.className = m === mode
+            ? 'p-3 rounded-xl gradient-luxury border border-[#EC4899]/50 text-left transition flex flex-col justify-between space-y-1 shadow-md glow-fuchsia'
+            : 'p-3 rounded-xl bg-[#211A35] hover:bg-[#2b2146] border border-[#342752] text-left transition flex flex-col justify-between space-y-1';
+        }
+      });
+      studioProState.compositionMode = mode;
+      if (mode === 'SPLIT_SCREEN') {
+        setStudioProPreview('SCENE_MULTICAM_SPLIT');
+      } else if (mode === 'PICTURE_IN_PICTURE') {
+        setStudioProPreview('SCENE_MULTICAM_PIP');
+      } else {
+        setStudioProPreview('SCENE_MAIN_SOLO');
+      }
+      showSystemChatNotice(`🎥 [Multicámara] Modo de composición cambiado a: ${mode}.`);
+    }
+
+    function toggleAudioMute(channelId) {
+      const btn = document.getElementById('mute-btn-' + channelId);
+      if (btn) {
+        const isCurrentlyMuted = btn.innerText === 'MUTE';
+        if (isCurrentlyMuted) {
+          btn.className = 'px-2 py-0.5 rounded bg-emerald-600/30 text-emerald-300 text-[10px] font-bold';
+          btn.innerText = 'Activo';
+          showSystemChatNotice(`🎤 [Mezclador] Canal ${channelId} reactivado.`);
+        } else {
+          btn.className = 'px-2 py-0.5 rounded bg-rose-600/30 text-rose-300 text-[10px] font-bold';
+          btn.innerText = 'MUTE';
+          showSystemChatNotice(`🔇 [Mezclador] Canal ${channelId} silenciado.`);
+        }
+      }
+    }
+
+    function simulateBacklightWarning() {
+      const adviceBox = document.getElementById('ai-director-advice-box');
+      const adviceText = document.getElementById('ai-director-advice-text');
+      const badge = document.getElementById('ai-director-badge');
+      const contrast = document.getElementById('ai-optics-contrast');
+
+      if (adviceBox && adviceText && badge) {
+        badge.className = 'px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold';
+        badge.innerText = '⚠️ ALERTA CONTRALUZ';
+        if (contrast) {
+          contrast.className = 'text-amber-400 font-mono';
+          contrast.innerText = '7.8:1 (Contraluz Excesivo)';
+        }
+        adviceBox.className = 'p-3 rounded-xl bg-amber-950/40 border border-amber-500/50 text-amber-200 space-y-1';
+        adviceText.innerText = '🚨 Contraluz excesivo detectado por AI Stream Director. La ventana trasera o foco directo oscurece el rostro. Active la luz frontal Key Light a intensidad 70%.';
+        showSystemChatNotice('🤖 [AI Stream Director] Alerta de contraluz óptico detectada.');
+      }
+    }
+
+    function resetAiDirectorOptics() {
+      const adviceBox = document.getElementById('ai-director-advice-box');
+      const adviceText = document.getElementById('ai-director-advice-text');
+      const badge = document.getElementById('ai-director-badge');
+      const contrast = document.getElementById('ai-optics-contrast');
+
+      if (adviceBox && adviceText && badge) {
+        badge.className = 'px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold';
+        badge.innerText = '100% Óptimo';
+        if (contrast) {
+          contrast.className = 'text-emerald-400 font-mono';
+          contrast.innerText = '3.5:1 (Sin Sombras Duras)';
+        }
+        adviceBox.className = 'p-3 rounded-xl bg-purple-950/30 border border-purple-500/40 text-purple-200 space-y-1';
+        adviceText.innerText = '"Iluminación frontal simétrica excelente. Los tonos de piel se capturan con fidelidad sin saturar el sensor de la cámara Brio 4K."';
+        showSystemChatNotice('✓ [AI Stream Director] Telemetría óptica restablecida a valores calibrados.');
+      }
     }
 
     // Inicializar catálogo del marketplace en la carga

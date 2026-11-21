@@ -58,6 +58,7 @@ import { ModelAndStudioAiCopilotEngine } from './ai-copilot/model-studio-copilot
 import { InternationalExpansionEngine } from './international/international-expansion-engine.ts';
 import { MultiregionInfrastructureEngine } from './infrastructure/multiregion-infrastructure-engine.ts';
 import { ObsControlAndOverlaysEngine } from './obs/obs-control-overlays-engine.ts';
+import { StudioProProductionEngine } from './production/studio-pro-production-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -137,6 +138,7 @@ export async function bootstrap(customPort?: number) {
   const internationalExpansionEngine = new InternationalExpansionEngine(process.env.APP_SECRET);
   const multiregionInfrastructureEngine = new MultiregionInfrastructureEngine();
   const obsControlAndOverlaysEngine = new ObsControlAndOverlaysEngine(process.env.APP_SECRET);
+  const studioProProductionEngine = new StudioProProductionEngine();
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -1548,7 +1550,103 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 27. 404 No Encontrado
+      // 27. Estudio Virtual Studio Pro & Producción Multicámara (Fase 8)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/production/profile' && req.method === 'GET') {
+        const modelId = session?.userId || query.modelUserId || 'usr_model_valentina';
+        const profile = studioProProductionEngine.getOrCreateProfile(modelId);
+        sendJson(200, { status: 'ok', data: profile });
+        return;
+      }
+
+      if (pathname === '/api/v1/production/multicam/compose' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const modelId = session?.userId || body.modelUserId || 'usr_model_valentina';
+        try {
+          const comp = studioProProductionEngine.setCompositionMode(modelId, {
+            sceneId: body.sceneId || 'SCENE_MAIN_SOLO',
+            mode: body.mode || 'SOLO_MAIN',
+            primaryCameraId: body.primaryCameraId || 'cam_logitech_brio',
+            secondaryCameraId: body.secondaryCameraId,
+            pipPosition: body.pipPosition,
+            pipScalePct: body.pipScalePct,
+            splitRatio: body.splitRatio,
+          });
+          sendJson(200, { status: 'ok', data: comp });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'COMPOSITION_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/production/scene/preview' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const modelId = session?.userId || body.modelUserId || 'usr_model_valentina';
+        try {
+          const prev = studioProProductionEngine.setPreviewScene(modelId, body.sceneId);
+          sendJson(200, { status: 'ok', data: { previewSceneId: prev } });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'SET_PREVIEW_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/production/scene/transition' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const modelId = session?.userId || body.modelUserId || 'usr_model_valentina';
+        try {
+          const transitionRes = studioProProductionEngine.executeTransition(modelId, {
+            transitionType: body.transitionType,
+            durationMs: body.durationMs,
+          });
+          sendJson(200, { status: 'ok', data: transitionRes });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'TRANSITION_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/production/audio/channel' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const modelId = session?.userId || body.modelUserId || 'usr_model_valentina';
+        try {
+          const ch = studioProProductionEngine.updateAudioChannel(modelId, {
+            channelId: body.channelId || 'MIC_VOCAL',
+            volume: body.volume,
+            gainDb: body.gainDb,
+            isMuted: body.isMuted,
+            noiseGateEnabled: body.noiseGateEnabled,
+            compressorEnabled: body.compressorEnabled,
+            simulatedPeakDbFs: body.simulatedPeakDbFs,
+          });
+          sendJson(200, { status: 'ok', data: ch });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'AUDIO_UPDATE_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/production/audio/mixer' && req.method === 'GET') {
+        const modelId = session?.userId || query.modelUserId || 'usr_model_valentina';
+        const mixer = studioProProductionEngine.getAudioMixer(modelId);
+        sendJson(200, { status: 'ok', data: mixer });
+        return;
+      }
+
+      if (pathname === '/api/v1/production/ai-director/analyze' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const diagnosis = studioProProductionEngine.analyzeVideoFrameTelemetry({
+          luminance: body.luminance ?? 110,
+          contrastRatio: body.contrastRatio ?? 3.5,
+          colorTempKelvin: body.colorTempKelvin,
+          sharpnessScore: body.sharpnessScore,
+        });
+        sendJson(200, { status: 'ok', data: diagnosis });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 28. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {
