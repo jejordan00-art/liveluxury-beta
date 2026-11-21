@@ -58,13 +58,20 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (4) Selector interactivo de dispositivos multimedia (cámaras múltiples y micrófonos) en Creator Studio;
   (5) Conmutador de privacidad en Billetera para ocultar rango VIP en salas públicas;
   (6) Total plataforma: **470 pruebas automatizadas aprobadas (465 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D137` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Marketplace de Apps y Bots para Salas en Sandbox Aislado (Fase 3 - Módulo 1 - D138):
+  (1) Matriz diferencial de 15 módulos frente a Chaturbate, CamSoda, Stripchat, MyFreeCams y XLove en [docs/FASE_3_MATRIZ_DIFERENCIAL.md](file:///d:/proyectos/webcams/docs/FASE_3_MATRIZ_DIFERENCIAL.md);
+  (2) Creación de `AppsMarketplaceEngine` en [apps/api/src/apps-marketplace/apps-marketplace-engine.ts](file:///d:/proyectos/webcams/apps/api/src/apps-marketplace/apps-marketplace-engine.ts) con 8 bots oficiales, gestión de instancias por sala, sandbox de permisos (`CHAT_READ`, `CHAT_WRITE`, `TIPS_READ`, `ROOM_SETTINGS`) sin acceso a PII ni billeteras;
+  (3) Montaje de 7 endpoints REST en `apps/api/src/main.ts` (`/api/v1/apps-marketplace/catalog`, `/installed`, `/install`, `/uninstall`, `/toggle`, `/configure`, `/event`);
+  (4) Suite de 9 pruebas unitarias aprobadas en [apps/api/src/apps-marketplace/apps-marketplace-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/apps-marketplace/apps-marketplace-engine.test.ts);
+  (5) Integración completa en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) con directorio de Running Apps en Creator Studio, filtrado por categorías, modal de configuración en sandbox e intercepción en tiempo real de eventos de chat, propinas y bienvenidas;
+  (6) Total plataforma: **479 pruebas automatizadas aprobadas (474 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D138` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (465 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (474 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **470 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **479 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.

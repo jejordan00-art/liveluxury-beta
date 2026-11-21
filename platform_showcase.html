@@ -2683,83 +2683,55 @@
           </div>
         </div>
 
-        <!-- Directorio de Aplicaciones (Running Apps + Explore Apps) -->
+        <!-- Directorio de Aplicaciones y Bots (Fase 3 - Módulo 1: Apps Marketplace) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 text-xs">
-          <!-- Sidebar: Running Apps -->
+          <!-- Sidebar: Running Apps (Bots Activos) -->
           <div class="lg:col-span-4 bg-[#191328] border border-[#2b2146] rounded-2xl p-4 space-y-4">
             <div class="flex justify-between items-center border-b border-[#2b2146] pb-2">
-              <strong class="text-white text-sm">⚙️ Running Apps (3/3 Activas)</strong>
-              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">EN EJECUCIÓN</span>
+              <div>
+                <strong class="text-white text-sm block">⚙️ Bots Activos en Sala</strong>
+                <span class="text-[10px] text-zinc-400">Sandbox con permisos aislados</span>
+              </div>
+              <span id="running-apps-count-badge" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold font-mono">0 ACTIVOS</span>
             </div>
-            <div class="space-y-2.5">
-              <div class="p-3 rounded-xl bg-[#211A35] border border-pink-500/40 flex justify-between items-center">
-                <div class="flex items-center gap-2">
-                  <span class="text-lg">💗</span>
-                  <div>
-                    <strong class="text-white block">My Top Lovers</strong>
-                    <span class="text-[10px] text-zinc-400">Ranking de Reyes de Sala en vivo</span>
-                  </div>
-                </div>
-                <span class="text-emerald-400 font-bold text-[10px]">● Activa</span>
-              </div>
-              <div class="p-3 rounded-xl bg-[#211A35] border border-cyan-500/40 flex justify-between items-center">
-                <div class="flex items-center gap-2">
-                  <span class="text-lg">🎲</span>
-                  <div>
-                    <strong class="text-white block">Roll-the-Dice 2d6</strong>
-                    <span class="text-[10px] text-zinc-400">Dados por 25 fichas + Bono Dobles</span>
-                  </div>
-                </div>
-                <span class="text-emerald-400 font-bold text-[10px]">● Activa</span>
-              </div>
-              <div class="p-3 rounded-xl bg-[#211A35] border border-amber-500/40 flex justify-between items-center">
-                <div class="flex items-center gap-2">
-                  <span class="text-lg">🎡</span>
-                  <div>
-                    <strong class="text-white block">Spin the Wheel</strong>
-                    <span class="text-[10px] text-zinc-400">Ruleta 12 premios por 45 fichas</span>
-                  </div>
-                </div>
-                <span class="text-emerald-400 font-bold text-[10px]">● Activa</span>
-              </div>
+            <!-- Contenedor dinámico de bots en ejecución -->
+            <div id="running-apps-container" class="space-y-2.5">
+              <!-- Renderizado dinámico vía JavaScript -->
             </div>
           </div>
 
-          <!-- Main: Explore Apps ("Unleash the Power of Chat") -->
+          <!-- Main: Explore Apps ("Marketplace de Aplicaciones y Bots") -->
           <div class="lg:col-span-8 bg-[#191328] border border-[#2b2146] rounded-2xl p-5 space-y-4">
-            <div class="p-5 rounded-xl bg-gradient-to-r from-sky-900/60 via-indigo-900/60 to-[#211A35] border border-sky-400/30 space-y-1">
-              <h3 class="font-black text-lg text-white">Unleash the Power of Chat</h3>
-              <p class="text-xs text-sky-200">Supercharge room engagement with tip menus, overlays, Lovense tiers and fun games.</p>
-            </div>
-
-            <!-- Categorías estilo Captura 4 -->
-            <div class="flex flex-wrap gap-2">
-              <span class="px-3 py-1.5 rounded-lg bg-[#211A35] border border-[#8B5CF6] text-white font-bold">♾️ All-in-one</span>
-              <span class="px-3 py-1.5 rounded-lg bg-[#151022] border border-[#342752] text-zinc-300">📋 Tip Menu</span>
-              <span class="px-3 py-1.5 rounded-lg bg-[#151022] border border-[#342752] text-zinc-300">🚩 Tip Goal</span>
-              <span class="px-3 py-1.5 rounded-lg bg-[#151022] border border-[#342752] text-zinc-300">🔔 Notifier</span>
-              <span class="px-3 py-1.5 rounded-lg bg-[#151022] border border-[#342752] text-zinc-300">🕵️ Hidden Cam / Spy</span>
-            </div>
-
-            <div>
-              <strong class="text-white text-xs block mb-2">🔥 Recently Used & Top Rated Apps</strong>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] space-y-1">
-                  <strong class="text-white block">💗 My Top Lovers</strong>
-                  <span class="text-amber-300 text-[11px] block">4.6 ★ (36 ratings)</span>
-                  <p class="text-[10px] text-zinc-400">Muestra tus 3 mayores aportantes en el banner del reproductor.</p>
-                </div>
-                <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] space-y-1">
-                  <strong class="text-white block">🎲 Roll-the-Dice</strong>
-                  <span class="text-amber-300 text-[11px] block">4.8 ★ (28 ratings)</span>
-                  <p class="text-[10px] text-zinc-400">Lanzamiento automático de dados al recibir 25 TEST.</p>
-                </div>
-                <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] space-y-1">
-                  <strong class="text-white block">🔥 Xlove Heat Meter</strong>
-                  <span class="text-amber-300 text-[11px] block">4.9 ★ (52 ratings)</span>
-                  <p class="text-[10px] text-zinc-400">Termómetro progresivo de 4 niveles térmicos en vivo.</p>
-                </div>
+            <div class="p-5 rounded-xl bg-gradient-to-r from-sky-900/60 via-indigo-900/60 to-[#211A35] border border-sky-400/30 flex flex-wrap justify-between items-center gap-3">
+              <div>
+                <h3 class="font-black text-lg text-white flex items-center gap-2">
+                  <span>🤖 Marketplace de Apps & Bots</span>
+                  <span class="px-2 py-0.5 rounded bg-purple-500/30 text-purple-200 text-[10px] font-bold border border-purple-400/40">Fase 3 • Módulo 1</span>
+                </h3>
+                <p class="text-xs text-sky-200">Automatiza bienvenida, moderación anti-spam/teléfonos, metas, agradecimientos y comandos de sala.</p>
               </div>
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold">✓ Cero Acceso a Billeteras</span>
+              </div>
+            </div>
+
+            <!-- Filtros de Categorías & Buscador -->
+            <div class="flex flex-wrap justify-between items-center gap-2 border-b border-[#2b2146] pb-3">
+              <div class="flex flex-wrap gap-1.5" id="marketplace-category-filters">
+                <button onclick="filterMarketplaceCategory('ALL')" id="cat-btn-ALL" class="px-3 py-1 rounded-lg bg-[#8B5CF6] text-white font-bold text-xs">Todos (8)</button>
+                <button onclick="filterMarketplaceCategory('ENGAGEMENT')" id="cat-btn-ENGAGEMENT" class="px-3 py-1 rounded-lg bg-[#211A35] text-zinc-300 hover:text-white text-xs">Interacción</button>
+                <button onclick="filterMarketplaceCategory('MODERATION')" id="cat-btn-MODERATION" class="px-3 py-1 rounded-lg bg-[#211A35] text-zinc-300 hover:text-white text-xs">Moderación</button>
+                <button onclick="filterMarketplaceCategory('NOTICES')" id="cat-btn-NOTICES" class="px-3 py-1 rounded-lg bg-[#211A35] text-zinc-300 hover:text-white text-xs">Avisos</button>
+                <button onclick="filterMarketplaceCategory('ANALYTICS')" id="cat-btn-ANALYTICS" class="px-3 py-1 rounded-lg bg-[#211A35] text-zinc-300 hover:text-white text-xs">Analítica</button>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <input type="text" id="marketplace-search-input" oninput="searchMarketplaceApps(this.value)" placeholder="Buscar bot o función..." class="bg-[#101018] border border-[#342752] rounded-lg px-2.5 py-1 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#8B5CF6]">
+              </div>
+            </div>
+
+            <!-- Catálogo dinámico de Aplicaciones -->
+            <div id="marketplace-apps-catalog" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <!-- Renderizado dinámico vía JavaScript -->
             </div>
           </div>
         </div>
@@ -3767,6 +3739,11 @@
       const mainPlayer = document.getElementById('unified-main-player');
       if (offlineHeader) offlineHeader.classList.toggle('hidden', !!isLive);
       if (mainPlayer) mainPlayer.classList.toggle('opacity-40', !isLive);
+
+      // Evento USER_JOINED para bots activos (ej: bot_welcome)
+      if (isLive && typeof processRoomBotsEvent === 'function') {
+        processRoomBotsEvent('USER_JOINED', { username: 'Espectador_CO' });
+      }
     }
 
     // Buscador en vivo dentro del directorio /tags/ de Chaturbate
@@ -4077,6 +4054,16 @@
       }
 
       alertBox.classList.add('hidden');
+
+      // Evaluación del mensaje por bots activos en sandbox (Auto-moderación & Comandos)
+      if (typeof processRoomBotsEvent === 'function') {
+        const botCheck = processRoomBotsEvent('CHAT_MESSAGE', { username: 'Espectador_CO', message: text });
+        if (botCheck && botCheck.blocked) {
+          input.value = '';
+          return;
+        }
+      }
+
       const stream = document.getElementById('chat-stream');
       const safeText = text.replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
@@ -4152,6 +4139,11 @@
       stream.scrollTop = stream.scrollHeight;
 
       advanceGoal(amount);
+
+      // Despacho a bots de sala (Agradecimientos de propinas en sandbox)
+      if (typeof processRoomBotsEvent === 'function') {
+        processRoomBotsEvent('TIP_RECEIVED', { username: 'Espectador_CO', tipAmount: amount });
+      }
     }
 
     function sendCustomTip() {
@@ -4213,6 +4205,11 @@
       stream.scrollTop = stream.scrollHeight;
 
       advanceGoal(amount);
+
+      // Despacho a bots de sala (Agradecimientos de propinas en sandbox)
+      if (typeof processRoomBotsEvent === 'function') {
+        processRoomBotsEvent('TIP_RECEIVED', { username: 'Espectador_CO', tipAmount: amount });
+      }
     }
 
     // -------------------------------------------------------------
@@ -5493,6 +5490,584 @@
       showSystemChatNotice('⏱️ Han transcurrido 30 días sin nueva recarga: tu color VIP expiró automáticamente y regresó al color estándar.');
     }
 
+    // =========================================================================
+    // FASE 3 - MÓDULO 1: CLIENTE DEL MARKETPLACE DE APPS Y BOTS PARA SALAS
+    // =========================================================================
+    const APPS_MARKETPLACE_CATALOG = [
+      {
+        id: 'bot_welcome',
+        name: 'Bot de Bienvenida Inteligente',
+        version: '1.2.0',
+        author: 'LiveLuxury Official',
+        category: 'ENGAGEMENT',
+        description: 'Envía un mensaje de saludo personalizado cuando un espectador entra a la sala, destacando a miembros VIP.',
+        permissions: ['CHAT_WRITE'],
+        icon: '👋',
+        isOfficial: true,
+        defaultConfig: {
+          welcomeTemplate: '¡Hola @username! Bienvenido(a) a la sala. Revisa el Tip Menu y disfruta la transmisión ✨',
+          vipGreetingBonus: true,
+        }
+      },
+      {
+        id: 'bot_moderation',
+        name: 'Auto-Moderador Anti-Spam & Enlaces',
+        version: '2.0.1',
+        author: 'LiveLuxury Security',
+        category: 'MODERATION',
+        description: 'Filtra números telefónicos (WhatsApp), enlaces externos sospechosos y palabras prohibidas automáticamente.',
+        permissions: ['CHAT_READ', 'CHAT_WRITE'],
+        icon: '🛡️',
+        isOfficial: true,
+        defaultConfig: {
+          blockExternalUrls: true,
+          blockPhoneNumbers: true,
+          forbiddenWords: 'whatsapp, telegram directo, pago por fuera, skype privado',
+        }
+      },
+      {
+        id: 'bot_tip_thanks',
+        name: 'Agradecimientos de Propinas',
+        version: '1.1.0',
+        author: 'LiveLuxury Official',
+        category: 'ENGAGEMENT',
+        description: 'Publica mensajes festivos de gratitud al recibir propinas con animaciones de confeti y mención del donador.',
+        permissions: ['TIPS_READ', 'CHAT_WRITE'],
+        icon: '🎁',
+        isOfficial: true,
+        defaultConfig: {
+          minTokensToThank: 5,
+          thankTemplate: '💖 ¡Muchísimas gracias a @username por las @amount fichas! Eres un sol.',
+        }
+      },
+      {
+        id: 'bot_tip_goal',
+        name: 'Gestor de Metas Dinámicas',
+        version: '2.3.0',
+        author: 'LiveLuxury Official',
+        category: 'ENGAGEMENT',
+        description: 'Calcula y publica automáticamente el avance porcentual hacia la meta cada vez que se envían propinas.',
+        permissions: ['TIPS_READ', 'ROOM_SETTINGS', 'CHAT_WRITE'],
+        icon: '🎯',
+        isOfficial: true,
+        defaultConfig: {
+          goalTitle: 'Baile Especial & Reto Lovense',
+          targetTokens: 1000,
+        }
+      },
+      {
+        id: 'bot_scheduled_notices',
+        name: 'Anuncios Programados Periódicos',
+        version: '1.0.4',
+        author: 'LiveLuxury Community',
+        category: 'NOTICES',
+        description: 'Recuerda periódicamente a la sala las redes sociales de la modelo, el club de fans y las reglas del chat.',
+        permissions: ['CHAT_WRITE'],
+        icon: '📢',
+        isOfficial: true,
+        defaultConfig: {
+          messages: '📸 Instagram: @valentina_restrepo\n💎 Club de Fans VIP con fotos PPV exclusivas\n🔒 Respeta a la modelo y a los espectadores.',
+        }
+      },
+      {
+        id: 'bot_custom_commands',
+        name: 'Comandos de Sala (!menu, !reglas)',
+        version: '1.5.0',
+        author: 'LiveLuxury Official',
+        category: 'ENGAGEMENT',
+        description: 'Permite responder automáticamente cuando los usuarios escriben comandos como !menu, !redes, !reglas o !privados.',
+        permissions: ['CHAT_READ', 'CHAT_WRITE'],
+        icon: '⌨️',
+        isOfficial: true,
+        defaultConfig: {
+          '!menu': '📜 Tip Menu: Baile (50 TEST) | Beso (25 TEST) | Lovense Nivel 5 (100 TEST)',
+          '!reglas': '⚖️ Reglas: Sé respetuoso, no pidas datos privados, no hagas spam.',
+          '!privados': '🔒 Shows Privados: 60 TEST/min en Solo 1-a-1. Pulsa "👤 Solo" para iniciar.',
+          '!redes': '🌐 Redes: Twitter/X @valencams • Instagram @valentina_restrepo',
+        }
+      },
+      {
+        id: 'bot_follower_ranking',
+        name: 'Ranking de Donadores en Vivo',
+        version: '1.2.0',
+        author: 'LiveLuxury Community',
+        category: 'ANALYTICS',
+        description: 'Monitorea y publica el Top 3 de mayores aportantes de fichas para incentivar el apoyo y reconocimiento.',
+        permissions: ['TIPS_READ', 'CHAT_WRITE'],
+        icon: '🏆',
+        isOfficial: true,
+        defaultConfig: {
+          publishTopCount: 3,
+        }
+      },
+      {
+        id: 'bot_polls',
+        name: 'Encuestas Rápidas para Audiencia',
+        version: '1.0.2',
+        author: 'LiveLuxury Community',
+        category: 'ENGAGEMENT',
+        description: 'Crea votaciones en tiempo real para que la audiencia elija la siguiente canción, reto o actividad en sala.',
+        permissions: ['CHAT_READ', 'CHAT_WRITE'],
+        icon: '📊',
+        isOfficial: true,
+        defaultConfig: {
+          activeQuestion: '¿Qué canción bailamos ahora?',
+          options: '1. Salsa / Bachata, 2. Reggaetón Urbano, 3. Pop Internacional',
+        }
+      }
+    ];
+
+    // Estado de bots instalados por la modelo
+    let modelInstalledApps = {
+      'bot_welcome': { isEnabled: true, config: { ...APPS_MARKETPLACE_CATALOG[0].defaultConfig } },
+      'bot_moderation': { isEnabled: true, config: { ...APPS_MARKETPLACE_CATALOG[1].defaultConfig } },
+      'bot_tip_thanks': { isEnabled: true, config: { ...APPS_MARKETPLACE_CATALOG[2].defaultConfig } },
+      'bot_custom_commands': { isEnabled: true, config: { ...APPS_MARKETPLACE_CATALOG[5].defaultConfig } },
+    };
+
+    let activeMarketplaceCategory = 'ALL';
+    let marketplaceSearchQuery = '';
+    let currentConfiguringAppId = null;
+
+    function renderAppsMarketplace() {
+      renderRunningAppsList();
+      renderMarketplaceCatalog();
+    }
+
+    function renderRunningAppsList() {
+      const container = document.getElementById('running-apps-container');
+      const badge = document.getElementById('running-apps-count-badge');
+      if (!container || !badge) return;
+
+      const installedKeys = Object.keys(modelInstalledApps);
+      const activeCount = installedKeys.filter(k => modelInstalledApps[k].isEnabled).length;
+      badge.innerText = `${activeCount} ACTIVOS`;
+
+      if (installedKeys.length === 0) {
+        container.innerHTML = `
+          <div class="p-4 rounded-xl bg-[#211A35]/60 border border-[#342752] text-center text-zinc-400 text-xs">
+            No tienes bots instalados aún. Explora el Marketplace a la derecha para agregar tu primer bot.
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+      for (const appId of installedKeys) {
+        const meta = APPS_MARKETPLACE_CATALOG.find(a => a.id === appId);
+        if (!meta) continue;
+        const inst = modelInstalledApps[appId];
+
+        html += `
+          <div class="p-3 rounded-xl bg-[#211A35] border ${inst.isEnabled ? 'border-[#8B5CF6]/50' : 'border-[#342752] opacity-75'} flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">${meta.icon}</span>
+                <div>
+                  <strong class="text-white text-xs block">${meta.name}</strong>
+                  <span class="text-[10px] text-zinc-400">v${meta.version} • ${meta.category}</span>
+                </div>
+              </div>
+              <label class="flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" ${inst.isEnabled ? 'checked' : ''} onchange="toggleAppStatus('${appId}', this.checked)" class="accent-emerald-400 rounded">
+                <span class="text-[11px] font-bold ${inst.isEnabled ? 'text-emerald-300' : 'text-zinc-500'}">
+                  ${inst.isEnabled ? 'ON' : 'OFF'}
+                </span>
+              </label>
+            </div>
+            <div class="flex gap-2 pt-1 border-t border-[#342752]/60 text-[11px]">
+              <button onclick="openAppConfigModal('${appId}')" class="flex-1 py-1 rounded-lg bg-[#101018] hover:bg-[#1c162e] border border-[#342752] text-cyan-300 font-bold">
+                ⚙️ Configurar
+              </button>
+              <button onclick="uninstallApp('${appId}')" class="px-2.5 py-1 rounded-lg bg-rose-950/60 hover:bg-rose-900 border border-rose-500/40 text-rose-300 font-bold" title="Desinstalar Bot">
+                🗑️
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+    function renderMarketplaceCatalog() {
+      const catalogEl = document.getElementById('marketplace-apps-catalog');
+      if (!catalogEl) return;
+
+      const filtered = APPS_MARKETPLACE_CATALOG.filter(app => {
+        const matchesCategory = (activeMarketplaceCategory === 'ALL' || app.category === activeMarketplaceCategory);
+        const matchesQuery = !marketplaceSearchQuery || 
+          app.name.toLowerCase().includes(marketplaceSearchQuery.toLowerCase()) ||
+          app.description.toLowerCase().includes(marketplaceSearchQuery.toLowerCase());
+        return matchesCategory && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        catalogEl.innerHTML = `
+          <div class="col-span-full p-6 text-center text-zinc-400 text-xs bg-[#211A35]/40 rounded-xl border border-[#342752]">
+            No se encontraron aplicaciones con el filtro seleccionado.
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+      for (const app of filtered) {
+        const isInstalled = !!modelInstalledApps[app.id];
+        const isEnabled = isInstalled && modelInstalledApps[app.id].isEnabled;
+
+        html += `
+          <div class="p-3.5 rounded-xl bg-[#211A35] border ${isInstalled ? 'border-[#8B5CF6]/60 shadow-lg' : 'border-[#342752]'} flex flex-col justify-between space-y-2.5 hover:border-[#8B5CF6] transition">
+            <div class="space-y-1.5">
+              <div class="flex items-start justify-between gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-2xl">${app.icon}</span>
+                  <div>
+                    <strong class="text-white text-xs block leading-tight">${app.name}</strong>
+                    <span class="text-[10px] text-zinc-400">v${app.version}</span>
+                  </div>
+                </div>
+                ${app.isOfficial ? '<span class="px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[9px] font-bold border border-purple-500/40">✓ Oficial</span>' : ''}
+              </div>
+              <p class="text-[11px] text-zinc-300 line-clamp-2 leading-relaxed">${app.description}</p>
+              
+              <!-- Badges de Permisos -->
+              <div class="flex flex-wrap gap-1 pt-0.5">
+                ${app.permissions.map(p => `
+                  <span class="px-1.5 py-0.5 rounded bg-[#101018] text-zinc-400 text-[9px] font-mono border border-[#342752]">${p}</span>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Botones de Acción -->
+            <div class="pt-2 border-t border-[#342752] flex items-center gap-2">
+              ${isInstalled ? `
+                <button onclick="openAppConfigModal('${app.id}')" class="flex-1 py-1.5 rounded-lg bg-[#101018] hover:bg-[#1c162e] border border-[#342752] text-cyan-300 font-bold text-[11px]">
+                  ⚙️ Configurar
+                </button>
+                <button onclick="uninstallApp('${app.id}')" class="px-3 py-1.5 rounded-lg bg-rose-950/60 hover:bg-rose-900 border border-rose-500/40 text-rose-300 font-bold text-[11px]">
+                  Eliminar
+                </button>
+              ` : `
+                <button onclick="installApp('${app.id}')" class="w-full py-1.5 rounded-lg gradient-luxury hover:opacity-90 text-white font-bold text-[11px] shadow transition">
+                  + Instalar Bot
+                </button>
+              `}
+            </div>
+          </div>
+        `;
+      }
+
+      catalogEl.innerHTML = html;
+    }
+
+    function filterMarketplaceCategory(category) {
+      activeMarketplaceCategory = category;
+      const buttons = document.querySelectorAll('#marketplace-category-filters button');
+      buttons.forEach(btn => {
+        btn.className = 'px-3 py-1 rounded-lg bg-[#211A35] text-zinc-300 hover:text-white text-xs';
+      });
+      const activeBtn = document.getElementById(`cat-btn-${category}`);
+      if (activeBtn) {
+        activeBtn.className = 'px-3 py-1 rounded-lg bg-[#8B5CF6] text-white font-bold text-xs';
+      }
+      renderMarketplaceCatalog();
+    }
+
+    function searchMarketplaceApps(query) {
+      marketplaceSearchQuery = query;
+      renderMarketplaceCatalog();
+    }
+
+    function installApp(appId) {
+      const meta = APPS_MARKETPLACE_CATALOG.find(a => a.id === appId);
+      if (!meta) return;
+
+      modelInstalledApps[appId] = {
+        isEnabled: true,
+        config: JSON.parse(JSON.stringify(meta.defaultConfig)),
+      };
+
+      renderAppsMarketplace();
+      showSystemChatNotice(`🤖 Bot instalado en tu sala: "${meta.name}". Ahora está activo y respondiendo a eventos.`);
+      alert(`✓ Bot "${meta.name}" instalado exitosamente en tu sala con permisos aislados.`);
+    }
+
+    function uninstallApp(appId) {
+      const meta = APPS_MARKETPLACE_CATALOG.find(a => a.id === appId);
+      if (!meta) return;
+
+      if (confirm(`¿Desinstalar "${meta.name}" de tu sala?`)) {
+        delete modelInstalledApps[appId];
+        renderAppsMarketplace();
+        showSystemChatNotice(`🗑️ Bot desinstalado: "${meta.name}".`);
+      }
+    }
+
+    function toggleAppStatus(appId, isEnabled) {
+      if (modelInstalledApps[appId]) {
+        modelInstalledApps[appId].isEnabled = isEnabled;
+        renderRunningAppsList();
+        renderMarketplaceCatalog();
+        const meta = APPS_MARKETPLACE_CATALOG.find(a => a.id === appId);
+        showSystemChatNotice(`⚙️ Bot "${meta?.name || appId}" conmutado a: ${isEnabled ? 'ENCENDIDO' : 'APAGADO'}`);
+      }
+    }
+
+    function openAppConfigModal(appId) {
+      const meta = APPS_MARKETPLACE_CATALOG.find(a => a.id === appId);
+      const inst = modelInstalledApps[appId];
+      if (!meta || !inst) return;
+
+      currentConfiguringAppId = appId;
+      const modal = document.getElementById('modal-bot-config');
+      const title = document.getElementById('bot-config-title');
+      const body = document.getElementById('bot-config-body');
+
+      title.innerHTML = `${meta.icon} Configurar: <span class="text-white">${meta.name}</span>`;
+
+      // Renderizar campos según el bot
+      let formHtml = '';
+      if (appId === 'bot_welcome') {
+        formHtml = `
+          <div class="space-y-3">
+            <div>
+              <label class="text-xs text-zinc-300 block mb-1">Plantilla del Mensaje de Bienvenida (usa @username)</label>
+              <textarea id="cfg-welcome-text" rows="3" class="w-full bg-[#101018] border border-[#342752] rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-[#8B5CF6]">${inst.config.welcomeTemplate || ''}</textarea>
+            </div>
+            <label class="flex items-center gap-2 text-xs text-zinc-300">
+              <input type="checkbox" id="cfg-welcome-vip" ${inst.config.vipGreetingBonus ? 'checked' : ''} class="accent-[#8B5CF6] rounded">
+              Destacar mención especial para donadores VIP de la sala
+            </label>
+          </div>
+        `;
+      } else if (appId === 'bot_moderation') {
+        formHtml = `
+          <div class="space-y-3">
+            <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs">
+              🛡️ Protección estricta: Los números de teléfono y URLs sospechosas son bloqueados antes de que otros espectadores los vean.
+            </div>
+            <label class="flex items-center gap-2 text-xs text-zinc-300">
+              <input type="checkbox" id="cfg-mod-phones" ${inst.config.blockPhoneNumbers ? 'checked' : ''} class="accent-[#8B5CF6] rounded">
+              Bloquear números telefónicos de Colombia / WhatsApp (3XX XXX XXXX)
+            </label>
+            <label class="flex items-center gap-2 text-xs text-zinc-300">
+              <input type="checkbox" id="cfg-mod-urls" ${inst.config.blockExternalUrls ? 'checked' : ''} class="accent-[#8B5CF6] rounded">
+              Bloquear URLs y enlaces externos en chat público
+            </label>
+            <div>
+              <label class="text-xs text-zinc-300 block mb-1">Palabras prohibidas (separadas por coma)</label>
+              <input type="text" id="cfg-mod-words" value="${inst.config.forbiddenWords || ''}" class="w-full bg-[#101018] border border-[#342752] rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-[#8B5CF6]">
+            </div>
+          </div>
+        `;
+      } else if (appId === 'bot_tip_thanks') {
+        formHtml = `
+          <div class="space-y-3">
+            <div>
+              <label class="text-xs text-zinc-300 block mb-1">Mínimo de fichas para agradecer</label>
+              <input type="number" id="cfg-thanks-min" value="${inst.config.minTokensToThank || 1}" class="w-full bg-[#101018] border border-[#342752] rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-[#8B5CF6]">
+            </div>
+            <div>
+              <label class="text-xs text-zinc-300 block mb-1">Plantilla de Gratitud (usa @username y @amount)</label>
+              <textarea id="cfg-thanks-text" rows="3" class="w-full bg-[#101018] border border-[#342752] rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-[#8B5CF6]">${inst.config.thankTemplate || ''}</textarea>
+            </div>
+          </div>
+        `;
+      } else if (appId === 'bot_custom_commands') {
+        const cmdKeys = Object.keys(inst.config);
+        formHtml = `
+          <div class="space-y-2">
+            <span class="text-xs text-zinc-400 block">Comandos y respuestas automáticas (ej: !menu, !reglas):</span>
+            ${cmdKeys.map(k => `
+              <div class="flex gap-2 items-center">
+                <input type="text" readonly value="${k}" class="w-24 bg-[#101018] border border-[#342752] rounded-lg p-2 text-xs text-pink-400 font-mono font-bold">
+                <input type="text" id="cfg-cmd-${k}" value="${inst.config[k]}" class="flex-1 bg-[#101018] border border-[#342752] rounded-lg p-2 text-xs text-white focus:outline-none focus:border-[#8B5CF6]">
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (appId === 'bot_scheduled_notices') {
+        formHtml = `
+          <div class="space-y-3">
+            <div>
+              <label class="text-xs text-zinc-300 block mb-1">Mensajes periódicos (un mensaje por línea)</label>
+              <textarea id="cfg-notices-lines" rows="4" class="w-full bg-[#101018] border border-[#342752] rounded-xl p-2.5 text-xs text-white focus:outline-none focus:border-[#8B5CF6]">${inst.config.messages || ''}</textarea>
+            </div>
+          </div>
+        `;
+      } else {
+        formHtml = `
+          <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] text-xs text-zinc-300">
+            Este bot opera con su configuración oficial optimizada.
+          </div>
+        `;
+      }
+
+      body.innerHTML = formHtml;
+      modal.classList.remove('hidden');
+    }
+
+    function closeAppConfigModal() {
+      const modal = document.getElementById('modal-bot-config');
+      if (modal) modal.classList.add('hidden');
+      currentConfiguringAppId = null;
+    }
+
+    function saveAppConfigModal() {
+      if (!currentConfiguringAppId) return;
+      const inst = modelInstalledApps[currentConfiguringAppId];
+      if (!inst) return;
+
+      if (currentConfiguringAppId === 'bot_welcome') {
+        inst.config.welcomeTemplate = document.getElementById('cfg-welcome-text')?.value || inst.config.welcomeTemplate;
+        inst.config.vipGreetingBonus = !!document.getElementById('cfg-welcome-vip')?.checked;
+      } else if (currentConfiguringAppId === 'bot_moderation') {
+        inst.config.blockPhoneNumbers = !!document.getElementById('cfg-mod-phones')?.checked;
+        inst.config.blockExternalUrls = !!document.getElementById('cfg-mod-urls')?.checked;
+        inst.config.forbiddenWords = document.getElementById('cfg-mod-words')?.value || '';
+      } else if (currentConfiguringAppId === 'bot_tip_thanks') {
+        inst.config.minTokensToThank = parseInt(document.getElementById('cfg-thanks-min')?.value || '1', 10);
+        inst.config.thankTemplate = document.getElementById('cfg-thanks-text')?.value || inst.config.thankTemplate;
+      } else if (currentConfiguringAppId === 'bot_custom_commands') {
+        for (const k of Object.keys(inst.config)) {
+          const val = document.getElementById(`cfg-cmd-${k}`)?.value;
+          if (val) inst.config[k] = val;
+        }
+      } else if (currentConfiguringAppId === 'bot_scheduled_notices') {
+        inst.config.messages = document.getElementById('cfg-notices-lines')?.value || '';
+      }
+
+      closeAppConfigModal();
+      showSystemChatNotice(`✓ Configuración guardada para el bot en sandbox.`);
+      alert('✓ Configuración del bot actualizada exitosamente.');
+    }
+
+    // Interceptor Reactivo de Eventos de Sala ejecutado por Bots en Sandbox
+    function processRoomBotsEvent(type, payload) {
+      const stream = document.getElementById('chat-stream');
+      if (!stream) return { blocked: false };
+
+      // 1. Bot de Moderación (Filtrar WhatsApp y Links)
+      if (type === 'CHAT_MESSAGE' && modelInstalledApps['bot_moderation']?.isEnabled) {
+        const modCfg = modelInstalledApps['bot_moderation'].config;
+        const text = payload.message || '';
+
+        // Detección de teléfonos de Colombia
+        const phoneRegex = /(?:\+?57)?\s*3\d{2}[-\s]?\d{3}[-\s]?\d{4}|\b\d{7,10}\b/;
+        if (modCfg.blockPhoneNumbers && phoneRegex.test(text)) {
+          const alertDiv = document.createElement('div');
+          alertDiv.className = 'p-2.5 rounded-xl bg-rose-950/70 border border-rose-500/80 text-rose-200 text-xs shadow';
+          alertDiv.innerHTML = `🛡️ <strong>[Auto-Moderador]:</strong> Mensaje bloqueado. Está prohibido compartir números telefónicos o WhatsApp en la sala.`;
+          stream.appendChild(alertDiv);
+          stream.scrollTop = stream.scrollHeight;
+          return { blocked: true, reason: 'Teléfono prohibido' };
+        }
+
+        // Detección de URLs externas
+        const urlRegex = /(https?:\/\/|www\.)[^\s]+/;
+        if (modCfg.blockExternalUrls && urlRegex.test(text)) {
+          const alertDiv = document.createElement('div');
+          alertDiv.className = 'p-2.5 rounded-xl bg-rose-950/70 border border-rose-500/80 text-rose-200 text-xs shadow';
+          alertDiv.innerHTML = `🛡️ <strong>[Auto-Moderador]:</strong> Mensaje bloqueado. No se permiten enlaces externos en el chat.`;
+          stream.appendChild(alertDiv);
+          stream.scrollTop = stream.scrollHeight;
+          return { blocked: true, reason: 'Enlace externo prohibido' };
+        }
+      }
+
+      // 2. Bot de Comandos Personalizados (!menu, !reglas, !privados)
+      if (type === 'CHAT_MESSAGE' && modelInstalledApps['bot_custom_commands']?.isEnabled) {
+        const cmdCfg = modelInstalledApps['bot_custom_commands'].config;
+        const rawCmd = (payload.message || '').trim().toLowerCase();
+
+        if (cmdCfg[rawCmd]) {
+          setTimeout(() => {
+            const botMsg = document.createElement('div');
+            botMsg.className = 'p-2.5 rounded-xl bg-[#211A35] border border-cyan-500/60 text-cyan-200 text-xs shadow';
+            botMsg.innerHTML = `
+              <div class="flex items-center gap-1.5 mb-0.5">
+                <span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">🤖 BOT COMANDOS</span>
+                <span class="text-[10px] text-zinc-400">Respuesta a ${payload.username} (${rawCmd})</span>
+              </div>
+              <p class="text-white font-medium">${cmdCfg[rawCmd]}</p>
+            `;
+            stream.appendChild(botMsg);
+            stream.scrollTop = stream.scrollHeight;
+          }, 300);
+        }
+      }
+
+      // 3. Bot de Agradecimiento por Propinas
+      if (type === 'TIP_RECEIVED' && modelInstalledApps['bot_tip_thanks']?.isEnabled) {
+        const thanksCfg = modelInstalledApps['bot_tip_thanks'].config;
+        const amount = payload.tipAmount || 0;
+        const minAmount = thanksCfg.minTokensToThank || 1;
+
+        if (amount >= minAmount) {
+          setTimeout(() => {
+            const template = thanksCfg.thankTemplate || '💖 ¡Gracias @username por las @amount fichas!';
+            const formatted = template.replace(/@username/g, payload.username || 'Espectador').replace(/@amount/g, String(amount));
+
+            const thankDiv = document.createElement('div');
+            thankDiv.className = 'p-2.5 rounded-xl bg-gradient-to-r from-pink-950/60 to-purple-950/60 border border-pink-500/60 text-pink-200 text-xs shadow tip-animated';
+            thankDiv.innerHTML = `
+              <div class="flex items-center gap-1.5 mb-0.5">
+                <span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-[#EC4899]/30 text-[#EC4899] border border-[#EC4899]/40">🎁 BOT AGRADECIMIENTOS</span>
+                <span class="text-[10px] text-zinc-400">Valentina Oficial</span>
+              </div>
+              <p class="text-white font-semibold">${formatted}</p>
+            `;
+            stream.appendChild(thankDiv);
+            stream.scrollTop = stream.scrollHeight;
+          }, 600);
+        }
+      }
+
+      // 4. Bot de Bienvenida
+      if (type === 'USER_JOINED' && modelInstalledApps['bot_welcome']?.isEnabled) {
+        const welcomeCfg = modelInstalledApps['bot_welcome'].config;
+        setTimeout(() => {
+          const template = welcomeCfg.welcomeTemplate || '¡Hola @username! Bienvenido(a) a la sala.';
+          const formatted = template.replace(/@username/g, payload.username || 'Espectador');
+
+          const welcomeDiv = document.createElement('div');
+          welcomeDiv.className = 'p-2 rounded-lg bg-[#211A35]/90 border border-purple-500/40 text-purple-200 text-xs text-center';
+          welcomeDiv.innerHTML = `👋 <strong>[Bot Bienvenida]:</strong> ${formatted}`;
+          stream.appendChild(welcomeDiv);
+          stream.scrollTop = stream.scrollHeight;
+        }, 400);
+      }
+
+      return { blocked: false };
+    }
+
+    // Inicializar catálogo del marketplace en la carga
+    setTimeout(() => {
+      renderAppsMarketplace();
+    }, 100);
+
   </script>
+
+  <!-- MODAL DE CONFIGURACIÓN DE BOTS EN SANDBOX (Fase 3 - Módulo 1) -->
+  <div id="modal-bot-config" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
+    <div class="bg-[#191328] border-2 border-[#8B5CF6] rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl flex flex-col">
+      <div class="p-4 border-b border-[#2b2146] flex justify-between items-center bg-[#211A35]">
+        <strong id="bot-config-title" class="text-white text-sm flex items-center gap-2">Configurar Bot</strong>
+        <button onclick="closeAppConfigModal()" class="text-zinc-400 hover:text-white font-bold text-lg leading-none">&times;</button>
+      </div>
+      <div id="bot-config-body" class="p-5 overflow-y-auto max-h-[70vh] space-y-4">
+        <!-- Renderizado dinámico de formulario según bot -->
+      </div>
+      <div class="p-4 border-t border-[#2b2146] bg-[#151022] flex justify-end gap-2">
+        <button onclick="closeAppConfigModal()" class="px-4 py-2 rounded-xl bg-[#211A35] hover:bg-[#2c2247] text-zinc-300 font-bold text-xs border border-[#342752]">
+          Cancelar
+        </button>
+        <button onclick="saveAppConfigModal()" class="px-5 py-2 rounded-xl gradient-luxury hover:opacity-90 text-white font-bold text-xs shadow-lg glow-fuchsia">
+          💾 Guardar en Sandbox
+        </button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

@@ -53,6 +53,7 @@ import { UnifiedRealtimeChatEngine } from './chat/unified-realtime-chat-engine.t
 import { UnifiedMonetizationEngine } from './monetization/unified-monetization-engine.ts';
 import { UnifiedStudiosAdminEngine } from './studios-admin/unified-studios-admin-engine.ts';
 import { UnifiedAdvancedEngine } from './advanced-features/unified-advanced-engine.ts';
+import { AppsMarketplaceEngine } from './apps-marketplace/apps-marketplace-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -127,6 +128,7 @@ export async function bootstrap(customPort?: number) {
   const unifiedMonetizationEngine = new UnifiedMonetizationEngine(process.env.APP_SECRET, adultGatewaysEngine, ledgerEngine);
   const unifiedStudiosAdminEngine = new UnifiedStudiosAdminEngine(process.env.APP_SECRET, studiosEngine, adminEngine);
   const unifiedAdvancedEngine = new UnifiedAdvancedEngine(process.env.APP_SECRET);
+  const appsMarketplaceEngine = new AppsMarketplaceEngine();
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -1187,7 +1189,73 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 22. 404 No Encontrado
+      // 22. Marketplace de Aplicaciones y Bots para Salas (Fase 3 - Módulo 1)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/apps-marketplace/catalog' && req.method === 'GET') {
+        const category = url.searchParams.get('category') as any;
+        const catalog = appsMarketplaceEngine.getCatalog(category || undefined);
+        sendJson(200, { status: 'ok', data: catalog });
+        return;
+      }
+
+      if (pathname === '/api/v1/apps-marketplace/installed' && req.method === 'GET') {
+        const modelUserId = url.searchParams.get('modelUserId') || session?.userId || 'usr_model_valentina_01';
+        const installed = appsMarketplaceEngine.getInstalledApps(modelUserId);
+        sendJson(200, { status: 'ok', data: installed });
+        return;
+      }
+
+      if (pathname === '/api/v1/apps-marketplace/install' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const modelUserId = session?.userId || body.modelUserId || 'usr_model_valentina_01';
+        const installed = appsMarketplaceEngine.installApp({
+          modelUserId,
+          roomId: body.roomId || 'room_valentina_live',
+          appId: body.appId,
+          customConfig: body.customConfig,
+        });
+        sendJson(201, { status: 'ok', data: installed });
+        return;
+      }
+
+      if (pathname === '/api/v1/apps-marketplace/uninstall' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const modelUserId = session?.userId || body.modelUserId || 'usr_model_valentina_01';
+        const success = appsMarketplaceEngine.uninstallApp(modelUserId, body.appId);
+        sendJson(success ? 200 : 404, { status: success ? 'ok' : 'error', success });
+        return;
+      }
+
+      if (pathname === '/api/v1/apps-marketplace/toggle' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const modelUserId = session?.userId || body.modelUserId || 'usr_model_valentina_01';
+        const instance = appsMarketplaceEngine.toggleApp(modelUserId, body.appId, Boolean(body.isEnabled));
+        sendJson(200, { status: 'ok', data: instance });
+        return;
+      }
+
+      if (pathname === '/api/v1/apps-marketplace/configure' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const modelUserId = session?.userId || body.modelUserId || 'usr_model_valentina_01';
+        const instance = appsMarketplaceEngine.configureApp(modelUserId, body.appId, body.config || {});
+        sendJson(200, { status: 'ok', data: instance });
+        return;
+      }
+
+      if (pathname === '/api/v1/apps-marketplace/event' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const results = appsMarketplaceEngine.dispatchRoomEvent({
+          type: body.type,
+          roomId: body.roomId || 'room_valentina_live',
+          modelUserId: body.modelUserId || 'usr_model_valentina_01',
+          payload: body.payload || {},
+        });
+        sendJson(200, { status: 'ok', data: results });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 23. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {
