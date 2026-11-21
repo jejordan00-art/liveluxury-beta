@@ -54,6 +54,7 @@ import { UnifiedMonetizationEngine } from './monetization/unified-monetization-e
 import { UnifiedStudiosAdminEngine } from './studios-admin/unified-studios-admin-engine.ts';
 import { UnifiedAdvancedEngine } from './advanced-features/unified-advanced-engine.ts';
 import { AppsMarketplaceEngine } from './apps-marketplace/apps-marketplace-engine.ts';
+import { ModelAndStudioAiCopilotEngine } from './ai-copilot/model-studio-copilot.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -129,6 +130,7 @@ export async function bootstrap(customPort?: number) {
   const unifiedStudiosAdminEngine = new UnifiedStudiosAdminEngine(process.env.APP_SECRET, studiosEngine, adminEngine);
   const unifiedAdvancedEngine = new UnifiedAdvancedEngine(process.env.APP_SECRET);
   const appsMarketplaceEngine = new AppsMarketplaceEngine();
+  const modelStudioCopilotEngine = new ModelAndStudioAiCopilotEngine(process.env.APP_SECRET);
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -1255,7 +1257,57 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 23. 404 No Encontrado
+      // 23. Copiloto de IA para Modelos y Agente para Estudios (Fase 5 - Módulos 1 y 2)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/ai-copilot/model/query' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const modelUserId = session?.userId || body.modelUserId || 'usr_model_valentina_01';
+        const userRole = session?.role || body.userRole || 'MODEL';
+
+        try {
+          const result = modelStudioCopilotEngine.queryAsModel({
+            modelUserId,
+            userRole,
+            queryText: body.queryText || '',
+          });
+          sendJson(200, { status: 'ok', data: result });
+        } catch (err: any) {
+          sendJson(403, { status: 'error', code: 'COPILOT_ACCESS_DENIED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/ai-copilot/studio/query' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const studioId = body.studioId || 'studio_elite_mde';
+        const userRole = session?.role || body.userRole || 'STUDIO';
+
+        try {
+          const result = modelStudioCopilotEngine.queryAsStudio({
+            studioId,
+            userRole,
+            queryText: body.queryText || '',
+          });
+          sendJson(200, { status: 'ok', data: result });
+        } catch (err: any) {
+          sendJson(403, { status: 'error', code: 'STUDIO_COPILOT_ACCESS_DENIED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/ai-copilot/actions/confirm' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const confirmRes = modelStudioCopilotEngine.confirmActionProposal(body.proposalId, body.userSignature || 'SIG_DEV_OVERRIDE');
+          sendJson(200, { status: 'ok', data: confirmRes });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'ACTION_CONFIRM_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 24. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {

@@ -65,13 +65,21 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (4) Suite de 9 pruebas unitarias aprobadas en [apps/api/src/apps-marketplace/apps-marketplace-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/apps-marketplace/apps-marketplace-engine.test.ts);
   (5) Integración completa en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) con directorio de Running Apps en Creator Studio, filtrado por categorías, modal de configuración en sandbox e intercepción en tiempo real de eventos de chat, propinas y bienvenidas;
   (6) Total plataforma: **479 pruebas automatizadas aprobadas (474 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D138` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Copiloto de IA para Modelos y Agente de IA para Estudios (Fase 5 - Módulos 1, 2, 15, 16, 17 - D139):
+  (1) Matriz maestra de 18 capacidades de IA y automatización empresarial en [docs/FASE_5_MATRIZ_IA_EMPRESARIAL.md](file:///d:/proyectos/webcams/docs/FASE_5_MATRIZ_IA_EMPRESARIAL.md);
+  (2) Implementación de `ModelAndStudioAiCopilotEngine` en [apps/api/src/ai-copilot/model-studio-copilot.ts](file:///d:/proyectos/webcams/apps/api/src/ai-copilot/model-studio-copilot.ts) con procesamiento de lenguaje natural (NLP), análisis riguroso de métricas históricas de 30 días sin alucinaciones, horarios estelares colombianos (20:00 - 23:59 COT), desglose de rentabilidad público/privado, salud técnica de OBS y propuestas formales de acción con confirmación humana (HITL);
+  (3) Agente para Estudios con consolidación agregada de modelos vinculadas con SplitAgreement, cálculo de comisiones del 25%, detección de alertas de hardware y aislamiento de datos;
+  (4) Montaje de 3 endpoints REST en `apps/api/src/main.ts` (`/api/v1/ai-copilot/model/query`, `/studio/query`, `/actions/confirm`);
+  (5) Suite de 9 pruebas unitarias aprobadas en [apps/api/src/ai-copilot/model-studio-copilot.test.ts](file:///d:/proyectos/webcams/apps/api/src/ai-copilot/model-studio-copilot.test.ts);
+  (6) Integración en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) con interfaces conversacionales en Creator Studio (`#studio-panel-ai-metrics`) y Panel de Estudios (`#view-agency`);
+  (7) Total plataforma: **488 pruebas automatizadas aprobadas (483 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D139` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (474 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (483 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **479 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **488 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
