@@ -66,6 +66,7 @@ import { TrustAndSafetyEngine } from './trust-safety/trust-safety-engine.ts';
 import { SmartCommunicationEngine } from './communication/smart-communication-engine.ts';
 import { ViewerExperienceEngine } from './viewer-experience/viewer-experience-engine.ts';
 import { AiEnterpriseCommandCenterEngine } from './ai-enterprise/ai-enterprise-engine.ts';
+import { ProductionReadinessEngine } from './readiness/production-readiness-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -153,6 +154,7 @@ export async function bootstrap(customPort?: number) {
   const smartCommunicationEngine = new SmartCommunicationEngine(process.env.APP_SECRET);
   const viewerExperienceEngine = new ViewerExperienceEngine(process.env.APP_SECRET);
   const aiEnterpriseEngine = new AiEnterpriseCommandCenterEngine();
+  const productionReadinessEngine = new ProductionReadinessEngine();
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -2532,7 +2534,43 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 32. 404 No Encontrado
+      // 32. FASE 17: PRODUCTION READINESS & QUALITY ASSURANCE
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/readiness/audit-summary' && req.method === 'GET') {
+        const summary = productionReadinessEngine.getAuditSummary();
+        sendJson(200, { status: 'ok', data: summary });
+        return;
+      }
+
+      if (pathname === '/api/v1/readiness/gates' && req.method === 'GET') {
+        const gates = productionReadinessEngine.listReleaseGates();
+        sendJson(200, { status: 'ok', data: gates });
+        return;
+      }
+
+      if (pathname === '/api/v1/readiness/gates/evaluate' && req.method === 'POST') {
+        const evalRes = productionReadinessEngine.evaluateReleaseGates();
+        sendJson(200, { status: 'ok', data: evalRes });
+        return;
+      }
+
+      if (pathname === '/api/v1/readiness/benchmark' && req.method === 'GET') {
+        const targetUsers = parseInt(query.targetUsers || '1000', 10);
+        const benchmark = productionReadinessEngine.runConcurrencyBenchmark(targetUsers);
+        sendJson(200, { status: 'ok', data: benchmark });
+        return;
+      }
+
+      if (pathname === '/api/v1/readiness/guardian/verdict' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const tests = body.totalTests || 588;
+        const verdict = productionReadinessEngine.getGuardianVerdict(tests);
+        sendJson(200, { status: 'ok', data: verdict });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 33. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {
