@@ -1540,6 +1540,12 @@
             <button onclick="switchRoomProfileTab('share')" id="room-ptab-share" class="room-profile-tab px-3 py-2 rounded-xl font-medium text-zinc-400 hover:text-white hover:bg-[#211A35] transition">
               🔗 Compartir
             </button>
+            <button onclick="switchRoomProfileTab('store')" id="room-ptab-store" class="room-profile-tab px-3 py-2 rounded-xl font-bold text-emerald-400 hover:text-white hover:bg-[#211A35] transition flex items-center gap-1">
+              🛍️ Tienda & Regalos (Fase 11)
+            </button>
+            <button onclick="switchRoomProfileTab('tiers')" id="room-ptab-tiers" class="room-profile-tab px-3 py-2 rounded-xl font-bold text-purple-300 hover:text-white hover:bg-[#211A35] transition flex items-center gap-1">
+              👑 Membresías VIP/Elite
+            </button>
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5">
@@ -2027,6 +2033,213 @@
               <p class="text-zinc-400">Inserta el reproductor en vivo con verificación obligatoria de mayoría de edad (Age Gate 18+ integrado).</p>
               <input type="text" readonly value="<iframe src='https://liveluxury.co/embed/valentina_cams' width='850' height='520'></iframe>" class="w-full bg-[#101018] border border-[#342752] rounded-lg px-3 py-2 font-mono text-purple-300">
               <button onclick="showSystemChatNotice('💻 Código iframe copiado al portapapeles.')" class="px-4 py-2 rounded-xl bg-[#101018] border border-[#342752] text-white font-bold">Copiar Código Embed</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. SUB-PANEL: TIENDA DIGITAL & REGALOS VIRTUALES (FASE 11) -->
+        <div id="room-ppanel-store" class="room-profile-panel hidden space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#2b2146] pb-3">
+            <div>
+              <h4 class="font-bold text-sm text-white flex items-center gap-2">
+                <span>🛍️</span> Tienda Digital Oficial de Valentina Restrepo
+              </h4>
+              <p class="text-xs text-zinc-400">Contenido multimedia autorizado con entrega inmediata y URLs firmadas con HMAC</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-full font-bold">
+                ✓ 100% Cifrado & Entrega Inmediata
+              </span>
+            </div>
+          </div>
+
+          <!-- CATÁLOGO DE PRODUCTOS DE LA MODELO -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <!-- Producto 1: Set de Fotos -->
+            <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-3 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="h-32 rounded-lg bg-[#151022] border border-[#342752] flex items-center justify-center text-4xl shadow-inner">
+                  📸
+                </div>
+                <div class="flex justify-between items-start">
+                  <strong class="text-white text-xs block">Set Lencería Luxury 4K</strong>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-300">FOTOS UHD</span>
+                </div>
+                <p class="text-[11px] text-zinc-400">25 fotografías en ultra alta definición tomadas en estudio profesional en Medellín.</p>
+              </div>
+              <div class="pt-2 border-t border-[#342752] flex justify-between items-center">
+                <span class="font-mono font-bold text-amber-400 text-sm">200 TEST</span>
+                <button onclick="buyStoreProduct('Set Lencería Luxury 4K', 200)" class="px-3 py-1.5 rounded-lg gradient-luxury hover:opacity-90 text-white font-bold text-xs transition shadow-md glow-fuchsia">
+                  Comprar
+                </button>
+              </div>
+            </div>
+
+            <!-- Producto 2: Video VOD VIP -->
+            <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-3 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="h-32 rounded-lg bg-[#151022] border border-[#342752] flex items-center justify-center text-4xl shadow-inner">
+                  🎬
+                </div>
+                <div class="flex justify-between items-start">
+                  <strong class="text-white text-xs block">Detrás de Cámaras VIP VOD</strong>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-pink-500/20 text-pink-300">VIDEO 1080p60</span>
+                </div>
+                <p class="text-[11px] text-zinc-400">15 minutos inéditos de la sesión de baile acústico privada con audio estéreo.</p>
+              </div>
+              <div class="pt-2 border-t border-[#342752] flex justify-between items-center">
+                <span class="font-mono font-bold text-amber-400 text-sm">350 TEST</span>
+                <button onclick="buyStoreProduct('Detrás de Cámaras VIP VOD', 350)" class="px-3 py-1.5 rounded-lg gradient-luxury hover:opacity-90 text-white font-bold text-xs transition shadow-md glow-fuchsia">
+                  Comprar
+                </button>
+              </div>
+            </div>
+
+            <!-- Producto 3: Combo Bundle -->
+            <div class="p-4 rounded-xl bg-[#211A35] border border-amber-500/40 space-y-3 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="h-32 rounded-lg bg-[#151022] border border-amber-500/30 flex items-center justify-center text-4xl shadow-inner">
+                  🎁
+                </div>
+                <div class="flex justify-between items-start">
+                  <strong class="text-white text-xs block">Combo Deluxe: Fotos + Video</strong>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300">COMBO -20%</span>
+                </div>
+                <p class="text-[11px] text-zinc-400">Paquete completo con el set de 25 fotos + video extendido de 22 minutos.</p>
+              </div>
+              <div class="pt-2 border-t border-[#342752] flex justify-between items-center">
+                <div>
+                  <span class="text-zinc-500 line-through text-[10px] block">550 TEST</span>
+                  <span class="font-mono font-bold text-emerald-400 text-sm">440 TEST</span>
+                </div>
+                <button onclick="buyStoreProduct('Combo Deluxe: Fotos + Video', 440)" class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-amber-500 to-pink-600 hover:opacity-90 text-white font-black text-xs transition shadow-lg">
+                  Comprar Combo
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- CATÁLOGO DE REGALOS VIRTUALES ANIMADOS -->
+          <div class="p-5 rounded-2xl bg-[#140f21] border border-[#2b2146] space-y-4">
+            <div class="flex justify-between items-center border-b border-[#2b2146] pb-3">
+              <h4 class="font-bold text-sm text-white flex items-center gap-2">
+                <span>🎁</span> Regalos Virtuales con Efectos Especiales en Pantalla
+              </h4>
+              <span class="text-xs text-zinc-400">Notificación destacada con animación en el reproductor</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+              <button onclick="sendVirtualGiftUI('GIFT_ROSE', 'Rosa de Cristal', 25, '🌹')" class="p-3.5 rounded-xl bg-[#211A35] hover:bg-[#2e234a] border border-[#342752] hover:border-pink-500 text-center space-y-1.5 transition group">
+                <span class="text-3xl block group-hover:scale-110 transition-transform">🌹</span>
+                <strong class="text-white block text-xs">Rosa de Cristal</strong>
+                <span class="text-amber-400 font-mono font-bold block text-xs">25 TEST</span>
+                <span class="text-[10px] text-zinc-400 block">Lluvia de Pétalos</span>
+              </button>
+
+              <button onclick="sendVirtualGiftUI('GIFT_CHAMPAGNE', 'Champán VIP', 100, '🍾')" class="p-3.5 rounded-xl bg-[#211A35] hover:bg-[#2e234a] border border-[#342752] hover:border-amber-500 text-center space-y-1.5 transition group">
+                <span class="text-3xl block group-hover:scale-110 transition-transform">🍾</span>
+                <strong class="text-white block text-xs">Champán VIP</strong>
+                <span class="text-amber-400 font-mono font-bold block text-xs">100 TEST</span>
+                <span class="text-[10px] text-zinc-400 block">Efecto Espuma 3D</span>
+              </button>
+
+              <button onclick="sendVirtualGiftUI('GIFT_CROWN', 'Corona de Diamantes', 500, '👑')" class="p-3.5 rounded-xl bg-[#211A35] hover:bg-[#2e234a] border border-[#342752] hover:border-purple-500 text-center space-y-1.5 transition group">
+                <span class="text-3xl block group-hover:scale-110 transition-transform">👑</span>
+                <strong class="text-white block text-xs">Corona Diamante</strong>
+                <span class="text-amber-400 font-mono font-bold block text-xs">500 TEST</span>
+                <span class="text-[10px] text-zinc-400 block">Brillo Dorado VIP</span>
+              </button>
+
+              <button onclick="sendVirtualGiftUI('GIFT_FIREWORKS', 'Fuegos Artificiales Deluxe', 1000, '🎆')" class="p-3.5 rounded-xl bg-[#211A35] hover:bg-[#2e234a] border border-[#342752] hover:border-cyan-500 text-center space-y-1.5 transition group">
+                <span class="text-3xl block group-hover:scale-110 transition-transform">🎆</span>
+                <strong class="text-white block text-xs">Fuegos Deluxe</strong>
+                <span class="text-amber-400 font-mono font-bold block text-xs">1,000 TEST</span>
+                <span class="text-[10px] text-zinc-400 block">Explosión en Sala</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. SUB-PANEL: MEMBRESÍAS MULTINIVEL FAN / VIP / ELITE (FASE 11) -->
+        <div id="room-ppanel-tiers" class="room-profile-panel hidden space-y-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#2b2146] pb-3">
+            <div>
+              <h4 class="font-bold text-sm text-white flex items-center gap-2">
+                <span>👑</span> Club de Membresías Exclusivas de Valentina Cams
+              </h4>
+              <p class="text-xs text-zinc-400">Suscripción mensual autorizada en tokens con beneficios progresivos y cancelación en un clic</p>
+            </div>
+            <span class="text-xs font-mono text-purple-300 bg-purple-500/10 border border-purple-500/30 px-2.5 py-1 rounded-full font-bold">
+              SIN CONTRATOS FORZOSOS
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
+            <!-- Nivel 1: Fan -->
+            <div class="p-5 rounded-2xl bg-[#211A35] border border-[#342752] space-y-4 flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300">NIVEL 1</span>
+                  <span class="text-2xl">🥉</span>
+                </div>
+                <h5 class="text-base font-black text-white">Membresía Fan</h5>
+                <div class="text-2xl font-black text-amber-400 font-mono">150 <span class="text-xs font-normal text-zinc-400">TEST / mes</span></div>
+                <ul class="space-y-1.5 text-zinc-300 text-[11px]">
+                  <li class="flex items-center gap-2">✓ Insignia oficial de Fan en el chat</li>
+                  <li class="flex items-center gap-2">✓ Mensajes destacados en color bronce</li>
+                  <li class="flex items-center gap-2">✓ Acceso al Muro de publicaciones</li>
+                </ul>
+              </div>
+              <button onclick="subscribeTierUI('FAN', 150)" class="w-full py-2.5 rounded-xl bg-[#191328] hover:bg-[#2b2146] border border-[#342752] text-white font-bold text-xs transition">
+                Suscribirme (150 TEST)
+              </button>
+            </div>
+
+            <!-- Nivel 2: VIP Dorado -->
+            <div class="p-5 rounded-2xl bg-[#211A35] border-2 border-amber-500/50 space-y-4 flex flex-col justify-between shadow-xl relative overflow-hidden">
+              <div class="absolute -right-10 top-5 bg-gradient-to-r from-amber-500 to-pink-500 text-white font-black text-[9px] uppercase px-10 py-1 rotate-45 shadow">
+                POPULAR
+              </div>
+              <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300">NIVEL 2</span>
+                  <span class="text-2xl">🥇</span>
+                </div>
+                <h5 class="text-base font-black text-white">Membresía VIP Dorado</h5>
+                <div class="text-2xl font-black text-amber-400 font-mono">400 <span class="text-xs font-normal text-zinc-400">TEST / mes</span></div>
+                <ul class="space-y-1.5 text-zinc-300 text-[11px]">
+                  <li class="flex items-center gap-2">✓ Todos los beneficios del Nivel Fan</li>
+                  <li class="flex items-center gap-2">✓ Insignia VIP Dorada en sala</li>
+                  <li class="flex items-center gap-2">✓ 15% de descuento en Tienda Digital</li>
+                  <li class="flex items-center gap-2">✓ Acceso libre a Galerías VIP</li>
+                  <li class="flex items-center gap-2">✓ Whispers prioritarios directos</li>
+                </ul>
+              </div>
+              <button onclick="subscribeTierUI('VIP', 400)" class="w-full py-2.5 rounded-xl gradient-luxury hover:opacity-90 text-white font-bold text-xs transition shadow-lg glow-fuchsia">
+                Suscribirme como VIP
+              </button>
+            </div>
+
+            <!-- Nivel 3: Elite Diamante -->
+            <div class="p-5 rounded-2xl bg-[#211A35] border border-purple-500/40 space-y-4 flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                  <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300">NIVEL 3</span>
+                  <span class="text-2xl">💎</span>
+                </div>
+                <h5 class="text-base font-black text-white">Membresía Elite Diamante</h5>
+                <div class="text-2xl font-black text-amber-400 font-mono">900 <span class="text-xs font-normal text-zinc-400">TEST / mes</span></div>
+                <ul class="space-y-1.5 text-zinc-300 text-[11px]">
+                  <li class="flex items-center gap-2">✓ Todos los beneficios VIP Dorado</li>
+                  <li class="flex items-center gap-2">✓ Insignia Diamante exclusiva</li>
+                  <li class="flex items-center gap-2">✓ VODs y videos premium sin costo adicional</li>
+                  <li class="flex items-center gap-2">✓ Pase de acceso a Shows Grupales VIP</li>
+                  <li class="flex items-center gap-2">✓ Canal directo de Whispers cifrado E2EE</li>
+                </ul>
+              </div>
+              <button onclick="subscribeTierUI('ELITE', 900)" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:opacity-90 text-white font-bold text-xs transition shadow-lg">
+                Suscribirme como Elite
+              </button>
             </div>
           </div>
         </div>
@@ -8224,6 +8437,53 @@
         navigator.clipboard.writeText(urlEl.innerText).catch(() => {});
       }
       showSystemChatNotice('📋 [Afiliados 2.0] Enlace copiado al portapapeles.');
+    }
+
+    // -------------------------------------------------------------
+    // Funciones de Monetización Premium (Tienda, Regalos, Membresías - Fase 11)
+    // -------------------------------------------------------------
+    function buyStoreProduct(title, priceTokens) {
+      if (globalTokens < priceTokens) {
+        showSystemChatNotice(`❌ Saldo insuficiente (${globalTokens} TK). Requiere ${priceTokens} TK para comprar "${title}". Recargue tokens con el botón (+).`);
+        return;
+      }
+      globalTokens -= priceTokens;
+      updateHeaderTokens(globalTokens);
+      const downloadToken = 'TOK-' + Math.random().toString(36).substring(2, 10).toUpperCase();
+      showSystemChatNotice(`🎉 ¡Compra exitosa! "${title}" adquirido por ${priceTokens} TK. URL cifrada generada: https://media.liveluxury.co/download/${downloadToken}`);
+    }
+
+    function sendVirtualGiftUI(giftId, giftName, priceTokens, icon) {
+      if (globalTokens < priceTokens) {
+        showSystemChatNotice(`❌ Saldo insuficiente (${globalTokens} TK). Requiere ${priceTokens} TK para enviar ${giftName}.`);
+        return;
+      }
+      globalTokens -= priceTokens;
+      updateHeaderTokens(globalTokens);
+
+      // Despachar animación en el reproductor de video
+      const livePlayer = document.getElementById('unified-main-player');
+      if (livePlayer) {
+        const giftBanner = document.createElement('div');
+        giftBanner.className = 'absolute top-16 left-1/2 -translate-x-1/2 z-40 bg-gradient-to-r from-amber-500 via-pink-600 to-purple-600 text-white font-black text-sm px-5 py-2.5 rounded-full shadow-2xl flex items-center gap-2 animate-bounce';
+        giftBanner.innerHTML = `<span>${icon}</span> <span>¡Has enviado ${giftName}! (${priceTokens} TK)</span>`;
+        livePlayer.appendChild(giftBanner);
+        setTimeout(() => {
+          giftBanner.remove();
+        }, 3500);
+      }
+
+      showSystemChatNotice(`🎁 [Regalo Virtual] Has enviado "${giftName}" (${icon} ${priceTokens} TK) a Valentina Restrepo.`);
+    }
+
+    function subscribeTierUI(tierLevel, monthlyTokens) {
+      if (globalTokens < monthlyTokens) {
+        showSystemChatNotice(`❌ Saldo insuficiente (${globalTokens} TK). Requiere ${monthlyTokens} TK para activar la Membresía ${tierLevel}.`);
+        return;
+      }
+      globalTokens -= monthlyTokens;
+      updateHeaderTokens(globalTokens);
+      showSystemChatNotice(`👑 ¡Bienvenido al Club! Membresía ${tierLevel} activada exitosamente por ${monthlyTokens} TK/mes. Insignia VIP desbloqueada en el chat.`);
     }
 
     // Inicializar catálogo del marketplace en la carga

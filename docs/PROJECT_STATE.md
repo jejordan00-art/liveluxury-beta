@@ -136,13 +136,25 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (8) Suite de 9 pruebas unitarias aprobadas en [apps/api/src/growth/growth-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/growth/growth-engine.test.ts);
   (9) Integración en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) dentro de la vista dedicada `#view-growth` con embudo de 4 etapas (12,450 visitas -> 4.18% compras), generador interactivo de enlaces rastreados y visualizador JSON-LD;
   (10) Total plataforma: **542 pruebas automatizadas aprobadas (537 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D145` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Monetización Premium, Tiendas Digitales de Modelos, Membresías Multinivel y Regalos Virtuales (Fase 11 - Módulos 1 a 20 - D146):
+  (1) Matriz maestra de 20 módulos de monetización premium y economía digital en [docs/FASE_11_MATRIZ_MONETIZACION_PREMIUM.md](file:///d:/proyectos/webcams/docs/FASE_11_MATRIZ_MONETIZACION_PREMIUM.md);
+  (2) Implementación de `PremiumMonetizationEngine` en [apps/api/src/monetization-pro/premium-monetization-engine.ts](file:///d:/proyectos/webcams/apps/api/src/monetization-pro/premium-monetization-engine.ts) con tienda digital personalizada por modelo (fotos, videos VOD, álbumes y combos), entrega instantánea y URLs privadas firmadas con HMAC SHA-256;
+  (3) Membresías Multinivel en 3 niveles (`FAN` 150 TK, `VIP` 400 TK, `ELITE` 900 TK) con suscripción mensual en tokens, insignias exclusivas de chat y cancelación voluntaria en 1-clic;
+  (4) Catálogo de Regalos Virtuales animados con efectos visuales en pantalla (`Rosa de Cristal` 25 TK, `Champán VIP` 100 TK, `Corona de Diamantes` 500 TK y `Fuegos Artificiales` 1000 TK);
+  (5) Motor de Cupones Promocionales (porcentuales y fijos) con control de expiración y límites de uso;
+  (6) Reparto de comisiones de doble entrada matemáticamente exacto (Modelo 55-80%, Estudio 20-25% con SplitAgreement, Plataforma 15-20%) con 0 discrepancias contables;
+  (7) AI Monetization Advisor con análisis de elasticidad de precios para sets fotográficos y videos VOD;
+  (8) Montaje de 9 endpoints REST en `apps/api/src/main.ts` (`/api/v1/monetization-pro/dashboard`, `/store/products`, `/store/purchase`, `/memberships/subscribe`, `/memberships/cancel`, `/gifts/catalog`, `/gifts/send`, `/advisor/creator`);
+  (9) Suite de 9 pruebas unitarias aprobadas en [apps/api/src/monetization-pro/premium-monetization-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/monetization-pro/premium-monetization-engine.test.ts);
+  (10) Integración en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) dentro de las nuevas subpestañas de sala `#room-ppanel-store` y `#room-ppanel-tiers`;
+  (11) Total plataforma: **551 pruebas automatizadas aprobadas (546 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D146` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (537 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (546 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **542 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **551 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.

@@ -61,6 +61,7 @@ import { ObsControlAndOverlaysEngine } from './obs/obs-control-overlays-engine.t
 import { StudioProProductionEngine } from './production/studio-pro-production-engine.ts';
 import { SecurityCommandEngine } from './security-fraud/security-command-engine.ts';
 import { GrowthEngine } from './growth/growth-engine.ts';
+import { PremiumMonetizationEngine } from './monetization-pro/premium-monetization-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -143,6 +144,7 @@ export async function bootstrap(customPort?: number) {
   const studioProProductionEngine = new StudioProProductionEngine();
   const securityCommandEngine = new SecurityCommandEngine(process.env.APP_SECRET);
   const growthEngine = new GrowthEngine(process.env.APP_SECRET);
+  const premiumMonetizationEngine = new PremiumMonetizationEngine(process.env.APP_SECRET);
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -1855,7 +1857,114 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 30. 404 No Encontrado
+      // 30. Monetización Premium, Tiendas Digitales y Membresías (Fase 11)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/monetization-pro/dashboard' && req.method === 'GET') {
+        const dash = premiumMonetizationEngine.getFinancialDashboard();
+        sendJson(200, { status: 'ok', data: dash });
+        return;
+      }
+
+      if (pathname === '/api/v1/monetization-pro/store/products' && req.method === 'GET') {
+        const modelId = query.modelUserId || 'usr_model_valentina';
+        const products = premiumMonetizationEngine.listModelProducts(modelId);
+        sendJson(200, { status: 'ok', data: products });
+        return;
+      }
+
+      if (pathname === '/api/v1/monetization-pro/store/products' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const modelId = session?.userId || body.modelUserId || 'usr_model_valentina';
+        try {
+          const product = premiumMonetizationEngine.createProduct({
+            modelUserId: modelId,
+            title: body.title || 'Producto Digital VIP',
+            description: body.description || '',
+            category: body.category || 'PHOTO_SET',
+            priceTokens: body.priceTokens || 200,
+            previewUrl: body.previewUrl,
+            fileKey: body.fileKey || `models/${modelId}/content/${Date.now()}.zip`,
+          });
+          sendJson(201, { status: 'ok', data: product });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'PRODUCT_CREATION_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/monetization-pro/store/purchase' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const viewerId = session?.userId || body.viewerUserId || 'usr_viewer_rich';
+        try {
+          const entitlement = premiumMonetizationEngine.purchaseProduct({
+            viewerUserId: viewerId,
+            productId: body.productId,
+            couponCode: body.couponCode,
+          });
+          sendJson(200, { status: 'ok', data: entitlement });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'PURCHASE_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/monetization-pro/memberships/subscribe' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const viewerId = session?.userId || body.viewerUserId || 'usr_viewer_rich';
+        try {
+          const sub = premiumMonetizationEngine.subscribeMembership({
+            viewerUserId: viewerId,
+            modelUserId: body.modelUserId || 'usr_model_valentina',
+            tierLevel: body.tierLevel || 'FAN',
+            customMonthlyTokens: body.customMonthlyTokens,
+          });
+          sendJson(200, { status: 'ok', data: sub });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'SUBSCRIPTION_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/monetization-pro/memberships/cancel' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const viewerId = session?.userId || body.viewerUserId || 'usr_viewer_rich';
+        const ok = premiumMonetizationEngine.cancelMembership(viewerId, body.modelUserId || 'usr_model_valentina');
+        sendJson(200, { status: 'ok', cancelled: ok });
+        return;
+      }
+
+      if (pathname === '/api/v1/monetization-pro/gifts/catalog' && req.method === 'GET') {
+        const catalog = premiumMonetizationEngine.listVirtualGifts();
+        sendJson(200, { status: 'ok', data: catalog });
+        return;
+      }
+
+      if (pathname === '/api/v1/monetization-pro/gifts/send' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const viewerId = session?.userId || body.viewerUserId || 'usr_viewer_rich';
+        try {
+          const giftEvent = premiumMonetizationEngine.sendVirtualGift({
+            viewerUserId: viewerId,
+            modelUserId: body.modelUserId || 'usr_model_valentina',
+            giftId: body.giftId || 'GIFT_ROSE',
+            message: body.message,
+          });
+          sendJson(200, { status: 'ok', data: giftEvent });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'GIFT_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/monetization-pro/advisor/creator' && req.method === 'GET') {
+        const modelId = session?.userId || query.modelUserId || 'usr_model_valentina';
+        const advice = premiumMonetizationEngine.generateMonetizationAdvice(modelId);
+        sendJson(200, { status: 'ok', data: advice });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 31. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {
