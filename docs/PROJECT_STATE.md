@@ -148,13 +148,26 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (9) Suite de 9 pruebas unitarias aprobadas en [apps/api/src/monetization-pro/premium-monetization-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/monetization-pro/premium-monetization-engine.test.ts);
   (10) Integración en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) dentro de las nuevas subpestañas de sala `#room-ppanel-store` y `#room-ppanel-tiers`;
   (11) Total plataforma: **551 pruebas automatizadas aprobadas (546 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D146` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Trust & Safety Intelligence Center, AI Safety Guardian, Consent Management y Model Safety Center (Fase 13 - Módulos 1 a 27 - D147):
+  (1) Matriz maestra de 27 módulos de confianza, seguridad y moderación en [docs/FASE_13_MATRIZ_TRUST_AND_SAFETY.md](file:///d:/proyectos/webcams/docs/FASE_13_MATRIZ_TRUST_AND_SAFETY.md);
+  (2) Implementación de `TrustAndSafetyEngine` en [apps/api/src/trust-safety/trust-safety-engine.ts](file:///d:/proyectos/webcams/apps/api/src/trust-safety/trust-safety-engine.ts) con Trust & Safety Command Center (KPIs de salas, denuncias en cola, alertas P0, moderadores en turno);
+  (3) AI Safety Guardian con clasificación determinista de riesgo (0-100), detección de sospecha de menores y enrutamiento con SLA estricto (< 15 min para P0 de emergencia) y supervisión humana obligatoria (HITL);
+  (4) Verificación de Coparticipantes y Consent Management Center con validación 18+, prueba biométrica de vida (score >= 0.85), firmas HMAC y revocación voluntaria que dispara congelamiento preventivo;
+  (5) Retirada Urgente (Emergency Takedown) con invalidación inmediata de tokens CDN y registro inmutable en ledger de auditoría legal (USC 2257 / Leyes 679/1336);
+  (6) Model Safety Center en Creator Studio (`#studio-panel-model-safety`) con Botón de Pánico (Alt+X), lista negra de usuarios y palabras restringidas en chat;
+  (7) Centro de Moderadores 24/7 y sistema de apelaciones con revisión independiente;
+  (8) Blindaje RBAC y multi-tenant: moderadores sin acceso a billeteras o datos financieros;
+  (9) Montaje de 14 endpoints REST en `apps/api/src/main.ts` (`/api/v1/trust-safety/*`);
+  (10) Suite de 9 pruebas unitarias aprobadas en [apps/api/src/trust-safety/trust-safety-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/trust-safety/trust-safety-engine.test.ts);
+  (11) Integración en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) con vista dedicada `#view-trust-safety`, modal de consentimientos y panel soberano para modelos;
+  (12) Total plataforma: **560 pruebas automatizadas aprobadas (555 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D147` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (546 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (555 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **551 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **560 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.

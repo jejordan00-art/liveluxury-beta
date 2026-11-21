@@ -62,6 +62,7 @@ import { StudioProProductionEngine } from './production/studio-pro-production-en
 import { SecurityCommandEngine } from './security-fraud/security-command-engine.ts';
 import { GrowthEngine } from './growth/growth-engine.ts';
 import { PremiumMonetizationEngine } from './monetization-pro/premium-monetization-engine.ts';
+import { TrustAndSafetyEngine } from './trust-safety/trust-safety-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -145,6 +146,7 @@ export async function bootstrap(customPort?: number) {
   const securityCommandEngine = new SecurityCommandEngine(process.env.APP_SECRET);
   const growthEngine = new GrowthEngine(process.env.APP_SECRET);
   const premiumMonetizationEngine = new PremiumMonetizationEngine(process.env.APP_SECRET);
+  const trustAndSafetyEngine = new TrustAndSafetyEngine(process.env.APP_SECRET);
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -1960,6 +1962,185 @@ export async function bootstrap(customPort?: number) {
         const modelId = session?.userId || query.modelUserId || 'usr_model_valentina';
         const advice = premiumMonetizationEngine.generateMonetizationAdvice(modelId);
         sendJson(200, { status: 'ok', data: advice });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 31. Trust & Safety Intelligence Center (Fase 13)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/trust-safety/command-center/metrics' && req.method === 'GET') {
+        const metrics = trustAndSafetyEngine.getCommandCenterMetrics();
+        sendJson(200, { status: 'ok', data: metrics });
+        return;
+      }
+
+      if (pathname === '/api/v1/trust-safety/incidents' && req.method === 'GET') {
+        const incidents = trustAndSafetyEngine.listIncidents({
+          priority: query.priority as any,
+          status: query.status as any,
+          category: query.category as any,
+        });
+        sendJson(200, { status: 'ok', data: incidents });
+        return;
+      }
+
+      if (pathname === '/api/v1/trust-safety/incidents/assign' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const updated = trustAndSafetyEngine.assignIncident(body.incidentId, body.moderatorId);
+          sendJson(200, { status: 'ok', data: updated });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'ASSIGNMENT_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/trust-safety/incidents/action' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const updated = trustAndSafetyEngine.actionIncident({
+            incidentId: body.incidentId,
+            moderatorId: body.moderatorId,
+            action: body.action,
+            resolutionNote: body.resolutionNote,
+          });
+          sendJson(200, { status: 'ok', data: updated });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'ACTION_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/trust-safety/ai-guardian/evaluate' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const evaluation = trustAndSafetyEngine.evaluateContentRisk(body.content || '', body.category || 'HARASSMENT');
+        sendJson(200, { status: 'ok', data: evaluation });
+        return;
+      }
+
+      if (pathname === '/api/v1/trust-safety/reports/submit' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const incident = trustAndSafetyEngine.submitReport({
+            sourceType: body.sourceType || 'ROOM',
+            sourceId: body.sourceId,
+            reportedBy: body.reportedBy || session?.userId || 'anonymous_reporter',
+            targetId: body.targetId,
+            category: body.category,
+            description: body.description,
+            evidenceUrls: body.evidenceUrls,
+          });
+          sendJson(201, { status: 'ok', data: incident });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'REPORT_SUBMISSION_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/trust-safety/consents' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const consent = trustAndSafetyEngine.registerParticipantConsent({
+            roomId: body.roomId,
+            primaryModelId: body.primaryModelId || session?.userId || 'valeria_evi',
+            participantName: body.participantName,
+            participantDocumentId: body.participantDocumentId,
+            isAdultVerified: !!body.isAdultVerified,
+            kycLivenessScore: parseFloat(body.kycLivenessScore || '0'),
+            authorizedScopes: body.authorizedScopes || ['BROADCAST'],
+          });
+          sendJson(201, { status: 'ok', data: consent });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'CONSENT_REJECTED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/trust-safety/consents/revoke' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const revoked = trustAndSafetyEngine.revokeConsent(
+            body.consentId,
+            body.actorId || session?.userId || 'system',
+            body.reason || 'Revocación voluntaria'
+          );
+          sendJson(200, { status: 'ok', data: revoked });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'CONSENT_REVOCATION_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/trust-safety/takedown/emergency' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const takedown = trustAndSafetyEngine.executeEmergencyTakedown({
+            targetId: body.targetId,
+            targetType: body.targetType || 'STREAM',
+            legalBasis: body.legalBasis || 'USC_2257',
+            executedBy: body.executedBy || session?.userId || 'admin_tns',
+          });
+          sendJson(200, { status: 'ok', data: takedown });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'TAKEDOWN_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/trust-safety/model-safety/settings' && req.method === 'GET') {
+        const modelId = query.modelId || session?.userId || 'valeria_evi';
+        const settings = trustAndSafetyEngine.getModelSafetySettings(modelId);
+        sendJson(200, { status: 'ok', data: settings });
+        return;
+      }
+
+      if (pathname === '/api/v1/trust-safety/model-safety/block-user' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const modelId = body.modelId || session?.userId || 'valeria_evi';
+        const settings = trustAndSafetyEngine.blockUserForModel(modelId, body.targetUserId);
+        sendJson(200, { status: 'ok', data: settings });
+        return;
+      }
+
+      if (pathname === '/api/v1/trust-safety/model-safety/panic' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const modelId = body.modelId || session?.userId || 'valeria_evi';
+        const roomId = body.roomId || 'room_valeria';
+        const result = trustAndSafetyEngine.triggerModelPanicStop(modelId, roomId);
+        sendJson(200, { status: 'ok', data: result });
+        return;
+      }
+
+      if (pathname === '/api/v1/trust-safety/appeals/submit' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const appeal = trustAndSafetyEngine.submitAppeal({
+            incidentId: body.incidentId,
+            targetId: body.targetId,
+            appellantType: body.appellantType || 'MODEL',
+            reason: body.reason,
+            evidenceText: body.evidenceText,
+          });
+          sendJson(201, { status: 'ok', data: appeal });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'APPEAL_SUBMISSION_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/trust-safety/appeals/review' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const appeal = trustAndSafetyEngine.reviewAppeal(
+            body.appealId,
+            body.moderatorId || 'mod-legal-supervisor',
+            body.decision,
+            body.justification
+          );
+          sendJson(200, { status: 'ok', data: appeal });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'APPEAL_REVIEW_FAILED', message: err.message });
+        }
         return;
       }
 
