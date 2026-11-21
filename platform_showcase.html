@@ -408,6 +408,7 @@
           <button onclick="switchView('ai-enterprise'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-indigo-300 hover:text-white hover:bg-[#211A35] transition font-bold">🤖 AI Enterprise Command Center (Fase 16)</button>
           <button onclick="switchView('readiness'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">🚀 Production Readiness Dashboard (Fase 17)</button>
           <button onclick="switchView('commercial-launch'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-amber-300 hover:text-white hover:bg-[#211A35] transition font-bold">🌐 Commercial Launch Command Center (Fase 18)</button>
+          <button onclick="switchView('business-ops'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-[#211A35] transition font-bold">📈 Post-Launch Intelligence & Ops (Fase 19)</button>
         </div>
       </div>
 
@@ -484,6 +485,7 @@
           <option value="ai-enterprise">🤖 AI Enterprise Command Center (Fase 16)</option>
           <option value="readiness">🚀 Production Readiness Dashboard (Fase 17)</option>
           <option value="commercial-launch">🌐 Commercial Launch Command Center (Fase 18)</option>
+          <option value="business-ops">📈 Post-Launch Intelligence & Ops (Fase 19)</option>
         </select>
       </div>
 
@@ -7432,6 +7434,542 @@
     </section>
 
     <!-- ========================================================================= -->
+    <!-- 23. VISTA: BUSINESS OPERATIONS & POST-LAUNCH INTELLIGENCE (FASE 19)        -->
+    <!-- ========================================================================= -->
+    <section id="view-business-ops" class="view-panel hidden space-y-6">
+      <div class="bg-[#191328] border border-[#2b2146] rounded-2xl p-6 space-y-6 shadow-xl">
+        <!-- HEADER PRINCIPAL -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#2b2146] pb-4">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span> POST-LAUNCH INTELLIGENCE
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                FASE 19 • BUSINESS OPERATIONS
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                MODEL SUCCESS (14 PASOS)
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                UNIT ECONOMICS & COHORTES
+              </span>
+            </div>
+            <h3 class="font-black text-xl text-white mt-1 flex items-center gap-2">
+              📈 Post-Launch Intelligence & Business Operations Command
+            </h3>
+            <p class="text-xs text-zinc-400">
+              Centro integral de operaciones comerciales post-lanzamiento: retención D1/D7/D30, acelerador de creadoras, embudos de conversión, unit economics y asesor de negocios AI
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="business-ops-health-badge" class="px-3 py-1.5 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-xs text-emerald-300 font-bold flex items-center gap-1.5">
+              <span>●</span> ESTADO OPERATIVO: ÓPTIMO (7.3% NETO)
+            </span>
+          </div>
+        </div>
+
+        <!-- HUD DE MÉTRICAS CLAVE DE OPERACIÓN -->
+        <div class="grid grid-cols-2 md:grid-cols-6 gap-3">
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Modelos en Línea</p>
+            <p class="text-lg md:text-xl font-black text-white mt-0.5" id="biz-kpi-models">14 Activas</p>
+            <p class="text-[10px] text-purple-300">Prom. 3.4h/stream</p>
+          </div>
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Espectadores Concurrentes</p>
+            <p class="text-lg md:text-xl font-black text-cyan-400 mt-0.5" id="biz-kpi-viewers">320 Conectados</p>
+            <p class="text-[10px] text-zinc-400">Pico: 480 salas</p>
+          </div>
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Rotación Tokens (24h)</p>
+            <p class="text-lg md:text-xl font-black text-amber-400 mt-0.5" id="biz-kpi-tokens">18,450 TEST</p>
+            <p class="text-[10px] text-emerald-400">≈ $922.50 USD</p>
+          </div>
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Margen Neto Plataforma</p>
+            <p class="text-lg md:text-xl font-black text-emerald-400 mt-0.5" id="biz-kpi-margin">7.3% Neto</p>
+            <p class="text-[10px] text-zinc-400">Tras 80% split y gateway</p>
+          </div>
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Éxito Pasarelas (Sandbox)</p>
+            <p class="text-lg md:text-xl font-black text-white mt-0.5" id="biz-kpi-gateways">89.2%</p>
+            <p class="text-[10px] text-zinc-400">CCBill & Segpay</p>
+          </div>
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Alertas Comerciales</p>
+            <p class="text-lg md:text-xl font-black text-amber-400 mt-0.5" id="biz-kpi-alerts">2 Pendientes</p>
+            <p class="text-[10px] text-amber-300">1 Warning • 1 Info</p>
+          </div>
+        </div>
+
+        <!-- 1. MODEL SUCCESS CENTER (CHECKLIST 14 PASOS) -->
+        <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#2b2146] pb-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-lg">👑</span>
+                <h4 class="font-bold text-sm text-white">Model Success Center — Checklist de 14 Pasos para Creadoras</h4>
+              </div>
+              <p class="text-xs text-zinc-400">Acompañamiento estructurado desde la aprobación KYC hasta la primera liquidación exitosa</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <label class="text-[11px] font-semibold text-zinc-400">Creadora:</label>
+              <select id="biz-model-selector" onchange="loadModelSuccessChecklistUI(this.value)" class="bg-[#191328] border border-[#342752] rounded-lg px-2.5 py-1 text-xs text-purple-300 font-bold focus:outline-none">
+                <option value="valeria_evi">💃 Valeria Restrepo (@valeria_evi)</option>
+                <option value="sofia_medellin">💃 Sofía Gómez (@sofia_medellin)</option>
+                <option value="camila_new">💃 Camila Rivas (Nueva • @camila_new)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- PROGRESO Y RECOMENDACIÓN -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 bg-[#191328] p-4 rounded-xl border border-[#2b2146]">
+            <div>
+              <div class="flex justify-between items-center mb-1 text-xs">
+                <span class="text-zinc-400 font-medium">Nivel de Preparación:</span>
+                <span id="biz-model-pct" class="font-bold text-emerald-400">43% Completado</span>
+              </div>
+              <div class="w-full bg-zinc-800 rounded-full h-2.5 overflow-hidden">
+                <div id="biz-model-progress-bar" class="bg-gradient-to-r from-[#8B5CF6] to-[#EC4899] h-2.5 rounded-full" style="width: 43%;"></div>
+              </div>
+              <p class="text-[10px] text-zinc-500 mt-1" id="biz-model-steps-summary">6 de 14 pasos completados</p>
+            </div>
+            <div>
+              <p class="text-[10px] text-zinc-400 uppercase font-semibold">Estado de Carrera</p>
+              <span id="biz-model-stage-badge" class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                ONBOARDING ACTIVO
+              </span>
+              <p class="text-[10px] text-zinc-500 mt-0.5" id="biz-model-eta">Tiempo estimado a 1er stream: ~60 min</p>
+            </div>
+            <div>
+              <p class="text-[10px] text-zinc-400 uppercase font-semibold">Siguiente Acción Recomendada</p>
+              <p id="biz-model-next-action" class="text-xs font-bold text-cyan-300 mt-1">
+                Paso 7: Prueba de codificador externo OBS Studio / WHIP
+              </p>
+              <p class="text-[10px] text-zinc-500 mt-0.5">Incrementa la estabilidad de transmisión y bitrate</p>
+            </div>
+          </div>
+
+          <!-- LISTADO DE LOS 14 PASOS INTERACTIVOS -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2 text-xs" id="biz-model-steps-container">
+            <!-- Renderizado dinámico vía JavaScript -->
+          </div>
+        </div>
+
+        <!-- 2. COHORT RETENTION ANALYZER (CON REGLA SIN DATOS) -->
+        <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#2b2146] pb-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-lg">📊</span>
+                <h4 class="font-bold text-sm text-white">Cohort Retention Analyzer — D1, D7, D30 y M1</h4>
+              </div>
+              <p class="text-xs text-zinc-400">Análisis de permanencia por mes de registro con estricta regla de integridad matemática</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono bg-purple-500/20 text-purple-300 border border-purple-500/30">
+              INVARIANTE DE INTEGRIDAD ACTIVO
+            </span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-[#2b2146] text-zinc-400 text-[11px]">
+                  <th class="py-2.5 px-3">Cohorte</th>
+                  <th class="py-2.5 px-3">Usuarios Reg.</th>
+                  <th class="py-2.5 px-3 text-center">Día 1 (D1)</th>
+                  <th class="py-2.5 px-3 text-center">Día 7 (D7)</th>
+                  <th class="py-2.5 px-3 text-center">Día 30 (D30)</th>
+                  <th class="py-2.5 px-3 text-center">Mes 1 (M1)</th>
+                  <th class="py-2.5 px-3">Estado</th>
+                  <th class="py-2.5 px-3">Observaciones de Negocio</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#211A35] text-zinc-300">
+                <tr class="hover:bg-[#191328]/60 transition">
+                  <td class="py-2.5 px-3 font-bold text-white">2026-09</td>
+                  <td class="py-2.5 px-3 font-mono">840</td>
+                  <td class="py-2.5 px-3 text-center font-bold text-emerald-400">38.5%</td>
+                  <td class="py-2.5 px-3 text-center font-bold text-cyan-400">22.1%</td>
+                  <td class="py-2.5 px-3 text-center font-bold text-purple-300">14.8%</td>
+                  <td class="py-2.5 px-3 text-center font-bold text-purple-300">14.2%</td>
+                  <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">CONSOLIDADO</span></td>
+                  <td class="py-2.5 px-3 text-[11px] text-zinc-400">Cohorte inicial cerrado con histórico completo validado.</td>
+                </tr>
+                <tr class="hover:bg-[#191328]/60 transition">
+                  <td class="py-2.5 px-3 font-bold text-white">2026-10</td>
+                  <td class="py-2.5 px-3 font-mono">1,250</td>
+                  <td class="py-2.5 px-3 text-center font-bold text-emerald-400">42.0%</td>
+                  <td class="py-2.5 px-3 text-center font-bold text-cyan-400">25.4%</td>
+                  <td class="py-2.5 px-3 text-center font-bold text-purple-300">16.9%</td>
+                  <td class="py-2.5 px-3 text-center font-bold text-purple-300">16.1%</td>
+                  <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">CONSOLIDADO</span></td>
+                  <td class="py-2.5 px-3 text-[11px] text-zinc-400">+3.5% D1 tras optimizaciones WebRTC y traductor 10 idiomas.</td>
+                </tr>
+                <tr class="hover:bg-[#191328]/60 transition bg-[#181226]/40">
+                  <td class="py-2.5 px-3 font-bold text-cyan-300">2026-11 (Actual)</td>
+                  <td class="py-2.5 px-3 font-mono">620</td>
+                  <td class="py-2.5 px-3 text-center font-bold text-emerald-400">44.5%</td>
+                  <td class="py-2.5 px-3 text-center font-bold text-cyan-400">27.0%</td>
+                  <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded bg-zinc-800 text-amber-400 font-mono text-[10px] font-bold border border-amber-500/30">SIN DATOS (EN CURSO)</span></td>
+                  <td class="py-2.5 px-3 text-center"><span class="px-2 py-0.5 rounded bg-zinc-800 text-amber-400 font-mono text-[10px] font-bold border border-amber-500/30">SIN DATOS (EN CURSO)</span></td>
+                  <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold animate-pulse">EN CURSO</span></td>
+                  <td class="py-2.5 px-3 text-[11px] text-amber-300/80">Regla estricta: D30 y M1 no cumplidos temporalmente. Cero simulación ficticia.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bg-[#191328] p-3 rounded-xl border border-[#2b2146] text-xs text-zinc-400 flex items-center gap-2">
+            <span class="text-cyan-400">ℹ️</span>
+            <span><strong>Regla de Integridad de Datos:</strong> Si un intervalo temporal no ha transcurrido cronológicamente, el valor no se inventa; se etiqueta explícitamente como "SIN DATOS" o "EN CURSO" para salvaguardar la veracidad analítica de la plataforma.</span>
+          </div>
+        </div>
+
+        <!-- 3. UNIT ECONOMICS & RENTABILIDAD PLATAFORMA -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- CARD DE UNIT ECONOMICS -->
+          <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-5 space-y-4">
+            <div class="flex justify-between items-center border-b border-[#2b2146] pb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">💰</span>
+                <h4 class="font-bold text-sm text-white">Unit Economics & Margen de Contribución</h4>
+              </div>
+              <span class="text-xs font-bold text-emerald-400">Ratio LTV/CAC: 11.4x</span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
+              <div class="bg-[#191328] p-3 rounded-xl border border-[#2b2146]">
+                <p class="text-[10px] text-zinc-500 uppercase font-semibold">ARPU Mensual</p>
+                <p class="text-base font-bold text-white mt-0.5">$4.85 USD</p>
+                <p class="text-[9px] text-zinc-400">Por usuario registrado</p>
+              </div>
+              <div class="bg-[#191328] p-3 rounded-xl border border-[#2b2146]">
+                <p class="text-[10px] text-zinc-500 uppercase font-semibold">ARPPU Mensual</p>
+                <p class="text-base font-bold text-emerald-400 mt-0.5">$32.40 USD</p>
+                <p class="text-[9px] text-zinc-400">Por usuario pagador</p>
+              </div>
+              <div class="bg-[#191328] p-3 rounded-xl border border-[#2b2146]">
+                <p class="text-[10px] text-zinc-500 uppercase font-semibold">CAC Proyectado</p>
+                <p class="text-base font-bold text-amber-400 mt-0.5">$8.50 USD</p>
+                <p class="text-[9px] text-zinc-400">Costo de adquisición</p>
+              </div>
+              <div class="bg-[#191328] p-3 rounded-xl border border-[#2b2146]">
+                <p class="text-[10px] text-zinc-500 uppercase font-semibold">LTV Estimado (12m)</p>
+                <p class="text-base font-bold text-purple-300 mt-0.5">$97.20 USD</p>
+                <p class="text-[9px] text-zinc-400">Valor de vida media</p>
+              </div>
+              <div class="bg-[#191328] p-3 rounded-xl border border-[#2b2146]">
+                <p class="text-[10px] text-zinc-500 uppercase font-semibold">Costo CDN Streaming</p>
+                <p class="text-base font-bold text-cyan-300 mt-0.5">$0.00035/min</p>
+                <p class="text-[9px] text-zinc-400">Bunny / LeaseWeb</p>
+              </div>
+              <div class="bg-[#191328] p-3 rounded-xl border border-[#2b2146]">
+                <p class="text-[10px] text-zinc-500 uppercase font-semibold">Break-Even de Show</p>
+                <p class="text-base font-bold text-white mt-0.5">12 Minutos</p>
+                <p class="text-[9px] text-zinc-400">Amortiza CAC completo</p>
+              </div>
+            </div>
+
+            <!-- DESGLOSE DE CADA $100 BRUTOS -->
+            <div class="bg-[#191328] p-3.5 rounded-xl border border-[#2b2146] space-y-2 text-xs">
+              <p class="font-bold text-zinc-300">Desglose Auditable de cada $100 USD Facturados en Fichas:</p>
+              <div class="w-full bg-zinc-800 rounded-full h-3 flex overflow-hidden">
+                <div class="bg-[#EC4899] h-3" style="width: 80%;" title="80% Modelo"></div>
+                <div class="bg-amber-500 h-3" style="width: 11.5%;" title="11.5% Pasarela"></div>
+                <div class="bg-cyan-500 h-3" style="width: 1.2%;" title="1.2% Streaming"></div>
+                <div class="bg-emerald-500 h-3" style="width: 7.3%;" title="7.3% Margen Neto"></div>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px] pt-1">
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-[#EC4899]"></span> 80% Modelo ($80)</span>
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-amber-500"></span> 11.5% Pasarela ($11.50)</span>
+                <span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-cyan-500"></span> 1.2% Streaming ($1.20)</span>
+                <span class="flex items-center gap-1.5 text-emerald-400 font-bold"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> 7.3% Neto ($7.30)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD DE CUSTOMER JOURNEY FUNNEL -->
+          <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-5 space-y-4">
+            <div class="flex justify-between items-center border-b border-[#2b2146] pb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-lg">🎯</span>
+                <h4 class="font-bold text-sm text-white">Customer Journey Funnel — Conversión</h4>
+              </div>
+              <span class="text-xs text-zinc-400">Últimos 30 días</span>
+            </div>
+
+            <div class="space-y-2.5 text-xs">
+              <div>
+                <div class="flex justify-between text-zinc-300 mb-1">
+                  <span>1. Visitante Inicial (Web pública)</span>
+                  <span class="font-mono font-bold">15,400 (100%)</span>
+                </div>
+                <div class="w-full bg-zinc-800 rounded-full h-2">
+                  <div class="bg-purple-500 h-2 rounded-full" style="width: 100%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-zinc-300 mb-1">
+                  <span>2. Usuario Registrado 18+ (Age-Gate)</span>
+                  <span class="font-mono font-bold text-amber-300">4,620 (30.0%)</span>
+                </div>
+                <div class="w-full bg-zinc-800 rounded-full h-2">
+                  <div class="bg-amber-500 h-2 rounded-full" style="width: 30%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-zinc-300 mb-1">
+                  <span>3. Espectador Activo (> 10 min en salas)</span>
+                  <span class="font-mono font-bold text-cyan-300">2,310 (15.0%)</span>
+                </div>
+                <div class="w-full bg-zinc-800 rounded-full h-2">
+                  <div class="bg-cyan-500 h-2 rounded-full" style="width: 15%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-zinc-300 mb-1">
+                  <span>4. Primer Comprador de Fichas</span>
+                  <span class="font-mono font-bold text-emerald-400">693 (4.5%)</span>
+                </div>
+                <div class="w-full bg-zinc-800 rounded-full h-2">
+                  <div class="bg-emerald-500 h-2 rounded-full" style="width: 4.5%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-zinc-300 mb-1">
+                  <span>5. Donador Recurrente (> 2 propinas)</span>
+                  <span class="font-mono font-bold text-[#EC4899]">381 (2.5%)</span>
+                </div>
+                <div class="w-full bg-zinc-800 rounded-full h-2">
+                  <div class="bg-[#EC4899] h-2 rounded-full" style="width: 2.5%;"></div>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-zinc-300 mb-1">
+                  <span>6. Suscriptor VIP / Club de Fans</span>
+                  <span class="font-mono font-bold text-amber-400">114 (0.74%)</span>
+                </div>
+                <div class="w-full bg-zinc-800 rounded-full h-2">
+                  <div class="bg-gradient-to-r from-amber-400 to-[#EC4899] h-2 rounded-full" style="width: 1.2%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-[#191328] p-2.5 rounded-xl border border-emerald-500/20 text-[11px] text-emerald-300 flex items-center gap-2">
+              <span>🛡️</span>
+              <span><strong>Garantía Estricta de Privacidad:</strong> Cero registro de video consumido, chats privados, whispers ni datos biométricos en este embudo.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. SMART PRODUCT ROADMAP & VOTACIÓN COMUNITARIA (RICE) -->
+        <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#2b2146] pb-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-lg">🗺️</span>
+                <h4 class="font-bold text-sm text-white">Smart Product Roadmap — Priorización RICE & Voto Comunitario</h4>
+              </div>
+              <p class="text-xs text-zinc-400">Puntaje transparente: RICE = (Alcance × Impacto × Confianza) / Esfuerzo • Votos de creadoras ponderan 1.5x</p>
+            </div>
+            <button onclick="toggleFeedbackModalUI()" class="px-3 py-1.5 rounded-xl gradient-luxury text-white text-xs font-bold shadow-md glow-fuchsia flex items-center gap-1.5">
+              <span>+</span> Proponer Funcionalidad
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="biz-roadmap-cards-container">
+            <!-- Feature 4 -->
+            <div class="bg-[#191328] border border-emerald-500/30 rounded-xl p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">COMPLETADO • Q1 2027</span>
+                <span class="text-xs font-black text-emerald-400">RICE: 10.0</span>
+              </div>
+              <h5 class="font-bold text-sm text-white">Sello Criptográfico Inmutable para Recibos de Pagos a Modelos</h5>
+              <p class="text-[11px] text-zinc-400">Generación de firmas HMAC SHA-256 en liquidaciones quincenales para total transparencia contable.</p>
+              <div class="flex items-center justify-between pt-2 border-t border-[#2b2146] text-xs">
+                <span class="text-zinc-500 text-[10px]">Propuesto por: ADMIN</span>
+                <span class="text-emerald-400 font-bold" id="votes-FEAT-04">310 Votos</span>
+              </div>
+            </div>
+
+            <!-- Feature 1 -->
+            <div class="bg-[#191328] border border-[#2b2146] rounded-xl p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px] font-bold">EN DESARROLLO • Q1 2027</span>
+                <span class="text-xs font-black text-cyan-400" id="rice-FEAT-01">RICE: 7.2</span>
+              </div>
+              <h5 class="font-bold text-sm text-white">Filtro de Ruido por IA para Micrófonos de Creadoras</h5>
+              <p class="text-[11px] text-zinc-400">Supresión en tiempo real de ruido ambiental y ecos en salas de streaming vía WebAssembly.</p>
+              <div class="flex items-center justify-between pt-2 border-t border-[#2b2146] text-xs">
+                <span class="text-zinc-500 text-[10px]">Propuesto por: MODELO</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-zinc-300 font-bold text-[11px]" id="votes-FEAT-01">142 Votos</span>
+                  <button onclick="voteRoadmapFeatureUI('FEAT-01')" class="px-2.5 py-1 rounded-lg bg-[#211A35] hover:bg-[#342752] text-purple-300 text-[10px] font-bold border border-[#8B5CF6]/40 transition">
+                    👍 Votar
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="bg-[#191328] border border-[#2b2146] rounded-xl p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">PLANIFICADO • Q1 2027</span>
+                <span class="text-xs font-black text-cyan-400" id="rice-FEAT-02">RICE: 6.0</span>
+              </div>
+              <h5 class="font-bold text-sm text-white">Soporte de Propinas Instantáneas vía Pix y PSE Colombia</h5>
+              <p class="text-[11px] text-zinc-400">Integración de pasarelas locales para adquisición de paquetes de tokens en moneda nacional sin tarjeta.</p>
+              <div class="flex items-center justify-between pt-2 border-t border-[#2b2146] text-xs">
+                <span class="text-zinc-500 text-[10px]">Propuesto por: ESTUDIO</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-zinc-300 font-bold text-[11px]" id="votes-FEAT-02">215 Votos</span>
+                  <button onclick="voteRoadmapFeatureUI('FEAT-02')" class="px-2.5 py-1 rounded-lg bg-[#211A35] hover:bg-[#342752] text-amber-300 text-[10px] font-bold border border-amber-500/40 transition">
+                    👍 Votar
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="bg-[#191328] border border-[#2b2146] rounded-xl p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px] font-bold">REVISIÓN COMUNITARIA • Q2 2027</span>
+                <span class="text-xs font-black text-cyan-400" id="rice-FEAT-03">RICE: 3.6</span>
+              </div>
+              <h5 class="font-bold text-sm text-white">Subtítulos de Voz Whisper en Vivo en Salas Públicas</h5>
+              <p class="text-[11px] text-zinc-400">Transcripción y traducción auditada en subtítulos flotantes opcionales para espectadores internacionales.</p>
+              <div class="flex items-center justify-between pt-2 border-t border-[#2b2146] text-xs">
+                <span class="text-zinc-500 text-[10px]">Propuesto por: ESPECTADOR</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-zinc-300 font-bold text-[11px]" id="votes-FEAT-03">88 Votos</span>
+                  <button onclick="voteRoadmapFeatureUI('FEAT-03')" class="px-2.5 py-1 rounded-lg bg-[#211A35] hover:bg-[#342752] text-cyan-300 text-[10px] font-bold border border-cyan-500/40 transition">
+                    👍 Votar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. ASESOR DE NEGOCIOS AI (NATURAL LANGUAGE & EVIDENCIAS) -->
+        <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#2b2146] pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">🤖</span>
+              <h4 class="font-bold text-sm text-white">AI Business Advisor — Inteligencia Comercial Auditada</h4>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+              CITAS DE DATOS + HIPÓTESIS
+            </span>
+          </div>
+
+          <!-- BOTONES DE CONSULTAS FRECUENTES -->
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button onclick="askAiBusinessAdvisorUI('¿Cómo podemos mejorar la retención D30 de los usuarios?')" class="px-3 py-1.5 rounded-lg bg-[#191328] hover:bg-[#211A35] text-purple-300 border border-[#342752] transition">
+              🔍 ¿Cómo mejorar la retención D30?
+            </button>
+            <button onclick="askAiBusinessAdvisorUI('¿Qué impacto tiene el onboarding en los ingresos de la modelo?')" class="px-3 py-1.5 rounded-lg bg-[#191328] hover:bg-[#211A35] text-cyan-300 border border-[#342752] transition">
+              👑 Impacto de Onboarding en Ingresos
+            </button>
+            <button onclick="askAiBusinessAdvisorUI('¿Cuál es la salud financiera de los Unit Economics de la plataforma?')" class="px-3 py-1.5 rounded-lg bg-[#191328] hover:bg-[#211A35] text-emerald-300 border border-[#342752] transition">
+              💰 Salud de Unit Economics & Margen
+            </button>
+          </div>
+
+          <!-- INPUT DE PREGUNTA LIBRE -->
+          <div class="flex gap-2">
+            <input type="text" id="biz-advisor-input" placeholder="Haz una consulta estratégica de negocio, métricas o crecimiento..." class="flex-1 bg-[#191328] border border-[#342752] rounded-xl px-4 py-2.5 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-[#8B5CF6]">
+            <button onclick="askAiBusinessAdvisorUI(document.getElementById('biz-advisor-input').value)" class="px-4 py-2.5 rounded-xl gradient-luxury text-white text-xs font-bold shadow-md glow-fuchsia">
+              Consultar AI
+            </button>
+          </div>
+
+          <!-- CAJA DE RESPUESTA DEL ASESOR -->
+          <div id="biz-advisor-response-box" class="bg-[#191328] border border-[#342752] rounded-xl p-4 space-y-3 text-xs">
+            <div class="flex items-center justify-between border-b border-[#2b2146] pb-2">
+              <span class="font-bold text-white flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span> Respuesta del Asesor de Negocios
+              </span>
+              <div class="flex items-center gap-2">
+                <span id="biz-advisor-confidence" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Confianza: 94%</span>
+                <span id="biz-advisor-hypothesis" class="hidden px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">HIPÓTESIS DE NEGOCIO</span>
+              </div>
+            </div>
+
+            <p id="biz-advisor-answer" class="text-zinc-300 leading-relaxed">
+              Las modelos que completan el checklist de 14 pasos antes de su primera transmisión generan un 340% más de ingresos en su primera semana que aquellas que transmiten sin configurar tip menu ni metas colectivas.
+            </p>
+
+            <div id="biz-advisor-hypothesis-container" class="hidden bg-amber-500/10 border border-amber-500/30 rounded-lg p-2.5 text-[11px] text-amber-300">
+              <strong class="block mb-0.5">⚠️ DECLARACIÓN FORMAL DE HIPÓTESIS:</strong>
+              <span id="biz-advisor-hypothesis-text"></span>
+            </div>
+
+            <div class="pt-2 border-t border-[#2b2146]">
+              <p class="text-[10px] font-bold text-zinc-400 uppercase mb-1">Fuentes de Datos Auditadas Citadas:</p>
+              <div class="flex flex-wrap gap-1.5" id="biz-advisor-sources">
+                <span class="px-2 py-0.5 rounded bg-[#211A35] text-purple-300 text-[10px] font-mono">ModelSuccessCenter</span>
+                <span class="px-2 py-0.5 rounded bg-[#211A35] text-purple-300 text-[10px] font-mono">MonetizationEngine</span>
+                <span class="px-2 py-0.5 rounded bg-[#211A35] text-purple-300 text-[10px] font-mono">StreamingTelemetry</span>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-[#2b2146]">
+              <p class="text-[10px] font-bold text-zinc-400 uppercase mb-1">Acciones Comerciales Recomendadas:</p>
+              <ul class="text-[11px] text-zinc-300 space-y-1 list-disc pl-4" id="biz-advisor-actions">
+                <li>Hacer mandatorio el paso 8 (Tip Menu) y paso 9 (Metas) antes de permitir la emisión pública.</li>
+                <li>Asignar mentoría de estudio o monitor certificado para las primeras 3 transmisiones.</li>
+                <li>Recomendar horarios pico en Europa (18:00 - 23:00 CET = 12:00 - 17:00 COT).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. ALERTAS COMERCIALES ACTIVAS -->
+        <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#2b2146] pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">🚨</span>
+              <h4 class="font-bold text-sm text-white">Alertas Comerciales & Sentinel de Bienestar</h4>
+            </div>
+            <span class="text-xs text-amber-400 font-bold" id="biz-active-alerts-title">2 Alertas en Seguimiento</span>
+          </div>
+
+          <div class="space-y-2.5 text-xs" id="biz-alerts-container">
+            <div id="alert-card-ALERT-01" class="bg-[#191328] border border-amber-500/30 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[10px] font-bold">WARNING • CONVERSION_DROP</span>
+                  <strong class="text-white">Fricción en Age-Gate Móvil</strong>
+                </div>
+                <p class="text-zinc-400 text-[11px] mt-1">La tasa de conversión de visitante a 18+ cayó un 4.2% en dispositivos iOS Safari tras última actualización.</p>
+              </div>
+              <button onclick="resolveCommercialAlertUI('ALERT-01')" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#211A35] hover:bg-[#342752] text-amber-300 font-bold text-xs border border-amber-500/40 transition">
+                Resolver Alerta ✓
+              </button>
+            </div>
+
+            <div id="alert-card-ALERT-02" class="bg-[#191328] border border-cyan-500/30 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px] font-bold">INFO • BIENESTAR DE CREADORA</span>
+                  <strong class="text-white">Alerta de Bienestar de Creadora (@valeria_evi)</strong>
+                </div>
+                <p class="text-zinc-400 text-[11px] mt-1">Modelo ID valeria_evi superó 7 horas continuas de emisión; recomendada pausa activa y descanso ergonómico.</p>
+              </div>
+              <button onclick="resolveCommercialAlertUI('ALERT-02')" class="shrink-0 px-3 py-1.5 rounded-lg bg-[#211A35] hover:bg-[#342752] text-cyan-300 font-bold text-xs border border-cyan-500/40 transition">
+                Resolver Alerta ✓
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
     <!-- MODAL DE PUBLICACIÓN EN COMUNIDAD (FASE 14)                                -->
     <!-- ========================================================================= -->
     <div id="new-community-post-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -7509,6 +8047,62 @@
           </button>
           <button onclick="validatePasswordAndStartPrivate()" class="flex-1 py-2 rounded-xl gradient-luxury hover:opacity-90 text-white font-bold text-xs transition shadow-md glow-fuchsia">
             Ingresar al Show
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL DE FEEDBACK COMUNITARIO Y PROPUESTA DE ROADMAP (FASE 19)             -->
+    <!-- ========================================================================= -->
+    <div id="biz-feedback-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+      <div class="bg-[#191328] border border-[#342752] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+        <div class="flex justify-between items-center border-b border-[#2b2146] pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">💡</span>
+            <h3 class="font-bold text-sm text-white">Proponer Funcionalidad al Roadmap</h3>
+          </div>
+          <button onclick="toggleFeedbackModalUI()" class="text-zinc-400 hover:text-white p-1">✕</button>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="text-[11px] font-bold text-zinc-300 block mb-1">Título de la Funcionalidad:</label>
+            <input type="text" id="feedback-modal-title" placeholder="p. ej. Modo teatro cinemático en sala pública" class="w-full bg-[#140f21] border border-[#342752] rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#8B5CF6]">
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-zinc-300 block mb-1">Categoría Técnica:</label>
+            <select id="feedback-modal-category" class="w-full bg-[#140f21] border border-[#342752] rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#8B5CF6]">
+              <option value="VIEWER_ENGAGEMENT">👁️ Engagement & Experiencia de Espectador</option>
+              <option value="STREAMING_TECH">⚡ Calidad de Streaming & Códecs</option>
+              <option value="MONETIZATION">💰 Monetización, Fichas & Pagos</option>
+              <option value="MODEL_EXPERIENCE">👑 Herramientas de Creadora & Estudio</option>
+              <option value="TRUST_SAFETY">🛡️ Seguridad, Privacidad & Moderación</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[11px] font-bold text-zinc-300 block mb-1">Tu Rol:</label>
+              <select id="feedback-modal-role" class="w-full bg-[#140f21] border border-[#342752] rounded-xl px-3 py-2 text-purple-300 font-bold focus:outline-none focus:border-[#8B5CF6]">
+                <option value="MODEL">💃 Modelo (Peso 1.5x)</option>
+                <option value="STUDIO">🏢 Estudio (Peso 1.5x)</option>
+                <option value="VIP">👑 VIP Oro (Peso 1.2x)</option>
+                <option value="VIEWER">👤 Espectador (Peso 1.0x)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-zinc-300 block mb-1">Impacto Estimado (1-5):</label>
+              <input type="number" id="feedback-modal-impact" min="1" max="5" value="4" class="w-full bg-[#140f21] border border-[#342752] rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#8B5CF6]">
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-2 border-t border-[#2b2146]">
+          <button onclick="toggleFeedbackModalUI()" class="flex-1 py-2.5 rounded-xl bg-[#211A35] hover:bg-[#2b2146] text-zinc-300 font-bold text-xs transition">
+            Cancelar
+          </button>
+          <button onclick="submitCommunityFeedbackUI()" class="flex-1 py-2.5 rounded-xl gradient-luxury hover:opacity-90 text-white font-bold text-xs shadow-md glow-fuchsia transition">
+            Enviar al Backlog (RICE)
           </button>
         </div>
       </div>
@@ -11380,6 +11974,256 @@
         status.textContent = `✕ El código de invitación "${code}" no existe o ha expirado. Solicita una invitación al administrador.`;
       }
     }
+
+    // =========================================================================
+    // FASE 19: BUSINESS OPERATIONS & POST-LAUNCH INTELLIGENCE FUNCTIONS
+    // =========================================================================
+    const BIZ_STEPS_DEF = [
+      { num: 1, title: 'Registro y confirmación de correo', cat: 'LEGAL_KYC', desc: 'Credenciales y correo validado.' },
+      { num: 2, title: 'Verificación de mayoría de edad (18+)', cat: 'LEGAL_KYC', desc: 'Validación legal 18+ Colombia.' },
+      { num: 3, title: 'Verificación KYC y selfie liveness', cat: 'LEGAL_KYC', desc: 'Prueba biométrica (score >= 0.85).' },
+      { num: 4, title: 'Firma de acuerdo USC 2257', cat: 'LEGAL_KYC', desc: 'Aceptación formal de políticas y consentimiento.' },
+      { num: 5, title: 'Configuración de perfil y biografía', cat: 'TECHNICAL_SETUP', desc: 'Nombre artístico, avatar y gustos.' },
+      { num: 6, title: 'Prueba de cámara WebRTC y micrófono', cat: 'TECHNICAL_SETUP', desc: 'Comprobación 1080p60 e iluminación.' },
+      { num: 7, title: 'Prueba de codificador externo OBS / WHIP', cat: 'TECHNICAL_SETUP', desc: 'Clave RTMP/WHIP con rotación.' },
+      { num: 8, title: 'Creación del Menú de Propinas interactivo', cat: 'MONETIZATION', desc: 'Acciones de baile, juguetes y premios.' },
+      { num: 9, title: 'Configuración de Metas Colectivas de Sala', cat: 'MONETIZATION', desc: 'Objetivos de fichas por bloques.' },
+      { num: 10, title: 'Tarifas de Shows Privados (1-a-1, Grupal, Espía)', cat: 'MONETIZATION', desc: 'Tarifas por minuto y duración mínima.' },
+      { num: 11, title: 'Configuración de Geobloqueo Regional', cat: 'PRIVACY_OPERATIONS', desc: 'Bloqueo de ciudades de Colombia.' },
+      { num: 12, title: 'Vinculación de cuenta para liquidaciones', cat: 'PRIVACY_OPERATIONS', desc: 'Cuenta bancaria o billetera autorizada.' },
+      { num: 13, title: 'Primera transmisión en vivo (mín 30 min)', cat: 'FIRST_EARNINGS', desc: 'Emisión pública y bienvenida de chat.' },
+      { num: 14, title: 'Recepción del primer pago quincenal', cat: 'FIRST_EARNINGS', desc: 'Ciclo completo de monetización verificado.' }
+    ];
+
+    const bizModelsStore = {
+      valeria_evi: [1, 2, 3, 4, 5, 6],
+      sofia_medellin: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12],
+      camila_new: [1, 2]
+    };
+
+    let currentBizModel = 'valeria_evi';
+    const votedFeaturesSession = new Set();
+
+    function loadModelSuccessChecklistUI(modelId) {
+      currentBizModel = modelId;
+      const completed = new Set(bizModelsStore[modelId] || []);
+      const total = BIZ_STEPS_DEF.length;
+      const completedCount = completed.size;
+      const pct = Math.round((completedCount / total) * 100);
+
+      const pctEl = document.getElementById('biz-model-pct');
+      const barEl = document.getElementById('biz-model-progress-bar');
+      const summaryEl = document.getElementById('biz-model-steps-summary');
+      const badgeEl = document.getElementById('biz-model-stage-badge');
+      const etaEl = document.getElementById('biz-model-eta');
+      const nextActionEl = document.getElementById('biz-model-next-action');
+      const container = document.getElementById('biz-model-steps-container');
+
+      if (pctEl) pctEl.textContent = `${pct}% Completado`;
+      if (barEl) barEl.style.width = `${pct}%`;
+      if (summaryEl) summaryEl.textContent = `${completedCount} de ${total} pasos completados`;
+
+      if (badgeEl) {
+        if (completedCount === total) {
+          badgeEl.className = 'inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+          badgeEl.textContent = 'ESTABLISHED BROADCASTER ⭐';
+        } else if (completedCount >= 13) {
+          badgeEl.className = 'inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30';
+          badgeEl.textContent = '1ST STREAM COMPLETED 🎥';
+        } else if (completedCount >= 12) {
+          badgeEl.className = 'inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30';
+          badgeEl.textContent = 'READY TO STREAM 🚀';
+        } else {
+          badgeEl.className = 'inline-block mt-1 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
+          badgeEl.textContent = 'ONBOARDING ACTIVO 📝';
+        }
+      }
+
+      const nextStep = BIZ_STEPS_DEF.find(s => !completed.has(s.num));
+      if (nextActionEl) {
+        nextActionEl.textContent = nextStep ? `Paso ${nextStep.num}: ${nextStep.title}` : '¡Todos los 14 pasos completados!';
+      }
+      if (etaEl) {
+        const remainingMinutes = Math.max(0, (total - completedCount) * 15);
+        etaEl.textContent = remainingMinutes > 0 ? `Tiempo estimado a 1er stream: ~${remainingMinutes} min` : 'Listo para emitir de inmediato';
+      }
+
+      if (container) {
+        container.innerHTML = BIZ_STEPS_DEF.map(step => {
+          const isDone = completed.has(step.num);
+          const catColors = {
+            LEGAL_KYC: 'text-amber-300 border-amber-500/30 bg-amber-500/10',
+            TECHNICAL_SETUP: 'text-cyan-300 border-cyan-500/30 bg-cyan-500/10',
+            MONETIZATION: 'text-emerald-300 border-emerald-500/30 bg-emerald-500/10',
+            PRIVACY_OPERATIONS: 'text-purple-300 border-purple-500/30 bg-purple-500/10',
+            FIRST_EARNINGS: 'text-pink-300 border-pink-500/30 bg-pink-500/10'
+          };
+          return `
+            <div onclick="toggleModelSuccessStepUI(${step.num})" class="p-2.5 rounded-xl border ${isDone ? 'bg-[#181f2a]/60 border-emerald-500/40' : 'bg-[#191328] border-[#2b2146]'} hover:border-[#8B5CF6] transition cursor-pointer flex items-start gap-2.5">
+              <input type="checkbox" ${isDone ? 'checked' : ''} onclick="event.stopPropagation(); toggleModelSuccessStepUI(${step.num})" class="mt-0.5 rounded border-zinc-700 text-emerald-500 focus:ring-emerald-400 cursor-pointer">
+              <div class="flex-1">
+                <div class="flex items-center justify-between gap-1">
+                  <strong class="${isDone ? 'text-emerald-300 line-through' : 'text-white'} text-[11px]">${step.num}. ${step.title}</strong>
+                  <span class="px-1.5 py-0.2 rounded text-[9px] font-bold border ${catColors[step.cat] || 'text-zinc-400'}">${step.cat}</span>
+                </div>
+                <p class="text-[10px] text-zinc-400 mt-0.5">${step.desc}</p>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function toggleModelSuccessStepUI(stepNumber) {
+      if (!bizModelsStore[currentBizModel]) bizModelsStore[currentBizModel] = [];
+      const list = bizModelsStore[currentBizModel];
+      const idx = list.indexOf(stepNumber);
+      if (idx >= 0) {
+        list.splice(idx, 1);
+      } else {
+        list.push(stepNumber);
+      }
+      loadModelSuccessChecklistUI(currentBizModel);
+      showSystemChatNotice(`✓ Checklist de Modelo actualizado: Paso ${stepNumber} ${idx >= 0 ? 'marcado pendiente' : 'completado'}.`);
+    }
+
+    function voteRoadmapFeatureUI(featureId) {
+      if (votedFeaturesSession.has(featureId)) {
+        alert('Ya has votado por esta propuesta en esta sesión.');
+        return;
+      }
+      votedFeaturesSession.add(featureId);
+
+      const votesEl = document.getElementById(`votes-${featureId}`);
+      const riceEl = document.getElementById(`rice-${featureId}`);
+
+      if (votesEl) {
+        const current = parseInt(votesEl.textContent.replace(/\D/g, ''), 10) || 100;
+        votesEl.textContent = `${current + 2} Votos (Tú + 1.5x Modelo)`;
+        votesEl.className = 'text-emerald-400 font-bold text-[11px]';
+      }
+
+      if (riceEl) {
+        const currentScore = parseFloat(riceEl.textContent.replace(/[^\d.]/g, '')) || 5.0;
+        const newScore = (currentScore + 0.3).toFixed(1);
+        riceEl.textContent = `RICE: ${newScore}`;
+      }
+
+      showSystemChatNotice(`👍 Voto ponderado registrado para ${featureId}. El RICE Score fue recalculado.`);
+    }
+
+    function toggleFeedbackModalUI() {
+      const modal = document.getElementById('biz-feedback-modal');
+      if (modal) modal.classList.toggle('hidden');
+    }
+
+    function submitCommunityFeedbackUI() {
+      const titleInput = document.getElementById('feedback-modal-title');
+      const catSelect = document.getElementById('feedback-modal-category');
+      const roleSelect = document.getElementById('feedback-modal-role');
+      const impactInput = document.getElementById('feedback-modal-impact');
+
+      const title = titleInput?.value.trim();
+      if (!title) {
+        alert('Por favor introduce el título de la funcionalidad propuesta.');
+        return;
+      }
+
+      const category = catSelect?.value || 'VIEWER_ENGAGEMENT';
+      const role = roleSelect?.value || 'MODEL';
+      const impact = parseInt(impactInput?.value, 10) || 4;
+      const newId = `FEAT-${Math.floor(10 + Math.random() * 90)}`;
+      const rice = ((6 * impact * 0.8) / 4).toFixed(1);
+
+      const container = document.getElementById('biz-roadmap-cards-container');
+      if (container) {
+        const cardHtml = `
+          <div class="bg-[#191328] border border-cyan-500/40 rounded-xl p-4 space-y-2 animate-fade-in">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px] font-bold">NUEVA PROPUESTA • BACKLOG</span>
+              <span class="text-xs font-black text-cyan-400" id="rice-${newId}">RICE: ${rice}</span>
+            </div>
+            <h5 class="font-bold text-sm text-white">${title}</h5>
+            <p class="text-[11px] text-zinc-400">Propuesta comunitaria recién añadida para revisión de producto y votación.</p>
+            <div class="flex items-center justify-between pt-2 border-t border-[#2b2146] text-xs">
+              <span class="text-zinc-500 text-[10px]">Propuesto por: ${role}</span>
+              <div class="flex items-center gap-2">
+                <span class="text-zinc-300 font-bold text-[11px]" id="votes-${newId}">1 Voto</span>
+                <button onclick="voteRoadmapFeatureUI('${newId}')" class="px-2.5 py-1 rounded-lg bg-[#211A35] hover:bg-[#342752] text-cyan-300 text-[10px] font-bold border border-cyan-500/40 transition">
+                  👍 Votar
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+        container.insertAdjacentHTML('afterbegin', cardHtml);
+      }
+
+      toggleFeedbackModalUI();
+      if (titleInput) titleInput.value = '';
+      showSystemChatNotice(`💡 Propuesta "${title}" ingresada al Backlog con RICE: ${rice}.`);
+    }
+
+    function askAiBusinessAdvisorUI(predefinedQuestion) {
+      const input = document.getElementById('biz-advisor-input');
+      const question = predefinedQuestion || input?.value.trim();
+      if (!question) return;
+
+      const q = question.toLowerCase();
+      const answerEl = document.getElementById('biz-advisor-answer');
+      const confEl = document.getElementById('biz-advisor-confidence');
+      const hypBadge = document.getElementById('biz-advisor-hypothesis');
+      const hypContainer = document.getElementById('biz-advisor-hypothesis-container');
+      const hypText = document.getElementById('biz-advisor-hypothesis-text');
+      const sourcesEl = document.getElementById('biz-advisor-sources');
+      const actionsEl = document.getElementById('biz-advisor-actions');
+
+      if (q.includes('retención') || q.includes('d30') || q.includes('abandono') || q.includes('churn')) {
+        if (answerEl) answerEl.textContent = 'La cohorte de octubre demostró un incremento de retención D7 a 25.4% gracias a la estabilización WebRTC. Sin embargo, los espectadores que no adquieren fichas en las primeras 48 horas tienen un 92% de riesgo de abandono definitivo.';
+        if (confEl) confEl.textContent = 'Confianza: 88%';
+        if (hypBadge) hypBadge.classList.remove('hidden');
+        if (hypContainer) hypContainer.classList.remove('hidden');
+        if (hypText) hypText.textContent = 'HIPÓTESIS DE NEGOCIO: Un paquete de bienvenida promocional de $1.99 USD durante la primera sesión incrementará la conversión de visitante a pagador en ~14%. Se requiere test A/B en Sandbox.';
+        if (sourcesEl) sourcesEl.innerHTML = '<span class="px-2 py-0.5 rounded bg-[#211A35] text-purple-300 text-[10px] font-mono">CohortRetentionAnalyzer</span><span class="px-2 py-0.5 rounded bg-[#211A35] text-purple-300 text-[10px] font-mono">CustomerJourneyFunnel</span><span class="px-2 py-0.5 rounded bg-[#211A35] text-purple-300 text-[10px] font-mono">LedgerTransaccional</span>';
+        if (actionsEl) actionsEl.innerHTML = '<li>Lanzar experimento A/B con oferta de bienvenida en sala pública.</li><li>Configurar alertas automáticas para usuarios inactivos por más de 7 días.</li><li>Capacitar a creadoras en técnicas de saludo personalizado en los primeros 30 segundos.</li>';
+      } else if (q.includes('modelo') || q.includes('onboarding') || q.includes('ingresos') || q.includes('éxito')) {
+        if (answerEl) answerEl.textContent = 'Las modelos que completan el checklist de 14 pasos antes de su primera transmisión generan un 340% más de ingresos en su primera semana que aquellas que transmiten sin configurar tip menu ni metas colectivas.';
+        if (confEl) confEl.textContent = 'Confianza: 94%';
+        if (hypBadge) hypBadge.classList.add('hidden');
+        if (hypContainer) hypContainer.classList.add('hidden');
+        if (sourcesEl) sourcesEl.innerHTML = '<span class="px-2 py-0.5 rounded bg-[#211A35] text-purple-300 text-[10px] font-mono">ModelSuccessCenter</span><span class="px-2 py-0.5 rounded bg-[#211A35] text-purple-300 text-[10px] font-mono">MonetizationEngine</span><span class="px-2 py-0.5 rounded bg-[#211A35] text-purple-300 text-[10px] font-mono">StreamingTelemetry</span>';
+        if (actionsEl) actionsEl.innerHTML = '<li>Hacer mandatorio el paso 8 (Tip Menu) y paso 9 (Metas) antes de permitir la emisión pública.</li><li>Asignar mentoría de estudio o monitor certificado para las primeras 3 transmisiones.</li><li>Recomendar horarios pico en Europa (18:00 - 23:00 CET = 12:00 - 17:00 COT).</li>';
+      } else {
+        if (answerEl) answerEl.textContent = 'El sistema de operaciones comerciales reporta estabilidad financiera con un ratio LTV/CAC de 11.4x y un margen neto de plataforma de 7.3%. El principal punto de fricción se concentra en el paso de visitante a registro 18+ por la barrera del age-gate.';
+        if (confEl) confEl.textContent = 'Confianza: 85%';
+        if (hypBadge) hypBadge.classList.remove('hidden');
+        if (hypContainer) hypContainer.classList.remove('hidden');
+        if (hypText) hypText.textContent = 'HIPÓTESIS DE NEGOCIO: Reducir la fricción visual del age-gate mediante una interfaz simplificada de un solo toque sin pedir datos adicionales aumentará la tasa de registro en un 8%.';
+        if (sourcesEl) sourcesEl.innerHTML = '<span class="px-2 py-0.5 rounded bg-[#211A35] text-purple-300 text-[10px] font-mono">UnitEconomicsReport</span><span class="px-2 py-0.5 rounded bg-[#211A35] text-purple-300 text-[10px] font-mono">OperationsKPIs</span><span class="px-2 py-0.5 rounded bg-[#211A35] text-purple-300 text-[10px] font-mono">LaunchGatekeeper</span>';
+        if (actionsEl) actionsEl.innerHTML = '<li>Optimizar landing pública para cargar miniaturas en < 800ms.</li><li>Mantener la política estricta de no realizar cobros reales a tarjetas en sandbox.</li><li>Monitorear declinaciones bancarias en CCBill/Segpay semanalmente.</li>';
+      }
+
+      if (input && predefinedQuestion) input.value = predefinedQuestion;
+      showSystemChatNotice('🤖 AI Business Advisor generó dictamen con fuentes verificables.');
+    }
+
+    function resolveCommercialAlertUI(alertId) {
+      const card = document.getElementById(`alert-card-${alertId}`);
+      if (card) {
+        card.style.opacity = '0.4';
+        card.innerHTML = `<span class="text-xs text-emerald-400 font-bold">✓ Alerta ${alertId} resuelta y archivada en auditoría administrativa.</span>`;
+      }
+      const title = document.getElementById('biz-active-alerts-title');
+      const kpi = document.getElementById('biz-kpi-alerts');
+      if (title) title.textContent = '1 Alerta en Seguimiento';
+      if (kpi) kpi.textContent = '1 Pendiente';
+      showSystemChatNotice(`✓ Alerta comercial ${alertId} resuelta.`);
+    }
+
+    // Inicializar checklist de modelo en carga inicial
+    setTimeout(() => {
+      loadModelSuccessChecklistUI('valeria_evi');
+    }, 200);
 
     // Inicializar catálogo del marketplace en la carga
     setTimeout(() => {

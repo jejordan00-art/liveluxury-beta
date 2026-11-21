@@ -68,6 +68,7 @@ import { ViewerExperienceEngine } from './viewer-experience/viewer-experience-en
 import { AiEnterpriseCommandCenterEngine } from './ai-enterprise/ai-enterprise-engine.ts';
 import { ProductionReadinessEngine } from './readiness/production-readiness-engine.ts';
 import { CommercialLaunchEngine } from './launch/commercial-launch-engine.ts';
+import { BusinessOperationsEngine } from './business-intelligence/business-operations-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -157,6 +158,7 @@ export async function bootstrap(customPort?: number) {
   const aiEnterpriseEngine = new AiEnterpriseCommandCenterEngine();
   const productionReadinessEngine = new ProductionReadinessEngine();
   const commercialLaunchEngine = new CommercialLaunchEngine();
+  const businessOperationsEngine = new BusinessOperationsEngine();
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -2634,6 +2636,93 @@ export async function bootstrap(customPort?: number) {
       if (pathname === '/api/v1/commercial-launch/hosting-scenarios' && req.method === 'GET') {
         const scenarios = commercialLaunchEngine.getHostingScenarios();
         sendJson(200, { status: 'ok', data: scenarios });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 34. BUSINESS INTELLIGENCE & OPERATIONS COMMAND (FASE 19)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/business-intelligence/kpis' && req.method === 'GET') {
+        const kpis = businessOperationsEngine.getOperationsKPIs();
+        sendJson(200, { status: 'ok', data: kpis });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-intelligence/cohorts' && req.method === 'GET') {
+        const cohorts = businessOperationsEngine.getCohortRetention();
+        sendJson(200, { status: 'ok', data: cohorts });
+        return;
+      }
+
+      if (pathname?.startsWith('/api/v1/business-intelligence/model-success/') && req.method === 'GET') {
+        const modelId = pathname.replace('/api/v1/business-intelligence/model-success/', '');
+        const report = businessOperationsEngine.getModelSuccessChecklist(decodeURIComponent(modelId));
+        sendJson(200, { status: 'ok', data: report });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-intelligence/model-success/step' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const updated = businessOperationsEngine.updateModelSuccessStep(body.modelId, body.stepNumber, body.completed);
+        sendJson(200, { status: 'ok', data: updated });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-intelligence/funnel' && req.method === 'GET') {
+        const funnel = businessOperationsEngine.getCustomerJourneyFunnel();
+        sendJson(200, { status: 'ok', data: funnel });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-intelligence/unit-economics' && req.method === 'GET') {
+        const economics = businessOperationsEngine.getUnitEconomics();
+        sendJson(200, { status: 'ok', data: economics });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-intelligence/roadmap' && req.method === 'GET') {
+        const roadmap = businessOperationsEngine.getRoadmap();
+        sendJson(200, { status: 'ok', data: roadmap });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-intelligence/roadmap/vote' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = businessOperationsEngine.voteRoadmapFeature(body.featureId, body.voterId, body.voterRole);
+        sendJson(res.success ? 200 : 400, { status: res.success ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-intelligence/roadmap/feedback' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const newFeat = businessOperationsEngine.submitCommunityFeedback(
+          body.title,
+          body.category,
+          body.proposedByRole,
+          body.reachScore,
+          body.impactScore
+        );
+        sendJson(201, { status: 'ok', data: newFeat });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-intelligence/alerts' && req.method === 'GET') {
+        const alerts = businessOperationsEngine.getActiveAlerts();
+        sendJson(200, { status: 'ok', data: alerts });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-intelligence/alerts/resolve' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const resolved = businessOperationsEngine.resolveAlert(body.alertId, body.resolutionNotes);
+        sendJson(resolved ? 200 : 404, { status: resolved ? 'ok' : 'error', data: { resolved } });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-intelligence/advisor/query' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const advice = businessOperationsEngine.queryAdvisor(body);
+        sendJson(200, { status: 'ok', data: advice });
         return;
       }
 
