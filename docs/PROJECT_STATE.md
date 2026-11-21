@@ -125,13 +125,24 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (9) Suite de 9 pruebas unitarias aprobadas en [apps/api/src/security-fraud/security-command-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/security-fraud/security-command-engine.test.ts);
   (10) Integración en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) dentro de la vista renovada `#view-security` con telemetría HUD, triage de incidentes en vivo, matriz de reglas y controles interactivos;
   (11) Total plataforma: **533 pruebas automatizadas aprobadas (528 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D144` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Growth Engine, Posicionamiento de Nuevos Talentos, SEO Técnico Internacional y Afiliados 2.0 (Fase 10 - Módulos 1 a 25 - D145):
+  (1) Matriz maestra de 25 módulos de crecimiento orgánico y marketing en [docs/FASE_10_MATRIZ_GROWTH_ENGINE.md](file:///d:/proyectos/webcams/docs/FASE_10_MATRIZ_GROWTH_ENGINE.md);
+  (2) Implementación de `GrowthEngine` en [apps/api/src/growth/growth-engine.ts](file:///d:/proyectos/webcams/apps/api/src/growth/growth-engine.ts) con algoritmo de rotación equitativa para Nuevos Talentos (modelos <= 30 días con KYC aprobado) que previene el monopolio de las modelos consolidadas con un boost de visibilidad (+350 pts) y garantiza 25% de espacio en filas prioritarias;
+  (3) SEO Técnico Internacional con `robots.txt` compliant con SafeSearch, generador de Sitemap XML con etiquetas `hreflang` multilingües (es, en, pt) y microdatos Schema.org (`BroadcastEvent` y `VideoObject` con `isLiveBroadcast` y clasificación adulta `RTA-5042-1996-1400-1577-RTA`);
+  (4) Portal de Afiliados 2.0 con tracking links firmados con parámetros UTM, deduplicación de clics en ventana de 10 minutos por IP y descarte automático de bots;
+  (5) Atribución de conversiones con liquidación de comisiones en tokens (15% revshare);
+  (6) AI Growth Advisor para creadoras con análisis de palabras clave en títulos, hashtags en tendencia (#colombia, #lovense, #baile) y franja estelar colombiana (20:00 - 23:59 COT);
+  (7) Montaje de 9 endpoints REST en `apps/api/src/main.ts` (`/api/v1/growth/telemetry`, `/catalog/ranked`, `/seo/broadcast-event`, `/affiliates/register`, `/affiliates/link`, `/affiliates/track-click`, `/advisor/creator-insights`, `/robots.txt`, `/sitemap.xml`);
+  (8) Suite de 9 pruebas unitarias aprobadas en [apps/api/src/growth/growth-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/growth/growth-engine.test.ts);
+  (9) Integración en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) dentro de la vista dedicada `#view-growth` con embudo de 4 etapas (12,450 visitas -> 4.18% compras), generador interactivo de enlaces rastreados y visualizador JSON-LD;
+  (10) Total plataforma: **542 pruebas automatizadas aprobadas (537 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D145` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (528 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (537 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **533 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **542 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.

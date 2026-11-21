@@ -396,6 +396,7 @@
           <button onclick="switchView('security'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-rose-300 hover:text-white hover:bg-[#211A35] transition font-bold">🛡️ Security Command Center & Antifraude (Fase 9)</button>
           <button onclick="switchView('health'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-[#202434] transition">🚀 Salud Rollout & Auto-Rollback</button>
           <button onclick="switchView('noc'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-purple-300 hover:text-white hover:bg-[#211A35] transition font-bold">🌐 NOC & Infraestructura SRE (Fase 6)</button>
+          <button onclick="switchView('growth'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">🚀 Growth Command Center (Fase 10)</button>
         </div>
       </div>
 
@@ -4834,6 +4835,245 @@
       </div>
     </section>
 
+    <!-- 10. VISTA: GROWTH COMMAND CENTER & SEO INTERNACIONAL (Fase 10) -->
+    <section id="view-growth" class="view-panel hidden space-y-6">
+      <div class="bg-[#191328] border border-[#2b2146] rounded-2xl p-6 space-y-5 shadow-xl">
+        <!-- HEADER PRINCIPAL -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#2b2146] pb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> GROWTH ENGINE ACTIVO
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                FASE 10 • TRÁFICO REAL
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                SEO & SCHEMA RTA
+              </span>
+            </div>
+            <h3 class="font-black text-xl text-white mt-1 flex items-center gap-2">
+              🚀 Growth Command Center, SEO Internacional & Afiliados 2.0
+            </h3>
+            <p class="text-xs text-zinc-400">Captación de visitantes auténticos, rotación equitativa para nuevos talentos, atribución UTM deduplicada y optimizaciones de conversión</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="simulateAffiliateLinkGeneration()" class="px-3.5 py-2 rounded-xl gradient-luxury text-white text-xs font-bold hover:opacity-90 transition shadow-lg glow-fuchsia flex items-center gap-1.5">
+              <span>🔗</span> Generar Link Afiliado
+            </button>
+            <button onclick="switchView('discover')" class="px-3 py-2 rounded-xl bg-[#211A35] border border-[#342752] text-xs font-bold text-zinc-300 hover:text-white transition">
+              ⭐ Ver Catálogo
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 TARJETAS HUD DE CRECIMIENTO REAL -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-1.5 shadow-sm">
+            <span class="text-zinc-500 font-semibold text-[10px] uppercase tracking-wider block">Visitantes Únicos Reales</span>
+            <div class="text-2xl font-black text-white font-mono">12,450</div>
+            <p class="text-[11px] text-emerald-400 font-medium">✓ 100% Tráfico Humano (Bots Purgados)</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-1.5 shadow-sm">
+            <span class="text-zinc-500 font-semibold text-[10px] uppercase tracking-wider block">Tasa de Conversión Global</span>
+            <div class="text-2xl font-black text-emerald-300 font-mono">4.18%</div>
+            <p class="text-[11px] text-zinc-400">Visitante a Comprador de Tokens</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-1.5 shadow-sm">
+            <span class="text-zinc-500 font-semibold text-[10px] uppercase tracking-wider block">Cuota Nuevos Talentos</span>
+            <div class="text-2xl font-black text-purple-300 font-mono">29.2%</div>
+            <p class="text-[11px] text-purple-400 font-medium">Rotación Equitativa (Modelos &le;30d)</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-1.5 shadow-sm">
+            <span class="text-zinc-500 font-semibold text-[10px] uppercase tracking-wider block">Clics Afiliados Auditados</span>
+            <div class="text-2xl font-black text-cyan-300 font-mono">1,842</div>
+            <p class="text-[11px] text-cyan-400 font-medium">Deduplicados • Ventana 10 min IP</p>
+          </div>
+        </div>
+
+        <!-- EMBUDO DE CONVERSIÓN & FUENTES DE TRÁFICO -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Embudo de Conversión -->
+          <div class="p-5 rounded-2xl bg-[#140f21] border border-[#2b2146] space-y-4">
+            <h4 class="font-bold text-sm text-white flex items-center gap-2">
+              <span>📊</span> Embudo de Conversión de Audiencia (Funnel)
+            </h4>
+            <div class="space-y-3 text-xs">
+              <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="text-zinc-300 font-bold">1. Visitantes Únicos (Landing / Discover)</span>
+                  <span class="text-white font-mono font-bold">12,450 (100%)</span>
+                </div>
+                <div class="w-full bg-[#211A35] h-2.5 rounded-full overflow-hidden">
+                  <div class="bg-purple-500 h-full rounded-full" style="width: 100%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="text-zinc-300 font-bold">2. Cuentas Registradas</span>
+                  <span class="text-purple-300 font-mono font-bold">1,840 (14.8%)</span>
+                </div>
+                <div class="w-full bg-[#211A35] h-2.5 rounded-full overflow-hidden">
+                  <div class="bg-indigo-500 h-full rounded-full" style="width: 14.8%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="text-zinc-300 font-bold">3. Verificación de Edad 18+ Completada</span>
+                  <span class="text-cyan-300 font-mono font-bold">1,560 (12.5%)</span>
+                </div>
+                <div class="w-full bg-[#211A35] h-2.5 rounded-full overflow-hidden">
+                  <div class="bg-cyan-500 h-full rounded-full" style="width: 12.5%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-[11px] mb-1">
+                  <span class="text-zinc-300 font-bold">4. Primera Compra de Tokens TEST</span>
+                  <span class="text-emerald-300 font-mono font-bold">520 (4.18%)</span>
+                </div>
+                <div class="w-full bg-[#211A35] h-2.5 rounded-full overflow-hidden">
+                  <div class="bg-emerald-500 h-full rounded-full" style="width: 4.18%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Fuentes de Tráfico -->
+          <div class="p-5 rounded-2xl bg-[#140f21] border border-[#2b2146] space-y-4">
+            <h4 class="font-bold text-sm text-white flex items-center gap-2">
+              <span>🌐</span> Fuentes de Adquisición de Tráfico (UTM Attribution)
+            </h4>
+            <div class="space-y-3 text-xs">
+              <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] flex justify-between items-center">
+                <span class="text-zinc-300 font-bold">Tráfico Directo (Marcadores & Brand)</span>
+                <span class="text-white font-mono font-bold">42.5% (5,291 visitas)</span>
+              </div>
+              <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] flex justify-between items-center">
+                <span class="text-zinc-300 font-bold">SEO Orgánico Internacional</span>
+                <span class="text-emerald-400 font-mono font-bold">31.8% (3,959 visitas)</span>
+              </div>
+              <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] flex justify-between items-center">
+                <span class="text-zinc-300 font-bold">Red de Afiliados Webmasters (CPA 15%)</span>
+                <span class="text-purple-300 font-mono font-bold">17.2% (2,141 visitas)</span>
+              </div>
+              <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] flex justify-between items-center">
+                <span class="text-zinc-300 font-bold">Redes Sociales & Enlaces de Modelos</span>
+                <span class="text-cyan-300 font-mono font-bold">8.5% (1,059 visitas)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PORTAL DE AFILIADOS 2.0 & GENERADOR DE ENLACES -->
+        <div class="p-5 rounded-2xl bg-[#140f21] border border-[#2b2146] space-y-4">
+          <div class="flex justify-between items-center border-b border-[#2b2146] pb-3">
+            <div>
+              <h4 class="font-bold text-sm text-white flex items-center gap-2">
+                <span>🤝</span> Portal de Afiliados Profesionales 2.0 (Generador de Enlaces Rastreables)
+              </h4>
+              <p class="text-xs text-zinc-400">Genera links firmados con tracking UTM, protección anti-clic bots y comisión del 15%</p>
+            </div>
+            <span class="text-xs font-mono text-emerald-400 font-bold bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-full">
+              PROGRAMA ACTIVO
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <input type="text" id="growth-aff-campaign" placeholder="Nombre de Campaña (ej: promo_diciembre)" class="bg-[#211A35] border border-[#342752] rounded-xl px-3 py-2 text-white placeholder-zinc-500 focus:outline-none focus:border-[#8B5CF6]">
+            <select id="growth-aff-source" class="bg-[#211A35] border border-[#342752] rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#8B5CF6]">
+              <option value="twitter">Red Social: Twitter / X</option>
+              <option value="instagram">Red Social: Instagram Bio</option>
+              <option value="webmaster">Portal Webmaster Adult</option>
+              <option value="telegram">Canal de Telegram</option>
+            </select>
+            <button onclick="simulateAffiliateLinkGeneration()" class="px-4 py-2 rounded-xl gradient-luxury text-white font-bold text-xs shadow-md glow-fuchsia hover:opacity-90 transition">
+              ⚡ Generar Enlace Rastreado
+            </button>
+          </div>
+
+          <div id="growth-generated-link-box" class="p-3.5 rounded-xl bg-[#211A35] border border-[#342752] text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="space-y-0.5">
+              <span class="text-zinc-400 text-[10px] uppercase font-bold block">Enlace de Referencia Generado:</span>
+              <code class="text-emerald-300 font-mono text-xs break-all" id="growth-aff-url">https://liveluxury.co/?ref=aff_7821&code=LNK-84FA92&utm_source=twitter&utm_medium=cpa&utm_campaign=general</code>
+            </div>
+            <button onclick="copyGeneratedAffiliateLink()" class="px-3 py-1.5 rounded-lg bg-[#191328] hover:bg-[#281f3d] text-zinc-200 border border-[#342752] text-xs font-bold transition flex items-center gap-1 self-start sm:self-center">
+              <span>📋</span> Copiar Link
+            </button>
+          </div>
+        </div>
+
+        <!-- AI GROWTH ADVISOR PARA CREADORAS -->
+        <div class="p-5 rounded-2xl bg-[#140f21] border border-[#2b2146] space-y-4">
+          <div class="flex justify-between items-center border-b border-[#2b2146] pb-3">
+            <h4 class="font-bold text-sm text-white flex items-center gap-2">
+              <span>💡</span> AI Growth Advisor para Creadoras (Recomendaciones de Descubrimiento)
+            </h4>
+            <span class="text-xs font-mono text-purple-300 font-bold bg-purple-500/10 border border-purple-500/30 px-2.5 py-1 rounded-full">
+              OPTIMIZACIÓN EN VIVO
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-white text-xs">Puntuación del Título</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400">85 / 100</span>
+              </div>
+              <p class="text-[11px] text-zinc-300">"El título actual tiene longitud óptima (42 caracteres) y contiene palabras clave de alta interacción."</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-white text-xs">Horario de Oro en Colombia</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-300">PICO MÁXIMO</span>
+              </div>
+              <p class="text-[11px] text-purple-300 font-mono font-bold">20:00 - 23:59 COT</p>
+              <p class="text-[10px] text-zinc-400">Franja estelar con mayor concurrencia de espectadores activos en Colombia y Latinoamérica.</p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-white text-xs">Etiquetas en Tendencia</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-cyan-500/20 text-cyan-300">TOP DEMANDA</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="px-2 py-0.5 rounded-full bg-[#191328] text-cyan-300 text-[10px] font-bold border border-cyan-500/30">#colombia</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#191328] text-purple-300 text-[10px] font-bold border border-purple-500/30">#lovense</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#191328] text-emerald-300 text-[10px] font-bold border border-emerald-500/30">#baile</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#191328] text-amber-300 text-[10px] font-bold border border-amber-500/30">#interactivo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SNIPPET SEO TÉCNICO SCHEMA.ORG BROADCAST EVENT -->
+        <div class="p-4 rounded-xl bg-[#101018] border border-[#2b2146] text-xs space-y-2 font-mono">
+          <div class="flex justify-between items-center text-zinc-400">
+            <span class="text-[10px] uppercase font-bold text-emerald-400">SEO Schema.org JSON-LD BroadcastEvent (Indexación Google Oficial)</span>
+            <span class="text-[10px] text-zinc-500">RTA-5042-1996-1400-1577-RTA</span>
+          </div>
+          <pre class="text-[10px] text-zinc-300 overflow-x-auto p-2 bg-[#191328] rounded border border-[#342752]"><code>{
+  "@context": "https://schema.org",
+  "@type": "BroadcastEvent",
+  "name": "Transmisión en Vivo de Valentina Cams",
+  "isLiveBroadcast": true,
+  "video": {
+    "@type": "VideoObject",
+    "name": "Valentina Cams en Directo",
+    "contentRating": "RTA-5042-1996-1400-1577-RTA"
+  }
+}</code></pre>
+        </div>
+
+      </div>
+    </section>
+
     <!-- ========================================================================= -->
     <!-- MODAL DE ACCESO A SHOW PRIVADO CON CONTRASEÑA                              -->
     <!-- ========================================================================= -->
@@ -7957,6 +8197,33 @@
         simBox.classList.remove('hidden');
         showSystemChatNotice('🧪 [SOC Antifraude] Simulación de 100 eventos transaccionales completada: 92 ALLOW, 5 CHALLENGE_MFA, 3 BLOCK (0.00% falsos positivos).');
       }
+    }
+
+    // -------------------------------------------------------------
+    // Funciones del Growth Command Center & Afiliados 2.0 (Fase 10)
+    // -------------------------------------------------------------
+    function simulateAffiliateLinkGeneration() {
+      const campInput = document.getElementById('growth-aff-campaign');
+      const srcInput = document.getElementById('growth-aff-source');
+      const urlEl = document.getElementById('growth-aff-url');
+
+      const camp = (campInput && campInput.value.trim()) || 'general_promo';
+      const src = (srcInput && srcInput.value) || 'twitter';
+      const randomCode = 'LNK-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+      const generatedUrl = `https://liveluxury.co/?ref=aff_7821&code=${randomCode}&utm_source=${src}&utm_medium=cpa&utm_campaign=${camp}`;
+
+      if (urlEl) {
+        urlEl.innerText = generatedUrl;
+      }
+      showSystemChatNotice(`🤝 [Afiliados 2.0] Enlace de campaña "${camp}" generado con tracking UTM y deduplicación anti-bot.`);
+    }
+
+    function copyGeneratedAffiliateLink() {
+      const urlEl = document.getElementById('growth-aff-url');
+      if (urlEl && navigator.clipboard) {
+        navigator.clipboard.writeText(urlEl.innerText).catch(() => {});
+      }
+      showSystemChatNotice('📋 [Afiliados 2.0] Enlace copiado al portapapeles.');
     }
 
     // Inicializar catálogo del marketplace en la carga

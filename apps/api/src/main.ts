@@ -60,6 +60,7 @@ import { MultiregionInfrastructureEngine } from './infrastructure/multiregion-in
 import { ObsControlAndOverlaysEngine } from './obs/obs-control-overlays-engine.ts';
 import { StudioProProductionEngine } from './production/studio-pro-production-engine.ts';
 import { SecurityCommandEngine } from './security-fraud/security-command-engine.ts';
+import { GrowthEngine } from './growth/growth-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -141,6 +142,7 @@ export async function bootstrap(customPort?: number) {
   const obsControlAndOverlaysEngine = new ObsControlAndOverlaysEngine(process.env.APP_SECRET);
   const studioProProductionEngine = new StudioProProductionEngine();
   const securityCommandEngine = new SecurityCommandEngine(process.env.APP_SECRET);
+  const growthEngine = new GrowthEngine(process.env.APP_SECRET);
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -1746,7 +1748,114 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 29. 404 No Encontrado
+      // 29. Growth Engine, SEO Internacional y Afiliados 2.0 (Fase 10)
+      // -------------------------------------------------------------
+      if (pathname === '/robots.txt' && req.method === 'GET') {
+        const robotsTxt = growthEngine.generateRobotsTxt();
+        res.writeHead(200, { 'Content-Type': 'text/plain; charset=utf-8' });
+        res.end(robotsTxt);
+        return;
+      }
+
+      if (pathname === '/sitemap.xml' && req.method === 'GET') {
+        const sitemapXml = growthEngine.generateXmlSitemap([
+          { username: 'valentina_cams', updatedAt: '2026-11-20' },
+          { username: 'valeria_evi', updatedAt: '2026-11-20' },
+          { username: 'sofia_medellin', updatedAt: '2026-11-20' },
+        ]);
+        res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8' });
+        res.end(sitemapXml);
+        return;
+      }
+
+      if (pathname === '/api/v1/growth/telemetry' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: growthEngine.getGrowthDashboardMetrics() });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth/catalog/ranked' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const ranked = growthEngine.rankCreatorCatalog(body.creators || [], {
+          filterNewOnly: Boolean(body.filterNewOnly),
+          targetNewTalentRatio: body.targetNewTalentRatio,
+        });
+        sendJson(200, { status: 'ok', data: ranked });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth/seo/broadcast-event' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const jsonLd = growthEngine.generateBroadcastEventJsonLd({
+          roomTitle: body.roomTitle || 'Transmisión en Vivo',
+          modelUsername: body.modelUsername || 'model_creator',
+          modelDisplayName: body.modelDisplayName || 'Modelo',
+          isLive: body.isLive !== false,
+          startDate: body.startDate || new Date().toISOString(),
+          thumbnailUrl: body.thumbnailUrl || 'https://liveluxury.co/thumb.jpg',
+        });
+        sendJson(200, { status: 'ok', data: jsonLd });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth/affiliates/register' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const aff = growthEngine.registerAffiliate({
+            name: body.name || 'Afiliado',
+            email: body.email || 'aff@domain.com',
+            commissionPct: body.commissionPct,
+          });
+          sendJson(201, { status: 'ok', data: aff });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'REGISTRATION_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/growth/affiliates/link' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const link = growthEngine.generateTrackingLink({
+            affiliateId: body.affiliateId,
+            campaign: body.campaign,
+            source: body.source,
+          });
+          sendJson(200, { status: 'ok', data: link });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'LINK_GENERATION_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/growth/affiliates/track-click' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const clientIp = req.socket.remoteAddress || '127.0.0.1';
+        const userAgent = req.headers['user-agent'] || '';
+        const trackRes = growthEngine.trackClick({
+          code: body.code,
+          ip: clientIp,
+          userAgent,
+        });
+        sendJson(200, { status: 'ok', data: trackRes });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth/advisor/creator-insights' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const modelId = session?.userId || body.modelUserId || 'usr_model_valentina';
+        const insights = growthEngine.generateCreatorGrowthInsights({
+          modelUserId: modelId,
+          currentTitle: body.currentTitle || '',
+          tags: body.tags || [],
+          hasBio: Boolean(body.hasBio),
+          hasCoverPhoto: Boolean(body.hasCoverPhoto),
+        });
+        sendJson(200, { status: 'ok', data: insights });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 30. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {
