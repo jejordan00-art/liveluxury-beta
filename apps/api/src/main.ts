@@ -73,6 +73,7 @@ import { InnovationLabEngine } from './innovation-lab/innovation-lab-engine.ts';
 import { SmartStreamingEngineV4 } from './streaming/smart-streaming-engine-v4.ts';
 import { AiMediaStudioEngine } from './media/ai-media-studio-engine.ts';
 import { ImmersiveLiveXrEngine } from './xr/immersive-live-xr-engine.ts';
+import { LiveInteractionEngine } from './interaction/live-interaction-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -167,6 +168,7 @@ export async function bootstrap(customPort?: number) {
   const smartStreamingEngineV4 = new SmartStreamingEngineV4(process.env.APP_SECRET);
   const aiMediaStudioEngine = new AiMediaStudioEngine();
   const immersiveLiveXrEngine = new ImmersiveLiveXrEngine(process.env.APP_SECRET);
+  const liveInteractionEngine = new LiveInteractionEngine(process.env.APP_SECRET);
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -3280,6 +3282,235 @@ export async function bootstrap(customPort?: number) {
         const body = await parseJsonBody();
         const pattern = immersiveLiveXrEngine.generateSyntheticXrPattern(body.format);
         sendJson(200, { status: 'ok', data: pattern });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 36. Fase 24: Live Interaction Engine 5.0 Endpoints
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/interaction/overview' && req.method === 'GET') {
+        const roomId = (queryParams.get('roomId') as string) || 'room_valeria_colombia';
+        const modelUserId = (queryParams.get('modelUserId') as string) || 'usr_valeria_model_kyc';
+        const overview = liveInteractionEngine.getInteractionOverview(roomId, modelUserId);
+        sendJson(200, { status: 'ok', data: overview });
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction/event/dispatch' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const event = liveInteractionEngine.dispatchEvent(
+            body.type,
+            body.origin || 'VIEWER',
+            body.roomId || 'room_valeria_colombia',
+            body.userId || 'usr_viewer_anon',
+            body.payload || {},
+            body.ptsOffsetMs || 0
+          );
+          sendJson(200, { status: 'ok', data: event });
+        } catch (e: any) {
+          sendJson(400, { status: 'error', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction/rules/create' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const rule = liveInteractionEngine.createAutomationRule(
+            body.roomId || 'room_valeria_colombia',
+            body.modelUserId || 'usr_valeria_model_kyc',
+            body.rule
+          );
+          sendJson(201, { status: 'ok', data: rule });
+        } catch (e: any) {
+          sendJson(400, { status: 'error', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction/rules/toggle' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const toggled = liveInteractionEngine.toggleAutomationRule(body.roomId, body.ruleId, body.enabled);
+          sendJson(200, { status: 'ok', data: toggled });
+        } catch (e: any) {
+          sendJson(400, { status: 'error', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction/rules/export' && req.method === 'GET') {
+        const roomId = (queryParams.get('roomId') as string) || 'room_valeria_colombia';
+        const exported = liveInteractionEngine.exportAutomationRules(roomId);
+        sendJson(200, { status: 'ok', data: exported });
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction/rules/import' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const count = liveInteractionEngine.importAutomationRules(
+            body.roomId || 'room_valeria_colombia',
+            body.modelUserId || 'usr_valeria_model_kyc',
+            body.data
+          );
+          sendJson(200, { status: 'ok', data: { importedCount: count } });
+        } catch (e: any) {
+          sendJson(400, { status: 'error', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction/rules/dry-run' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const debug = liveInteractionEngine.debugRuleDryRun(body.rule, body.simulatedEvent);
+        sendJson(200, { status: 'ok', data: debug });
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction/devices/pair' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const paired = liveInteractionEngine.pairSmartDevice(
+          body.roomId || 'room_valeria_colombia',
+          body.modelUserId || 'usr_valeria_model_kyc',
+          body.deviceData
+        );
+        sendJson(201, { status: 'ok', data: paired });
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction/devices/command' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const resCmd = liveInteractionEngine.dispatchDeviceCommand(
+            body.roomId || 'room_valeria_colombia',
+            body.modelUserId || 'usr_valeria_model_kyc',
+            body.command
+          );
+          sendJson(200, { status: 'ok', data: resCmd });
+        } catch (e: any) {
+          sendJson(400, { status: 'error', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction/devices/emergency-stop' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const stopResult = liveInteractionEngine.triggerEmergencyStop(
+          body.roomId || 'room_valeria_colombia',
+          body.modelUserId || 'usr_valeria_model_kyc'
+        );
+        sendJson(200, { status: 'ok', data: stopResult });
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction/devices/reset-emergency' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        liveInteractionEngine.resetEmergencyLockout(
+          body.roomId || 'room_valeria_colombia',
+          body.modelUserId || 'usr_valeria_model_kyc'
+        );
+        sendJson(200, { status: 'ok', message: 'Bloqueo de emergencia restablecido exitosamente.' });
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction/obs/scene/switch' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const obs = liveInteractionEngine.switchObsScene(
+            body.roomId || 'room_valeria_colombia',
+            body.modelUserId || 'usr_valeria_model_kyc',
+            body.targetScene
+          );
+          sendJson(200, { status: 'ok', data: obs });
+        } catch (e: any) {
+          sendJson(400, { status: 'error', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction/goals/create' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const goal = liveInteractionEngine.createTipGoal(
+            body.roomId || 'room_valeria_colombia',
+            body.modelUserId || 'usr_valeria_model_kyc',
+            body.data
+          );
+          sendJson(201, { status: 'ok', data: goal });
+        } catch (e: any) {
+          sendJson(400, { status: 'error', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction/goals/contribute' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const contrib = liveInteractionEngine.recordTipContributionToGoals(
+          body.roomId || 'room_valeria_colombia',
+          body.amountTokens || 10,
+          body.contributorUserId || 'usr_supporter_anon',
+          body.goalId
+        );
+        sendJson(200, { status: 'ok', data: contrib });
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction/polls/create' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const poll = liveInteractionEngine.createLivePoll(
+            body.roomId || 'room_valeria_colombia',
+            body.modelUserId || 'usr_valeria_model_kyc',
+            body.question,
+            body.options,
+            body.durationSeconds
+          );
+          sendJson(201, { status: 'ok', data: { ...poll, votedUserIds: Array.from(poll.votedUserIds) } });
+        } catch (e: any) {
+          sendJson(400, { status: 'error', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction/polls/vote' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const votedPoll = liveInteractionEngine.voteLivePoll(
+            body.roomId || 'room_valeria_colombia',
+            body.pollId,
+            body.userId || 'usr_voter_anon',
+            body.optionId
+          );
+          sendJson(200, { status: 'ok', data: { ...votedPoll, votedUserIds: Array.from(votedPoll.votedUserIds) } });
+        } catch (e: any) {
+          sendJson(400, { status: 'error', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction/reactions/burst' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const cluster = liveInteractionEngine.aggregateReactions(
+          body.roomId || 'room_valeria_colombia',
+          body.reactions || { '❤️': 1 }
+        );
+        sendJson(200, { status: 'ok', data: cluster });
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction/diagnostics/ai' && req.method === 'GET') {
+        const roomId = (queryParams.get('roomId') as string) || 'room_valeria_colombia';
+        const diag = liveInteractionEngine.runAiRuleDiagnostics(roomId);
+        sendJson(200, { status: 'ok', data: diag });
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction/telemetry' && req.method === 'GET') {
+        const roomId = (queryParams.get('roomId') as string) || 'room_valeria_colombia';
+        const telemetry = liveInteractionEngine.getInteractionTelemetry(roomId);
+        sendJson(200, { status: 'ok', data: telemetry });
         return;
       }
 

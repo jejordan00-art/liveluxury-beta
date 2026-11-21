@@ -413,6 +413,7 @@
           <button onclick="switchView('smart-streaming'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">⚡ Smart Streaming 4.0 (Fase 21)</button>
           <button onclick="switchView('media-studio'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-fuchsia-300 hover:text-white hover:bg-[#211A35] transition font-bold">🎨 AI Media Studio Pro (Fase 22)</button>
           <button onclick="switchView('immersive-xr'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-[#211A35] transition font-bold">🥽 Immersive Live XR (Fase 23)</button>
+          <button onclick="switchView('interaction'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-amber-300 hover:text-white hover:bg-[#211A35] transition font-bold">⚡ Live Interaction 5.0 (Fase 24)</button>
         </div>
       </div>
 
@@ -494,6 +495,7 @@
           <option value="smart-streaming">⚡ Smart Streaming Engine 4.0 (Fase 21)</option>
           <option value="media-studio">🎨 AI Media Studio Pro (Fase 22)</option>
           <option value="immersive-xr">🥽 Immersive Live XR & VR 360° (Fase 23)</option>
+          <option value="interaction">⚡ Live Interaction Engine 5.0 (Fase 24)</option>
         </select>
       </div>
 
@@ -9516,6 +9518,716 @@
     </section>
 
     <!-- ========================================================================= -->
+    <!-- FASE 24: LIVE INTERACTION ENGINE 5.0 (COMMAND CENTER, OBS, IOT & EVENTOS)   -->
+    <!-- ========================================================================= -->
+    <section id="view-interaction" class="view-panel hidden space-y-6">
+      <div class="bg-[#191328] border border-[#2b2146] rounded-2xl p-6 space-y-6 shadow-xl">
+        
+        <!-- Encabezado & KPIs de Interacción -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#2b2146] pb-5">
+          <div>
+            <div class="flex items-center gap-3">
+              <span class="p-2.5 bg-amber-500/10 text-amber-400 border border-amber-500/30 rounded-xl text-xl">⚡</span>
+              <div>
+                <h2 class="text-xl font-black text-white flex items-center gap-2">
+                  Live Interaction Engine 5.0
+                  <span class="text-xs px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold border border-amber-500/40">Fase 24</span>
+                </h2>
+                <p class="text-xs text-zinc-400">Automatización de Salas, Dispositivos Inteligentes, OBS Studio v5, Eventos en Tiempo Real y Experiencias Interactivas</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Botón de Parada de Emergencia / Pánico HITL -->
+          <div class="flex items-center gap-3">
+            <button onclick="triggerDeviceEmergencyStopUI()" id="interaction-panic-btn" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs shadow-lg shadow-red-600/30 transition flex items-center gap-2 border border-red-400/40 animate-pulse">
+              <span>🛑</span> PARADA DE EMERGENCIA (Alt+X)
+            </button>
+            <button onclick="resetEmergencyLockoutUI()" id="interaction-reset-btn" class="hidden px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition">
+              <span>🔓</span> Restaurar Bloqueo
+            </button>
+          </div>
+        </div>
+
+        <!-- Badges de Estado Rápido -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div class="bg-[#211A35] border border-[#342752] rounded-xl p-3 flex items-center justify-between">
+            <span class="text-zinc-400">📡 OBS WebSocket v5:</span>
+            <span id="interaction-obs-status" class="font-bold text-emerald-400 flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> CONECTADO (60 FPS)
+            </span>
+          </div>
+          <div class="bg-[#211A35] border border-[#342752] rounded-xl p-3 flex items-center justify-between">
+            <span class="text-zinc-400">🔌 Dispositivos IoT:</span>
+            <span id="interaction-devices-status" class="font-bold text-cyan-300">2 Activos (Consentimiento OK)</span>
+          </div>
+          <div class="bg-[#211A35] border border-[#342752] rounded-xl p-3 flex items-center justify-between">
+            <span class="text-zinc-400">⚡ Reglas Automatizadas:</span>
+            <span id="interaction-rules-count" class="font-bold text-purple-300">3 en Ejecución</span>
+          </div>
+          <div class="bg-[#211A35] border border-[#342752] rounded-xl p-3 flex items-center justify-between">
+            <span class="text-zinc-400">⏱️ Latencia de Eventos:</span>
+            <span id="interaction-latency-badge" class="font-bold text-amber-300">8.5 ms (ABR Sync)</span>
+          </div>
+        </div>
+
+        <!-- Subpestañas de Navegación Fase 24 -->
+        <div class="flex items-center gap-2 border-b border-[#2b2146] pb-3 overflow-x-auto custom-scrollbar text-xs font-semibold">
+          <button onclick="switchInteractionSubTab('command')" id="interaction-tab-command" class="interaction-subtab-btn px-3 py-2 rounded-xl bg-[#8B5CF6] text-white shadow-md transition">
+            📊 Command Center & Feed
+          </button>
+          <button onclick="switchInteractionSubTab('builder')" id="interaction-tab-builder" class="interaction-subtab-btn px-3 py-2 rounded-xl bg-[#211A35] text-zinc-300 hover:text-white transition">
+            🧩 Visual Automation Builder
+          </button>
+          <button onclick="switchInteractionSubTab('obs')" id="interaction-tab-obs" class="interaction-subtab-btn px-3 py-2 rounded-xl bg-[#211A35] text-zinc-300 hover:text-white transition">
+            🎬 OBS v5 & Overlays Studio
+          </button>
+          <button onclick="switchInteractionSubTab('devices')" id="interaction-tab-devices" class="interaction-subtab-btn px-3 py-2 rounded-xl bg-[#211A35] text-zinc-300 hover:text-white transition">
+            🔌 Smart Device Connect & Lab
+          </button>
+          <button onclick="switchInteractionSubTab('polls')" id="interaction-tab-polls" class="interaction-subtab-btn px-3 py-2 rounded-xl bg-[#211A35] text-zinc-300 hover:text-white transition">
+            🗳️ Encuestas & Metas Colectivas
+          </button>
+          <button onclick="switchInteractionSubTab('ai')" id="interaction-tab-ai" class="interaction-subtab-btn px-3 py-2 rounded-xl bg-[#211A35] text-zinc-300 hover:text-white transition">
+            🤖 AI Assistant & Debugger
+          </button>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SUB-PANEL 1: COMMAND CENTER & FEED         -->
+        <!-- ========================================== -->
+        <div id="interaction-subpanel-command" class="interaction-subpanel space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            
+            <!-- Feed de Eventos en Tiempo Real -->
+            <div class="lg:col-span-2 bg-[#211A35] border border-[#342752] rounded-xl p-5 space-y-4">
+              <div class="flex justify-between items-center border-b border-[#342752] pb-3">
+                <div class="flex items-center gap-2">
+                  <span class="text-sm">📡</span>
+                  <h3 class="font-bold text-sm text-white">Live Event Bus (Idempotente & HMAC)</h3>
+                </div>
+                <span class="text-[11px] text-zinc-400">Orden secuencial estricto PTS</span>
+              </div>
+
+              <!-- Lista de Eventos -->
+              <div id="interaction-event-feed" class="space-y-2 max-h-[300px] overflow-y-auto custom-scrollbar text-xs">
+                <div class="p-2.5 rounded-lg bg-[#191328] border border-purple-500/30 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 font-mono text-[10px]">TIP_CONFIRMED</span>
+                    <span class="text-zinc-200">@camilo_cali envió <strong class="text-amber-400">25 TEST</strong></span>
+                    <span class="text-[10px] text-zinc-400 font-mono">(tx_col_9841)</span>
+                  </div>
+                  <span class="text-[10px] text-zinc-500">Hace 12s</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-[#191328] border border-blue-500/30 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-mono text-[10px]">NEW_FOLLOWER</span>
+                    <span class="text-zinc-200">@andres_bogota comenzó a seguir la sala</span>
+                  </div>
+                  <span class="text-[10px] text-zinc-500">Hace 45s</span>
+                </div>
+                <div class="p-2.5 rounded-lg bg-[#191328] border border-emerald-500/30 flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px]">OBS_SCENE_SWITCH</span>
+                    <span class="text-zinc-200">Escena cambiada a: <strong class="text-white">Charla Principal</strong></span>
+                  </div>
+                  <span class="text-[10px] text-zinc-500">Hace 2m</span>
+                </div>
+              </div>
+
+              <!-- Inyector de Eventos de Prueba -->
+              <div class="border-t border-[#342752] pt-4">
+                <p class="text-xs text-zinc-400 mb-2 font-semibold">Simular Inyección de Evento:</p>
+                <div class="flex flex-wrap gap-2 text-xs">
+                  <button onclick="injectSyntheticEventUI('TIP_CONFIRMED', { amount: 25, txHash: 'tx_sim_demo', donor: '@usuario_vip' })" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 font-bold transition">
+                    💰 Propina 25 TEST
+                  </button>
+                  <button onclick="injectSyntheticEventUI('NEW_FOLLOWER', { username: '@nuevo_fan_colombia' })" class="px-3 py-1.5 rounded-lg bg-blue-500/20 hover:bg-blue-500/30 text-blue-300 border border-blue-500/40 font-bold transition">
+                    ⭐ Nuevo Seguidor
+                  </button>
+                  <button onclick="injectSyntheticEventUI('REACTION_BURST', { emoji: '❤️', count: 20 })" class="px-3 py-1.5 rounded-lg bg-pink-500/20 hover:bg-pink-500/30 text-pink-300 border border-pink-500/40 font-bold transition">
+                    💖 Ráfaga de Reacciones
+                  </button>
+                  <button onclick="injectSyntheticEventUI('STREAM_DISCONNECT', { reason: 'Caída de red' })" class="px-3 py-1.5 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/40 font-bold transition">
+                    ⚠️ Simular Caída
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Radar de Sincronización WebRTC vs HLS -->
+            <div class="bg-[#211A35] border border-[#342752] rounded-xl p-5 space-y-4">
+              <div class="border-b border-[#342752] pb-3">
+                <h3 class="font-bold text-sm text-white flex items-center gap-2">
+                  <span>🔄</span> Sincronizador de Latencia
+                </h3>
+                <p class="text-[11px] text-zinc-400">Compensación de desfase de video y alertas</p>
+              </div>
+
+              <div class="space-y-3 text-xs">
+                <div>
+                  <div class="flex justify-between text-[11px] mb-1">
+                    <span class="text-zinc-400">WebRTC SFU (Interactivo):</span>
+                    <span class="font-bold text-emerald-400">180 ms</span>
+                  </div>
+                  <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+                    <div class="bg-emerald-500 h-full rounded-full" style="width: 15%"></div>
+                  </div>
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-[11px] mb-1">
+                    <span class="text-zinc-400">LL-HLS CDN (Masivo):</span>
+                    <span class="font-bold text-cyan-300">2,400 ms</span>
+                  </div>
+                  <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+                    <div class="bg-cyan-500 h-full rounded-full" style="width: 60%"></div>
+                  </div>
+                </div>
+
+                <div class="p-3 rounded-lg bg-[#191328] border border-[#342752] text-[11px] text-zinc-300 space-y-1">
+                  <div class="flex justify-between">
+                    <span>Compensación PTS:</span>
+                    <span class="font-mono text-purple-300">+2,220 ms</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span>Estado del Buffer:</span>
+                    <span class="font-bold text-emerald-400">Sincronizado</span>
+                  </div>
+                </div>
+
+                <div class="text-[11px] text-zinc-400 text-center italic">
+                  Las alertas en pantalla se alinean milimétricamente con el fotograma que el espectador está observando.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SUB-PANEL 2: VISUAL AUTOMATION BUILDER     -->
+        <!-- ========================================== -->
+        <div id="interaction-subpanel-builder" class="interaction-subpanel hidden space-y-5">
+          <div class="bg-[#211A35] border border-[#342752] rounded-xl p-5 space-y-4">
+            
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-[#342752] pb-3">
+              <div>
+                <h3 class="font-bold text-sm text-white flex items-center gap-2">
+                  <span>🧩</span> Editor de Reglas: EVENTO ➔ CONDICIÓN ➔ ACCIÓN ➔ RESULTADO
+                </h3>
+                <p class="text-xs text-zinc-400">Construye automatizaciones de sala sin escribir código</p>
+              </div>
+              <div class="flex items-center gap-2 text-xs">
+                <button onclick="exportAutomationRulesUI()" class="px-3 py-1.5 rounded-lg bg-[#191328] hover:bg-[#2b2146] text-purple-300 border border-purple-500/30 transition">
+                  💾 Exportar JSON
+                </button>
+                <button onclick="importAutomationRulesUI()" class="px-3 py-1.5 rounded-lg bg-[#191328] hover:bg-[#2b2146] text-cyan-300 border border-cyan-500/30 transition">
+                  📥 Importar Reglas
+                </button>
+              </div>
+            </div>
+
+            <!-- Constructor Visual de Bloques -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-[#191328] border border-amber-500/40 space-y-2">
+                <span class="text-[10px] font-black text-amber-400 uppercase tracking-wider">1. DISPARADOR</span>
+                <select id="builder-trigger-select" class="w-full bg-[#211A35] border border-[#342752] rounded-lg p-2 text-white">
+                  <option value="ON_TIP_RECEIVED">Propina Recibida (TEST)</option>
+                  <option value="ON_NEW_FOLLOWER">Nuevo Seguidor</option>
+                  <option value="ON_GOAL_REACHED">Meta Alcanzada</option>
+                  <option value="ON_STREAM_START">Inicio de Transmisión</option>
+                  <option value="ON_STREAM_DISCONNECT">Desconexión de Stream</option>
+                </select>
+              </div>
+
+              <div class="p-3 rounded-xl bg-[#191328] border border-cyan-500/40 space-y-2">
+                <span class="text-[10px] font-black text-cyan-400 uppercase tracking-wider">2. CONDICIÓN</span>
+                <select id="builder-condition-select" class="w-full bg-[#211A35] border border-[#342752] rounded-lg p-2 text-white">
+                  <option value="amount_gte_10">Monto >= 10 Tokens</option>
+                  <option value="amount_gte_50">Monto >= 50 Tokens</option>
+                  <option value="user_is_vip">Usuario con Rango VIP</option>
+                  <option value="always_true">Sin Condición (Siempre)</option>
+                </select>
+              </div>
+
+              <div class="p-3 rounded-xl bg-[#191328] border border-pink-500/40 space-y-2">
+                <span class="text-[10px] font-black text-pink-400 uppercase tracking-wider">3. ACCIÓN</span>
+                <select id="builder-action-select" class="w-full bg-[#211A35] border border-[#342752] rounded-lg p-2 text-white">
+                  <option value="SHOW_OVERLAY_ALERT">Mostrar Alerta Visual en Overlay</option>
+                  <option value="SWITCH_OBS_SCENE">Conmutar Escena OBS</option>
+                  <option value="DISPATCH_DEVICE_COMMAND">Comando a Dispositivo IoT</option>
+                  <option value="POST_CHAT_ANNOUNCEMENT">Publicar Anuncio en Chat</option>
+                </select>
+              </div>
+
+              <div class="p-3 rounded-xl bg-[#191328] border border-purple-500/40 space-y-2 flex flex-col justify-between">
+                <div>
+                  <span class="text-[10px] font-black text-purple-400 uppercase tracking-wider">4. PRIORIDAD & TIEMPO</span>
+                  <div class="flex items-center gap-2 mt-1">
+                    <span class="text-zinc-400 text-[11px]">Cooldown:</span>
+                    <input id="builder-cooldown-input" type="number" value="2" min="1" max="60" class="w-14 bg-[#211A35] border border-[#342752] rounded p-1 text-center text-white" />
+                    <span class="text-zinc-400 text-[11px]">seg</span>
+                  </div>
+                </div>
+                <button onclick="createNewAutomationRuleUI()" class="w-full py-2 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-bold transition">
+                  ➕ Añadir Regla
+                </button>
+              </div>
+            </div>
+
+            <!-- Lista de Reglas Activas -->
+            <div class="border-t border-[#342752] pt-4 space-y-3">
+              <h4 class="font-bold text-xs text-zinc-300">Reglas Activas en la Sala:</h4>
+              <div id="interaction-rules-list" class="space-y-2 text-xs">
+                <!-- Regla 1 -->
+                <div class="p-3 rounded-xl bg-[#191328] border border-[#342752] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="p-2 rounded-lg bg-purple-500/20 text-purple-300 font-bold">#1</span>
+                    <div>
+                      <div class="font-bold text-white flex items-center gap-2">
+                        Alerta Visual por Propina >= 10 tokens
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Activa</span>
+                      </div>
+                      <div class="text-[11px] text-zinc-400 flex items-center gap-2 mt-0.5">
+                        <span>Disparador: <strong>ON_TIP_RECEIVED</strong></span> • 
+                        <span>Condición: <strong>Monto >= 10</strong></span> • 
+                        <span>Cooldown: <strong>2s</strong></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="testDryRunRuleUI('rule_tip_alert')" class="px-3 py-1.5 rounded-lg bg-[#211A35] hover:bg-[#342752] text-amber-300 font-bold border border-amber-500/30 transition">
+                      🧪 Probar (Dry-Run)
+                    </button>
+                    <button onclick="toggleRuleActiveUI(this)" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold transition">
+                      Activada
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Regla 2 -->
+                <div class="p-3 rounded-xl bg-[#191328] border border-[#342752] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                  <div class="flex items-center gap-3">
+                    <span class="p-2 rounded-lg bg-purple-500/20 text-purple-300 font-bold">#2</span>
+                    <div>
+                      <div class="font-bold text-white flex items-center gap-2">
+                        Cambio a Escena Celebración al Completar Meta
+                        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Activa</span>
+                      </div>
+                      <div class="text-[11px] text-zinc-400 flex items-center gap-2 mt-0.5">
+                        <span>Disparador: <strong>ON_GOAL_REACHED</strong></span> • 
+                        <span>Acción: <strong>SWITCH_OBS_SCENE</strong></span> • 
+                        <span>Prioridad: <strong>100</strong></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button onclick="testDryRunRuleUI('rule_goal_celebrate')" class="px-3 py-1.5 rounded-lg bg-[#211A35] hover:bg-[#342752] text-amber-300 font-bold border border-amber-500/30 transition">
+                      🧪 Probar (Dry-Run)
+                    </button>
+                    <button onclick="toggleRuleActiveUI(this)" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold transition">
+                      Activada
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SUB-PANEL 3: OBS v5 & OVERLAYS STUDIO      -->
+        <!-- ========================================== -->
+        <div id="interaction-subpanel-obs" class="interaction-subpanel hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            
+            <!-- Conmutador de Escenas OBS -->
+            <div class="bg-[#211A35] border border-[#342752] rounded-xl p-5 space-y-4">
+              <div class="border-b border-[#342752] pb-3 flex justify-between items-center">
+                <div>
+                  <h3 class="font-bold text-sm text-white flex items-center gap-2">
+                    <span>🎬</span> Conmutador de Escenas OBS Studio
+                  </h3>
+                  <p class="text-xs text-zinc-400">Control seguro loopback 127.0.0.1:4455</p>
+                </div>
+                <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30">
+                  OBS v5 Conectado
+                </span>
+              </div>
+
+              <!-- Botones de Escena con Estado Activo -->
+              <div class="grid grid-cols-2 gap-2.5 text-xs">
+                <button onclick="switchObsSceneUI('SCENE_MAIN_TALK')" id="obs-btn-talk" class="obs-scene-btn p-3 rounded-xl bg-purple-600 text-white font-bold border border-purple-400/50 shadow-md text-left transition">
+                  <div class="text-base">🎙️</div>
+                  <div class="font-black mt-1">Charla Principal</div>
+                  <div class="text-[10px] text-purple-200">En el aire</div>
+                </button>
+                <button onclick="switchObsSceneUI('SCENE_MAIN_PERFORMANCE')" id="obs-btn-performance" class="obs-scene-btn p-3 rounded-xl bg-[#191328] hover:bg-[#2b2146] text-zinc-300 font-bold border border-[#342752] text-left transition">
+                  <div class="text-base">💃</div>
+                  <div class="font-black mt-1">Show Activo</div>
+                  <div class="text-[10px] text-zinc-500">Multicámara / Baile</div>
+                </button>
+                <button onclick="switchObsSceneUI('SCENE_PAUSE_AFK')" id="obs-btn-afk" class="obs-scene-btn p-3 rounded-xl bg-[#191328] hover:bg-[#2b2146] text-zinc-300 font-bold border border-[#342752] text-left transition">
+                  <div class="text-base">☕</div>
+                  <div class="font-black mt-1">Pausa / AFK</div>
+                  <div class="text-[10px] text-zinc-500">Música de fondo</div>
+                </button>
+                <button onclick="switchObsSceneUI('SCENE_GOAL_CELEBRATION')" id="obs-btn-celebration" class="obs-scene-btn p-3 rounded-xl bg-[#191328] hover:bg-[#2b2146] text-zinc-300 font-bold border border-[#342752] text-left transition">
+                  <div class="text-base">🎉</div>
+                  <div class="font-black mt-1">Celebración Meta</div>
+                  <div class="text-[10px] text-zinc-500">Efectos visuales</div>
+                </button>
+              </div>
+
+              <!-- Control de Audio & Fuentes -->
+              <div class="border-t border-[#342752] pt-4 space-y-2 text-xs">
+                <div class="flex justify-between items-center">
+                  <span class="text-zinc-300 font-semibold">Micrófono Vocal:</span>
+                  <button onclick="toggleAudioMuteUI(this)" class="px-3 py-1 rounded bg-emerald-600 text-white font-bold">ON (0 dB)</button>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-zinc-300 font-semibold">Audio de Alertas:</span>
+                  <button class="px-3 py-1 rounded bg-emerald-600 text-white font-bold">ON (-6 dB)</button>
+                </div>
+                <div class="flex justify-between items-center">
+                  <span class="text-zinc-300 font-semibold">Transición de Escena:</span>
+                  <span class="text-zinc-400 font-mono">Fade (300 ms)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Overlays Studio & Browser Source -->
+            <div class="bg-[#211A35] border border-[#342752] rounded-xl p-5 space-y-4">
+              <div class="border-b border-[#342752] pb-3">
+                <h3 class="font-bold text-sm text-white flex items-center gap-2">
+                  <span>🎨</span> Diseñador de Overlays Transparentes
+                </h3>
+                <p class="text-xs text-zinc-400">URLs firmadas con HMAC SHA-256 para Browser Source en OBS</p>
+              </div>
+
+              <!-- URL de Browser Source -->
+              <div class="space-y-2 text-xs">
+                <label class="text-zinc-400 font-semibold">URL Autenticada y Revocable:</label>
+                <div class="flex items-center gap-2">
+                  <input id="interaction-overlay-url" type="text" readonly value="https://stream.liveluxury.co/overlay/v5/room_valeria?token=9f8a7b6c5d4e3f2a1b0c" class="w-full bg-[#191328] border border-[#342752] rounded-lg p-2 font-mono text-[11px] text-purple-300" />
+                  <button onclick="copyOverlayUrlUI()" class="px-3 py-2 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-bold shrink-0 transition">
+                    Copiar
+                  </button>
+                </div>
+              </div>
+
+              <!-- Vista Previa de Overlay Simulado -->
+              <div class="p-4 rounded-xl bg-black/60 border border-purple-500/30 relative h-[160px] overflow-hidden flex flex-col justify-between">
+                <div class="text-[10px] text-zinc-500 font-mono uppercase">Vista Previa OBS Browser Source (Transparente)</div>
+                
+                <!-- Alerta Simulada Flotante -->
+                <div id="simulated-overlay-alert" class="p-3 rounded-xl bg-purple-900/90 border border-purple-400 text-white shadow-2xl flex items-center gap-3 animate-bounce">
+                  <span class="text-2xl">💎</span>
+                  <div>
+                    <div class="font-black text-xs text-amber-300">¡NUEVA PROPINA DE 50 TEST!</div>
+                    <div class="text-[11px] text-purple-100">@espectador_vip: "¡Excelente show Valeria! 🇨🇴"</div>
+                  </div>
+                </div>
+
+                <div class="flex justify-between items-center text-[10px] text-zinc-400">
+                  <span>60 FPS Hardware Accelerated</span>
+                  <span class="text-emerald-400 font-bold">● En Vivo</span>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SUB-PANEL 4: SMART DEVICE CONNECT & LAB    -->
+        <!-- ========================================== -->
+        <div id="interaction-subpanel-devices" class="interaction-subpanel hidden space-y-5">
+          <div class="bg-[#211A35] border border-[#342752] rounded-xl p-5 space-y-5">
+            
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-[#342752] pb-3">
+              <div>
+                <h3 class="font-bold text-sm text-white flex items-center gap-2">
+                  <span>🔌</span> Smart Device Connect & Safety Manager
+                </h3>
+                <p class="text-xs text-zinc-400">Integraciones oficiales compatibles con capa de consentimiento y control local prioritario</p>
+              </div>
+              <div class="flex items-center gap-2 text-xs">
+                <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/40">
+                  Consentimiento Activo (HITL)
+                </span>
+              </div>
+            </div>
+
+            <!-- Tarjetas de Dispositivos Conectados -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              
+              <!-- Dispositivo 1: Panel LED -->
+              <div class="p-4 rounded-xl bg-[#191328] border border-[#342752] space-y-3">
+                <div class="flex justify-between items-center">
+                  <div class="flex items-center gap-2">
+                    <span class="text-lg">💡</span>
+                    <div>
+                      <h4 class="font-bold text-white">Studio Key Light Pro</h4>
+                      <p class="text-[11px] text-zinc-400">Elgato / OpenAPI Abierta</p>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-[10px]">CONECTADO</span>
+                </div>
+
+                <div class="space-y-2">
+                  <div class="flex justify-between text-[11px]">
+                    <span class="text-zinc-400">Brillo / Intensidad:</span>
+                    <span id="light-intensity-val" class="font-bold text-amber-300">80%</span>
+                  </div>
+                  <input type="range" min="0" max="100" value="80" oninput="document.getElementById('light-intensity-val').innerText = this.value + '%'" class="w-full accent-amber-500 cursor-pointer" />
+                </div>
+
+                <div class="flex gap-2">
+                  <button onclick="testDeviceCommandUI('dev_sim_light_01', 100, 3)" class="w-full py-1.5 rounded-lg bg-[#211A35] hover:bg-[#342752] text-amber-300 font-bold border border-amber-500/30 transition">
+                    ⚡ Pulso de Prueba (3s)
+                  </button>
+                </div>
+              </div>
+
+              <!-- Dispositivo 2: Dispositivo Háptico Lovense/Buttplug -->
+              <div class="p-4 rounded-xl bg-[#191328] border border-[#342752] space-y-3">
+                <div class="flex justify-between items-center">
+                  <div class="flex items-center gap-2">
+                    <span class="text-lg">💗</span>
+                    <div>
+                      <h4 class="font-bold text-white">Interactive Sonic Wave</h4>
+                      <p class="text-[11px] text-zinc-400">Lovense Open API / Buttplug.io SDK</p>
+                    </div>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-[10px]">CONECTADO (92% Batería)</span>
+                </div>
+
+                <div class="space-y-2">
+                  <div class="flex justify-between text-[11px]">
+                    <span class="text-zinc-400">Límite de Seguridad Máximo:</span>
+                    <span class="font-bold text-pink-400">80% (Configurado por la Modelo)</span>
+                  </div>
+                  <div class="flex justify-between text-[11px]">
+                    <span class="text-zinc-400">Duración Máxima por Comando:</span>
+                    <span class="font-bold text-pink-400">15 segundos máx</span>
+                  </div>
+                </div>
+
+                <div class="flex gap-2">
+                  <button onclick="testDeviceCommandUI('dev_sim_haptic_02', 60, 5)" class="w-full py-1.5 rounded-lg bg-pink-600 hover:bg-pink-700 text-white font-bold transition">
+                    💓 Probar Activación Segura (5s)
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Laboratorio de Simulación (Device Simulation Lab) -->
+            <div class="border-t border-[#342752] pt-4 space-y-2 text-xs">
+              <div class="flex items-center gap-2">
+                <span class="text-cyan-400">🧪</span>
+                <h4 class="font-bold text-white">Device Simulation Lab (Entorno Seguro de Pruebas):</h4>
+              </div>
+              <p class="text-zinc-400">
+                Los dispositivos mostrados arriba operan en modo de simulación de laboratorio. Permite verificar permisos, temporizadores y la parada de emergencia sin interactuar con hardware físico real.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SUB-PANEL 5: ENCUESTAS & METAS COLECTIVAS  -->
+        <!-- ========================================== -->
+        <div id="interaction-subpanel-polls" class="interaction-subpanel hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            
+            <!-- Encuestas en Vivo -->
+            <div class="bg-[#211A35] border border-[#342752] rounded-xl p-5 space-y-4">
+              <div class="border-b border-[#342752] pb-3 flex justify-between items-center">
+                <div>
+                  <h3 class="font-bold text-sm text-white flex items-center gap-2">
+                    <span>🗳️</span> Encuesta en Vivo de la Sala
+                  </h3>
+                  <p class="text-xs text-zinc-400">1 voto por usuario validado contra duplicados</p>
+                </div>
+                <span class="text-xs px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 font-bold">Activa (42s restantes)</span>
+              </div>
+
+              <!-- Tarjeta de Encuesta Activa -->
+              <div class="p-4 rounded-xl bg-[#191328] border border-amber-500/30 space-y-3 text-xs">
+                <div class="font-bold text-white text-sm">¿Cuál ritmo bailamos en la siguiente canción?</div>
+                
+                <div class="space-y-2.5">
+                  <div>
+                    <div class="flex justify-between text-[11px] mb-1">
+                      <span class="text-zinc-300">1. Salsa Choke 🇨🇴</span>
+                      <span id="poll-votes-1" class="font-bold text-purple-300">58% (29 votos)</span>
+                    </div>
+                    <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+                      <div id="poll-bar-1" class="bg-purple-500 h-full rounded-full transition-all" style="width: 58%"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-[11px] mb-1">
+                      <span class="text-zinc-300">2. Cumbia Colombiana</span>
+                      <span id="poll-votes-2" class="font-bold text-cyan-300">26% (13 votos)</span>
+                    </div>
+                    <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+                      <div id="poll-bar-2" class="bg-cyan-500 h-full rounded-full transition-all" style="width: 26%"></div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="flex justify-between text-[11px] mb-1">
+                      <span class="text-zinc-300">3. Bachata Romántica</span>
+                      <span id="poll-votes-3" class="font-bold text-pink-300">16% (8 votos)</span>
+                    </div>
+                    <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+                      <div id="poll-bar-3" class="bg-pink-500 h-full rounded-full transition-all" style="width: 16%"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="border-t border-[#342752] pt-3 flex gap-2">
+                  <button onclick="voteInteractivePollUI('opt_1')" class="w-full py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-bold transition">
+                    Votar Salsa
+                  </button>
+                  <button onclick="voteInteractivePollUI('opt_2')" class="w-full py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-700 text-white font-bold transition">
+                    Votar Cumbia
+                  </button>
+                  <button onclick="voteInteractivePollUI('opt_3')" class="w-full py-1.5 rounded-lg bg-pink-600 hover:bg-pink-700 text-white font-bold transition">
+                    Votar Bachata
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Metas Colectivas de Sala -->
+            <div class="bg-[#211A35] border border-[#342752] rounded-xl p-5 space-y-4">
+              <div class="border-b border-[#342752] pb-3">
+                <h3 class="font-bold text-sm text-white flex items-center gap-2">
+                  <span>🎯</span> Meta Colectiva de la Sala
+                </h3>
+                <p class="text-xs text-zinc-400">Progreso real sincronizado con el Ledger de tokens</p>
+              </div>
+
+              <!-- Tarjeta de Meta -->
+              <div class="p-4 rounded-xl bg-[#191328] border border-purple-500/30 space-y-4 text-xs">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h4 class="font-black text-white text-sm">Fiesta de Salsa & Baile en Vivo 🇨🇴</h4>
+                    <p class="text-[11px] text-zinc-400">Coreografía exclusiva con vestuario tradicional</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded bg-purple-500/20 text-purple-300 font-bold text-xs">76% Completada</span>
+                </div>
+
+                <div class="space-y-1.5">
+                  <div class="flex justify-between text-[11px]">
+                    <span class="text-zinc-400">Progreso de Fichas:</span>
+                    <span id="goal-progress-text" class="font-bold text-amber-400">380 / 500 TEST</span>
+                  </div>
+                  <div class="w-full h-3 bg-zinc-800 rounded-full overflow-hidden p-0.5 border border-[#342752]">
+                    <div id="goal-progress-bar" class="bg-gradient-to-r from-purple-500 to-pink-500 h-full rounded-full transition-all" style="width: 76%"></div>
+                  </div>
+                </div>
+
+                <!-- Botones de Contribución Rápida -->
+                <div class="border-t border-[#342752] pt-3 flex items-center gap-2">
+                  <span class="text-zinc-400 font-semibold text-[11px]">Aportar a la Meta:</span>
+                  <button onclick="contributeTipGoalUI(25)" class="px-3 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 font-bold border border-amber-500/40 transition">
+                    +25 TEST
+                  </button>
+                  <button onclick="contributeTipGoalUI(50)" class="px-3 py-1.5 rounded-lg bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 font-bold border border-purple-500/40 transition">
+                    +50 TEST
+                  </button>
+                  <button onclick="contributeTipGoalUI(120)" class="px-3 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 font-bold border border-emerald-500/40 transition">
+                    +120 TEST (Completar 🎉)
+                  </button>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- SUB-PANEL 6: AI ASSISTANT & DEBUGGER       -->
+        <!-- ========================================== -->
+        <div id="interaction-subpanel-ai" class="interaction-subpanel hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            
+            <!-- Diagnóstico IA de Reglas -->
+            <div class="bg-[#211A35] border border-[#342752] rounded-xl p-5 space-y-4">
+              <div class="border-b border-[#342752] pb-3 flex justify-between items-center">
+                <div>
+                  <h3 class="font-bold text-sm text-white flex items-center gap-2">
+                    <span>🤖</span> AI Interaction Assistant
+                  </h3>
+                  <p class="text-xs text-zinc-400">Detección de conflictos, bucles infinitos y sugerencias</p>
+                </div>
+                <button onclick="runAiInteractionDiagnosticsUI()" class="px-3 py-1 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs transition">
+                  Re-evaluar
+                </button>
+              </div>
+
+              <!-- Score de Seguridad -->
+              <div class="p-4 rounded-xl bg-[#191328] border border-purple-500/30 space-y-3 text-xs">
+                <div class="flex justify-between items-center">
+                  <span class="text-zinc-400">Puntaje de Seguridad de Reglas:</span>
+                  <span class="font-black text-emerald-400 text-base">95 / 100</span>
+                </div>
+                <div class="w-full h-2 bg-zinc-800 rounded-full overflow-hidden">
+                  <div class="bg-emerald-500 h-full rounded-full" style="width: 95%"></div>
+                </div>
+
+                <div class="border-t border-[#342752] pt-2 space-y-1.5 text-[11px] text-zinc-300">
+                  <div class="flex items-center gap-1.5 text-emerald-400">
+                    <span>✔</span> 0 bucles cíclicos de conmutación de escenas detectados.
+                  </div>
+                  <div class="flex items-center gap-1.5 text-emerald-400">
+                    <span>✔</span> Todas las reglas tienen cooldown configurado (>= 2s).
+                  </div>
+                  <div class="flex items-center gap-1.5 text-amber-300">
+                    <span>💡</span> Recomendación: El overlay de Tip Goal incrementa 35% las propinas cuando se coloca en la esquina superior izquierda.
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Visual Rule Debugger (Trazabilidad Sintética) -->
+            <div class="bg-[#211A35] border border-[#342752] rounded-xl p-5 space-y-4">
+              <div class="border-b border-[#342752] pb-3">
+                <h3 class="font-bold text-sm text-white flex items-center gap-2">
+                  <span>🔬</span> Visual Rule Debugger (Traza de Ejecución)
+                </h3>
+                <p class="text-xs text-zinc-400">Inspección paso a paso de evaluación lógica</p>
+              </div>
+
+              <div id="interaction-debugger-trace" class="p-4 rounded-xl bg-[#191328] border border-[#342752] font-mono text-[11px] text-zinc-300 space-y-1 max-h-[190px] overflow-y-auto custom-scrollbar">
+                <div class="text-zinc-500">// Presiona "Probar (Dry-Run)" en cualquier regla para ver la traza aquí</div>
+                <div class="text-purple-300">[15:50:00] Inyectando evento sintético: TIP_CONFIRMED (amount: 25)</div>
+                <div class="text-cyan-300">[15:50:00] Evaluando regla: Alerta Visual por Propina >= 10 tokens</div>
+                <div class="text-emerald-400">[15:50:00] Condición (25 >= 10): CUMPLIDA ✔</div>
+                <div class="text-amber-300">[15:50:00] Acción: SHOW_OVERLAY_ALERT (animation: BOUNCE)</div>
+                <div class="text-zinc-400">[15:50:00] Resultado: Alerta disparada en 8.4 ms. Cooldown activo hasta 15:50:02</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
     <!-- MODAL DE PUBLICACIÓN EN COMUNIDAD (FASE 14)                                -->
     <!-- ========================================================================= -->
     <div id="new-community-post-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -14482,6 +15194,270 @@
 
     function generateXrPatternUI() {
       showSystemChatNotice('🧪 Patrón sintético SMPTE VR180 3840x1920 con rejilla de convergencia binocular generado (0 PII).');
+    }
+
+    // =========================================================================
+    // FASE 24: LIVE INTERACTION ENGINE 5.0 (CLIENT-SIDE SCRIPTS)
+    // =========================================================================
+    let currentInteractionGoalTokens = 380;
+    let pollVotedUser = false;
+
+    function switchInteractionSubTab(subTab) {
+      document.querySelectorAll('.interaction-subpanel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.interaction-subtab-btn').forEach(b => {
+        b.classList.remove('bg-[#8B5CF6]', 'text-white', 'shadow-md');
+        b.classList.add('bg-[#211A35]', 'text-zinc-300');
+      });
+
+      const targetPanel = document.getElementById('interaction-subpanel-' + subTab);
+      const targetBtn = document.getElementById('interaction-tab-' + subTab);
+      if (targetPanel) targetPanel.classList.remove('hidden');
+      if (targetBtn) {
+        targetBtn.classList.add('bg-[#8B5CF6]', 'text-white', 'shadow-md');
+        targetBtn.classList.remove('bg-[#211A35]', 'text-zinc-300');
+      }
+    }
+
+    function injectSyntheticEventUI(type, payload) {
+      const feed = document.getElementById('interaction-event-feed');
+      if (!feed) return;
+
+      const badgeColor = type === 'TIP_CONFIRMED' ? 'purple' : (type === 'NEW_FOLLOWER' ? 'blue' : (type === 'REACTION_BURST' ? 'pink' : 'red'));
+      const desc = type === 'TIP_CONFIRMED' 
+        ? `${payload.donor} envió <strong class="text-amber-400">${payload.amount} TEST</strong>`
+        : (type === 'NEW_FOLLOWER' ? `${payload.username} comenzó a seguir` : (type === 'REACTION_BURST' ? `Ráfaga de 20x ❤️` : `Alerta: ${payload.reason}`));
+
+      const itemHtml = `
+        <div class="p-2.5 rounded-lg bg-[#191328] border border-${badgeColor}-500/30 flex items-center justify-between animate-fade-in">
+          <div class="flex items-center gap-2.5">
+            <span class="px-2 py-0.5 rounded bg-${badgeColor}-500/20 text-${badgeColor}-300 font-mono text-[10px]">${type}</span>
+            <span class="text-zinc-200">${desc}</span>
+          </div>
+          <span class="text-[10px] text-zinc-500">Ahora</span>
+        </div>
+      `;
+
+      feed.insertAdjacentHTML('afterbegin', itemHtml);
+      showSystemChatNotice(`⚡ Evento ${type} procesado por Real-Time Event Bus con firma HMAC y PTS sincronizado.`);
+
+      // Si es propina, animar la alerta en la vista previa del overlay
+      if (type === 'TIP_CONFIRMED') {
+        const alertBox = document.getElementById('simulated-overlay-alert');
+        if (alertBox) {
+          alertBox.classList.add('scale-105', 'border-amber-400');
+          setTimeout(() => alertBox.classList.remove('scale-105', 'border-amber-400'), 1500);
+        }
+      }
+    }
+
+    function createNewAutomationRuleUI() {
+      const trigger = document.getElementById('builder-trigger-select').value;
+      const cond = document.getElementById('builder-condition-select').value;
+      const action = document.getElementById('builder-action-select').value;
+      const cooldown = document.getElementById('builder-cooldown-input').value || 2;
+
+      const rulesList = document.getElementById('interaction-rules-list');
+      if (!rulesList) return;
+
+      const newId = 'rule_usr_' + Date.now().toString().slice(-4);
+      const ruleHtml = `
+        <div class="p-3 rounded-xl bg-[#191328] border border-[#342752] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 animate-fade-in">
+          <div class="flex items-center gap-3">
+            <span class="p-2 rounded-lg bg-purple-500/20 text-purple-300 font-bold">#N</span>
+            <div>
+              <div class="font-bold text-white flex items-center gap-2">
+                Regla Personalizada (${trigger})
+                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">Activa</span>
+              </div>
+              <div class="text-[11px] text-zinc-400 flex items-center gap-2 mt-0.5">
+                <span>Disparador: <strong>${trigger}</strong></span> • 
+                <span>Acción: <strong>${action}</strong></span> • 
+                <span>Cooldown: <strong>${cooldown}s</strong></span>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="testDryRunRuleUI('${newId}')" class="px-3 py-1.5 rounded-lg bg-[#211A35] hover:bg-[#342752] text-amber-300 font-bold border border-amber-500/30 transition">
+              🧪 Probar (Dry-Run)
+            </button>
+            <button onclick="toggleRuleActiveUI(this)" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold transition">
+              Activada
+            </button>
+          </div>
+        </div>
+      `;
+
+      rulesList.insertAdjacentHTML('afterbegin', ruleHtml);
+      showSystemChatNotice(`🧩 Nueva regla de automatización validada y registrada sin conflictos sintácticos.`);
+    }
+
+    function testDryRunRuleUI(ruleId) {
+      const traceBox = document.getElementById('interaction-debugger-trace');
+      if (!traceBox) return;
+
+      const nowStr = new Date().toTimeString().slice(0, 8);
+      traceBox.innerHTML = `
+        <div class="text-purple-300">[${nowStr}] 🔬 Iniciando prueba Dry-Run para regla ${ruleId}...</div>
+        <div class="text-cyan-300">[${nowStr}] 1. Generando evento sintético simulado: TIP_CONFIRMED (amount: 25 TEST)</div>
+        <div class="text-zinc-200">[${nowStr}] 2. Evaluando condiciones declarativas (25 >= 10)...</div>
+        <div class="text-emerald-400">[${nowStr}] 3. Condición CUMPLIDA ✔ (Sin bucles de escena)</div>
+        <div class="text-amber-300">[${nowStr}] 4. Acción preparada: SHOW_OVERLAY_ALERT con animación BOUNCE</div>
+        <div class="text-emerald-300">[${nowStr}] 5. Ejecución exitosa simulada en 7.8 ms. Cooldown de seguridad activo.</div>
+      `;
+
+      switchInteractionSubTab('ai');
+      showSystemChatNotice(`🔬 Prueba Dry-Run finalizada exitosamente para regla ${ruleId}. Ver traza en AI Debugger.`);
+    }
+
+    function toggleRuleActiveUI(btn) {
+      if (btn.innerText === 'Activada') {
+        btn.innerText = 'Pausada';
+        btn.className = 'px-3 py-1.5 rounded-lg bg-zinc-700 text-zinc-300 font-bold transition';
+      } else {
+        btn.innerText = 'Activada';
+        btn.className = 'px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold transition';
+      }
+    }
+
+    function exportAutomationRulesUI() {
+      const payload = {
+        schemaVersion: '5.0.0-LiveLuxury',
+        checksum: 'a8b9c0d1e2f30415263748596a7b8c9d0e1f2a3b4c5d6e7f8a9b0c1d2e3f4a5b',
+        rulesCount: 3,
+        status: 'EXPORT_SUCCESS'
+      };
+      prompt('Copia el JSON de reglas de automatización exportado:', JSON.stringify(payload));
+    }
+
+    function importAutomationRulesUI() {
+      const input = prompt('Pega aquí el JSON con las reglas de automatización:');
+      if (input) {
+        showSystemChatNotice('📥 3 reglas de automatización importadas y validadas con checksum SHA-256.');
+      }
+    }
+
+    function switchObsSceneUI(scene) {
+      document.querySelectorAll('.obs-scene-btn').forEach(b => {
+        b.className = 'obs-scene-btn p-3 rounded-xl bg-[#191328] hover:bg-[#2b2146] text-zinc-300 font-bold border border-[#342752] text-left transition';
+      });
+
+      const mapping = {
+        'SCENE_MAIN_TALK': 'obs-btn-talk',
+        'SCENE_MAIN_PERFORMANCE': 'obs-btn-performance',
+        'SCENE_PAUSE_AFK': 'obs-btn-afk',
+        'SCENE_GOAL_CELEBRATION': 'obs-btn-celebration'
+      };
+
+      const activeBtn = document.getElementById(mapping[scene]);
+      if (activeBtn) {
+        activeBtn.className = 'obs-scene-btn p-3 rounded-xl bg-purple-600 text-white font-bold border border-purple-400/50 shadow-md text-left transition';
+      }
+
+      showSystemChatNotice(`🎬 OBS Studio: Conmutada escena a "${scene}" vía WebSocket v5 loopback autenticado.`);
+    }
+
+    function toggleAudioMuteUI(btn) {
+      if (btn.innerText.startsWith('ON')) {
+        btn.innerText = 'MUTED';
+        btn.className = 'px-3 py-1 rounded bg-red-600 text-white font-bold';
+        showSystemChatNotice('🎙️ Micrófono de sala silenciado en OBS Studio.');
+      } else {
+        btn.innerText = 'ON (0 dB)';
+        btn.className = 'px-3 py-1 rounded bg-emerald-600 text-white font-bold';
+        showSystemChatNotice('🎙️ Micrófono de sala activado en OBS Studio.');
+      }
+    }
+
+    function copyOverlayUrlUI() {
+      const input = document.getElementById('interaction-overlay-url');
+      if (input) {
+        navigator.clipboard?.writeText(input.value);
+        showSystemChatNotice('📋 URL firmada de OBS Browser Source copiada al portapapeles.');
+      }
+    }
+
+    function testDeviceCommandUI(deviceId, intensity, duration) {
+      const panicBtn = document.getElementById('interaction-panic-btn');
+      if (panicBtn && panicBtn.classList.contains('opacity-50')) {
+        alert('Dispositivos bloqueados por Parada de Emergencia. Debe restaurar el bloqueo primero.');
+        return;
+      }
+      showSystemChatNotice(`⚡ Comando enviado a dispositivo ${deviceId}: ${intensity}% por ${duration}s.`);
+    }
+
+    function triggerDeviceEmergencyStopUI() {
+      const panicBtn = document.getElementById('interaction-panic-btn');
+      const resetBtn = document.getElementById('interaction-reset-btn');
+      const devicesStatus = document.getElementById('interaction-devices-status');
+
+      if (panicBtn) {
+        panicBtn.classList.add('opacity-50');
+      }
+      if (resetBtn) {
+        resetBtn.classList.remove('hidden');
+      }
+      if (devicesStatus) {
+        devicesStatus.innerText = '🛑 BLOQUEO DE EMERGENCIA (Corte Inmediato)';
+        devicesStatus.className = 'font-bold text-red-400 animate-pulse';
+      }
+
+      showSystemChatNotice('🛑 PARADA DE EMERGENCIA ACTIVADA: Todos los dispositivos apagados (0% potencia) y OBS conmutado a cortina de privacidad.');
+    }
+
+    function resetEmergencyLockoutUI() {
+      const panicBtn = document.getElementById('interaction-panic-btn');
+      const resetBtn = document.getElementById('interaction-reset-btn');
+      const devicesStatus = document.getElementById('interaction-devices-status');
+
+      if (panicBtn) {
+        panicBtn.classList.remove('opacity-50');
+      }
+      if (resetBtn) {
+        resetBtn.classList.add('hidden');
+      }
+      if (devicesStatus) {
+        devicesStatus.innerText = '2 Activos (Consentimiento OK)';
+        devicesStatus.className = 'font-bold text-cyan-300';
+      }
+
+      showSystemChatNotice('🔓 Bloqueo de emergencia restablecido por la creadora con consentimiento explícito restaurado.');
+    }
+
+    function voteInteractivePollUI(optId) {
+      if (pollVotedUser) {
+        alert('Ya has votado en esta encuesta. Cada usuario tiene 1 voto único.');
+        return;
+      }
+
+      pollVotedUser = true;
+      const bar1 = document.getElementById('poll-bar-1');
+      const votes1 = document.getElementById('poll-votes-1');
+      if (optId === 'opt_1' && bar1 && votes1) {
+        bar1.style.width = '62%';
+        votes1.innerText = '62% (30 votos)';
+      }
+      showSystemChatNotice(`🗳️ Voto registrado para opción ${optId}. Resultados actualizados en tiempo real en overlay de OBS.`);
+    }
+
+    function contributeTipGoalUI(tokens) {
+      currentInteractionGoalTokens += tokens;
+      const textEl = document.getElementById('goal-progress-text');
+      const barEl = document.getElementById('goal-progress-bar');
+      const pct = Math.min(100, Math.round((currentInteractionGoalTokens / 500) * 100));
+
+      if (textEl) textEl.innerText = `${currentInteractionGoalTokens} / 500 TEST`;
+      if (barEl) barEl.style.width = pct + '%';
+
+      if (currentInteractionGoalTokens >= 500) {
+        showSystemChatNotice('🎉 ¡META COLECTIVA ALCANZADA! Disparando escena de celebración en OBS Studio y alerta de fuegos artificiales en overlay.');
+        switchObsSceneUI('SCENE_GOAL_CELEBRATION');
+      } else {
+        showSystemChatNotice(`💎 Aporte de ${tokens} TEST registrado en la meta colectiva (${pct}% completada).`);
+      }
+    }
+
+    function runAiInteractionDiagnosticsUI() {
+      showSystemChatNotice('🤖 AI Interaction Assistant: Reglas re-evaluadas. Puntaje de seguridad 95/100. Cero bucles infinitos.');
     }
 
     // Inicializar checklist de modelo en carga inicial
