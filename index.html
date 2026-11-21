@@ -416,6 +416,7 @@
           <button onclick="switchView('interaction'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-amber-300 hover:text-white hover:bg-[#211A35] transition font-bold">⚡ Live Interaction 5.0 (Fase 24)</button>
           <button onclick="switchView('creator-os'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">🖥️ Creator OS 6.0 (Fase 25)</button>
           <button onclick="switchView('identity-shield'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-rose-300 hover:text-white hover:bg-[#211A35] transition font-bold">🛡️ Identity Shield 7.0 (Fase 26)</button>
+          <button onclick="switchView('global-platform'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-[#211A35] transition font-bold">🌍 Global Platform 8.0 (Fase 27)</button>
         </div>
       </div>
 
@@ -500,6 +501,7 @@
           <option value="interaction">⚡ Live Interaction Engine 5.0 (Fase 24)</option>
           <option value="creator-os">🖥️ Creator OS 6.0 & Desktop (Fase 25)</option>
           <option value="identity-shield">🛡️ Identity Shield 7.0 & Trust (Fase 26)</option>
+          <option value="global-platform">🌍 Global Platform Intelligence 8.0 (Fase 27)</option>
         </select>
       </div>
 
@@ -10931,6 +10933,307 @@
             </tbody>
           </table>
         </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- FASE 27: GLOBAL PLATFORM INTELLIGENCE 8.0 — EXPANSIÓN & MULTIMONEDA       -->
+    <!-- ========================================================================= -->
+    <section id="view-global-platform" class="view-panel hidden space-y-6">
+
+      <!-- Header & KPIs de Operaciones Globales -->
+      <div class="bg-[#131120] border-2 border-[#2b2146] rounded-2xl p-6 shadow-xl relative overflow-hidden">
+        <div class="absolute -right-16 -top-16 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#2b2146] pb-4 mb-5">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-cyan-500/20 text-cyan-300 border border-cyan-500/40">
+                🌍 FASE 27 — GLOBAL PLATFORM INTELLIGENCE 8.0
+              </span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                8 Mercados ISO
+              </span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                10 Idiomas Nativos
+              </span>
+            </div>
+            <h2 class="text-2xl font-black text-white mt-1">Centro de Operaciones Globales, Multimoneda & Cumplimiento</h2>
+            <p class="text-xs text-zinc-400">Expansión internacional controlada, orquestación de pagos de alto riesgo (Segpay/CCBill), divisas y streaming regional de ultra baja latencia.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="runGlobalSimulationLabUI()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-purple-600 text-white text-xs font-bold shadow-lg shadow-cyan-900/30 hover:brightness-110 transition flex items-center gap-1.5">
+              <span>⚡</span> Simular Flujo Transfronterizo
+            </button>
+            <button onclick="refreshGlobalPlatformUI()" class="px-3 py-2 rounded-xl bg-[#211A35] hover:bg-[#2b2146] text-zinc-300 hover:text-white text-xs font-semibold border border-purple-500/20 transition">
+              🔄 Actualizar
+            </button>
+          </div>
+        </div>
+
+        <!-- 5 Tarjetas KPI del Global Command Center -->
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+          <div class="p-3.5 rounded-xl bg-[#1b172c] border border-purple-500/20">
+            <p class="text-[11px] text-zinc-400 font-medium">Mercados Operativos</p>
+            <p class="text-xl font-bold text-emerald-400 mt-1" id="kpi-glob-enabled">1 Habilitado</p>
+            <span class="text-[10px] text-zinc-400 font-semibold">🇨🇴 Colombia (3 Config / 3 Rev)</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#1b172c] border border-purple-500/20">
+            <p class="text-[11px] text-zinc-400 font-medium">Monedas & FX Activos</p>
+            <p class="text-xl font-bold text-white mt-1" id="kpi-glob-currencies">9 Divisas</p>
+            <span class="text-[10px] text-cyan-400">Pivote Fijo: 1 TEST = $0.05 USD</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#1b172c] border border-purple-500/20">
+            <p class="text-[11px] text-zinc-400 font-medium">Idiomas de Plataforma</p>
+            <p class="text-xl font-bold text-purple-400 mt-1" id="kpi-glob-languages">10 Idiomas</p>
+            <span class="text-[10px] text-purple-300">Traducción Opt-In Inmutable</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#1b172c] border border-purple-500/20">
+            <p class="text-[11px] text-zinc-400 font-medium">Latencia Regional SFU</p>
+            <p class="text-xl font-bold text-cyan-400 mt-1" id="kpi-glob-latency">38 ms</p>
+            <span class="text-[10px] text-emerald-400 font-semibold">Bogotá Edge (WebRTC WHIP)</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#1b172c] border border-purple-500/20">
+            <p class="text-[11px] text-zinc-400 font-medium">Políticas Versionadas</p>
+            <p class="text-xl font-bold text-amber-400 mt-1" id="kpi-glob-policies">3 Activas</p>
+            <span class="text-[10px] text-amber-300 font-semibold">Aprobación Humana Obligatoria</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fila 1: Configuración de Mercados Globales & Conversor Multimoneda -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Panel 1: Administrador de Mercados ISO (Módulos 1, 2, 11) -->
+        <div class="bg-[#131120] border border-[#2b2146] rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#2b2146] pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🌐</span>
+              <div>
+                <h3 class="font-bold text-white text-sm">Ficha de Mercado Internacional & Cumplimiento</h3>
+                <p class="text-[11px] text-zinc-400">Configuración territorial conforme a normativas de edad, impuestos y privacidad.</p>
+              </div>
+            </div>
+            <span id="market-status-pill" class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
+              HABILITADO
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">Seleccionar Mercado ISO</label>
+              <select id="glob-select-market" onchange="loadMarketDetailsUI(this.value)" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500">
+                <option value="CO">🇨🇴 Colombia (CO) - Mercado Principal</option>
+                <option value="US">🇺🇸 Estados Unidos (US) - Configurado</option>
+                <option value="ES">🇪🇸 España (ES) - Configurado</option>
+                <option value="CA">🇨🇦 Canadá (CA) - Configurado</option>
+                <option value="MX">🇲🇽 México (MX) - En Revisión</option>
+                <option value="BR">🇧🇷 Brasil (BR) - En Revisión</option>
+                <option value="GB">🇬🇧 Reino Unido (GB) - En Revisión</option>
+                <option value="DE">🇩🇪 Alemania (DE) - Restringido</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">Cambiar Estado (Gobernanza)</label>
+              <select id="glob-change-status" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500">
+                <option value="CONFIGURADO">CONFIGURADO (Listo para pruebas)</option>
+                <option value="IN_REVIEW">IN_REVIEW (En análisis jurídico)</option>
+                <option value="RESTRINGIDO">RESTRINGIDO (Bloqueo preventivo)</option>
+                <option value="HABILITADO">HABILITADO (Solo con contrato comercial)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Ficha de Detalles del País -->
+          <div id="market-details-card" class="p-3.5 rounded-xl bg-[#0c0d14] border border-[#2b2146] text-xs font-mono space-y-1.5 text-zinc-300">
+            <div class="grid grid-cols-2 gap-2 text-[11px]">
+              <div><strong class="text-zinc-400">Moneda:</strong> <span id="md-currency" class="text-cyan-300 font-bold">COP ($)</span></div>
+              <div><strong class="text-zinc-400">Zona Horaria:</strong> <span id="md-timezone" class="text-white">America/Bogota</span></div>
+              <div><strong class="text-zinc-400">Mayoría Edad:</strong> <span id="md-age" class="text-emerald-400 font-bold">18+ Años</span></div>
+              <div><strong class="text-zinc-400">Impuesto:</strong> <span id="md-tax" class="text-amber-300">IVA 19%</span></div>
+              <div><strong class="text-zinc-400">Privacidad:</strong> <span id="md-privacy" class="text-purple-300">Ley 1581 / Habeas Data</span></div>
+              <div><strong class="text-zinc-400">Servidor Edge:</strong> <span id="md-infra" class="text-zinc-200">latam-bogota-edge</span></div>
+            </div>
+            <div class="border-t border-[#1f1a33] pt-2 text-[11px] text-zinc-400" id="md-notes">
+              Mercado principal activo. Geobloqueo por ciudad y 18 U.S.C. 2257/Ley 679 aplicado.
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <button onclick="submitMarketStatusChangeUI()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 to-purple-600 text-white font-bold text-xs hover:brightness-110 transition shadow">
+              🔒 Actualizar Estado con Auditoría de Cumplimiento
+            </button>
+          </div>
+          <p id="market-audit-log" class="text-[11px] text-zinc-400 font-mono"></p>
+        </div>
+
+        <!-- Panel 2: Motor de Monedas, FX & Liquidaciones Internacionales (Módulos 5, 6, 9) -->
+        <div class="bg-[#131120] border border-[#2b2146] rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#2b2146] pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">💱</span>
+              <div>
+                <h3 class="font-bold text-white text-sm">Motor Multimoneda, Tasas FX & Liquidaciones</h3>
+                <p class="text-[11px] text-zinc-400">Separación matemática estricta: tokens inmutables vs moneda local de dispersión.</p>
+              </div>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-bold">
+              1 TEST = $0.05 USD
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">Tokens a Liquidar</label>
+              <input id="glob-tokens-input" type="number" value="1000" step="100" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">Moneda de Destino</label>
+              <select id="glob-payout-currency" onchange="convertTokensLiveUI()" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white">
+                <option value="COP">COP — Peso Colombiano</option>
+                <option value="USD">USD — Dólar Estadounidense</option>
+                <option value="EUR">EUR — Euro</option>
+                <option value="GBP">GBP — Libra Esterlina</option>
+                <option value="CAD">CAD — Dólar Canadiense</option>
+                <option value="BRL">BRL — Real Brasileño (No Habilitado)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <button onclick="convertTokensLiveUI()" class="flex-1 py-2 bg-[#211A35] hover:bg-[#2b2146] text-cyan-300 text-xs font-semibold rounded-xl border border-cyan-500/20">
+              📊 Cotizar Conversión FX
+            </button>
+            <button onclick="requestInternationalPayoutUI()" class="flex-1 py-2 bg-gradient-to-r from-emerald-600 to-cyan-600 text-white font-bold text-xs rounded-xl hover:brightness-110 shadow">
+              🏦 Solicitar Liquidación
+            </button>
+          </div>
+
+          <!-- Consola de Cotización y Retiro -->
+          <div id="payout-calc-box" class="p-3.5 rounded-xl bg-[#0c0d14] border border-[#2b2146] text-xs font-mono space-y-1.5 text-zinc-300">
+            <div class="flex justify-between items-center text-[11px] text-zinc-500 border-b border-[#1f1a33] pb-1">
+              <span>DESGLOSE FINANCIERO DE DISPERSIÓN</span>
+              <span class="text-emerald-400 font-bold" id="payout-calc-status">COTIZADO</span>
+            </div>
+            <div class="space-y-1 text-[11px]">
+              <div>Tokens: <strong class="text-white">1,000 TEST</strong> &bull; Equivalente Base: <strong class="text-cyan-300">$50.00 USD</strong></div>
+              <div>Tasa Efectiva FX: <strong class="text-white" id="payout-fx-rate">1 USD = 4,087.75 COP</strong> (Spread 1.5%)</div>
+              <div>Monto Bruto: <strong class="text-white" id="payout-gross">204,388 COP</strong></div>
+              <div>Retención Fiscal Estimada (10% de base): <strong class="text-rose-400" id="payout-tax">-3,883 COP</strong></div>
+              <div class="border-t border-[#1f1a33] pt-1">
+                Neto a Dispersar: <strong class="text-emerald-400 text-sm" id="payout-net">200,505 COP</strong>
+              </div>
+            </div>
+          </div>
+          <div id="payout-intl-log" class="text-[11px] text-zinc-400 font-mono"></div>
+        </div>
+
+      </div>
+
+      <!-- Fila 2: Orquestador de Pagos & Streaming Regional -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Panel 3: Orquestador Inteligente de Pagos de Alto Riesgo (Módulos 7, 8, 10) -->
+        <div class="bg-[#131120] border border-[#2b2146] rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#2b2146] pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">💳</span>
+              <div>
+                <h3 class="font-bold text-white text-sm">Enrutador Inteligente de Pasarelas Adultas</h3>
+                <p class="text-[11px] text-zinc-400">Selección condicional entre CCBill y Segpay según origen y moneda.</p>
+              </div>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 font-bold">
+              Adult High-Risk Only
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">País del Comprador</label>
+              <select id="glob-buyer-country" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white">
+                <option value="CO">🇨🇴 Colombia (CO)</option>
+                <option value="US">🇺🇸 Estados Unidos (US)</option>
+                <option value="ES">🇪🇸 España (ES)</option>
+                <option value="DE">🇩🇪 Alemania (DE - Restringido)</option>
+                <option value="CA">🇨🇦 Canadá (CA)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">Monto en USD</label>
+              <input id="glob-purchase-amount" type="number" value="25.00" step="5" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white">
+            </div>
+          </div>
+
+          <div>
+            <button onclick="testPaymentRoutingUI()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-cyan-600 text-white font-bold text-xs hover:brightness-110 transition shadow">
+              ⚡ Enrutar Pago y Calcular Impuestos Locales
+            </button>
+          </div>
+
+          <!-- Consola de Decisión de Enrutamiento -->
+          <div id="routing-decision-box" class="p-3.5 rounded-xl bg-[#0c0d14] border border-[#2b2146] text-xs font-mono space-y-1.5 text-zinc-300">
+            <div class="flex justify-between items-center text-[11px] text-zinc-500 border-b border-[#1f1a33] pb-1">
+              <span>DICTAMEN DE ENRUTAMIENTO</span>
+              <span class="text-cyan-400 font-bold" id="routing-badge">ESPERANDO EJECUCIÓN</span>
+            </div>
+            <p id="routing-log-text" class="text-zinc-400">Seleccione el país y presione enrutar para evaluar la pasarela autorizada.</p>
+          </div>
+        </div>
+
+        <!-- Panel 4: Asesor Inteligente de Operaciones Globales (Módulo 25 & 17) -->
+        <div class="bg-[#131120] border border-[#2b2146] rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#2b2146] pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🤖</span>
+              <div>
+                <h3 class="font-bold text-white text-sm">Global AI Operations Advisor</h3>
+                <p class="text-[11px] text-zinc-400">Diagnóstico predictivo de latencia, cumplimiento legal y costos de infraestructura.</p>
+              </div>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 font-bold">
+              HITL Signoff Req
+            </span>
+          </div>
+
+          <div class="space-y-2.5" id="ai-recs-container">
+            <!-- Recomendación 1 -->
+            <div class="p-3 rounded-xl bg-[#1b172c] border border-rose-500/30 text-xs space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-rose-300 flex items-center gap-1">🚨 Alemania (DE): Requisito KJM Pendiente</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-bold">ALTA</span>
+              </div>
+              <p class="text-[11px] text-zinc-300">Mercado en RESTRINGIDO. Requiere validación de edad alemana estricta antes de abrir pagos.</p>
+              <div class="text-[10px] text-zinc-400 italic">Acción: Coordinar con asesor legal europeo e integrar AVS certificado.</div>
+            </div>
+
+            <!-- Recomendación 2 -->
+            <div class="p-3 rounded-xl bg-[#1b172c] border border-amber-500/30 text-xs space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-amber-300 flex items-center gap-1">⚠️ EE.UU. (US): Cuenta Segpay en Proceso</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 font-bold">MEDIA</span>
+              </div>
+              <p class="text-[11px] text-zinc-300">Configuración técnica completa. No habilitar en vivo hasta recibir confirmación de merchant.</p>
+              <div class="text-[10px] text-zinc-400 italic">Acción: Supervisar revisión documental 18 U.S.C. 2257 con Segpay.</div>
+            </div>
+
+            <!-- Recomendación 3 -->
+            <div class="p-3 rounded-xl bg-[#1b172c] border border-emerald-500/30 text-xs space-y-1">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-emerald-300 flex items-center gap-1">✔ Colombia (CO): Red SFU Estable</span>
+                <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold">ÓPTIMA</span>
+              </div>
+              <p class="text-[11px] text-zinc-300">Latencia media de 38ms en Bogotá y Medellín. Capacidad de ancho de banda al 24%.</p>
+            </div>
+          </div>
+
+          <div class="pt-1">
+            <button onclick="refreshAiAdvisorUI()" class="w-full py-2 bg-[#211A35] hover:bg-[#2b2146] text-amber-300 text-xs font-semibold rounded-xl border border-amber-500/20 transition">
+              🔄 Re-evaluar Métricas & Recomendaciones con IA
+            </button>
+          </div>
+        </div>
+
       </div>
 
     </section>

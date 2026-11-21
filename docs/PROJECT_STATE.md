@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Fase actual: **26 (FINALIZADA)**. Subtarea completada: **26 (Identity Shield 7.0 & Trust Security)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente fase)**. Estado: **COMPLETADO (Fases 0 a 26)**.
+Fase actual: **27 (FINALIZADA)**. Subtarea completada: **27 (Global Platform Intelligence 8.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente fase)**. Estado: **COMPLETADO (Fases 0 a 27)**.
 
 Alcance: Colombia mercado principal (internacional bloqueado por defecto), público y privado por minuto, frontend premium independiente (espectador, modelo, admin).
 
@@ -354,13 +354,29 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (15) Suite de 15 pruebas unitarias aprobadas en [apps/api/src/identity-shield/identity-shield-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/identity-shield/identity-shield-engine.test.ts);
   (16) Interfaz interactiva (#view-identity-shield) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con sincronización en artefactos y paquete limpio;
   (17) Total plataforma: **725 pruebas automatizadas aprobadas (720 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D160` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Global Platform Intelligence 8.0: Expansión Internacional, Pagos Multimoneda, Traducción Inteligente, Infraestructura Regional y Cumplimiento Normativo (Fase 27 - Módulos 1 a 33 - D161):
+  (1) Matriz diferencial de 33 módulos en [docs/FASE_27_MATRIZ_GLOBAL_PLATFORM.md](file:///d:/proyectos/webcams/docs/FASE_27_MATRIZ_GLOBAL_PLATFORM.md) y hoja de ruta de expansión en 6 etapas (A a F) en [docs/GLOBAL_EXPANSION_ROADMAP.md](file:///d:/proyectos/webcams/docs/GLOBAL_EXPANSION_ROADMAP.md);
+  (2) Implementación de `GlobalPlatformEngine` en [apps/api/src/global-platform/global-platform-engine.ts](file:///d:/proyectos/webcams/apps/api/src/global-platform/global-platform-engine.ts);
+  (3) Global Command Center con 8 mercados ISO parametrizados (CO habilitado; US, ES, CA configurados; MX, BR, GB en revisión; DE restringido) blindando la Regla 7 que impide habilitación comercial de países sin contrato firmado y aprobado;
+  (4) Multilingual Engine 4.0 con soporte nativo para 10 idiomas (ES, EN, PT, FR, DE, IT, JA, KO, PL, NL), fallback automático y traducción AI opt-in preservando el texto original inmutable para moderación;
+  (5) Global Currency Engine & FX Manager con distinción matemática estricta de 5 capas (visualización, cobro, liquidación, contabilidad y tokens inmutables a 1 TEST = $0.05 USD con spread de 1.5%);
+  (6) Intelligent Payment Routing con selección dinámica de adquirencia adulta de alto riesgo (Segpay para Europa/SEPA, CCBill para América y bloqueo estricto en mercados no aprobados);
+  (7) Global Payout Center con verificación de beneficiario, retenciones fiscales estimadas y cumplimiento mandatorio del enfriamiento de 72h tras cambios de cuenta bancaria (Fase 26);
+  (8) Tax & Invoicing Engine con cálculo de IVA/Sales Tax (19% Colombia, 21% España, 8.5% EE.UU.);
+  (9) Versioned Policy Engine con firmas SHA-256 inmutables y prohibición estricta de alteraciones autónomas por agentes de IA;
+  (10) Geo-Eligibility Gateway multi-señal (IP, prefijo, documento) y Global Streaming Router seleccionando nodos SFU de baja latencia (Bogotá 38ms, Virginia 52ms, Frankfurt 78ms);
+  (11) Global AI Operations Advisor con recomendaciones operativas condicionadas a visto bueno humano obligatorio;
+  (12) Montaje de 14 endpoints REST en `apps/api/src/main.ts` (`/api/v1/global-platform/*`);
+  (13) Suite de 15 pruebas unitarias aprobadas en [apps/api/src/global-platform/global-platform-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/global-platform/global-platform-engine.test.ts);
+  (14) Interfaz interactiva (#view-global-platform) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con sincronización en artefactos y paquete limpio;
+  (15) Total plataforma: **740 pruebas automatizadas aprobadas (735 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D161` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (720 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (735 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **725 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **740 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.

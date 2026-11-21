@@ -76,6 +76,7 @@ import { ImmersiveLiveXrEngine } from './xr/immersive-live-xr-engine.ts';
 import { LiveInteractionEngine } from './interaction/live-interaction-engine.ts';
 import { CreatorOsEngine } from './creator-os/creator-os-engine.ts';
 import { IdentityShieldEngine } from './identity-shield/identity-shield-engine.ts';
+import { GlobalPlatformEngine } from './global-platform/global-platform-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -173,6 +174,7 @@ export async function bootstrap(customPort?: number) {
   const liveInteractionEngine = new LiveInteractionEngine(process.env.APP_SECRET);
   const creatorOsEngine = new CreatorOsEngine(process.env.APP_SECRET);
   const identityShieldEngine = new IdentityShieldEngine(process.env.APP_SECRET);
+  const globalPlatformEngine = new GlobalPlatformEngine(process.env.APP_SECRET);
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -3773,7 +3775,144 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 37. 404 No Encontrado
+      // 37. Fase 27: Global Platform Intelligence 8.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/global-platform/overview' && req.method === 'GET') {
+        const overview = globalPlatformEngine.getCommandCenterOverview();
+        sendJson(200, { status: 'ok', data: overview });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-platform/markets' && req.method === 'GET') {
+        const markets = globalPlatformEngine.getAllMarkets();
+        sendJson(200, { status: 'ok', data: markets });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-platform/market' && req.method === 'GET') {
+        const iso = (queryParams.get('iso') as string) || 'CO';
+        const market = globalPlatformEngine.getMarket(iso);
+        if (!market) {
+          sendJson(404, { status: 'error', code: 'MARKET_NOT_FOUND', message: `Mercado ${iso} no encontrado.` });
+          return;
+        }
+        sendJson(200, { status: 'ok', data: market });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-platform/market/status' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const updated = globalPlatformEngine.updateMarketStatus(
+            body.isoCode,
+            body.newStatus,
+            body.reviewerId || 'admin_compliance',
+            body.justification || 'Actualización administrativa'
+          );
+          sendJson(200, { status: 'ok', data: updated });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'MARKET_STATUS_ERROR', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/global-platform/currencies' && req.method === 'GET') {
+        const currencies = globalPlatformEngine.getCurrencies();
+        sendJson(200, { status: 'ok', data: currencies });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-platform/fx-quote' && req.method === 'GET') {
+        const from = (queryParams.get('from') as string) || 'USD';
+        const to = (queryParams.get('to') as string) || 'COP';
+        const quote = globalPlatformEngine.getFxQuote(from, to);
+        sendJson(200, { status: 'ok', data: quote });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-platform/currency/convert' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const conversion = globalPlatformEngine.convertTokensToDisplayCurrency(
+          body.tokens || 1000,
+          body.targetCurrency || 'COP'
+        );
+        sendJson(200, { status: 'ok', data: conversion });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-platform/payment/route' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const routing = globalPlatformEngine.routePaymentTransaction({
+          buyerCountry: body.buyerCountry || 'CO',
+          currency: body.currency || 'USD',
+          amount: body.amount || 25.0,
+          idempotencyKey: body.idempotencyKey || `idem_${Date.now()}`
+        });
+        sendJson(200, { status: 'ok', data: routing });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-platform/payout/request' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const payout = globalPlatformEngine.requestInternationalPayout({
+            entityType: body.entityType || 'MODEL',
+            entityId: body.entityId || 'usr_valeria_model_kyc',
+            beneficiaryName: body.beneficiaryName || 'Valeria Gómez',
+            destinationCountry: body.destinationCountry || 'CO',
+            tokenAmount: body.tokenAmount || 1000,
+            bankName: body.bankName || 'Bancolombia',
+            bankAccountMasked: body.bankAccountMasked || '****4928',
+            is72hCooldownCompliant: body.is72hCooldownCompliant !== false
+          });
+          sendJson(201, { status: 'ok', data: payout });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'PAYOUT_ERROR', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/global-platform/taxes' && req.method === 'GET') {
+        const country = (queryParams.get('country') as string) || 'CO';
+        const amount = parseFloat((queryParams.get('amount') as string) || '100');
+        const taxCalc = globalPlatformEngine.calculateTaxes(country, amount);
+        sendJson(200, { status: 'ok', data: taxCalc });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-platform/policies' && req.method === 'GET') {
+        const iso = (queryParams.get('iso') as string) || 'CO';
+        const policies = globalPlatformEngine.getPoliciesForCountry(iso);
+        sendJson(200, { status: 'ok', data: policies });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-platform/geo-eligibility' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const result = globalPlatformEngine.evaluateGeoEligibility(
+          body.clientIp || ip,
+          body.declaredCountry,
+          body.isAgeVerified !== false
+        );
+        sendJson(200, { status: 'ok', data: result });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-platform/streaming/route' && req.method === 'GET') {
+        const country = (queryParams.get('country') as string) || 'CO';
+        const route = globalPlatformEngine.routeStreamingInfrastructure(country);
+        sendJson(200, { status: 'ok', data: route });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-platform/ai-advisor/recommendations' && req.method === 'GET') {
+        const recs = globalPlatformEngine.generateAiOperationsRecommendations();
+        sendJson(200, { status: 'ok', data: recs });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 38. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {
