@@ -71,6 +71,7 @@ import { CommercialLaunchEngine } from './launch/commercial-launch-engine.ts';
 import { BusinessOperationsEngine } from './business-intelligence/business-operations-engine.ts';
 import { InnovationLabEngine } from './innovation-lab/innovation-lab-engine.ts';
 import { SmartStreamingEngineV4 } from './streaming/smart-streaming-engine-v4.ts';
+import { AiMediaStudioEngine } from './media/ai-media-studio-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -163,6 +164,7 @@ export async function bootstrap(customPort?: number) {
   const businessOperationsEngine = new BusinessOperationsEngine();
   const innovationLabEngine = new InnovationLabEngine(process.env.APP_SECRET);
   const smartStreamingEngineV4 = new SmartStreamingEngineV4(process.env.APP_SECRET);
+  const aiMediaStudioEngine = new AiMediaStudioEngine();
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -2966,7 +2968,212 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 34. 404 No Encontrado
+      // 34. AI MEDIA STUDIO PRO (FASE 22)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/media-studio/stats' && req.method === 'GET') {
+        const stats = aiMediaStudioEngine.getMediaStudioStats();
+        sendJson(200, { status: 'ok', data: stats });
+        return;
+      }
+
+      if (pathname?.startsWith('/api/v1/media-studio/assets/') && req.method === 'GET') {
+        const ownerId = pathname.replace('/api/v1/media-studio/assets/', '');
+        const assets = aiMediaStudioEngine.listMediaAssets(decodeURIComponent(ownerId));
+        sendJson(200, { status: 'ok', data: assets });
+        return;
+      }
+
+      if (pathname === '/api/v1/media-studio/raw/import' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const asset = aiMediaStudioEngine.importRawMedia(body);
+          sendJson(201, { status: 'ok', data: asset });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'IMPORT_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname?.startsWith('/api/v1/media-studio/raw/proposal/') && req.method === 'GET') {
+        const assetId = pathname.replace('/api/v1/media-studio/raw/proposal/', '');
+        try {
+          const proposal = aiMediaStudioEngine.generateAiRawProposal(decodeURIComponent(assetId));
+          sendJson(200, { status: 'ok', data: proposal });
+        } catch (err: any) {
+          sendJson(404, { status: 'error', code: 'ASSET_NOT_FOUND', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/media-studio/raw/recipe' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const asset = aiMediaStudioEngine.applyNonDestructiveRecipe(body.assetId, body.recipe);
+          sendJson(200, { status: 'ok', data: asset });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'RECIPE_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/media-studio/photo/enhance' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const result = aiMediaStudioEngine.enhancePhotoWithAi(body.assetId, body.params);
+          sendJson(200, { status: 'ok', data: result });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'ENHANCE_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/media-studio/presets' && req.method === 'GET') {
+        const presets = aiMediaStudioEngine.listPresets();
+        sendJson(200, { status: 'ok', data: presets });
+        return;
+      }
+
+      if (pathname === '/api/v1/media-studio/presets' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const preset = aiMediaStudioEngine.createPreset(body);
+        sendJson(201, { status: 'ok', data: preset });
+        return;
+      }
+
+      if (pathname?.startsWith('/api/v1/media-studio/presets/export-xmp/') && req.method === 'GET') {
+        const presetId = pathname.replace('/api/v1/media-studio/presets/export-xmp/', '');
+        try {
+          const xmp = aiMediaStudioEngine.exportPresetToXmp(decodeURIComponent(presetId));
+          res.writeHead(200, { 'Content-Type': 'application/xml; charset=utf-8' });
+          res.end(xmp);
+        } catch (err: any) {
+          sendJson(404, { status: 'error', code: 'PRESET_NOT_FOUND', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/media-studio/video/project' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const proj = aiMediaStudioEngine.getOrCreateVideoProject(body.projectId, body.ownerId);
+        sendJson(200, { status: 'ok', data: proj });
+        return;
+      }
+
+      if (pathname === '/api/v1/media-studio/video/timeline' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const updated = aiMediaStudioEngine.updateVideoTimeline(body.projectId, body.updates);
+          sendJson(200, { status: 'ok', data: updated });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'TIMELINE_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/media-studio/video/export' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const result = aiMediaStudioEngine.exportSmartVideo(body.projectId, body.profile);
+          sendJson(200, { status: 'ok', data: result });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'EXPORT_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/media-studio/compress' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const result = aiMediaStudioEngine.compressMedia(body.assetId, body.config);
+          sendJson(200, { status: 'ok', data: result });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'COMPRESSION_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/media-studio/thumbnail' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const result = aiMediaStudioEngine.generateSmartThumbnail(body);
+          sendJson(200, { status: 'ok', data: result });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'THUMBNAIL_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/media-studio/duplicates' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const result = aiMediaStudioEngine.detectDuplicates(body.sha256Hash, body.perceptualHash);
+        sendJson(200, { status: 'ok', data: result });
+        return;
+      }
+
+      if (pathname === '/api/v1/media-studio/metadata/scrub' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const scrubbed = aiMediaStudioEngine.sanitizeMetadata(body.assetId);
+          sendJson(200, { status: 'ok', data: scrubbed });
+        } catch (err: any) {
+          sendJson(404, { status: 'error', code: 'ASSET_NOT_FOUND', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/media-studio/watermark' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const result = aiMediaStudioEngine.applyWatermark(body.assetId, body.modelHandle, body.opacityPercent);
+          sendJson(200, { status: 'ok', data: result });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'WATERMARK_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/media-studio/schedule' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const sched = aiMediaStudioEngine.schedulePublication(body);
+          sendJson(201, { status: 'ok', data: sched });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'SCHEDULE_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname?.startsWith('/api/v1/media-studio/schedules/') && req.method === 'GET') {
+        const creatorId = pathname.replace('/api/v1/media-studio/schedules/', '');
+        const list = aiMediaStudioEngine.listPublicationSchedules(decodeURIComponent(creatorId));
+        sendJson(200, { status: 'ok', data: list });
+        return;
+      }
+
+      if (pathname === '/api/v1/media-studio/batch/create' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const job = aiMediaStudioEngine.createBatchJob(body.ownerId, body.type, body.fileIds);
+          sendJson(201, { status: 'ok', data: job });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'BATCH_JOB_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/media-studio/batch/step' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const updatedJob = aiMediaStudioEngine.processBatchJobStep(body.jobId);
+          sendJson(200, { status: 'ok', data: updatedJob });
+        } catch (err: any) {
+          sendJson(404, { status: 'error', code: 'JOB_NOT_FOUND', message: err.message });
+        }
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 35. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {

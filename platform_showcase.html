@@ -411,6 +411,7 @@
           <button onclick="switchView('business-ops'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-[#211A35] transition font-bold">📈 Post-Launch Intelligence & Ops (Fase 19)</button>
           <button onclick="switchView('innovation-lab'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-yellow-300 hover:text-white hover:bg-[#211A35] transition font-bold">💡 Innovation Lab & Next-Gen (Fase 20)</button>
           <button onclick="switchView('smart-streaming'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">⚡ Smart Streaming 4.0 (Fase 21)</button>
+          <button onclick="switchView('media-studio'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-fuchsia-300 hover:text-white hover:bg-[#211A35] transition font-bold">🎨 AI Media Studio Pro (Fase 22)</button>
         </div>
       </div>
 
@@ -490,6 +491,7 @@
           <option value="business-ops">📈 Post-Launch Intelligence & Ops (Fase 19)</option>
           <option value="innovation-lab">💡 Innovation Lab & Next-Gen Streaming (Fase 20)</option>
           <option value="smart-streaming">⚡ Smart Streaming Engine 4.0 (Fase 21)</option>
+          <option value="media-studio">🎨 AI Media Studio Pro (Fase 22)</option>
         </select>
       </div>
 
@@ -8808,6 +8810,432 @@
     </section>
 
     <!-- ========================================================================= -->
+    <!-- 26. VISTA: AI MEDIA STUDIO PRO (FASE 22)                                  -->
+    <!-- ========================================================================= -->
+    <section id="view-media-studio" class="view-panel hidden space-y-6">
+      <div class="bg-[#191328] border border-[#2b2146] rounded-2xl p-6 space-y-6 shadow-xl">
+        <!-- HEADER PRINCIPAL -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#2b2146] pb-4">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/30 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-fuchsia-400 animate-pulse"></span> AI MEDIA STUDIO PRO
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                FASE 22 • RAW & AUDIOVISUAL
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                LIBRAW + FFMPEG 4K
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-pink-500/20 text-pink-300 border border-pink-500/30">
+                USC 2257 CERTIFIED
+              </span>
+            </div>
+            <h3 class="font-black text-xl text-white mt-1 flex items-center gap-2">
+              🎨 AI Media Studio Pro — Centro Audiovisual y Revelado RAW
+            </h3>
+            <p class="text-xs text-zinc-400">
+              Edición fotográfica no destructiva para cámaras digitales (Canon CR2/CR3, Sony ARW, Nikon NEF, DNG), video multi-pista con FFmpeg, optimización IA y publicación programada
+            </p>
+          </div>
+          <!-- SELECTOR DE MODO: BÁSICO VS PROFESIONAL -->
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-zinc-400 font-semibold">Modo de Edición:</span>
+            <div class="bg-[#120d1f] p-1 rounded-xl border border-[#2b2146] flex gap-1">
+              <button onclick="switchMediaStudioMode('BASIC')" id="btn-mode-basic" class="px-3 py-1 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white">
+                🌱 Modo Básico
+              </button>
+              <button onclick="switchMediaStudioMode('PRO')" id="btn-mode-pro" class="px-3 py-1 rounded-lg text-xs font-bold transition bg-[#8B5CF6]/30 text-purple-300 border border-[#8B5CF6]/50 shadow-sm">
+                ⚡ Modo Pro (24 Ajustes)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- HUD DE TELEMETRÍA Y MÉTRICAS FINOPS -->
+        <div class="grid grid-cols-2 md:grid-cols-6 gap-3">
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Almacenamiento Cloud</p>
+            <p class="text-lg md:text-xl font-black text-white mt-0.5" id="media-kpi-storage">142.5 GB</p>
+            <p class="text-[10px] text-emerald-400">Cuota: 500 GB</p>
+          </div>
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Archivos RAW Bóveda</p>
+            <p class="text-lg md:text-xl font-black text-fuchsia-300 mt-0.5" id="media-kpi-raw">28 Archivos</p>
+            <p class="text-[10px] text-zinc-400">CR3, NEF, ARW, DNG</p>
+          </div>
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Renderizado Video</p>
+            <p class="text-lg md:text-xl font-black text-cyan-400 mt-0.5" id="media-kpi-video">1,320 Min</p>
+            <p class="text-[10px] text-emerald-300">FFmpeg Cluster OK</p>
+          </div>
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Cómputo CPU/GPU</p>
+            <p class="text-lg md:text-xl font-black text-purple-300 mt-0.5" id="media-kpi-compute">61.3 Horas</p>
+            <p class="text-[10px] text-zinc-400">Workers Distribuidos</p>
+          </div>
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Publicaciones Programadas</p>
+            <p class="text-lg md:text-xl font-black text-amber-400 mt-0.5" id="media-kpi-schedules">6 Pendientes</p>
+            <p class="text-[10px] text-amber-300">Calendario Activo</p>
+          </div>
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Costo FinOps / Mes</p>
+            <p class="text-lg md:text-xl font-black text-emerald-400 mt-0.5" id="media-kpi-cost">$14.65 USD</p>
+            <p class="text-[10px] text-zinc-400">Optimizado por BullMQ</p>
+          </div>
+        </div>
+
+        <!-- WORKSPACE DE EDICIÓN: 3 COLUMNAS -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- COLUMNA IZQUIERDA: BIBLIOTECA MULTIMEDIA & PRESETS (3 COLS) -->
+          <div class="lg:col-span-3 bg-[#120d1f] border border-[#2b2146] rounded-xl p-4 space-y-4 text-xs">
+            <div class="flex justify-between items-center border-b border-[#2b2146] pb-2">
+              <strong class="text-white flex items-center gap-1.5">
+                <span>📁</span> Smart Media Library
+              </strong>
+              <button onclick="uploadMediaSimulationUI()" class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/40 font-bold hover:bg-purple-500/30 transition">
+                + Importar RAW
+              </button>
+            </div>
+
+            <!-- TABS DE BIBLIOTECA -->
+            <div class="flex gap-1 bg-[#191328] p-1 rounded-lg border border-[#2b2146]">
+              <button onclick="switchMediaLibraryTab('ALL')" id="tab-med-all" class="flex-1 py-1 text-center font-bold text-white bg-[#211A35] rounded transition text-[10px]">
+                Todos (12)
+              </button>
+              <button onclick="switchMediaLibraryTab('RAW')" id="tab-med-raw" class="flex-1 py-1 text-center font-bold text-zinc-400 hover:text-white rounded transition text-[10px]">
+                RAW (5)
+              </button>
+              <button onclick="switchMediaLibraryTab('VIDEO')" id="tab-med-video" class="flex-1 py-1 text-center font-bold text-zinc-400 hover:text-white rounded transition text-[10px]">
+                Video (4)
+              </button>
+              <button onclick="switchMediaLibraryTab('PRESETS')" id="tab-med-presets" class="flex-1 py-1 text-center font-bold text-zinc-400 hover:text-white rounded transition text-[10px]">
+                Presets (8)
+              </button>
+            </div>
+
+            <!-- LISTA DE ASSETS MULTIMEDIA -->
+            <div class="space-y-2 max-h-72 overflow-y-auto pr-1" id="media-assets-list">
+              <div onclick="selectMediaAsset('raw_001')" id="asset-card-raw_001" class="p-2.5 rounded-xl border border-fuchsia-500/60 bg-[#211A35] cursor-pointer shadow-md transition space-y-1">
+                <div class="flex justify-between items-center text-[10px]">
+                  <span class="px-1.5 py-0.2 rounded bg-fuchsia-500/20 text-fuchsia-300 font-bold">CANON CR3</span>
+                  <span class="text-zinc-400 font-mono">34.2 MB</span>
+                </div>
+                <p class="font-bold text-white text-[11px] truncate">VALERIA_STUDIO_001.CR3</p>
+                <div class="flex justify-between items-center text-[9px] text-zinc-400">
+                  <span>6000x4000 • ISO 100</span>
+                  <span class="text-emerald-400 font-bold">USC 2257 ✓</span>
+                </div>
+              </div>
+
+              <div onclick="selectMediaAsset('raw_002')" id="asset-card-raw_002" class="p-2.5 rounded-xl border border-[#2b2146] bg-[#191328] hover:border-purple-500/40 cursor-pointer transition space-y-1">
+                <div class="flex justify-between items-center text-[10px]">
+                  <span class="px-1.5 py-0.2 rounded bg-purple-500/20 text-purple-300 font-bold">SONY ARW</span>
+                  <span class="text-zinc-400 font-mono">42.8 MB</span>
+                </div>
+                <p class="font-bold text-white text-[11px] truncate">VALERIA_BOUDOIR_002.ARW</p>
+                <div class="flex justify-between items-center text-[9px] text-zinc-400">
+                  <span>9504x6336 • A7R IV</span>
+                  <span class="text-emerald-400 font-bold">USC 2257 ✓</span>
+                </div>
+              </div>
+
+              <div onclick="selectMediaAsset('vid_001')" id="asset-card-vid_001" class="p-2.5 rounded-xl border border-[#2b2146] bg-[#191328] hover:border-purple-500/40 cursor-pointer transition space-y-1">
+                <div class="flex justify-between items-center text-[10px]">
+                  <span class="px-1.5 py-0.2 rounded bg-cyan-500/20 text-cyan-300 font-bold">VIDEO MP4</span>
+                  <span class="text-zinc-400 font-mono">118 MB</span>
+                </div>
+                <p class="font-bold text-white text-[11px] truncate">TEASER_EXCLUSIVE_4K.MP4</p>
+                <div class="flex justify-between items-center text-[9px] text-zinc-400">
+                  <span>3840x2160 • 60 FPS</span>
+                  <span class="text-cyan-300 font-bold">01:45 Min</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- PRESETS RÁPIDOS -->
+            <div class="border-t border-[#2b2146] pt-3 space-y-2">
+              <p class="text-[10px] font-bold uppercase text-zinc-400 tracking-wider">Presets Profesionales de Estilo</p>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button onclick="applyPresetUI('Retrato Natural')" class="p-1.5 rounded-lg bg-[#191328] hover:bg-[#211A35] border border-[#2b2146] text-left text-[10px] text-zinc-300 hover:text-white transition truncate">
+                  🌸 Retrato Natural
+                </button>
+                <button onclick="applyPresetUI('Estudio Glamour Pro')" class="p-1.5 rounded-lg bg-[#191328] hover:bg-[#211A35] border border-[#2b2146] text-left text-[10px] text-zinc-300 hover:text-white transition truncate">
+                  ✨ Estudio Glamour
+                </button>
+                <button onclick="applyPresetUI('Fotografía Cálida Dorada')" class="p-1.5 rounded-lg bg-[#191328] hover:bg-[#211A35] border border-[#2b2146] text-left text-[10px] text-zinc-300 hover:text-white transition truncate">
+                  ☀️ Cálida Dorada
+                </button>
+                <button onclick="applyPresetUI('Cinemático Noir B&W')" class="p-1.5 rounded-lg bg-[#191328] hover:bg-[#211A35] border border-[#2b2146] text-left text-[10px] text-zinc-300 hover:text-white transition truncate">
+                  🎬 Cinemático B&W
+                </button>
+              </div>
+              <button onclick="exportActivePresetXmpUI()" class="w-full py-1 rounded-lg bg-[#191328] hover:bg-[#211A35] text-purple-300 border border-purple-500/30 text-[10px] font-bold transition flex items-center justify-center gap-1">
+                <span>💾</span> Exportar Preset a Adobe XMP
+              </button>
+            </div>
+          </div>
+
+          <!-- ÁREA CENTRAL: CANVAS DE REVELADO RAW, VISTA PREVIA & TIMELINE (6 COLS) -->
+          <div class="lg:col-span-6 space-y-4">
+            <!-- CANVAS CENTRAL DE VISUALIZACIÓN FOTOGRÁFICA -->
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-4 space-y-3">
+              <div class="flex justify-between items-center border-b border-[#2b2146] pb-2 text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-white text-sm" id="editor-active-title">VALERIA_STUDIO_001.CR3 (Canon EOS R5)</span>
+                  <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-[10px]" id="editor-raw-badge">REVELADO RAW ACTIVO</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="toggleCompareBeforeAfterUI()" id="btn-compare" class="px-2.5 py-1 rounded-lg bg-[#211A35] hover:bg-[#342752] text-zinc-300 font-bold text-[11px] border border-[#342752] transition">
+                    👁️ Comparar Antes / Después
+                  </button>
+                  <button onclick="runAiRawProposalUI()" class="px-3 py-1 rounded-lg gradient-luxury text-white font-bold text-[11px] shadow-md glow-fuchsia transition flex items-center gap-1">
+                    <span>🪄</span> Revelado Asistido IA
+                  </button>
+                </div>
+              </div>
+
+              <!-- CONTENEDOR DE IMAGEN CON FILTROS EN TIEMPO REAL -->
+              <div class="relative aspect-[3/2] bg-black rounded-xl overflow-hidden border border-[#342752] flex items-center justify-center shadow-inner group">
+                <img id="raw-canvas-image" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85" alt="RAW Image Preview" class="w-full h-full object-cover transition duration-300" style="filter: brightness(1.05) contrast(1.1) saturate(1.05);">
+                
+                <!-- MARCA DE AGUA DINÁMICA CON DERECHOS USC 2257 -->
+                <div id="canvas-watermark" class="absolute bottom-3 right-3 bg-black/70 backdrop-blur-md px-3 py-1 rounded-lg border border-white/20 text-[10px] text-zinc-200 pointer-events-none font-mono">
+                  LiveLuxury.co/@valeria_evi • 18+ USC 2257
+                </div>
+
+                <!-- BADGE DE PROPIEDAD NO DESTRUCTIVA -->
+                <div class="absolute top-3 left-3 bg-black/80 backdrop-blur-md px-2.5 py-1 rounded-lg border border-purple-500/40 text-[9px] text-purple-300 font-bold pointer-events-none flex items-center gap-1">
+                  <span>🔒</span> ARCHIVO ORIGINAL BINARIO INMUTABLE
+                </div>
+
+                <!-- OVERLAY ANTES / DESPUÉS (SPLIT) -->
+                <div id="before-after-overlay" class="hidden absolute inset-y-0 left-0 w-1/2 overflow-hidden border-r-2 border-white shadow-2xl">
+                  <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85" alt="Before" class="w-[200%] h-full object-cover max-w-none filter brightness-90 saturate-75">
+                  <span class="absolute top-3 left-3 bg-rose-900/90 text-rose-200 px-2 py-0.5 rounded text-[9px] font-bold">ORIGINAL RAW (SIN REVELAR)</span>
+                </div>
+              </div>
+
+              <!-- HISTOGRAMA RGB EN TIEMPO REAL -->
+              <div class="bg-[#191328] p-3 rounded-xl border border-[#2b2146] space-y-2">
+                <div class="flex justify-between items-center text-[10px]">
+                  <span class="text-zinc-400 font-bold uppercase tracking-wider">Histograma Dinámico (R, G, B, Luminancia)</span>
+                  <span class="text-emerald-400 font-mono font-bold" id="hist-exposure-ev">Exposición: +0.65 EV</span>
+                </div>
+                <!-- Gráfica SVG de barras de espectro -->
+                <div class="h-10 w-full flex items-end gap-0.5 bg-black/40 rounded-lg p-1 overflow-hidden">
+                  <div class="flex-1 bg-red-500/60 h-3 rounded-t"></div>
+                  <div class="flex-1 bg-red-500/80 h-5 rounded-t"></div>
+                  <div class="flex-1 bg-green-500/60 h-7 rounded-t"></div>
+                  <div class="flex-1 bg-green-500/80 h-9 rounded-t"></div>
+                  <div class="flex-1 bg-blue-500/70 h-8 rounded-t"></div>
+                  <div class="flex-1 bg-blue-500/90 h-6 rounded-t"></div>
+                  <div class="flex-1 bg-yellow-500/80 h-7 rounded-t"></div>
+                  <div class="flex-1 bg-purple-500/80 h-9 rounded-t"></div>
+                  <div class="flex-1 bg-cyan-500/70 h-8 rounded-t"></div>
+                  <div class="flex-1 bg-white/70 h-4 rounded-t"></div>
+                  <div class="flex-1 bg-white/50 h-2 rounded-t"></div>
+                </div>
+              </div>
+
+              <!-- TIMELINE DE VIDEO INTERACTIVO (AI VIDEO EDITOR PRO) -->
+              <div class="bg-[#191328] p-3.5 rounded-xl border border-[#2b2146] space-y-2 text-xs">
+                <div class="flex justify-between items-center">
+                  <strong class="text-white flex items-center gap-1.5">
+                    <span>🎬</span> AI Video Editor Pro — Línea de Tiempo Multi-pista
+                  </strong>
+                  <div class="flex gap-1.5">
+                    <button onclick="simulateFfmpegVideoExportUI('MP4')" class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 text-[10px] font-bold hover:bg-cyan-500/30 transition">
+                      Exportar MP4
+                    </button>
+                    <button onclick="simulateFfmpegVideoExportUI('VERTICAL_9_16')" class="px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 border border-pink-500/40 text-[10px] font-bold hover:bg-pink-500/30 transition">
+                      Exportar Vertical (9:16)
+                    </button>
+                  </div>
+                </div>
+                <!-- Pistas de Audio y Video -->
+                <div class="space-y-1.5 bg-black/40 p-2 rounded-lg border border-[#2b2146]">
+                  <div class="flex items-center gap-2 text-[10px]">
+                    <span class="w-12 text-zinc-500 font-bold shrink-0">Pista V1:</span>
+                    <div class="flex-1 h-6 bg-purple-900/60 border border-purple-500/40 rounded flex items-center px-2 text-purple-200 truncate">
+                      Clip_Intro_4K.mp4 (00:00 - 00:15)
+                    </div>
+                    <div class="w-1/3 h-6 bg-purple-800/60 border border-purple-400/40 rounded flex items-center px-2 text-purple-200 truncate">
+                      Clip_Show_HD.mp4 (00:15 - 00:30)
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 text-[10px]">
+                    <span class="w-12 text-zinc-500 font-bold shrink-0">Pista A1:</span>
+                    <div class="flex-1 h-5 bg-emerald-950/60 border border-emerald-500/30 rounded flex items-center px-2 text-emerald-300 truncate">
+                      Audio_Master_Stereo_192k (Vol 100%)
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 text-[10px]">
+                    <span class="w-12 text-zinc-500 font-bold shrink-0">Subtítulos:</span>
+                    <div class="flex-1 h-5 bg-amber-950/60 border border-amber-500/30 rounded flex items-center px-2 text-amber-300 truncate">
+                      Subtítulos_ES_SRT_Sync (14 Bloques Traducidos)
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMNA DERECHA: AJUSTES RAW, IA & PUBLICACIÓN (3 COLS) -->
+          <div class="lg:col-span-3 space-y-4 text-xs">
+            <!-- PANEL DE AJUSTES RAW (24 CONTROLES EN MODO PRO) -->
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-4 space-y-3.5">
+              <div class="flex justify-between items-center border-b border-[#2b2146] pb-2">
+                <strong class="text-white flex items-center gap-1.5">
+                  <span>⚙️</span> Controles de Revelado RAW
+                </strong>
+                <button onclick="resetRawAdjustmentsUI()" class="text-[10px] text-zinc-500 hover:text-zinc-300">
+                  Restablecer
+                </button>
+              </div>
+
+              <!-- SLIDERS DINÁMICOS -->
+              <div class="space-y-2.5">
+                <div>
+                  <div class="flex justify-between text-[11px] mb-1">
+                    <span class="text-zinc-300">Exposición (EV)</span>
+                    <span class="text-purple-300 font-mono font-bold" id="val-raw-exposure">+0.65</span>
+                  </div>
+                  <input type="range" min="-5" max="5" step="0.05" value="0.65" oninput="applyRawSliderAdjustment('exposure', this.value)" class="w-full accent-[#8B5CF6] h-1.5 bg-[#211A35] rounded-lg cursor-pointer">
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-[11px] mb-1">
+                    <span class="text-zinc-300">Contraste</span>
+                    <span class="text-purple-300 font-mono font-bold" id="val-raw-contrast">+15</span>
+                  </div>
+                  <input type="range" min="-100" max="100" step="1" value="15" oninput="applyRawSliderAdjustment('contrast', this.value)" class="w-full accent-[#8B5CF6] h-1.5 bg-[#211A35] rounded-lg cursor-pointer">
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-[11px] mb-1">
+                    <span class="text-zinc-300">Temperatura (Kelvin)</span>
+                    <span class="text-amber-300 font-mono font-bold" id="val-raw-temp">5500 K</span>
+                  </div>
+                  <input type="range" min="2000" max="12000" step="100" value="5500" oninput="applyRawSliderAdjustment('colorTemp', this.value)" class="w-full accent-amber-500 h-1.5 bg-[#211A35] rounded-lg cursor-pointer">
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-[11px] mb-1">
+                    <span class="text-zinc-300">Sombras & Altas Luces</span>
+                    <span class="text-emerald-300 font-mono font-bold" id="val-raw-shadows">+25 / -15</span>
+                  </div>
+                  <input type="range" min="-100" max="100" step="1" value="25" oninput="applyRawSliderAdjustment('shadows', this.value)" class="w-full accent-emerald-500 h-1.5 bg-[#211A35] rounded-lg cursor-pointer">
+                </div>
+
+                <div>
+                  <div class="flex justify-between text-[11px] mb-1">
+                    <span class="text-zinc-300">Saturación & Intensidad</span>
+                    <span class="text-fuchsia-300 font-mono font-bold" id="val-raw-sat">+10</span>
+                  </div>
+                  <input type="range" min="-100" max="100" step="1" value="10" oninput="applyRawSliderAdjustment('saturation', this.value)" class="w-full accent-fuchsia-500 h-1.5 bg-[#211A35] rounded-lg cursor-pointer">
+                </div>
+              </div>
+
+              <!-- CONTROLES ADICIONALES DEL MODO PRO -->
+              <div id="pro-controls-section" class="pt-2 border-t border-[#2b2146] space-y-2">
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="text-zinc-400">Corrección de Lente</span>
+                  <input type="checkbox" checked class="accent-[#8B5CF6] rounded">
+                </div>
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="text-zinc-400">Aberración Cromática</span>
+                  <input type="checkbox" checked class="accent-[#8B5CF6] rounded">
+                </div>
+                <div class="flex items-center justify-between text-[11px]">
+                  <span class="text-zinc-400">Reducción Ruido Alta ISO</span>
+                  <span class="text-zinc-300 font-mono text-[10px]">35 / 100</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- MEJORAMIENTO CON IA ÉTICA & FOTOGRAFÍA -->
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-4 space-y-2.5">
+              <strong class="text-white flex items-center gap-1.5">
+                <span>🤖</span> AI Photo Enhancement
+              </strong>
+              <p class="text-[10px] text-zinc-400">Superresolución, relight y optimización con verificación de consentimiento y cero alteración facial.</p>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button onclick="runAiEnhancementUI('SUPER_RES_2X')" class="p-2 rounded-lg bg-[#191328] hover:bg-[#211A35] border border-fuchsia-500/30 text-left text-fuchsia-300 font-bold text-[10px] transition">
+                  🔍 Super-Res 2X
+                </button>
+                <button onclick="runAiEnhancementUI('DENOISE')" class="p-2 rounded-lg bg-[#191328] hover:bg-[#211A35] border border-cyan-500/30 text-left text-cyan-300 font-bold text-[10px] transition">
+                  ✨ Denoise IA
+                </button>
+                <button onclick="runAiEnhancementUI('RELIGHT')" class="p-2 rounded-lg bg-[#191328] hover:bg-[#211A35] border border-amber-500/30 text-left text-amber-300 font-bold text-[10px] transition">
+                  💡 Relight Estudio
+                </button>
+                <button onclick="runAiEnhancementUI('BACKGROUND_BLUR')" class="p-2 rounded-lg bg-[#191328] hover:bg-[#211A35] border border-purple-500/30 text-left text-purple-300 font-bold text-[10px] transition">
+                  🌫️ Desenfoque Fondo
+                </button>
+              </div>
+            </div>
+
+            <!-- PROGRAMADOR MULTIMEDIA & PUBLICACIÓN -->
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-4 space-y-3">
+              <div class="flex justify-between items-center border-b border-[#2b2146] pb-1.5">
+                <strong class="text-white flex items-center gap-1.5">
+                  <span>📅</span> Programar Publicación
+                </strong>
+                <span class="text-[9px] text-emerald-400 font-bold">18+ USC 2257 ✓</span>
+              </div>
+              <div class="space-y-2">
+                <div>
+                  <label class="text-[10px] text-zinc-400 block mb-0.5">Destino:</label>
+                  <select id="schedule-destination" class="w-full bg-[#191328] border border-[#342752] rounded-lg px-2 py-1 text-white text-xs">
+                    <option value="PPV_GALLERY">🔒 Galería Privada PPV (Tokens)</option>
+                    <option value="VIP_COMMUNITY">👑 Comunidad VIP Exclusiva</option>
+                    <option value="PUBLIC_ALBUM">📸 Álbum Público de Perfil</option>
+                  </select>
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label class="text-[10px] text-zinc-400 block mb-0.5">Precio Tokens:</label>
+                    <input type="number" id="schedule-price" value="50" min="0" class="w-full bg-[#191328] border border-[#342752] rounded-lg px-2 py-1 text-amber-300 text-xs font-bold">
+                  </div>
+                  <div>
+                    <label class="text-[10px] text-zinc-400 block mb-0.5">Fecha/Hora:</label>
+                    <input type="datetime-local" id="schedule-time" class="w-full bg-[#191328] border border-[#342752] rounded-lg px-1 py-1 text-zinc-300 text-[10px]">
+                  </div>
+                </div>
+                <button onclick="simulateSchedulePublicationUI()" class="w-full py-2 rounded-xl gradient-luxury text-white font-bold text-xs shadow-md glow-fuchsia transition">
+                  🚀 Programar Publicación Certificada
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- COLA DE PROCESAMIENTO DISTRIBUIDO & FINOPS STATUS BAR -->
+        <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> WORKERS BULLMQ ONLINE
+            </span>
+            <span class="text-zinc-400 text-[11px]" id="batch-queue-status">
+              Cola de Lotes: <strong>1 Trabajo Activo</strong> (Lote #492 — Transcodificando 4K a WebP/MP4)
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="simulateBatchJobProgressUI()" class="px-3 py-1.5 rounded-xl bg-[#211A35] hover:bg-[#342752] text-fuchsia-300 font-bold border border-fuchsia-500/30 transition">
+              ⚡ Procesar Siguiente Lote (Progreso +50%)
+            </button>
+            <button onclick="detectDuplicatesUI()" class="px-3 py-1.5 rounded-xl bg-[#211A35] hover:bg-[#342752] text-cyan-300 font-bold border border-cyan-500/30 transition">
+              🔍 Auditar Duplicados SHA-256
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
     <!-- MODAL DE PUBLICACIÓN EN COMUNIDAD (FASE 14)                                -->
     <!-- ========================================================================= -->
     <div id="new-community-post-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -13417,6 +13845,203 @@
         `;
       }
       showSystemChatNotice(`🧪 Patrón sintético de laboratorio cargado: ${pattern.name}.`);
+    }
+
+    // =========================================================================
+    // FASE 22: AI MEDIA STUDIO PRO CLIENT FUNCTIONS
+    // =========================================================================
+    let currentMediaStudioMode = 'PRO';
+    let currentRawRecipe = {
+      exposure: 0.65,
+      contrast: 15,
+      colorTemp: 5500,
+      shadows: 25,
+      highlights: -15,
+      saturation: 10
+    };
+    let isBeforeAfterOpen = false;
+
+    function switchMediaStudioMode(mode) {
+      currentMediaStudioMode = mode;
+      const btnBasic = document.getElementById('btn-mode-basic');
+      const btnPro = document.getElementById('btn-mode-pro');
+      const proSection = document.getElementById('pro-controls-section');
+
+      if (btnBasic && btnPro) {
+        if (mode === 'BASIC') {
+          btnBasic.className = 'px-3 py-1 rounded-lg text-xs font-bold transition bg-[#8B5CF6]/30 text-purple-300 border border-[#8B5CF6]/50 shadow-sm';
+          btnPro.className = 'px-3 py-1 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white';
+          if (proSection) proSection.classList.add('hidden');
+          showSystemChatNotice('🌱 Modo Básico activado: Interfaz simplificada para edición fotográfica rápida.');
+        } else {
+          btnPro.className = 'px-3 py-1 rounded-lg text-xs font-bold transition bg-[#8B5CF6]/30 text-purple-300 border border-[#8B5CF6]/50 shadow-sm';
+          btnBasic.className = 'px-3 py-1 rounded-lg text-xs font-bold transition text-zinc-400 hover:text-white';
+          if (proSection) proSection.classList.remove('hidden');
+          showSystemChatNotice('⚡ Modo Pro activado: 24 Controles de revelado RAW, curvas HSL y corrección de lente habilitados.');
+        }
+      }
+    }
+
+    function switchMediaLibraryTab(tab) {
+      const tabs = ['ALL', 'RAW', 'VIDEO', 'PRESETS'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`tab-med-${t.toLowerCase()}`);
+        if (btn) {
+          if (t === tab) {
+            btn.className = 'flex-1 py-1 text-center font-bold text-white bg-[#211A35] rounded transition text-[10px]';
+          } else {
+            btn.className = 'flex-1 py-1 text-center font-bold text-zinc-400 hover:text-white rounded transition text-[10px]';
+          }
+        }
+      });
+      showSystemChatNotice(`📁 Filtro de biblioteca cambiado a: ${tab}.`);
+    }
+
+    function selectMediaAsset(assetId) {
+      const titleEl = document.getElementById('editor-active-title');
+      const badgeEl = document.getElementById('editor-raw-badge');
+      const imgEl = document.getElementById('raw-canvas-image');
+
+      if (assetId === 'raw_001') {
+        if (titleEl) titleEl.textContent = 'VALERIA_STUDIO_001.CR3 (Canon EOS R5)';
+        if (badgeEl) badgeEl.textContent = 'REVELADO RAW ACTIVO (CR3)';
+        if (imgEl) imgEl.src = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85';
+      } else if (assetId === 'raw_002') {
+        if (titleEl) titleEl.textContent = 'VALERIA_BOUDOIR_002.ARW (Sony Alpha A7R IV)';
+        if (badgeEl) badgeEl.textContent = 'REVELADO RAW ACTIVO (ARW)';
+        if (imgEl) imgEl.src = 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1200&q=85';
+      } else if (assetId === 'vid_001') {
+        if (titleEl) titleEl.textContent = 'TEASER_EXCLUSIVE_4K.MP4 (H.264 / AAC 60fps)';
+        if (badgeEl) badgeEl.textContent = 'CLIP DE VIDEO (FFMPEG)';
+        if (imgEl) imgEl.src = 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1200&q=85';
+      }
+
+      ['raw_001', 'raw_002', 'vid_001'].forEach(id => {
+        const card = document.getElementById(`asset-card-${id}`);
+        if (card) {
+          if (id === assetId) {
+            card.className = 'p-2.5 rounded-xl border border-fuchsia-500/60 bg-[#211A35] cursor-pointer shadow-md transition space-y-1';
+          } else {
+            card.className = 'p-2.5 rounded-xl border border-[#2b2146] bg-[#191328] hover:border-purple-500/40 cursor-pointer transition space-y-1';
+          }
+        }
+      });
+      showSystemChatNotice(`🎨 Archivo ${assetId} cargado en el lienzo de revelado no destructivo.`);
+    }
+
+    function applyRawSliderAdjustment(prop, val) {
+      currentRawRecipe[prop] = parseFloat(val);
+      const valEl = document.getElementById(`val-raw-${prop}`);
+      if (valEl) {
+        if (prop === 'exposure') valEl.textContent = (currentRawRecipe.exposure >= 0 ? '+' : '') + currentRawRecipe.exposure.toFixed(2);
+        if (prop === 'contrast') valEl.textContent = (currentRawRecipe.contrast >= 0 ? '+' : '') + currentRawRecipe.contrast;
+        if (prop === 'colorTemp') valEl.textContent = `${currentRawRecipe.colorTemp} K`;
+        if (prop === 'shadows') valEl.textContent = `${currentRawRecipe.shadows >= 0 ? '+' : ''}${currentRawRecipe.shadows} / -15`;
+        if (prop === 'saturation') valEl.textContent = (currentRawRecipe.saturation >= 0 ? '+' : '') + currentRawRecipe.saturation;
+      }
+
+      const imgEl = document.getElementById('raw-canvas-image');
+      if (imgEl) {
+        const brightness = 1.0 + (currentRawRecipe.exposure * 0.15);
+        const contrast = 1.0 + (currentRawRecipe.contrast * 0.005);
+        const sat = 1.0 + (currentRawRecipe.saturation * 0.008);
+        const sepia = currentRawRecipe.colorTemp > 6000 ? (currentRawRecipe.colorTemp - 6000) * 0.00005 : 0;
+        imgEl.style.filter = `brightness(${brightness}) contrast(${contrast}) saturate(${sat}) sepia(${sepia})`;
+      }
+
+      const histEv = document.getElementById('hist-exposure-ev');
+      if (histEv) {
+        histEv.textContent = `Exposición: ${currentRawRecipe.exposure >= 0 ? '+' : ''}${currentRawRecipe.exposure.toFixed(2)} EV`;
+      }
+    }
+
+    function resetRawAdjustmentsUI() {
+      currentRawRecipe = { exposure: 0.0, contrast: 0, colorTemp: 5500, shadows: 0, highlights: 0, saturation: 0 };
+      ['exposure', 'contrast', 'colorTemp', 'shadows', 'saturation'].forEach(p => {
+        applyRawSliderAdjustment(p, currentRawRecipe[p]);
+      });
+      showSystemChatNotice('↺ Ajustes RAW restablecidos al perfil original neutral.');
+    }
+
+    function toggleCompareBeforeAfterUI() {
+      isBeforeAfterOpen = !isBeforeAfterOpen;
+      const overlay = document.getElementById('before-after-overlay');
+      const btn = document.getElementById('btn-compare');
+      if (overlay && btn) {
+        if (isBeforeAfterOpen) {
+          overlay.classList.remove('hidden');
+          btn.className = 'px-2.5 py-1 rounded-lg bg-rose-500/30 text-rose-300 font-bold text-[11px] border border-rose-500/50 shadow-md transition';
+          showSystemChatNotice('👁️ Vista comparativa Antes (RAW original) vs Después (Revelado digital) activa.');
+        } else {
+          overlay.classList.add('hidden');
+          btn.className = 'px-2.5 py-1 rounded-lg bg-[#211A35] hover:bg-[#342752] text-zinc-300 font-bold text-[11px] border border-[#342752] transition';
+          showSystemChatNotice('👁️ Vista de revelado completo restaurada.');
+        }
+      }
+    }
+
+    function runAiRawProposalUI() {
+      currentRawRecipe = { exposure: 0.85, contrast: 20, colorTemp: 5700, shadows: 35, highlights: -25, saturation: 15 };
+      ['exposure', 'contrast', 'colorTemp', 'shadows', 'saturation'].forEach(p => {
+        applyRawSliderAdjustment(p, currentRawRecipe[p]);
+      });
+      showSystemChatNotice('🪄 Propuesta de revelado asistido con IA aplicada: Sombras levantadas (+35), altas luces contenidas (-25) y reducción de ruido adaptativa.');
+    }
+
+    function applyPresetUI(presetName) {
+      if (presetName === 'Retrato Natural') {
+        currentRawRecipe = { exposure: 0.25, contrast: 10, colorTemp: 5400, shadows: 15, highlights: -10, saturation: 10 };
+      } else if (presetName === 'Estudio Glamour Pro') {
+        currentRawRecipe = { exposure: 0.50, contrast: 25, colorTemp: 5600, shadows: 20, highlights: -20, saturation: 20 };
+      } else if (presetName === 'Fotografía Cálida Dorada') {
+        currentRawRecipe = { exposure: 0.35, contrast: 15, colorTemp: 6800, shadows: 25, highlights: -15, saturation: 18 };
+      } else if (presetName === 'Cinemático Noir B&W') {
+        currentRawRecipe = { exposure: 0.15, contrast: 40, colorTemp: 5500, shadows: -10, highlights: 25, saturation: -100 };
+      }
+      ['exposure', 'contrast', 'colorTemp', 'shadows', 'saturation'].forEach(p => {
+        applyRawSliderAdjustment(p, currentRawRecipe[p]);
+      });
+      showSystemChatNotice(`🎨 Preset fotográfico aplicado: "${presetName}".`);
+    }
+
+    function exportActivePresetXmpUI() {
+      showSystemChatNotice('💾 Preset exportado exitosamente a archivo "LiveLuxury_Valeria_Studio.xmp" (compatible con Adobe Camera Raw / Lightroom).');
+    }
+
+    function runAiEnhancementUI(type) {
+      const labels = {
+        SUPER_RES_2X: 'Superresolución 2X (4K UHD)',
+        DENOISE: 'Reducción de Ruido IA en Altas Frecuencias',
+        RELIGHT: 'Relighting Inteligente de Estudio',
+        BACKGROUND_BLUR: 'Segmentación y Desenfoque de Fondo f/1.4'
+      };
+      showSystemChatNotice(`🤖 ${labels[type] || type} ejecutado con éxito. Bandera de píxeles reconstruidos registrada conforme a política USC 2257.`);
+    }
+
+    function simulateFfmpegVideoExportUI(format) {
+      showSystemChatNotice(`🎬 Transcodificación FFmpeg iniciada: Generando master ${format} con renderizado en clúster BullMQ.`);
+    }
+
+    function simulateSchedulePublicationUI() {
+      const dest = document.getElementById('schedule-destination')?.value || 'PPV_GALLERY';
+      const price = document.getElementById('schedule-price')?.value || '50';
+      showSystemChatNotice(`🚀 Publicación certificada programada en [${dest}] por ${price} TEST con manifiesto de derechos USC 2257 verificado.`);
+    }
+
+    function simulateBatchJobProgressUI() {
+      const qStatus = document.getElementById('batch-queue-status');
+      if (qStatus) {
+        qStatus.innerHTML = 'Cola de Lotes: <strong class="text-emerald-400">Trabajo Completado 100%</strong> (Lote #492 — 12 Archivos WebP listos)';
+      }
+      showSystemChatNotice('⚡ Lote procesado al 100% por workers BullMQ distribuidos.');
+    }
+
+    function detectDuplicatesUI() {
+      showSystemChatNotice('🔍 Auditoría de duplicados finalizada: 0 colisiones detectadas por hash SHA-256 ni pHash.');
+    }
+
+    function uploadMediaSimulationUI() {
+      showSystemChatNotice('📥 Simulador de importación RAW: Archivo "CANON_R5_RAW_SESSION.CR3" cargado en bóveda cifrada.');
     }
 
     // Inicializar checklist de modelo en carga inicial
