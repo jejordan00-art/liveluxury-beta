@@ -75,6 +75,7 @@ import { AiMediaStudioEngine } from './media/ai-media-studio-engine.ts';
 import { ImmersiveLiveXrEngine } from './xr/immersive-live-xr-engine.ts';
 import { LiveInteractionEngine } from './interaction/live-interaction-engine.ts';
 import { CreatorOsEngine } from './creator-os/creator-os-engine.ts';
+import { IdentityShieldEngine } from './identity-shield/identity-shield-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -171,6 +172,7 @@ export async function bootstrap(customPort?: number) {
   const immersiveLiveXrEngine = new ImmersiveLiveXrEngine(process.env.APP_SECRET);
   const liveInteractionEngine = new LiveInteractionEngine(process.env.APP_SECRET);
   const creatorOsEngine = new CreatorOsEngine(process.env.APP_SECRET);
+  const identityShieldEngine = new IdentityShieldEngine(process.env.APP_SECRET);
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -3691,7 +3693,87 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 36. 404 No Encontrado
+      // 36. Fase 26: Identity Shield 7.0 & Trust Security
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/identity-shield/overview' && req.method === 'GET') {
+        const overview = identityShieldEngine.getCommandCenterOverview();
+        sendJson(200, { status: 'ok', data: overview });
+        return;
+      }
+
+      if (pathname === '/api/v1/identity-shield/verify/submit' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const verification = identityShieldEngine.submitVerification(body);
+        sendJson(201, { status: 'ok', data: verification });
+        return;
+      }
+
+      if (pathname === '/api/v1/identity-shield/bank-account/change' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const cooldown = identityShieldEngine.requestPayoutAccountChange(
+          body.userId,
+          body.newBankName,
+          body.newAccountMasked,
+          body.ipAddress || ip
+        );
+        sendJson(200, { status: 'ok', data: cooldown, message: 'Cambio registrado. Bloqueo preventivo de 72h activado.' });
+        return;
+      }
+
+      if (pathname === '/api/v1/identity-shield/bank-account/status' && req.method === 'GET') {
+        const userId = (queryParams.get('userId') as string) || 'usr_model_1';
+        const cooldown = identityShieldEngine.getPayoutCooldownStatus(userId);
+        sendJson(200, { status: 'ok', data: cooldown });
+        return;
+      }
+
+      if (pathname === '/api/v1/identity-shield/impersonation/scan' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const incident = identityShieldEngine.scanForImpersonation(body.suspectUsername, body.targetUserId);
+        sendJson(200, { status: 'ok', data: incident });
+        return;
+      }
+
+      if (pathname === '/api/v1/identity-shield/badge/verify' && req.method === 'GET') {
+        const badgeToken = (queryParams.get('token') as string) || '';
+        const verification = identityShieldEngine.verifyModelBadge(badgeToken);
+        sendJson(200, { status: 'ok', data: verification });
+        return;
+      }
+
+      if (pathname === '/api/v1/identity-shield/takedown/file' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const takedown = identityShieldEngine.fileEmergencyTakedown(body);
+        sendJson(201, { status: 'ok', data: takedown, message: 'Solicitud NCII radicada. Cuarentena de emergencia activa.' });
+        return;
+      }
+
+      if (pathname === '/api/v1/identity-shield/reviews/pending' && req.method === 'GET') {
+        const queue = identityShieldEngine.getPendingReviews();
+        sendJson(200, { status: 'ok', data: queue });
+        return;
+      }
+
+      if (pathname === '/api/v1/identity-shield/reviews/resolve' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const resolved = identityShieldEngine.resolveReview(
+          body.reviewId,
+          body.reviewerId,
+          body.decision,
+          body.notes
+        );
+        sendJson(200, { status: 'ok', data: resolved });
+        return;
+      }
+
+      if (pathname === '/api/v1/identity-shield/audit-trail' && req.method === 'GET') {
+        const trail = identityShieldEngine.getAuditTrail();
+        sendJson(200, { status: 'ok', data: trail });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 37. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {

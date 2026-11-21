@@ -415,6 +415,7 @@
           <button onclick="switchView('immersive-xr'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-[#211A35] transition font-bold">🥽 Immersive Live XR (Fase 23)</button>
           <button onclick="switchView('interaction'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-amber-300 hover:text-white hover:bg-[#211A35] transition font-bold">⚡ Live Interaction 5.0 (Fase 24)</button>
           <button onclick="switchView('creator-os'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">🖥️ Creator OS 6.0 (Fase 25)</button>
+          <button onclick="switchView('identity-shield'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-rose-300 hover:text-white hover:bg-[#211A35] transition font-bold">🛡️ Identity Shield 7.0 (Fase 26)</button>
         </div>
       </div>
 
@@ -498,6 +499,7 @@
           <option value="immersive-xr">🥽 Immersive Live XR & VR 360° (Fase 23)</option>
           <option value="interaction">⚡ Live Interaction Engine 5.0 (Fase 24)</option>
           <option value="creator-os">🖥️ Creator OS 6.0 & Desktop (Fase 25)</option>
+          <option value="identity-shield">🛡️ Identity Shield 7.0 & Trust (Fase 26)</option>
         </select>
       </div>
 
@@ -10553,6 +10555,382 @@
 
         </div>
 
+      </div>
+
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- FASE 26: IDENTITY SHIELD 7.0 — VERIFICACIÓN BIOMÉTRICA & ANTIFRAUDE       -->
+    <!-- ========================================================================= -->
+    <section id="view-identity-shield" class="view-panel hidden space-y-6">
+
+      <!-- Header & KPIs de Confianza -->
+      <div class="bg-[#131120] border-2 border-[#2b2146] rounded-2xl p-6 shadow-xl relative overflow-hidden">
+        <div class="absolute -right-16 -top-16 w-64 h-64 bg-rose-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#2b2146] pb-4 mb-5">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-500/20 text-rose-300 border border-rose-500/40">
+                🛡️ FASE 26 — IDENTITY SHIELD 7.0
+              </span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                PAD Liveness ISO/IEC 30107
+              </span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                HMAC Zero Raw Storage
+              </span>
+            </div>
+            <h2 class="text-2xl font-black text-white mt-1">Centro de Confianza, Biometría y Antifraude</h2>
+            <p class="text-xs text-zinc-400">Protección contra suplantaciones, biometría consentida 1:1, bloqueo 72h de cuentas bancarias y respuesta inmediata NCII (&lt; 2h).</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="runIdentityFraudSimulationUI()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-purple-600 text-white text-xs font-bold shadow-lg shadow-rose-900/30 hover:brightness-110 transition flex items-center gap-1.5">
+              <span>⚡</span> Simular Ataque de Suplantación
+            </button>
+            <button onclick="refreshIdentityMetricsUI()" class="px-3 py-2 rounded-xl bg-[#211A35] hover:bg-[#2b2146] text-zinc-300 hover:text-white text-xs font-semibold border border-purple-500/20 transition">
+              🔄 Actualizar
+            </button>
+          </div>
+        </div>
+
+        <!-- 5 Tarjetas KPI del Command Center -->
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+          <div class="p-3.5 rounded-xl bg-[#1b172c] border border-purple-500/20">
+            <p class="text-[11px] text-zinc-400 font-medium">Verificaciones KYC/KYB</p>
+            <p class="text-xl font-bold text-white mt-1" id="kpi-id-total">4,892</p>
+            <span class="text-[10px] text-emerald-400 flex items-center gap-1 font-semibold">● 98.4% Tasa Aprobación</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#1b172c] border border-purple-500/20">
+            <p class="text-[11px] text-zinc-400 font-medium">Precisión Biometría 1:1</p>
+            <p class="text-xl font-bold text-emerald-400 mt-1" id="kpi-id-accuracy">99.7%</p>
+            <span class="text-[10px] text-zinc-400">Umbral &ge; 0.85 (0 Espectadores)</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#1b172c] border border-purple-500/20">
+            <p class="text-[11px] text-zinc-400 font-medium">Suplantaciones Bloqueadas</p>
+            <p class="text-xl font-bold text-rose-400 mt-1" id="kpi-id-blocked">41</p>
+            <span class="text-[10px] text-rose-400 font-semibold">100% Cuarentena Preventiva</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#1b172c] border border-purple-500/20">
+            <p class="text-[11px] text-zinc-400 font-medium">Payout Lock 72h Activos</p>
+            <p class="text-xl font-bold text-amber-400 mt-1" id="kpi-id-payout-locks">3</p>
+            <span class="text-[10px] text-amber-300 font-semibold">Protección Anti-Vaciado</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#1b172c] border border-purple-500/20">
+            <p class="text-[11px] text-zinc-400 font-medium">SLA NCII Takedown</p>
+            <p class="text-xl font-bold text-cyan-400 mt-1" id="kpi-id-ncii-sla">&lt; 18 min</p>
+            <span class="text-[10px] text-cyan-300 font-semibold">Meta de Ley &lt; 2 Horas</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Grid Principal: 2 Columnas -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Panel Izquierdo: Estudio de Verificación Biométrica & Age Gate -->
+        <div class="bg-[#131120] border border-[#2b2146] rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#2b2146] pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🪪</span>
+              <div>
+                <h3 class="font-bold text-white text-sm">Simulador de Verificación Documental & Biometría 1:1</h3>
+                <p class="text-[11px] text-zinc-400">Veriff / Sumsub compatible. Cero almacenamiento de fotos en texto plano.</p>
+              </div>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
+              18 U.S.C. 2257 + Ley 679
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">Tipo de Solicitud</label>
+              <select id="id-kyc-type" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500">
+                <option value="MODEL_KYC">Model KYC (Creadora Colombiana)</option>
+                <option value="STUDIO_KYB">Studio KYB (Estudio / Empresa SAS)</option>
+                <option value="VIEWER_AGE_GATE">Viewer Age Gate (Control 18+)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">Tipo de Documento</label>
+              <select id="id-doc-type" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500">
+                <option value="CC_COLOMBIA">Cédula de Ciudadanía (Colombia)</option>
+                <option value="PASSPORT">Pasaporte Internacional</option>
+                <option value="CE_COLOMBIA">Cédula de Extranjería</option>
+                <option value="RUT_NIT_COLOMBIA">NIT / RUT Cámara de Comercio</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">Nombre Completo Registrado</label>
+              <input id="id-full-name" type="text" value="Valeria Gómez Echeverri" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">Número de Documento</label>
+              <input id="id-doc-number" type="text" value="1020492817" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">Fecha de Nacimiento (Age Gate)</label>
+              <input id="id-birth-date" type="date" value="2000-06-15" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">Sensor PAD de Prueba de Vida</label>
+              <select id="id-liveness-pad-mode" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500">
+                <option value="GENUINE">Cámara Real En Vivo (Genuino - PAD 0.96)</option>
+                <option value="SCREEN_ATTACK">Ataque Repetición en Pantalla (Spoof PAD 0.22)</option>
+                <option value="PRINTED_PHOTO">Fotografía Impresa 2D (Spoof PAD 0.15)</option>
+                <option value="3D_MASK">Máscara de Látex / Deepfake (Spoof PAD 0.31)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="p-3 bg-[#1b172c] border border-purple-500/20 rounded-xl space-y-2">
+            <label class="flex items-start gap-2.5 cursor-pointer">
+              <input id="id-biometric-consent" type="checkbox" checked class="mt-0.5 rounded border-purple-500 text-purple-600 focus:ring-0">
+              <span class="text-xs text-zinc-300">
+                Otorgo <strong class="text-purple-300">consentimiento explícito</strong> para la comparación biométrica facial 1:1 estricta conforme a la Ley Estatutaria 1581 de 2012 y GDPR. No autorizo reconocimiento masivo de espectadores.
+              </span>
+            </label>
+          </div>
+
+          <div class="flex gap-2">
+            <button onclick="submitKycVerificationUI()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-rose-600 text-white font-bold text-xs hover:brightness-110 transition shadow-md">
+              ⚡ Validar Identidad y Biometría 1:1
+            </button>
+            <button onclick="resetKycFormUI()" class="px-4 py-2.5 rounded-xl bg-[#211A35] text-zinc-400 hover:text-white text-xs font-semibold">
+              Limpiar
+            </button>
+          </div>
+
+          <!-- Consola de Resultados KYC -->
+          <div id="kyc-result-box" class="p-3.5 rounded-xl bg-[#0c0d14] border border-[#2b2146] text-xs font-mono space-y-1.5 text-zinc-300">
+            <div class="flex justify-between items-center text-[11px] text-zinc-500 border-b border-[#1f1a33] pb-1">
+              <span>ESTADO AUDITABLE KYC</span>
+              <span class="text-emerald-400 font-semibold" id="kyc-status-badge">READY_TO_TEST</span>
+            </div>
+            <p id="kyc-out-log" class="text-zinc-400">Complete los campos y presione "Validar Identidad" para ejecutar el pipeline criptográfico.</p>
+          </div>
+        </div>
+
+        <!-- Panel Derecho: Escáner Antisuplantación & Phishing (Módulos 9 y 10) -->
+        <div class="bg-[#131120] border border-[#2b2146] rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#2b2146] pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🕵️</span>
+              <div>
+                <h3 class="font-bold text-white text-sm">Escáner Antisuplantación de Modelos & Staff</h3>
+                <p class="text-[11px] text-zinc-400">Detección de Typosquatting, similitud Levenshtein y secuestro de marca.</p>
+              </div>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20 font-bold">
+              Protección Activa
+            </span>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">Nombre de Usuario Sospechoso a Analizar</label>
+              <div class="flex gap-2">
+                <input id="id-suspect-username" type="text" value="valeria_evi_oficial" class="flex-1 bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500" placeholder="Ej: valeria_evi_vip o soporte_admin">
+                <button onclick="scanSuspectHandleUI()" class="px-4 py-2 bg-gradient-to-r from-rose-600 to-amber-600 text-white font-bold text-xs rounded-xl hover:brightness-110 transition shadow">
+                  🔍 Escanear
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">Ejemplos Rápidos de Amenazas Frecuentes</label>
+              <div class="flex flex-wrap gap-2 text-[11px]">
+                <button onclick="fillSuspect('valeria_evi_oficial')" class="px-2.5 py-1 rounded-lg bg-[#211A35] text-zinc-300 hover:text-white border border-purple-500/20">valeria_evi_oficial (Sufijo Imitador)</button>
+                <button onclick="fillSuspect('va1eria_evi')" class="px-2.5 py-1 rounded-lg bg-[#211A35] text-zinc-300 hover:text-white border border-purple-500/20">va1eria_evi (Typosquatting 1-l)</button>
+                <button onclick="fillSuspect('soporte_liveluxury_admin')" class="px-2.5 py-1 rounded-lg bg-[#211A35] text-zinc-300 hover:text-white border border-purple-500/20">soporte_liveluxury_admin (Phishing)</button>
+                <button onclick="fillSuspect('sofia_streamer_2026')" class="px-2.5 py-1 rounded-lg bg-[#211A35] text-zinc-300 hover:text-white border border-purple-500/20">sofia_streamer_2026 (Usuario Legítimo)</button>
+              </div>
+            </div>
+
+            <!-- Resultado de Escaneo de Suplantación -->
+            <div id="impersonation-result-box" class="p-3.5 rounded-xl bg-[#0c0d14] border border-[#2b2146] text-xs font-mono space-y-1.5 text-zinc-300">
+              <div class="flex justify-between items-center text-[11px] text-zinc-500 border-b border-[#1f1a33] pb-1">
+                <span>VEREDICTO ANTIFRAUDE</span>
+                <span id="impersonation-verdict-pill" class="text-zinc-400 font-semibold">ESPERANDO ANÁLISIS</span>
+              </div>
+              <p id="impersonation-log" class="text-zinc-400">Ingrese un nombre sospechoso y presione Escanear para evaluar el riesgo.</p>
+            </div>
+
+            <!-- Validador de Distintivo Verificado Criptográfico -->
+            <div class="p-3.5 bg-[#1b172c] border border-purple-500/20 rounded-xl space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white flex items-center gap-1.5">
+                  <span class="text-emerald-400">✔</span> Verificador de Badge Criptográfico HMAC
+                </span>
+                <span class="text-[10px] text-zinc-400">HMAC-SHA256 Token</span>
+              </div>
+              <p class="text-[11px] text-zinc-400">Verifica la autenticidad del distintivo firmado por el servidor para impedir clonación en DOM o CSS.</p>
+              <div class="flex gap-2">
+                <input id="id-badge-token" type="text" placeholder="Pegar token HMAC del badge..." class="flex-1 bg-[#131120] border border-[#342752] rounded-lg px-2.5 py-1.5 text-xs text-white focus:outline-none">
+                <button onclick="validateModelBadgeUI()" class="px-3 py-1.5 bg-[#8B5CF6] text-white text-xs font-bold rounded-lg hover:brightness-110">
+                  Verificar Firma
+                </button>
+              </div>
+              <div id="badge-verify-out" class="text-[11px] text-zinc-400 font-mono"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Fila Inferior: 2 Paneles de Seguridad Avanzada -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Panel 1: Bloqueo Preventivo 72 Horas al Cambiar Cuenta Bancaria (Módulo 8) -->
+        <div class="bg-[#131120] border border-[#2b2146] rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#2b2146] pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🏦</span>
+              <div>
+                <h3 class="font-bold text-white text-sm">Bloqueo Preventivo 72h al Modificar Cuenta de Pago</h3>
+                <p class="text-[11px] text-zinc-400">Protección estricta ante secuestro de sesión (ATO) para impedir vaciado de tokens.</p>
+              </div>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20 font-bold">
+              Regla 5 & Módulo 8
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">ID de Creadora</label>
+              <input id="id-payout-user" type="text" value="usr_valeria_model_kyc" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">Nuevo Banco Receptor</label>
+              <select id="id-payout-bank" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white">
+                <option value="Bancolombia">Bancolombia (Ahorros)</option>
+                <option value="Davivienda">Davivienda (Ahorros)</option>
+                <option value="Nequi">Nequi (Billetera Digital)</option>
+                <option value="Banco de Bogotá">Banco de Bogotá</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-300 mb-1">Número de Cuenta Nueva (Enmascarado)</label>
+            <input id="id-payout-account" type="text" value="9876543210" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white">
+          </div>
+
+          <div class="flex gap-2">
+            <button onclick="requestPayoutChangeUI()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-rose-600 text-white font-bold text-xs hover:brightness-110 transition shadow">
+              🔒 Registrar Nueva Cuenta y Activar Bloqueo 72h
+            </button>
+            <button onclick="checkPayoutStatusUI()" class="px-4 py-2.5 rounded-xl bg-[#211A35] text-zinc-300 hover:text-white text-xs font-semibold">
+              Consultar Estado
+            </button>
+          </div>
+
+          <div id="payout-status-box" class="p-3.5 rounded-xl bg-[#0c0d14] border border-[#2b2146] text-xs font-mono space-y-1.5 text-zinc-300">
+            <div class="flex justify-between items-center text-[11px] text-zinc-500 border-b border-[#1f1a33] pb-1">
+              <span>ESTADO DE RETIRO BANCARIO</span>
+              <span id="payout-lock-pill" class="text-emerald-400 font-semibold">DESBLOQUEADO</span>
+            </div>
+            <p id="payout-log" class="text-zinc-400">Sin cambios recientes. Los retiros normales de tokens están habilitados.</p>
+          </div>
+        </div>
+
+        <!-- Panel 2: Respuesta Rápida a Contenido No Consentido (NCII SLA < 2h) (Módulo 12) -->
+        <div class="bg-[#131120] border border-[#2b2146] rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#2b2146] pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🚨</span>
+              <div>
+                <h3 class="font-bold text-white text-sm">Respuesta de Emergencia NCII / Fuga No Consentida</h3>
+                <p class="text-[11px] text-zinc-400">Cuarentena inmediata del contenido reportado con SLA inferior a 2 horas.</p>
+              </div>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20 font-bold">
+              SLA &lt; 2 Horas
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">URL / Sala Reportada</label>
+              <input id="id-ncii-url" type="text" value="https://liveluxury.co/stream/valeria_evi/replay/9482" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white">
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">ID Creadora Afectada</label>
+              <input id="id-ncii-victim" type="text" value="usr_valeria_model_kyc" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-300 mb-1">Motivo del Reporte Urgente</label>
+            <select id="id-ncii-reason" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white">
+              <option value="NCII">Contenido Íntimo No Consentido / Grabación Ilegal</option>
+              <option value="DEEPFAKE_IMPERSONATION">Deepfake o Manipulación Digital con IA</option>
+              <option value="TERMS_BREACH">Infracción Grave de Privacidad y Normas</option>
+            </select>
+          </div>
+
+          <div>
+            <button onclick="fileEmergencyTakedownUI()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-red-700 text-white font-bold text-xs hover:brightness-110 transition shadow flex items-center justify-center gap-2">
+              <span>🚨</span> Radicar Retiro de Emergencia & Cuarentena Global Inmediata
+            </button>
+          </div>
+
+          <div id="ncii-status-box" class="p-3.5 rounded-xl bg-[#0c0d14] border border-[#2b2146] text-xs font-mono space-y-1.5 text-zinc-300">
+            <div class="flex justify-between items-center text-[11px] text-zinc-500 border-b border-[#1f1a33] pb-1">
+              <span>ESTADO DE CUARENTENA</span>
+              <span id="ncii-pill" class="text-zinc-500 font-semibold">SIN CASOS ACTIVOS</span>
+            </div>
+            <p id="ncii-log" class="text-zinc-400">Protocolo SLA &lt; 2h preparado. El contenido reportado será revocado de CDN al instante.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Registro de Auditoría Inmutable (RFC 6962 Chained Hashes) (Módulo 15) -->
+      <div class="bg-[#131120] border border-[#2b2146] rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between border-b border-[#2b2146] pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">⛓️</span>
+            <div>
+              <h3 class="font-bold text-white text-sm">Registro de Auditoría Criptográfica Inmutable (Chained Hashes)</h3>
+              <p class="text-[11px] text-zinc-400">Cada evento de verificación genera un hash SHA-256 encadenado al bloque previo, imposibilitando la alteración retroactiva.</p>
+            </div>
+          </div>
+          <button onclick="loadAuditTrailUI()" class="px-3 py-1.5 rounded-lg bg-[#211A35] text-zinc-300 hover:text-white text-xs font-semibold border border-purple-500/20">
+            🔄 Recargar Cadena
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs text-zinc-300">
+            <thead class="bg-[#1b172c] text-zinc-400 uppercase text-[10px] tracking-wider border-b border-[#2b2146]">
+              <tr>
+                <th class="py-2.5 px-3">Bloque</th>
+                <th class="py-2.5 px-3">Acción</th>
+                <th class="py-2.5 px-3">Detalle Criptográfico</th>
+                <th class="py-2.5 px-3">Hash SHA-256 (Actual)</th>
+                <th class="py-2.5 px-3">Hash Anterior</th>
+                <th class="py-2.5 px-3">Timestamp</th>
+              </tr>
+            </thead>
+            <tbody id="audit-trail-tbody" class="divide-y divide-[#211A35] font-mono text-[11px]">
+              <tr class="hover:bg-[#1b172c]/50">
+                <td class="py-2 px-3 text-purple-400 font-bold">#0 (Génesis)</td>
+                <td class="py-2 px-3 text-emerald-400 font-semibold">INITIALIZATION</td>
+                <td class="py-2 px-3 text-zinc-300">Identity Shield 7.0 inicializado con secret salteado</td>
+                <td class="py-2 px-3 text-zinc-400 truncate max-w-[120px]">e3b0c44298fc1c149afb...</td>
+                <td class="py-2 px-3 text-zinc-500">0000000000000000...</td>
+                <td class="py-2 px-3 text-zinc-400">2026-11-21 16:00 COT</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
     </section>
