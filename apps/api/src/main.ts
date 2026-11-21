@@ -77,6 +77,7 @@ import { LiveInteractionEngine } from './interaction/live-interaction-engine.ts'
 import { CreatorOsEngine } from './creator-os/creator-os-engine.ts';
 import { IdentityShieldEngine } from './identity-shield/identity-shield-engine.ts';
 import { GlobalPlatformEngine } from './global-platform/global-platform-engine.ts';
+import { AiDevCenterEngine } from './ai-dev-center/ai-dev-center-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -175,6 +176,7 @@ export async function bootstrap(customPort?: number) {
   const creatorOsEngine = new CreatorOsEngine(process.env.APP_SECRET);
   const identityShieldEngine = new IdentityShieldEngine(process.env.APP_SECRET);
   const globalPlatformEngine = new GlobalPlatformEngine(process.env.APP_SECRET);
+  const aiDevCenterEngine = new AiDevCenterEngine(process.env.APP_SECRET);
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -3912,7 +3914,116 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 38. 404 No Encontrado
+      // 38. Fase 28: AI Autonomous Development Center 9.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/ai-dev-center/overview' && req.method === 'GET') {
+        const overview = aiDevCenterEngine.getCommandCenterOverview();
+        sendJson(200, { status: 'ok', data: overview });
+        return;
+      }
+
+      if (pathname === '/api/v1/ai-dev-center/agents' && req.method === 'GET') {
+        const agents = aiDevCenterEngine.getAllAgents();
+        sendJson(200, { status: 'ok', data: agents });
+        return;
+      }
+
+      if (pathname === '/api/v1/ai-dev-center/agent/autonomy' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const updated = aiDevCenterEngine.updateAgentAutonomy(
+            body.agentId,
+            body.autonomyLevel,
+            body.requestedBy || 'human_operator'
+          );
+          sendJson(200, { status: 'ok', data: updated });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'AUTONOMY_ERROR', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/ai-dev-center/impact/analyze' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const analysis = aiDevCenterEngine.analyzeChangeImpact(body.targetFile || 'packages/database/schema.sql');
+        sendJson(200, { status: 'ok', data: analysis });
+        return;
+      }
+
+      if (pathname === '/api/v1/ai-dev-center/code/review' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const review = aiDevCenterEngine.reviewCodeDiff({
+          taskId: body.taskId || 'task_adhoc_review',
+          filePath: body.filePath || 'apps/api/src/main.ts',
+          diffContent: body.diffContent || '',
+          reviewerAgentId: body.reviewerAgentId
+        });
+        sendJson(200, { status: 'ok', data: review });
+        return;
+      }
+
+      if (pathname === '/api/v1/ai-dev-center/task/create' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const task = aiDevCenterEngine.createTask({
+            title: body.title || 'Nueva Tarea Asistida por IA',
+            description: body.description || '',
+            priority: body.priority || 'MEDIUM',
+            assignedAgentId: body.assignedAgentId || 'agent_backend',
+            affectedFiles: body.affectedFiles || ['apps/api/src/main.ts'],
+            testsRequired: body.testsRequired
+          });
+          sendJson(201, { status: 'ok', data: task });
+        } catch (err: any) {
+          sendJson(409, { status: 'error', code: 'TASK_CONFLICT', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/ai-dev-center/task/complete' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const task = aiDevCenterEngine.completeTaskInSandbox(body.taskId, body.testsSuccessful !== false);
+        sendJson(200, { status: 'ok', data: task });
+        return;
+      }
+
+      if (pathname === '/api/v1/ai-dev-center/pr/create' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const pr = aiDevCenterEngine.createPullRequest(body.taskId);
+          sendJson(201, { status: 'ok', data: pr });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'PR_ERROR', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/ai-dev-center/pr/merge' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const pr = aiDevCenterEngine.mergePullRequest(body.prId, body.approvedByHuman === true);
+          sendJson(200, { status: 'ok', data: pr });
+        } catch (err: any) {
+          sendJson(403, { status: 'error', code: 'MERGE_BLOCKED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/ai-dev-center/completeness' && req.method === 'GET') {
+        const matrix = aiDevCenterEngine.getFeatureCompletenessMatrix();
+        sendJson(200, { status: 'ok', data: matrix });
+        return;
+      }
+
+      if (pathname === '/api/v1/ai-dev-center/chat' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const result = aiDevCenterEngine.processDevelopmentChatMessage(body.message || '');
+        sendJson(200, { status: 'ok', data: result });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 39. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {

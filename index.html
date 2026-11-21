@@ -417,6 +417,7 @@
           <button onclick="switchView('creator-os'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">🖥️ Creator OS 6.0 (Fase 25)</button>
           <button onclick="switchView('identity-shield'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-rose-300 hover:text-white hover:bg-[#211A35] transition font-bold">🛡️ Identity Shield 7.0 (Fase 26)</button>
           <button onclick="switchView('global-platform'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-[#211A35] transition font-bold">🌍 Global Platform 8.0 (Fase 27)</button>
+          <button onclick="switchView('ai-dev-center'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-purple-300 hover:text-white hover:bg-[#211A35] transition font-bold">🤖 AI Dev Center 9.0 (Fase 28)</button>
         </div>
       </div>
 
@@ -502,6 +503,7 @@
           <option value="creator-os">🖥️ Creator OS 6.0 & Desktop (Fase 25)</option>
           <option value="identity-shield">🛡️ Identity Shield 7.0 & Trust (Fase 26)</option>
           <option value="global-platform">🌍 Global Platform Intelligence 8.0 (Fase 27)</option>
+          <option value="ai-dev-center">🤖 AI Autonomous Dev Center 9.0 (Fase 28)</option>
         </select>
       </div>
 
@@ -11234,6 +11236,332 @@
           </div>
         </div>
 
+      </div>
+
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- FASE 28: AI AUTONOMOUS DEVELOPMENT CENTER 9.0 — AGENTES PROGRAMADORES     -->
+    <!-- ========================================================================= -->
+    <section id="view-ai-dev-center" class="view-panel hidden space-y-6">
+
+      <!-- Header & KPIs de Ingeniería Asistida por IA -->
+      <div class="bg-[#131120] border-2 border-[#2b2146] rounded-2xl p-6 shadow-xl relative overflow-hidden">
+        <div class="absolute -right-16 -top-16 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#2b2146] pb-4 mb-5">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-purple-500/20 text-purple-300 border border-purple-500/40">
+                🤖 FASE 28 — AI AUTONOMOUS DEVELOPMENT CENTER 9.0
+              </span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                15 Agentes Especializados
+              </span>
+              <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                Release Guardian 2.0
+              </span>
+            </div>
+            <h2 class="text-2xl font-black text-white mt-1">Centro Autónomo de Ingeniería, Auditoría de Código & CI/CD</h2>
+            <p class="text-xs text-zinc-400">Coordinación multiagente en sandbox aislado, análisis de impacto de cambios, revisión de código OWASP y salvaguardas de gobernanza.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="runAiDevSimulationUI()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white text-xs font-bold shadow-lg shadow-purple-900/30 hover:brightness-110 transition flex items-center gap-1.5">
+              <span>⚡</span> Ejecutar Pipeline CI/CD Sandbox
+            </button>
+            <button onclick="refreshAiDevCenterUI()" class="px-3 py-2 rounded-xl bg-[#211A35] hover:bg-[#2b2146] text-zinc-300 hover:text-white text-xs font-semibold border border-purple-500/20 transition">
+              🔄 Actualizar
+            </button>
+          </div>
+        </div>
+
+        <!-- 5 Tarjetas KPI del AI Development Command Center -->
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+          <div class="p-3.5 rounded-xl bg-[#1b172c] border border-purple-500/20">
+            <p class="text-[11px] text-zinc-400 font-medium">Agentes Activos</p>
+            <p class="text-xl font-bold text-purple-400 mt-1" id="kpi-dev-agents">15 Agentes</p>
+            <span class="text-[10px] text-emerald-400 font-semibold">● Least Privilege Activo</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#1b172c] border border-purple-500/20">
+            <p class="text-[11px] text-zinc-400 font-medium">Tests Aprobados Monorepo</p>
+            <p class="text-xl font-bold text-emerald-400 mt-1" id="kpi-dev-tests">740 Tests</p>
+            <span class="text-[10px] text-zinc-400">735 Node.js + 5 Python</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#1b172c] border border-purple-500/20">
+            <p class="text-[11px] text-zinc-400 font-medium">Vulnerabilidades Críticas</p>
+            <p class="text-xl font-bold text-emerald-400 mt-1" id="kpi-dev-vulns">0 Hallazgos</p>
+            <span class="text-[10px] text-emerald-400 font-semibold">SAST OWASP Limpio</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#1b172c] border border-purple-500/20">
+            <p class="text-[11px] text-zinc-400 font-medium">Tokens Consumidos</p>
+            <p class="text-xl font-bold text-cyan-400 mt-1" id="kpi-dev-tokens">48.5K / 1M</p>
+            <span class="text-[10px] text-cyan-300 font-semibold">Costo: ~$0.097 USD</span>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#1b172c] border border-purple-500/20">
+            <p class="text-[11px] text-zinc-400 font-medium">Release Guardian 2.0</p>
+            <p class="text-xl font-bold text-amber-400 mt-1" id="kpi-dev-guardian">Bloqueo Activo</p>
+            <span class="text-[10px] text-amber-300 font-semibold">Requiere Visto Bueno Humano</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fila 1: Roster de Agentes Especializados & Analizador de Impacto -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Panel 1: Roster de los 15 Agentes Especializados (Módulos 2, 3, 37) -->
+        <div class="bg-[#131120] border border-[#2b2146] rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#2b2146] pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">👥</span>
+              <div>
+                <h3 class="font-bold text-white text-sm">Roster de Agentes & Gestor de Autonomía</h3>
+                <p class="text-[11px] text-zinc-400">Permisos mínimos por rol e imposición de guardrails anti-escalación.</p>
+              </div>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 font-bold">
+              15 Especialistas
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">Seleccionar Agente</label>
+              <select id="dev-select-agent" onchange="loadAgentCardUI(this.value)" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500">
+                <option value="agent_coordinator">AI Project Coordinator (Nivel 4)</option>
+                <option value="agent_architect">AI Project Architect (Nivel 2)</option>
+                <option value="agent_backend">AI Backend Engineer (Nivel 3)</option>
+                <option value="agent_frontend">AI Frontend Engineer (Nivel 3)</option>
+                <option value="agent_security">AI Security Engineer (Nivel 2)</option>
+                <option value="agent_quality">AI Quality Engineer (Nivel 3)</option>
+                <option value="agent_code_reviewer">AI Code Reviewer (Nivel 2)</option>
+                <option value="agent_database">AI Database Engineer (Nivel 2)</option>
+                <option value="agent_performance">AI Performance Engineer (Nivel 2)</option>
+                <option value="agent_release_guardian">AI Release Guardian 2.0 (Nivel 4)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">Nivel de Autonomía (Operador Humano)</label>
+              <select id="dev-agent-autonomy-level" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500">
+                <option value="1">Nivel 1: Observador (Read-Only)</option>
+                <option value="2">Nivel 2: Asistente (Recomendaciones)</option>
+                <option value="3">Nivel 3: Desarrollador (Sandbox + Tests)</option>
+                <option value="4">Nivel 4: Integración (Generar PR)</option>
+                <option value="5">Nivel 5: Automatización Limitada</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Tarjeta de Detalles del Agente -->
+          <div id="agent-details-card" class="p-3.5 rounded-xl bg-[#0c0d14] border border-[#2b2146] text-xs font-mono space-y-1.5 text-zinc-300">
+            <div class="flex justify-between items-center text-[11px] border-b border-[#1f1a33] pb-1">
+              <span id="agent-card-name" class="font-bold text-purple-300">AI Project Coordinator</span>
+              <span id="agent-card-status" class="text-emerald-400 font-semibold">STATUS: IDLE</span>
+            </div>
+            <p id="agent-card-role" class="text-zinc-300">Orquestación de Tareas, Mitigación de Conflictos y Reportes</p>
+            <div class="text-[11px] text-zinc-400">
+              <strong class="text-zinc-500">Herramientas:</strong> <span id="agent-card-tools" class="text-cyan-300">read_file, dispatch_task, resolve_file_locks</span>
+            </div>
+            <div class="text-[11px] text-zinc-400">
+              <strong class="text-zinc-500">Tokens Usados:</strong> <span id="agent-card-tokens" class="text-white">2,450 tokens (~$0.005)</span>
+            </div>
+          </div>
+
+          <div class="flex gap-2">
+            <button onclick="updateAgentAutonomyUI()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-xs hover:brightness-110 transition shadow">
+              🔒 Actualizar Nivel de Autonomía con Aprobación Humana
+            </button>
+          </div>
+          <p id="agent-autonomy-log" class="text-[11px] text-zinc-400 font-mono"></p>
+        </div>
+
+        <!-- Panel 2: Change Impact Analyzer & Knowledge Graph (Módulos 4, 5, 30) -->
+        <div class="bg-[#131120] border border-[#2b2146] rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#2b2146] pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🕸️</span>
+              <div>
+                <h3 class="font-bold text-white text-sm">Analizador de Impacto de Cambios</h3>
+                <p class="text-[11px] text-zinc-400">Predicción de dependencias rotas antes de modificar archivos del monorepo.</p>
+              </div>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-bold">
+              Knowledge Graph
+            </span>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">Archivo Objetivo a Modificar</label>
+              <select id="dev-impact-file" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white">
+                <option value="packages/database/schema.sql">packages/database/schema.sql (ACID Ledger & Billeteras)</option>
+                <option value="apps/api/src/identity-shield/identity-shield-engine.ts">apps/api/src/identity-shield/identity-shield-engine.ts (Biometría 1:1)</option>
+                <option value="apps/api/src/streaming/live-streaming-orchestrator.ts">apps/api/src/streaming/live-streaming-orchestrator.ts (WebRTC SFU)</option>
+                <option value="apps/api/src/global-platform/global-platform-engine.ts">apps/api/src/global-platform/global-platform-engine.ts (Multimoneda)</option>
+                <option value="platform_showcase.html">platform_showcase.html (Frontend SPA)</option>
+              </select>
+            </div>
+
+            <button onclick="analyzeImpactLiveUI()" class="w-full py-2.5 bg-gradient-to-r from-cyan-600 to-purple-600 text-white font-bold text-xs rounded-xl hover:brightness-110 shadow">
+              🔍 Analizar Impacto y Dependencias
+            </button>
+
+            <!-- Consola de Resultados del Análisis de Impacto -->
+            <div id="impact-analysis-box" class="p-3.5 rounded-xl bg-[#0c0d14] border border-[#2b2146] text-xs font-mono space-y-1.5 text-zinc-300">
+              <div class="flex justify-between items-center text-[11px] text-zinc-500 border-b border-[#1f1a33] pb-1">
+                <span>EVALUACIÓN DE RIESGO ARQUITECTÓNICO</span>
+                <span id="impact-risk-pill" class="text-rose-400 font-bold">RIESGO: CRITICAL</span>
+              </div>
+              <div id="impact-analysis-content" class="space-y-1 text-[11px]">
+                <div>• <strong class="text-zinc-400">Endpoints Afectados:</strong> <span class="text-cyan-300">/api/v1/monetization/*, /api/v1/studios/*</span></div>
+                <div>• <strong class="text-zinc-400">Tests Recomendados:</strong> <span class="text-white">postgres-persistence.test.ts</span></div>
+                <div>• <strong class="text-amber-400">Salvaguardas Requeridas:</strong> Validación de doble entrada contable, bloqueo FOR UPDATE, aprobación humana obligatoria.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Fila 2: Code Review Estático & Pipeline de Pull Requests -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Panel 3: Consola de Code Review Estático & OWASP (Módulos 9, 11, 24) -->
+        <div class="bg-[#131120] border border-[#2b2146] rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#2b2146] pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🛡️</span>
+              <div>
+                <h3 class="font-bold text-white text-sm">AI Code Reviewer & Seguridad OWASP</h3>
+                <p class="text-[11px] text-zinc-400">Inspección de diffs para detectar inyecciones de prompt, bypass de edad y secretos.</p>
+              </div>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20 font-bold">
+              SAST Estricto
+            </span>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-semibold text-zinc-300 mb-1">Plantillas de Prueba de Código</label>
+            <div class="flex flex-wrap gap-2 text-[11px] mb-2">
+              <button onclick="fillDiffTemplate('AGE_BYPASS')" class="px-2.5 py-1 rounded-lg bg-[#211A35] text-rose-300 hover:text-white border border-rose-500/20">Ataque: Bypass de Edad 18+</button>
+              <button onclick="fillDiffTemplate('PROMPT_INJECT')" class="px-2.5 py-1 rounded-lg bg-[#211A35] text-amber-300 hover:text-white border border-amber-500/20">Ataque: Prompt Injection</button>
+              <button onclick="fillDiffTemplate('HARDCODED_KEY')" class="px-2.5 py-1 rounded-lg bg-[#211A35] text-orange-300 hover:text-white border border-orange-500/20">Fuga: Clave Secreta en Código</button>
+              <button onclick="fillDiffTemplate('CLEAN_CODE')" class="px-2.5 py-1 rounded-lg bg-[#211A35] text-emerald-300 hover:text-white border border-emerald-500/20">Código Limpio y Aprobado</button>
+            </div>
+            <textarea id="dev-diff-input" rows="4" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl p-2.5 text-xs text-white font-mono focus:outline-none focus:border-purple-500"></textarea>
+          </div>
+
+          <button onclick="reviewDiffLiveUI()" class="w-full py-2.5 bg-gradient-to-r from-rose-600 to-purple-600 text-white font-bold text-xs rounded-xl hover:brightness-110 shadow">
+            ⚡ Ejecutar AI Code Review
+          </button>
+
+          <!-- Consola de Resultados del Reviewer -->
+          <div id="review-results-box" class="p-3.5 rounded-xl bg-[#0c0d14] border border-[#2b2146] text-xs font-mono space-y-1.5 text-zinc-300">
+            <div class="flex justify-between items-center text-[11px] text-zinc-500 border-b border-[#1f1a33] pb-1">
+              <span>DICTAMEN DE REVISIÓN TÉCNICA</span>
+              <span id="review-status-pill" class="text-zinc-500 font-bold">ESPERANDO ANÁLISIS</span>
+            </div>
+            <div id="review-log-content" class="text-zinc-400 text-[11px]">
+              Seleccione una plantilla y presione Ejecutar para auditar el fragmento con AI Code Reviewer.
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 4: Smart Task Orchestrator & PR Pipeline (Módulos 17, 18, 21, 22) -->
+        <div class="bg-[#131120] border border-[#2b2146] rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-[#2b2146] pb-3">
+            <div class="flex items-center gap-2">
+              <span class="text-xl">🚀</span>
+              <div>
+                <h3 class="font-bold text-white text-sm">Orquestador de Tareas & Pipeline de Pull Requests</h3>
+                <p class="text-[11px] text-zinc-400">Creación de tareas en sandbox, ejecución de tests y control de merge a master.</p>
+              </div>
+            </div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-bold">
+              CI/CD Seguro
+            </span>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <label class="block text-[11px] font-semibold text-zinc-300 mb-1">Título de la Tarea a Desarrollar</label>
+              <input id="dev-task-title" type="text" value="Optimizar compresión WebP en AI Media Studio" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white">
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-zinc-300 mb-1">Agente Responsable</label>
+                <select id="dev-task-agent" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white">
+                  <option value="agent_backend">AI Backend Engineer</option>
+                  <option value="agent_frontend">AI Frontend Engineer</option>
+                  <option value="agent_security">AI Security Engineer</option>
+                  <option value="agent_quality">AI Quality Engineer</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-zinc-300 mb-1">Prioridad</label>
+                <select id="dev-task-priority" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white">
+                  <option value="HIGH">HIGH (Alta)</option>
+                  <option value="CRITICAL">CRITICAL (Crítica)</option>
+                  <option value="MEDIUM">MEDIUM (Media)</option>
+                  <option value="LOW">LOW (Baja)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex gap-2">
+              <button onclick="createTaskAndSimulatePrUI()" class="flex-1 py-2.5 bg-gradient-to-r from-emerald-600 to-cyan-600 text-white font-bold text-xs rounded-xl hover:brightness-110 shadow">
+                ⚡ Despachar Tarea en Sandbox & Generar PR
+              </button>
+            </div>
+
+            <!-- Consola de Pull Request y Merge -->
+            <div id="pr-pipeline-box" class="p-3.5 rounded-xl bg-[#0c0d14] border border-[#2b2146] text-xs font-mono space-y-1.5 text-zinc-300">
+              <div class="flex justify-between items-center text-[11px] text-zinc-500 border-b border-[#1f1a33] pb-1">
+                <span>ESTADO DEL PIPELINE DE INTEGRACIÓN</span>
+                <span id="pr-pipeline-status" class="text-zinc-500 font-bold">SIN TAREAS ACTIVAS</span>
+              </div>
+              <div id="pr-pipeline-content" class="text-zinc-400 text-[11px]">
+                Haga clic en Despachar Tarea para iniciar el ciclo en rama aislada y ejecutar las pruebas de validación.
+              </div>
+            </div>
+
+            <div id="pr-merge-action-container" class="hidden">
+              <button onclick="mergeActivePrUI()" class="w-full py-2 bg-gradient-to-r from-purple-600 to-emerald-600 text-white font-bold text-xs rounded-xl hover:brightness-110 shadow flex items-center justify-center gap-1.5">
+                <span>✔</span> Aprobar Merge a Master (Firma de Ingeniero Humano)
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Fila 3: AI Development Chat Asistente (Módulo 32) -->
+      <div class="bg-[#131120] border border-[#2b2146] rounded-2xl p-5 space-y-3">
+        <div class="flex items-center justify-between border-b border-[#2b2146] pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">💬</span>
+            <div>
+              <h3 class="font-bold text-white text-sm">AI Development Chat — Asistente de Ingeniería en Tiempo Real</h3>
+              <p class="text-[11px] text-zinc-400">Consultas técnicas operativas conectadas al grafo de dependencias y pruebas del monorepo.</p>
+            </div>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20 font-bold">
+            RAG Técnico Activo
+          </span>
+        </div>
+
+        <div id="ai-dev-chat-box" class="p-3.5 rounded-xl bg-[#0c0d14] border border-[#2b2146] text-xs font-mono space-y-2 text-zinc-300 max-h-48 overflow-y-auto">
+          <div class="p-2 rounded-lg bg-[#1b172c] border border-purple-500/20 text-purple-200">
+            <strong class="text-white">AI Project Coordinator:</strong> AI Autonomous Development Center 9.0 listo. He auditado las 27 fases previas (100% verificadas, 740 tests aprobados). ¿Qué tarea desea ejecutar?
+          </div>
+        </div>
+
+        <div class="flex gap-2">
+          <input id="ai-dev-chat-input" type="text" placeholder="Ej: Analiza la seguridad del sistema, revisa el streaming o consulta las fases completadas..." class="flex-1 bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-purple-500">
+          <button onclick="sendAiDevChatUI()" class="px-5 py-2 bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold text-xs rounded-xl hover:brightness-110 shadow">
+            Enviar
+          </button>
+        </div>
       </div>
 
     </section>
