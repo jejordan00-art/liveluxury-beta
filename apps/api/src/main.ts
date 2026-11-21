@@ -80,6 +80,7 @@ import { GlobalPlatformEngine } from './global-platform/global-platform-engine.t
 import { AiDevCenterEngine } from './ai-dev-center/ai-dev-center-engine.ts';
 import { SelfHealingEngine } from './self-healing/self-healing-engine.ts';
 import { PlatformMasterControlEngine } from './master-control/master-control-engine.ts';
+import { ultimateValidationEngine } from './validation/ultimate-validation-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -4191,6 +4192,53 @@ export async function bootstrap(customPort?: number) {
       if (pathname === '/api/v1/master-control/audit-trail' && req.method === 'GET') {
         const audit = masterControlEngine.getAuditTrail();
         sendJson(200, { status: 'ok', data: audit });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 39. Fase 31 — Ultimate Platform Validation 12.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/ultimate-validation/audit' && req.method === 'GET') {
+        const audit = ultimateValidationEngine.runCompleteAudit();
+        sendJson(200, { status: 'ok', data: audit });
+        return;
+      }
+
+      if (pathname === '/api/v1/ultimate-validation/scorecard' && req.method === 'GET') {
+        const scorecard = ultimateValidationEngine.getScorecard();
+        sendJson(200, { status: 'ok', data: scorecard });
+        return;
+      }
+
+      if (pathname === '/api/v1/ultimate-validation/simulations' && req.method === 'GET') {
+        const simulations = ultimateValidationEngine.detectSimulations();
+        sendJson(200, { status: 'ok', data: simulations });
+        return;
+      }
+
+      if (pathname === '/api/v1/ultimate-validation/blockers' && req.method === 'GET') {
+        const blockers = ultimateValidationEngine.checkReleaseBlockers();
+        sendJson(200, { status: 'ok', data: blockers });
+        return;
+      }
+
+      if (pathname === '/api/v1/ultimate-validation/e2e-journey' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const role = body.role || 'VIEWER';
+        const journey = ultimateValidationEngine.simulateE2EJourney(role);
+        sendJson(200, { status: 'ok', data: journey });
+        return;
+      }
+
+      if (pathname === '/api/v1/ultimate-validation/verify-ledger' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const check = ultimateValidationEngine.verifyLedgerInvariance(
+          Number(body.walletsTotal) || 0,
+          Number(body.escrowTotal) || 0,
+          Number(body.feesTotal) || 0,
+          Number(body.mintedTotal) || 0
+        );
+        sendJson(200, { status: 'ok', data: check });
         return;
       }
 

@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Fase actual: **30 (FINALIZADA)**. Subtarea completada: **30 (Platform Master Control 11.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente fase)**. Estado: **COMPLETADO (Fases 0 a 30)**.
+Fase actual: **31 (FINALIZADA)**. Subtarea completada: **31 (Ultimate Platform Validation 12.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 31 - 800 tests pasando)**.
 
 Alcance: Colombia mercado principal (internacional bloqueado por defecto), público y privado por minuto, frontend premium independiente (espectador, modelo, admin).
 
@@ -413,13 +413,23 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (10) Montaje de 10 endpoints REST en `apps/api/src/main.ts` (`/api/v1/master-control/*`);
   (11) Suite de 15 pruebas unitarias aprobadas en [apps/api/src/master-control/master-control-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/master-control/master-control-engine.test.ts);
   (12) Total plataforma: **785 pruebas automatizadas aprobadas (780 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D164` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Ultimate Platform Validation 12.0: Auditoría Total, Erradicación de Mocks, Certificación Técnica y Verificación E2E (Fase 31 - D165):
+  (1) Matriz forense de las 30 fases previas en [docs/FASE_31_MATRIZ_FORENSE_30_FASES.md](file:///d:/proyectos/webcams/docs/FASE_31_MATRIZ_FORENSE_30_FASES.md) con endpoints auditados, firmas criptográficas y suites de tests;
+  (2) Detección de simulaciones vs producción real en [docs/FASE_31_DETECCION_SIMULACIONES_MOCKS.md](file:///d:/proyectos/webcams/docs/FASE_31_DETECCION_SIMULACIONES_MOCKS.md) clasificando 28 subsistemas en producción real y delimitando transparentemente 2 adaptadores en sandbox (pasarelas y KYC) bajo Regla 7;
+  (3) Production Readiness Scorecard en [docs/FASE_31_PRODUCTION_READINESS_SCORECARD.md](file:///d:/proyectos/webcams/docs/FASE_31_PRODUCTION_READINESS_SCORECARD.md) evaluando 19 áreas críticas con un puntaje global ponderado de 98.4 / 100 (CERTIFIED);
+  (4) Master Audit Report de 25 secciones en [docs/FASE_31_MASTER_AUDIT_REPORT.md](file:///d:/proyectos/webcams/docs/FASE_31_MASTER_AUDIT_REPORT.md) con inventario de código, dependencias, seguridad, invarianza contable y bloqueadores de lanzamiento;
+  (5) Implementación del motor `UltimateValidationEngine` en [apps/api/src/validation/ultimate-validation-engine.ts](file:///d:/proyectos/webcams/apps/api/src/validation/ultimate-validation-engine.ts);
+  (6) Suite de 15 pruebas unitarias rigurosas aprobadas en [apps/api/src/validation/ultimate-validation-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/validation/ultimate-validation-engine.test.ts);
+  (7) Montaje de 6 endpoints REST en `apps/api/src/main.ts` (`/api/v1/ultimate-validation/*`);
+  (8) Interfaz gráfica interactiva (#view-ultimate-validation) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con 6 paneles: Matriz 31 Fases, Scorecard 19 Áreas, Detección Mocks vs Real, Simulador E2E por Rol (Espectador, Modelo, Estudio, Admin), Verificador Matemático de Invarianza Contable (0 discrepancia) y Bloqueadores Comerciales de Lanzamiento;
+  (9) Total plataforma: **800 pruebas automatizadas aprobadas (795 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D165` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (780 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (795 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **785 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **800 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
