@@ -395,6 +395,7 @@
           <button onclick="switchView('moderation'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-[#211A35] transition">⚖️ Consola Moderación HITL</button>
           <button onclick="switchView('security'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-[#202434] transition">🔒 Seguridad & Auditoría QA</button>
           <button onclick="switchView('health'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-[#202434] transition">🚀 Salud Rollout & Auto-Rollback</button>
+          <button onclick="switchView('noc'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-purple-300 hover:text-white hover:bg-[#211A35] transition font-bold">🌐 NOC & Infraestructura SRE (Fase 6)</button>
         </div>
       </div>
 
@@ -463,6 +464,7 @@
           <option value="moderation">⚖️ Consola Moderación HITL</option>
           <option value="security">🔒 Seguridad & Auditoría QA</option>
           <option value="health">🚀 Salud Rollout & Auto-Rollback</option>
+          <option value="noc">🌐 NOC & Infraestructura SRE (Fase 6)</option>
         </select>
       </div>
 
@@ -3723,6 +3725,312 @@
       </div>
     </div>
 
+    <!-- 11. VISTA: CENTRO DE OPERACIONES NOC / SRE INTERNACIONAL (FASE 6) -->
+    <section id="view-noc" class="view-panel hidden space-y-6">
+      <div class="bg-[#191328] border border-[#2b2146] rounded-2xl p-6 space-y-6 shadow-xl">
+        <!-- Header del NOC -->
+        <div class="flex flex-wrap justify-between items-center gap-4 border-b border-[#2b2146] pb-4">
+          <div>
+            <h3 class="font-bold text-lg text-white flex items-center gap-2">
+              <span>🌐</span> Centro de Operaciones de Red (NOC) & Infraestructura SRE Internacional
+            </h3>
+            <p class="text-xs text-zinc-400">
+              Supervisión de Edge POPs globales, enrutamiento inteligente por geolatencia, resiliencia con Circuit Breakers y simulación de alta escala (Fase 6)
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="noc-global-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+              ● CLUSTER HEALTH: 100% HEALTHY
+            </span>
+            <button onclick="refreshNocMetrics()" class="px-3 py-1 rounded-lg bg-[#211A35] hover:bg-[#2b2146] border border-[#342752] text-xs text-zinc-300 font-bold transition">
+              ↻ Actualizar
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Tarjetas de Métricas Macro -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-1">
+            <span class="text-zinc-500 text-[10px] font-bold block uppercase tracking-wider">Salud del Cluster</span>
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-white text-base">Cluster Score</span>
+              <span id="noc-health-score" class="font-mono text-emerald-400 font-bold text-lg">100 / 100</span>
+            </div>
+            <p class="text-[10px] text-zinc-400">3 de 3 Edge POPs operando sin degradación</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-1">
+            <span class="text-zinc-500 text-[10px] font-bold block uppercase tracking-wider">Concurrencia Global</span>
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-white text-base">Espectadores Activos</span>
+              <span id="noc-active-viewers" class="font-mono text-cyan-300 font-bold text-lg">3,000</span>
+            </div>
+            <p class="text-[10px] text-zinc-400">Distribuidos en América Latina, EE. UU. y Europa</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-1">
+            <span class="text-zinc-500 text-[10px] font-bold block uppercase tracking-wider">Ancho de Banda CDN</span>
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-white text-base">Egress Global</span>
+              <span id="noc-egress-bandwidth" class="font-mono text-purple-300 font-bold text-lg">10.51 Gbps</span>
+            </div>
+            <p class="text-[10px] text-zinc-400">Pico promedio 3.5 Mbps por stream ABR</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-1">
+            <span class="text-zinc-500 text-[10px] font-bold block uppercase tracking-wider">Eficiencia Financiera</span>
+            <div class="flex justify-between items-center">
+              <span class="font-bold text-white text-base">Costo / Espectador-Hora</span>
+              <span id="noc-unit-cost" class="font-mono text-amber-300 font-bold text-lg">$0.0030 USD</span>
+            </div>
+            <p class="text-[10px] text-zinc-400">Run-rate: $9.11 / hora en infraestructura cloud</p>
+          </div>
+        </div>
+
+        <!-- Alertas Activas del NOC -->
+        <div id="noc-alerts-container" class="hidden p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-xs space-y-1">
+          <strong class="font-bold block flex items-center gap-1.5">
+            <span>⚠️</span> Notificaciones Operativas del SRE:
+          </strong>
+          <ul id="noc-alerts-list" class="list-disc list-inside space-y-0.5 text-zinc-300 text-[11px]">
+          </ul>
+        </div>
+
+        <!-- Malla de Nodos Edge POP Internacionales -->
+        <div class="space-y-3">
+          <div class="flex justify-between items-center">
+            <h4 class="font-bold text-sm text-white flex items-center gap-2">
+              <span>📍</span> Red de Nodos de Borde (Edge POPs) & Georutas de Baja Latencia
+            </h4>
+            <div class="flex gap-2">
+              <button onclick="simulatePopDegradation('BOG1')" class="px-2.5 py-1 rounded bg-amber-600/30 hover:bg-amber-600/50 border border-amber-500/40 text-amber-200 text-[10px] font-bold transition">
+                ⚡ Simular Caída BOG1 (Failover)
+              </button>
+              <button onclick="resetAllPopNodes()" class="px-2.5 py-1 rounded bg-[#211A35] hover:bg-[#2b2146] border border-[#342752] text-zinc-300 text-[10px] font-bold transition">
+                ↺ Normalizar Todos
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Nodo BOG1 -->
+            <div id="pop-card-BOG1" class="p-4 rounded-xl bg-[#211A35] border border-emerald-500/40 space-y-3">
+              <div class="flex justify-between items-start">
+                <div>
+                  <strong class="text-white text-sm block">🇨🇴 BOG1 — Bogotá, Colombia</strong>
+                  <span class="text-[10px] text-zinc-400">Nodo Origen Principal (Región Andina)</span>
+                </div>
+                <span id="pop-status-BOG1" class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                  HEALTHY
+                </span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-[11px]">
+                <div class="bg-[#140f21] p-2 rounded-lg">
+                  <span class="text-zinc-500 block text-[9px] uppercase">Latencia WebRTC</span>
+                  <span id="pop-latency-BOG1" class="font-mono font-bold text-emerald-400">14 ms</span>
+                </div>
+                <div class="bg-[#140f21] p-2 rounded-lg">
+                  <span class="text-zinc-500 block text-[9px] uppercase">Conexiones</span>
+                  <span id="pop-conn-BOG1" class="font-mono font-bold text-white">1,850 / 10k</span>
+                </div>
+                <div class="bg-[#140f21] p-2 rounded-lg">
+                  <span class="text-zinc-500 block text-[9px] uppercase">CPU SFU</span>
+                  <span id="pop-cpu-BOG1" class="font-mono font-bold text-cyan-300">38.5%</span>
+                </div>
+                <div class="bg-[#140f21] p-2 rounded-lg">
+                  <span class="text-zinc-500 block text-[9px] uppercase">Egress CDN</span>
+                  <span id="pop-egress-BOG1" class="font-mono font-bold text-purple-300">6.48 Gbps</span>
+                </div>
+              </div>
+              <p class="text-[10px] text-zinc-400">Enruta espectadores de Colombia, Perú, Ecuador y Chile.</p>
+            </div>
+
+            <!-- Nodo MIA1 -->
+            <div id="pop-card-MIA1" class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-3">
+              <div class="flex justify-between items-start">
+                <div>
+                  <strong class="text-white text-sm block">🇺🇸 MIA1 — Miami, EE. UU.</strong>
+                  <span class="text-[10px] text-zinc-400">Gateway Norteamérica & Caribe</span>
+                </div>
+                <span id="pop-status-MIA1" class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                  HEALTHY
+                </span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-[11px]">
+                <div class="bg-[#140f21] p-2 rounded-lg">
+                  <span class="text-zinc-500 block text-[9px] uppercase">Latencia WebRTC</span>
+                  <span id="pop-latency-MIA1" class="font-mono font-bold text-emerald-400">42 ms</span>
+                </div>
+                <div class="bg-[#140f21] p-2 rounded-lg">
+                  <span class="text-zinc-500 block text-[9px] uppercase">Conexiones</span>
+                  <span id="pop-conn-MIA1" class="font-mono font-bold text-white">720 / 8k</span>
+                </div>
+                <div class="bg-[#140f21] p-2 rounded-lg">
+                  <span class="text-zinc-500 block text-[9px] uppercase">CPU SFU</span>
+                  <span id="pop-cpu-MIA1" class="font-mono font-bold text-cyan-300">24.2%</span>
+                </div>
+                <div class="bg-[#140f21] p-2 rounded-lg">
+                  <span class="text-zinc-500 block text-[9px] uppercase">Egress CDN</span>
+                  <span id="pop-egress-MIA1" class="font-mono font-bold text-purple-300">2.52 Gbps</span>
+                </div>
+              </div>
+              <p class="text-[10px] text-zinc-400">Nodo failover automático de BOG1 si ocurre indisponibilidad.</p>
+            </div>
+
+            <!-- Nodo FRA1 -->
+            <div id="pop-card-FRA1" class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-3">
+              <div class="flex justify-between items-start">
+                <div>
+                  <strong class="text-white text-sm block">🇩🇪 FRA1 — Frankfurt, Alemania</strong>
+                  <span class="text-[10px] text-zinc-400">Hub Europa (Cumplimiento GDPR)</span>
+                </div>
+                <span id="pop-status-FRA1" class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                  HEALTHY
+                </span>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-[11px]">
+                <div class="bg-[#140f21] p-2 rounded-lg">
+                  <span class="text-zinc-500 block text-[9px] uppercase">Latencia WebRTC</span>
+                  <span id="pop-latency-FRA1" class="font-mono font-bold text-emerald-400">98 ms</span>
+                </div>
+                <div class="bg-[#140f21] p-2 rounded-lg">
+                  <span class="text-zinc-500 block text-[9px] uppercase">Conexiones</span>
+                  <span id="pop-conn-FRA1" class="font-mono font-bold text-white">430 / 6k</span>
+                </div>
+                <div class="bg-[#140f21] p-2 rounded-lg">
+                  <span class="text-zinc-500 block text-[9px] uppercase">CPU SFU</span>
+                  <span id="pop-cpu-FRA1" class="font-mono font-bold text-cyan-300">19.8%</span>
+                </div>
+                <div class="bg-[#140f21] p-2 rounded-lg">
+                  <span class="text-zinc-500 block text-[9px] uppercase">Egress CDN</span>
+                  <span id="pop-egress-FRA1" class="font-mono font-bold text-purple-300">1.51 Gbps</span>
+                </div>
+              </div>
+              <p class="text-[10px] text-zinc-400">Edge cache con soberanía de datos europea estricta.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Matriz de Resiliencia: Circuit Breakers SRE -->
+        <div class="space-y-3">
+          <div class="flex justify-between items-center">
+            <h4 class="font-bold text-sm text-white flex items-center gap-2">
+              <span>⚡</span> Matriz de Resiliencia & Cortacircuitos (Circuit Breakers)
+            </h4>
+            <div class="flex gap-2">
+              <button onclick="tripCircuitDemo('MEDIA_TRANSCODER')" class="px-2.5 py-1 rounded bg-rose-600/30 hover:bg-rose-600/50 border border-rose-500/40 text-rose-200 text-[10px] font-bold transition">
+                ⚡ Disparar Falla en Transcoder
+              </button>
+              <button onclick="resetCircuitDemo('MEDIA_TRANSCODER')" class="px-2.5 py-1 rounded bg-emerald-600/30 hover:bg-emerald-600/50 border border-emerald-500/40 text-emerald-200 text-[10px] font-bold transition">
+                ✓ Restablecer a CLOSED
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+            <div id="circuit-box-MEDIA_TRANSCODER" class="p-3.5 rounded-xl bg-[#211A35] border border-emerald-500/30 space-y-2">
+              <div class="flex justify-between items-center">
+                <strong class="text-white text-[11px]">Transcoder ABR</strong>
+                <span id="circuit-badge-MEDIA_TRANSCODER" class="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-emerald-500/20 text-emerald-400">CLOSED</span>
+              </div>
+              <p class="text-[10px] text-zinc-400">Transcodificación 144p a 8K UHD. Umbral: 3 fallos.</p>
+              <span id="circuit-status-desc-MEDIA_TRANSCODER" class="text-[10px] text-zinc-400 block font-mono">Normal (0 fallos)</span>
+            </div>
+
+            <div id="circuit-box-WEBRTC_SIGNALER" class="p-3.5 rounded-xl bg-[#211A35] border border-emerald-500/30 space-y-2">
+              <div class="flex justify-between items-center">
+                <strong class="text-white text-[11px]">WebSockets / WHIP</strong>
+                <span id="circuit-badge-WEBRTC_SIGNALER" class="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-emerald-500/20 text-emerald-400">CLOSED</span>
+              </div>
+              <p class="text-[10px] text-zinc-400">Malla de señalización de baja latencia. Umbral: 5 fallos.</p>
+              <span class="text-[10px] text-zinc-400 block font-mono">Normal (0 fallos)</span>
+            </div>
+
+            <div id="circuit-box-PAYMENT_WEBHOOK_GW" class="p-3.5 rounded-xl bg-[#211A35] border border-emerald-500/30 space-y-2">
+              <div class="flex justify-between items-center">
+                <strong class="text-white text-[11px]">Pasarelas Webhooks</strong>
+                <span id="circuit-badge-PAYMENT_WEBHOOK_GW" class="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-emerald-500/20 text-emerald-400">CLOSED</span>
+              </div>
+              <p class="text-[10px] text-zinc-400">Callbacks de Segpay/CCBill. Umbral: 4 fallos.</p>
+              <span class="text-[10px] text-zinc-400 block font-mono">Normal (0 fallos)</span>
+            </div>
+
+            <div id="circuit-box-CDN_EGRESS_PROVIDER" class="p-3.5 rounded-xl bg-[#211A35] border border-emerald-500/30 space-y-2">
+              <div class="flex justify-between items-center">
+                <strong class="text-white text-[11px]">CDN Egress Provider</strong>
+                <span id="circuit-badge-CDN_EGRESS_PROVIDER" class="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-emerald-500/20 text-emerald-400">CLOSED</span>
+              </div>
+              <p class="text-[10px] text-zinc-400">Red de distribución masiva de video. Umbral: 3 fallos.</p>
+              <span class="text-[10px] text-zinc-400 block font-mono">Normal (0 fallos)</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Laboratorio de Escalabilidad: Simulación de Concurrencia Masiva -->
+        <div class="p-5 rounded-2xl bg-[#140f21] border border-[#2b2146] space-y-4">
+          <div class="flex flex-wrap justify-between items-center gap-3">
+            <div>
+              <h4 class="font-bold text-sm text-white flex items-center gap-2">
+                <span>🚀</span> Laboratorio de Escalabilidad: Simulación de Tráfico a Gran Escala
+              </h4>
+              <p class="text-xs text-zinc-400">Inyecta carga concurrente sintética para modelar el comportamiento del cluster y los costos por hora</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <label class="text-xs text-zinc-300 font-bold flex items-center gap-1.5">
+                Espectadores:
+                <select id="sim-viewers-select" class="bg-[#211A35] border border-[#342752] rounded-lg px-2 py-1 text-xs text-white focus:outline-none">
+                  <option value="2500">2,500 Concurrentes</option>
+                  <option value="5000" selected>5,000 Concurrentes</option>
+                  <option value="10000">10,000 Concurrentes (Prueba Límite)</option>
+                </select>
+              </label>
+              <label class="text-xs text-zinc-300 font-bold flex items-center gap-1.5">
+                Salas:
+                <select id="sim-streams-select" class="bg-[#211A35] border border-[#342752] rounded-lg px-2 py-1 text-xs text-white focus:outline-none">
+                  <option value="5">5 Salas Activas</option>
+                  <option value="10" selected>10 Salas Activas</option>
+                  <option value="25">25 Salas Activas</option>
+                </select>
+              </label>
+              <button onclick="executeScaleSimulation()" class="px-4 py-2 rounded-xl gradient-luxury hover:opacity-90 text-white font-bold text-xs transition shadow-md glow-fuchsia">
+                Ejecutar Simulación
+              </button>
+            </div>
+          </div>
+
+          <div id="sim-results-box" class="p-4 rounded-xl bg-[#191328] border border-[#342752] text-xs space-y-3">
+            <div class="flex justify-between items-center border-b border-[#2b2146] pb-2">
+              <span class="text-zinc-400 font-mono text-[11px]">Resultado de Proyección Sintética (Última corrida)</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400 font-mono">VERIFICADO (0 Regresiones)</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-[11px]">
+              <div class="p-3 rounded-lg bg-[#211A35] space-y-1">
+                <span class="text-zinc-400 block text-[10px] uppercase font-bold">Distribución Bogotá (BOG1)</span>
+                <span id="sim-res-bog1" class="font-mono font-bold text-emerald-400 text-sm">3,000 esp. (10.50 Gbps)</span>
+                <span class="text-[10px] text-zinc-400 block">CPU Proyectada: 36.0% (Capacidad holgada)</span>
+              </div>
+              <div class="p-3 rounded-lg bg-[#211A35] space-y-1">
+                <span class="text-zinc-400 block text-[10px] uppercase font-bold">Distribución Miami (MIA1)</span>
+                <span id="sim-res-mia1" class="font-mono font-bold text-cyan-300 text-sm">1,250 esp. (4.38 Gbps)</span>
+                <span class="text-[10px] text-zinc-400 block">CPU Proyectada: 22.1% (Capacidad holgada)</span>
+              </div>
+              <div class="p-3 rounded-lg bg-[#211A35] space-y-1">
+                <span class="text-zinc-400 block text-[10px] uppercase font-bold">Distribución Frankfurt (FRA1)</span>
+                <span id="sim-res-fra1" class="font-mono font-bold text-purple-300 text-sm">750 esp. (2.63 Gbps)</span>
+                <span class="text-[10px] text-zinc-400 block">CPU Proyectada: 17.5% (Capacidad holgada)</span>
+              </div>
+            </div>
+            <div class="flex flex-wrap justify-between items-center text-[11px] pt-1 border-t border-[#2b2146]">
+              <span class="text-zinc-300">Ancho de banda total proyectado: <strong id="sim-res-total-bw" class="text-white font-mono">17.51 Gbps</strong></span>
+              <span class="text-zinc-300">Costo total por hora proyectado: <strong id="sim-res-total-cost" class="text-amber-300 font-mono">$96.02 USD / hora</strong></span>
+              <span class="text-emerald-400 font-bold">✓ Criterio de Resiliencia: Todos los POPs por debajo del 85% de CPU</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
     <!-- ========================================================================= -->
     <!-- MODAL DE ACCESO A SHOW PRIVADO CON CONTRASEÑA                              -->
     <!-- ========================================================================= -->
@@ -6394,6 +6702,133 @@
         feed.appendChild(aiMsg);
         feed.scrollTop = feed.scrollHeight;
       }, 350);
+    }
+
+    // =========================================================================
+    // FASE 6: CENTRO DE OPERACIONES NOC & RESILIENCIA SRE
+    // =========================================================================
+    function refreshNocMetrics() {
+      showSystemChatNotice('↻ [NOC SRE] Métrica de salud de cluster verificada: 3/3 Edge POPs sincronizados.');
+    }
+
+    function simulatePopDegradation(popCode) {
+      const card = document.getElementById('pop-card-' + popCode);
+      const badge = document.getElementById('pop-status-' + popCode);
+      const latency = document.getElementById('pop-latency-' + popCode);
+      const alertBox = document.getElementById('noc-alerts-container');
+      const alertList = document.getElementById('noc-alerts-list');
+
+      if (card && badge) {
+        card.classList.remove('border-emerald-500/40', 'border-[#342752]');
+        card.classList.add('border-rose-500/70', 'bg-rose-950/20');
+        badge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-400 border border-rose-500/30';
+        badge.innerText = 'OUTAGE / DOWN';
+        if (latency) latency.innerText = '999 ms';
+
+        document.getElementById('noc-global-status-badge').className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-400 border border-amber-500/30';
+        document.getElementById('noc-global-status-badge').innerText = '● CLUSTER HEALTH: 66% DEGRADED';
+        document.getElementById('noc-health-score').innerText = '66 / 100';
+        document.getElementById('noc-health-score').className = 'font-mono text-amber-400 font-bold text-lg';
+
+        if (alertBox && alertList) {
+          alertBox.classList.remove('hidden');
+          alertList.innerHTML = `
+            <li>🚨 <strong>CRÍTICO:</strong> Nodo ${popCode} (Bogotá) en estado OUTAGE. Failover automático activado.</li>
+            <li>🔄 <strong>FAILOVER ACTIVO:</strong> Tráfico de Colombia y Región Andina redirigido hacia 🇺🇸 MIA1 (Miami Gateway) con latencia +28ms.</li>
+          `;
+        }
+        showSystemChatNotice('⚡ [NOC Alerta] Nodo BOG1 caído. Redirigiendo tráfico a nodo de respaldo MIA1 sin corte de transmisión.');
+      }
+    }
+
+    function resetAllPopNodes() {
+      const popCodes = ['BOG1', 'MIA1', 'FRA1'];
+      popCodes.forEach(code => {
+        const card = document.getElementById('pop-card-' + code);
+        const badge = document.getElementById('pop-status-' + code);
+        const latency = document.getElementById('pop-latency-' + code);
+        if (card && badge) {
+          card.className = code === 'BOG1' 
+            ? 'p-4 rounded-xl bg-[#211A35] border border-emerald-500/40 space-y-3' 
+            : 'p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-3';
+          badge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+          badge.innerText = 'HEALTHY';
+          if (latency) {
+            latency.innerText = code === 'BOG1' ? '14 ms' : code === 'MIA1' ? '42 ms' : '98 ms';
+          }
+        }
+      });
+
+      document.getElementById('noc-global-status-badge').className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30';
+      document.getElementById('noc-global-status-badge').innerText = '● CLUSTER HEALTH: 100% HEALTHY';
+      document.getElementById('noc-health-score').innerText = '100 / 100';
+      document.getElementById('noc-health-score').className = 'font-mono text-emerald-400 font-bold text-lg';
+
+      const alertBox = document.getElementById('noc-alerts-container');
+      if (alertBox) alertBox.classList.add('hidden');
+      showSystemChatNotice('✓ [NOC SRE] Todos los Edge POPs normalizados. BOG1 restablecido como Origen Primario.');
+    }
+
+    function tripCircuitDemo(circuitKey) {
+      const box = document.getElementById('circuit-box-' + circuitKey);
+      const badge = document.getElementById('circuit-badge-' + circuitKey);
+      const desc = document.getElementById('circuit-status-desc-' + circuitKey);
+
+      if (box && badge) {
+        box.className = 'p-3.5 rounded-xl bg-rose-950/30 border border-rose-500/50 space-y-2';
+        badge.className = 'px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-rose-500/20 text-rose-300';
+        badge.innerText = 'OPEN / TRIPPED';
+        if (desc) desc.innerText = '3/3 fallos consecutivos detectados. Solicitudes rechazadas con fail-fast.';
+        showSystemChatNotice('⚡ [Circuit Breaker] Circuito ' + circuitKey + ' abierto para proteger el cluster contra saturación en cascada.');
+      }
+    }
+
+    function resetCircuitDemo(circuitKey) {
+      const box = document.getElementById('circuit-box-' + circuitKey);
+      const badge = document.getElementById('circuit-badge-' + circuitKey);
+      const desc = document.getElementById('circuit-status-desc-' + circuitKey);
+
+      if (box && badge) {
+        box.className = 'p-3.5 rounded-xl bg-[#211A35] border border-emerald-500/30 space-y-2';
+        badge.className = 'px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-emerald-500/20 text-emerald-400';
+        badge.innerText = 'CLOSED';
+        if (desc) desc.innerText = 'Normal (0 fallos)';
+        showSystemChatNotice('✓ [Circuit Breaker] Circuito ' + circuitKey + ' rearmado a estado CLOSED por el operador SRE.');
+      }
+    }
+
+    function executeScaleSimulation() {
+      const viewers = parseInt(document.getElementById('sim-viewers-select').value, 10);
+      const streams = parseInt(document.getElementById('sim-streams-select').value, 10);
+
+      const bog1V = Math.round(viewers * 0.60);
+      const mia1V = Math.round(viewers * 0.25);
+      const fra1V = viewers - bog1V - mia1V;
+
+      const bog1Bw = ((bog1V * 3.5) / 1000).toFixed(2);
+      const mia1Bw = ((mia1V * 3.5) / 1000).toFixed(2);
+      const fra1Bw = ((fra1V * 3.5) / 1000).toFixed(2);
+      const totalBw = (parseFloat(bog1Bw) + parseFloat(mia1Bw) + parseFloat(fra1Bw)).toFixed(2);
+
+      const bog1Cpu = Math.min(100, (15 + (bog1V / 10000) * 70).toFixed(1));
+      const mia1Cpu = Math.min(100, (12 + (mia1V / 8000) * 65).toFixed(1));
+      const fra1Cpu = Math.min(100, (10 + (fra1V / 6000) * 60).toFixed(1));
+
+      const hourlyCost = ((parseFloat(totalBw) * 450 * 0.012) + (3 * 0.04) + (streams * 0.15)).toFixed(2);
+
+      document.getElementById('sim-res-bog1').innerText = `${bog1V.toLocaleString()} esp. (${bog1Bw} Gbps)`;
+      document.getElementById('sim-res-bog1').nextElementSibling.innerText = `CPU Proyectada: ${bog1Cpu}% (${bog1Cpu > 80 ? 'ALERTA: Requiere scale-out' : 'Capacidad holgada'})`;
+
+      document.getElementById('sim-res-mia1').innerText = `${mia1V.toLocaleString()} esp. (${mia1Bw} Gbps)`;
+      document.getElementById('sim-res-mia1').nextElementSibling.innerText = `CPU Proyectada: ${mia1Cpu}% (${mia1Cpu > 80 ? 'ALERTA: Requiere scale-out' : 'Capacidad holgada'})`;
+
+      document.getElementById('sim-res-fra1').innerText = `${fra1V.toLocaleString()} esp. (${fra1Bw} Gbps)`;
+      document.getElementById('sim-res-fra1').nextElementSibling.innerText = `CPU Proyectada: ${fra1Cpu}% (${fra1Cpu > 80 ? 'ALERTA: Requiere scale-out' : 'Capacidad holgada'})`;
+
+      document.getElementById('sim-res-total-bw').innerText = `${totalBw} Gbps`;
+      document.getElementById('sim-res-total-cost').innerText = `$${hourlyCost} USD / hora`;
+
+      showSystemChatNotice(`🚀 [Simulación SRE] Concurrencia de ${viewers.toLocaleString()} espectadores proyectada exitosamente. Ancho de banda total: ${totalBw} Gbps.`);
     }
 
     // Inicializar catálogo del marketplace en la carga

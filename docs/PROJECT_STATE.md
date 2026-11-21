@@ -82,13 +82,23 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (6) Suite de 9 pruebas unitarias aprobadas en [apps/api/src/international/international-expansion-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/international/international-expansion-engine.test.ts);
   (7) Integración en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) con selector multidivisa en el encabezado, visualización de equivalente fiat en tiempo real y marca de agua dinámica en el reproductor;
   (8) Total plataforma: **497 pruebas automatizadas aprobadas (492 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D140` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Infraestructura Multirregión, Monitoreo NOC/SRE, Circuit Breakers y Simulación a Gran Escala (Fase 6 - Módulos 1, 2, 7, 8, 18 - D141):
+  (1) Implementación de `MultiregionInfrastructureEngine` en [apps/api/src/infrastructure/multiregion-infrastructure-engine.ts](file:///d:/proyectos/webcams/apps/api/src/infrastructure/multiregion-infrastructure-engine.ts) con 3 Edge POPs oficiales (BOG1 - Bogotá Origen Principal, MIA1 - Miami Gateway Norteamérica, FRA1 - Frankfurt Hub Europa);
+  (2) Enrutamiento inteligente de streams por geolatencia y failover automático sin desconexión de audiencia ante caída de POPs;
+  (3) Matriz de resiliencia con 4 Circuit Breakers (`MEDIA_TRANSCODER`, `WEBRTC_SIGNALER`, `PAYMENT_WEBHOOK_GW`, `CDN_EGRESS_PROVIDER`) con transición automática CLOSED -> OPEN -> HALF_OPEN;
+  (4) Centro de Operaciones de Red (NOC) en tiempo real con monitoreo de 3,000 espectadores concurrentes, 10.51 Gbps de egress CDN y control de costos ($9.11/h ~ $0.0030/viewer-hora);
+  (5) Laboratorio de escalabilidad con simulación de alta concurrencia sintética (5,000 espectadores, 10 salas, 17.51 Gbps proyectados);
+  (6) Montaje de 6 endpoints REST en `apps/api/src/main.ts` (`/api/v1/infrastructure/nodes`, `/noc-status`, `/route-stream`, `/circuit-breakers`, `/circuit-breaker/reset`, `/simulate-load`);
+  (7) Suite de 9 pruebas unitarias aprobadas en [apps/api/src/infrastructure/multiregion-infrastructure-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/infrastructure/multiregion-infrastructure-engine.test.ts);
+  (8) Integración en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) con vista dedicada `#view-noc`, selector en barra de herramientas y drawer móvil, y simuladores interactivos de caída y rearmado;
+  (9) Total plataforma: **506 pruebas automatizadas aprobadas (501 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D141` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (492 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (501 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **497 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **506 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.

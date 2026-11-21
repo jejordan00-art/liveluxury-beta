@@ -56,6 +56,7 @@ import { UnifiedAdvancedEngine } from './advanced-features/unified-advanced-engi
 import { AppsMarketplaceEngine } from './apps-marketplace/apps-marketplace-engine.ts';
 import { ModelAndStudioAiCopilotEngine } from './ai-copilot/model-studio-copilot.ts';
 import { InternationalExpansionEngine } from './international/international-expansion-engine.ts';
+import { MultiregionInfrastructureEngine } from './infrastructure/multiregion-infrastructure-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -133,6 +134,7 @@ export async function bootstrap(customPort?: number) {
   const appsMarketplaceEngine = new AppsMarketplaceEngine();
   const modelStudioCopilotEngine = new ModelAndStudioAiCopilotEngine(process.env.APP_SECRET);
   const internationalExpansionEngine = new InternationalExpansionEngine(process.env.APP_SECRET);
+  const multiregionInfrastructureEngine = new MultiregionInfrastructureEngine();
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -1363,7 +1365,65 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 25. 404 No Encontrado
+      // 25. Infraestructura Multirregión, NOC y Resiliencia SRE (Fase 6)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/infrastructure/nodes' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: multiregionInfrastructureEngine.getNodes() });
+        return;
+      }
+
+      if (pathname === '/api/v1/infrastructure/noc-status' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: multiregionInfrastructureEngine.getNocSnapshot() });
+        return;
+      }
+
+      if (pathname === '/api/v1/infrastructure/route-stream' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const decision = multiregionInfrastructureEngine.routeStream({
+            clientCountry: body.clientCountry || 'CO',
+            protocol: body.protocol,
+            clientIp: req.socket.remoteAddress,
+          });
+          sendJson(200, { status: 'ok', data: decision });
+        } catch (err: any) {
+          sendJson(503, { status: 'error', code: 'ROUTING_UNAVAILABLE', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/infrastructure/circuit-breakers' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: multiregionInfrastructureEngine.getCircuits() });
+        return;
+      }
+
+      if (pathname === '/api/v1/infrastructure/circuit-breaker/reset' && req.method === 'POST') {
+        if (!session || session.role !== 'ADMIN') {
+          sendJson(403, { status: 'error', code: 'FORBIDDEN', message: 'Exclusivo para rol ADMIN.' });
+          return;
+        }
+        const body = await readJsonBody();
+        if (!body.circuitKey) {
+          sendJson(400, { status: 'error', code: 'INVALID_INPUT', message: 'Falta circuitKey.' });
+          return;
+        }
+        multiregionInfrastructureEngine.resetCircuit(body.circuitKey);
+        sendJson(200, { status: 'ok', message: `Circuito ${body.circuitKey} restablecido exitosamente a CLOSED.` });
+        return;
+      }
+
+      if (pathname === '/api/v1/infrastructure/simulate-load' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const sim = multiregionInfrastructureEngine.simulateHighScaleTraffic({
+          concurrentViewers: body.concurrentViewers || 5000,
+          targetStreamCount: body.targetStreamCount || 10,
+        });
+        sendJson(200, { status: 'ok', data: sim });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 26. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {
