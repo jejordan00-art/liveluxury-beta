@@ -57,6 +57,7 @@ import { AppsMarketplaceEngine } from './apps-marketplace/apps-marketplace-engin
 import { ModelAndStudioAiCopilotEngine } from './ai-copilot/model-studio-copilot.ts';
 import { InternationalExpansionEngine } from './international/international-expansion-engine.ts';
 import { MultiregionInfrastructureEngine } from './infrastructure/multiregion-infrastructure-engine.ts';
+import { ObsControlAndOverlaysEngine } from './obs/obs-control-overlays-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -135,6 +136,7 @@ export async function bootstrap(customPort?: number) {
   const modelStudioCopilotEngine = new ModelAndStudioAiCopilotEngine(process.env.APP_SECRET);
   const internationalExpansionEngine = new InternationalExpansionEngine(process.env.APP_SECRET);
   const multiregionInfrastructureEngine = new MultiregionInfrastructureEngine();
+  const obsControlAndOverlaysEngine = new ObsControlAndOverlaysEngine(process.env.APP_SECRET);
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -1423,7 +1425,130 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 26. 404 No Encontrado
+      // 26. Centro de Control OBS Studio y Overlays Profesionales (Fase 7)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/obs/session/register' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const modelId = session?.userId || body.modelUserId || 'usr_model_valentina';
+          const reg = obsControlAndOverlaysEngine.registerObsSession({
+            modelUserId: modelId,
+            roomId: body.roomId || 'room_valentina_live',
+            wsHost: body.wsHost || '127.0.0.1',
+            wsPort: body.wsPort || 4455,
+          });
+          sendJson(200, { status: 'ok', data: reg });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'OBS_REGISTRATION_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/obs/session' && req.method === 'GET') {
+        const modelId = session?.userId || query.modelUserId || 'usr_model_valentina';
+        const sess = obsControlAndOverlaysEngine.getObsSession(modelId);
+        sendJson(200, { status: 'ok', data: sess });
+        return;
+      }
+
+      if (pathname === '/api/v1/obs/scene/switch' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const modelId = session?.userId || body.modelUserId || 'usr_model_valentina';
+          const resSwitch = obsControlAndOverlaysEngine.switchScene(modelId, body.sceneId);
+          sendJson(200, { status: 'ok', data: resSwitch });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'SCENE_SWITCH_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/obs/dock-url' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const modelId = session?.userId || body.modelUserId || 'usr_model_valentina';
+        const dock = obsControlAndOverlaysEngine.generateCustomBrowserDockUrl({
+          modelUserId: modelId,
+          dockType: body.dockType || 'CHAT_DOCK',
+        });
+        sendJson(200, { status: 'ok', data: dock });
+        return;
+      }
+
+      if (pathname === '/api/v1/obs/overlays/create' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const modelId = session?.userId || body.modelUserId || 'usr_model_valentina';
+        const overlay = obsControlAndOverlaysEngine.createOverlay({
+          modelUserId: modelId,
+          roomId: body.roomId || 'room_valentina_live',
+          type: body.type || 'TIP_GOAL',
+          title: body.title || 'Nueva Meta',
+          accentColor: body.accentColor,
+          targetGoalTokens: body.targetGoalTokens,
+          currentGoalTokens: body.currentGoalTokens,
+        });
+        sendJson(201, { status: 'ok', data: overlay });
+        return;
+      }
+
+      if (pathname === '/api/v1/obs/overlays/list' && req.method === 'GET') {
+        const modelId = session?.userId || query.modelUserId || 'usr_model_valentina';
+        const list = obsControlAndOverlaysEngine.getOverlaysByModel(modelId);
+        sendJson(200, { status: 'ok', data: list });
+        return;
+      }
+
+      if (pathname === '/api/v1/obs/overlays/source-url' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const modelId = session?.userId || body.modelUserId || 'usr_model_valentina';
+        try {
+          const source = obsControlAndOverlaysEngine.generateBrowserSourceUrl(body.overlayId, modelId);
+          sendJson(200, { status: 'ok', data: source });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'OVERLAY_SOURCE_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/obs/overlays/event/dispatch' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const evt = obsControlAndOverlaysEngine.dispatchOverlayEvent({
+            overlayId: body.overlayId,
+            eventType: body.eventType || 'TIP_RECEIVED',
+            senderUsername: body.senderUsername || 'Espectador_VIP',
+            amountTokens: body.amountTokens || 25,
+            message: body.message,
+          });
+          sendJson(200, { status: 'ok', data: evt });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'EVENT_DISPATCH_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/obs/overlays/revoke' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const modelId = session?.userId || body.modelUserId || 'usr_model_valentina';
+        const revoked = obsControlAndOverlaysEngine.revokeOverlay(body.overlayId, modelId);
+        sendJson(200, { status: 'ok', data: { revoked } });
+        return;
+      }
+
+      if (pathname === '/api/v1/obs/telemetry/evaluate' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const evalStats = obsControlAndOverlaysEngine.evaluateObsTelemetry({
+          fps: body.fps || 60,
+          bitrateKbps: body.bitrateKbps || 6000,
+          droppedFramesPct: body.droppedFramesPct || 0,
+          cpuUsagePct: body.cpuUsagePct || 30,
+          streamDurationSeconds: body.streamDurationSeconds || 1800,
+        });
+        sendJson(200, { status: 'ok', data: evalStats });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 27. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {

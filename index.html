@@ -2100,6 +2100,9 @@
         <button onclick="switchStudioTab('apps')" id="studio-tab-apps" class="studio-subtab px-4 py-2 rounded-lg font-bold text-amber-300 hover:text-white hover:bg-[#211A35] transition flex items-center gap-1.5">
           🧩 Directorio de Apps & OBS (CB Portal)
         </button>
+        <button onclick="switchStudioTab('obs-center')" id="studio-tab-obs-center" class="studio-subtab px-4 py-2 rounded-lg font-bold text-cyan-300 hover:text-white hover:bg-[#211A35] transition flex items-center gap-1.5">
+          🎬 OBS Control & Overlays (Fase 7)
+        </button>
       </div>
 
       <!-- Panel 1: Cámara & Retorno en Vivo -->
@@ -2829,6 +2832,267 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- Panel 8: OBS Studio Control Center & Overlays Profesionales (Fase 7) -->
+      <div id="studio-panel-obs-center" class="studio-panel hidden space-y-5">
+        <!-- Header del OBS Control Center -->
+        <div class="bg-[#191328] border border-[#2b2146] rounded-2xl p-5 shadow-xl flex flex-wrap justify-between items-center gap-3">
+          <div>
+            <h4 class="font-bold text-base text-white flex items-center gap-2">
+              <span>🎬</span> Centro de Control OBS Studio (WebSocket v5) & Overlays
+            </h4>
+            <p class="text-xs text-zinc-400">
+              Conexión loopback protegida (127.0.0.1:4455), conmutación de escenas, Custom Browser Docks y superposiciones animadas para OBS
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="obs-ws-status-badge" class="px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              ● OBS v5: CONECTADO (127.0.0.1:4455)
+            </span>
+            <button onclick="testObsWebSocketConnection()" class="px-3 py-1 rounded-lg bg-[#211A35] hover:bg-[#2b2146] border border-[#342752] text-xs text-zinc-300 font-bold transition">
+              ↻ Probar Enlace
+            </button>
+          </div>
+        </div>
+
+        <!-- Fila 1: Conmutador de Escenas & Custom Docks -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 text-xs">
+          <!-- Conmutador de Escenas StreamDeck Web -->
+          <div class="lg:col-span-6 p-5 rounded-2xl bg-[#191328] border border-[#2b2146] space-y-4">
+            <div class="flex justify-between items-center border-b border-[#2b2146] pb-2">
+              <div>
+                <strong class="text-white text-sm block">🎛️ Conmutador de Escenas en Vivo (StreamDeck Web)</strong>
+                <span class="text-[11px] text-zinc-400">Cambia la escena en OBS Studio con 1 clic mediante WebSocket seguro</span>
+              </div>
+              <span id="active-scene-badge" class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px] font-bold">
+                Activa: Show Principal
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="switchObsScene('SCENE_CHATTING', 'Charla Inicial / Bienvenida')" id="btn-scene-SCENE_CHATTING" class="p-3.5 rounded-xl bg-[#211A35] hover:bg-[#2b2146] border border-[#342752] text-left transition flex flex-col justify-between space-y-1">
+                <span class="text-lg">💬</span>
+                <strong class="text-white block text-xs">Charla / Bienvenida</strong>
+                <span class="text-[10px] text-zinc-400">Cámara media + chat</span>
+              </button>
+
+              <button onclick="switchObsScene('SCENE_MAIN_SHOW', 'Show Principal en Vivo')" id="btn-scene-SCENE_MAIN_SHOW" class="p-3.5 rounded-xl gradient-luxury border border-[#EC4899]/50 text-left transition flex flex-col justify-between space-y-1 shadow-md glow-fuchsia">
+                <span class="text-lg">💃</span>
+                <strong class="text-white block text-xs">Show Principal</strong>
+                <span class="text-[10px] text-zinc-200">Plano completo 1080p60</span>
+              </button>
+
+              <button onclick="switchObsScene('SCENE_PRIVATE_VIP', 'Show Privado VIP')" id="btn-scene-SCENE_PRIVATE_VIP" class="p-3.5 rounded-xl bg-[#211A35] hover:bg-[#2b2146] border border-[#342752] text-left transition flex flex-col justify-between space-y-1">
+                <span class="text-lg">🔒</span>
+                <strong class="text-amber-300 block text-xs">Show Privado VIP</strong>
+                <span class="text-[10px] text-zinc-400">Cortina de privacidad</span>
+              </button>
+
+              <button onclick="switchObsScene('SCENE_BRB_PAUSE', 'Pausa / Volvemos Pronto')" id="btn-scene-SCENE_BRB_PAUSE" class="p-3.5 rounded-xl bg-[#211A35] hover:bg-[#2b2146] border border-[#342752] text-left transition flex flex-col justify-between space-y-1">
+                <span class="text-lg">🛡️</span>
+                <strong class="text-zinc-300 block text-xs">Pausa / Ya Regreso</strong>
+                <span class="text-[10px] text-zinc-400">Música sin video íntimo</span>
+              </button>
+            </div>
+
+            <div class="p-2.5 rounded-xl bg-[#140f21] border border-[#2b2146] text-[11px] text-zinc-400 flex items-center gap-2">
+              <span class="text-emerald-400">🔒</span>
+              <span>Protección Loopback: Solo conexiones desde <code>127.0.0.1</code> son procesadas. Cero puertos expuestos a WAN.</span>
+            </div>
+          </div>
+
+          <!-- Custom Browser Docks para OBS Studio -->
+          <div class="lg:col-span-6 p-5 rounded-2xl bg-[#191328] border border-[#2b2146] space-y-4">
+            <div class="flex justify-between items-center border-b border-[#2b2146] pb-2">
+              <div>
+                <strong class="text-white text-sm block">🪟 Docks Integrados para OBS Studio</strong>
+                <span class="text-[11px] text-zinc-400">Incrusta paneles web en ventanas nativas de OBS (Docks → Paneles web personalizados)</span>
+              </div>
+              <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px] font-bold">OBS v28+ Nativo</span>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] flex justify-between items-center">
+                <div>
+                  <strong class="text-white block text-xs">💬 Chat de Sala Interactivo (Dock)</strong>
+                  <span class="text-[10px] text-zinc-400">Lee y modera el chat público y whispers dentro de OBS</span>
+                </div>
+                <button onclick="copyObsDockUrl('CHAT_DOCK')" class="px-3 py-1.5 rounded-lg bg-[#342752] hover:bg-[#45346d] text-cyan-300 font-bold text-xs transition">
+                  Copiar URL Dock
+                </button>
+              </div>
+
+              <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] flex justify-between items-center">
+                <div>
+                  <strong class="text-white block text-xs">🎯 Monitor de Metas & Tip Menu (Dock)</strong>
+                  <span class="text-[10px] text-zinc-400">Visualiza el acumulado de propinas y activa metas sin salir de OBS</span>
+                </div>
+                <button onclick="copyObsDockUrl('TIPS_GOALS_DOCK')" class="px-3 py-1.5 rounded-lg bg-[#342752] hover:bg-[#45346d] text-cyan-300 font-bold text-xs transition">
+                  Copiar URL Dock
+                </button>
+              </div>
+
+              <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] flex justify-between items-center">
+                <div>
+                  <strong class="text-white block text-xs">📱 Botonera de Control Rápido (Dock)</strong>
+                  <span class="text-[10px] text-zinc-400">Botones de pánico, cortina, silenciador y cambio de escenas</span>
+                </div>
+                <button onclick="copyObsDockUrl('SCENE_CONTROL_DOCK')" class="px-3 py-1.5 rounded-lg bg-[#342752] hover:bg-[#45346d] text-cyan-300 font-bold text-xs transition">
+                  Copiar URL Dock
+                </button>
+              </div>
+            </div>
+
+            <p class="text-[10px] text-zinc-400">
+              Instrucciones: En OBS Studio ve a <strong>Docks → Paneles de explorador personalizados...</strong>, asigna un nombre y pega la URL firmada.
+            </p>
+          </div>
+        </div>
+
+        <!-- Fila 2: Diseñador de Overlays para OBS Browser Source -->
+        <div class="p-5 rounded-2xl bg-[#191328] border border-[#2b2146] space-y-4 text-xs">
+          <div class="flex flex-wrap justify-between items-center gap-3 border-b border-[#2b2146] pb-3">
+            <div>
+              <strong class="text-white text-base flex items-center gap-2">
+                <span>🎨</span> Diseñador de Overlays Profesionales para OBS Browser Source
+              </strong>
+              <p class="text-zinc-400 text-xs">Superposiciones gráficas ligeras a 60 FPS con transparencia alfa y tokens criptográficos HMAC</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="triggerOverlayTestAlert()" class="px-3.5 py-1.5 rounded-xl gradient-luxury text-white font-bold text-xs shadow glow-fuchsia transition">
+                ⚡ Disparar Alerta de Prueba (150 Fichas)
+              </button>
+              <button onclick="copyCurrentOverlayBrowserUrl()" class="px-3.5 py-1.5 rounded-xl bg-[#211A35] hover:bg-[#2b2146] border border-[#342752] text-cyan-300 font-bold text-xs transition">
+                📋 Copiar URL para OBS
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <!-- Selector y Configuración del Overlay -->
+            <div class="lg:col-span-5 space-y-3">
+              <div>
+                <label class="text-zinc-400 block text-[11px] mb-1 font-bold">Tipo de Overlay:</label>
+                <select id="obs-overlay-type-select" onchange="updateOverlayPreviewType(this.value)" class="w-full bg-[#101018] border border-[#342752] rounded-xl px-3 py-2 text-white font-semibold">
+                  <option value="ALERT_BOX" selected>🔔 Alert Box (Propinas, Seguidores y Club VIP)</option>
+                  <option value="TIP_GOAL">🎯 Barra de Meta de Fichas (Animada)</option>
+                  <option value="FOLLOWER_COUNTER">👥 Contador de Espectadores & Seguidores</option>
+                  <option value="TOP_TIPSTERS">🏆 Podio de Top Donantes de la Sesión</option>
+                </select>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-zinc-400 block text-[10px] mb-1 font-bold">Color de Acento:</label>
+                  <select id="obs-overlay-color-select" onchange="updateOverlayColor(this.value)" class="w-full bg-[#101018] border border-[#342752] rounded-lg px-2.5 py-1.5 text-white">
+                    <option value="#EC4899" selected>Magenta Luxury (#EC4899)</option>
+                    <option value="#8B5CF6">Púrpura Neón (#8B5CF6)</option>
+                    <option value="#F59E0B">Oro VIP (#F59E0B)</option>
+                    <option value="#06B6D4">Cyan Cyber (#06B6D4)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-zinc-400 block text-[10px] mb-1 font-bold">Efecto Animación:</label>
+                  <select id="obs-overlay-anim-select" class="w-full bg-[#101018] border border-[#342752] rounded-lg px-2.5 py-1.5 text-white">
+                    <option value="BOUNCE" selected>Rebote Suave (Bounce)</option>
+                    <option value="FADE">Desvanecimiento (Fade)</option>
+                    <option value="SLIDE_IN">Deslizamiento (Slide-In)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="text-zinc-400 block text-[10px] mb-1 font-bold">URL de Fuente de Navegador (Browser Source):</label>
+                <input type="text" id="obs-browser-source-url-input" readonly value="https://stream.liveluxury.co/overlays/render/ovl_valentina_alert?auth=a7c8e9f2b1d4..." class="w-full bg-[#101018] border border-[#342752] rounded-lg px-2.5 py-1.5 text-emerald-300 font-mono text-[11px]">
+              </div>
+
+              <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] text-[11px] text-zinc-300 space-y-1">
+                <strong>Configuración recomendada en OBS:</strong>
+                <p class="text-zinc-400">Ancho: <strong class="text-white">800 px</strong> | Alto: <strong class="text-white">600 px</strong> | FPS: <strong class="text-white">60</strong> | Apagar cuando no sea visible: <strong class="text-emerald-400">Sí</strong></p>
+              </div>
+            </div>
+
+            <!-- Vista Previa en Tiempo Real del Overlay (Simulación 60 FPS) -->
+            <div class="lg:col-span-7 bg-[#0a0710] border border-[#2b2146] rounded-xl p-4 flex flex-col items-center justify-center relative min-h-[220px] overflow-hidden">
+              <div class="absolute top-2 left-2 text-[10px] font-mono text-zinc-500">
+                [VISTA PREVIA DEL BROWSER SOURCE • FONDO TRANSPARENTE EN OBS]
+              </div>
+
+              <!-- Simulación de Alert Box -->
+              <div id="preview-overlay-alert-box" class="p-4 rounded-2xl bg-[#191328]/90 border-2 border-[#EC4899] shadow-2xl flex items-center gap-4 transition-all duration-300 transform scale-100">
+                <div class="w-12 h-12 rounded-full gradient-luxury flex items-center justify-center text-2xl shadow-lg glow-fuchsia animate-bounce">
+                  💎
+                </div>
+                <div>
+                  <span class="text-[11px] text-emerald-400 uppercase font-black tracking-wider block">¡NUEVA PROPINA RECIBIDA!</span>
+                  <strong class="text-white text-sm" id="preview-alert-username">Carlos_Medellin</strong>
+                  <span class="text-xs text-[#EC4899] font-mono font-bold block" id="preview-alert-amount">envió 150 FICHAS</span>
+                  <p class="text-[11px] text-zinc-300 italic mt-0.5" id="preview-alert-msg">"¡Bailas increíble Valentina, te ves hermosa hoy! ✨"</p>
+                </div>
+              </div>
+
+              <!-- Simulación de Barra de Meta (Oculta por defecto) -->
+              <div id="preview-overlay-tip-goal" class="hidden w-full max-w-md p-4 rounded-xl bg-[#191328]/95 border border-[#8B5CF6] space-y-2">
+                <div class="flex justify-between items-center text-xs">
+                  <strong class="text-white">🎯 Meta: Baile Exclusivo en Show Privado</strong>
+                  <span class="font-mono font-bold text-purple-300">750 / 1,000 Fichas (75%)</span>
+                </div>
+                <div class="w-full bg-[#101018] rounded-full h-3.5 overflow-hidden p-0.5 border border-[#342752]">
+                  <div class="h-full rounded-full gradient-luxury transition-all duration-500" style="width: 75%;"></div>
+                </div>
+                <div class="flex justify-between text-[10px] text-zinc-400">
+                  <span>Faltan 250 fichas</span>
+                  <span class="text-emerald-400">● 14 donadores</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fila 3: Stream Doctor & Telemetría en Vivo de OBS -->
+        <div class="p-5 rounded-2xl bg-[#191328] border border-[#2b2146] space-y-3 text-xs">
+          <div class="flex justify-between items-center border-b border-[#2b2146] pb-2">
+            <h4 class="font-bold text-sm text-white flex items-center gap-2">
+              <span>🩺</span> Stream Doctor: Diagnóstico de Salud de Transmisión OBS
+            </h4>
+            <span class="px-2.5 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+              SALUD EXCELENTE (100% Óptimo)
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752]">
+              <span class="text-[10px] text-zinc-400 block font-semibold">Tasa de Cuadros (FPS)</span>
+              <span class="text-lg font-black text-emerald-400 font-mono">59.94 FPS</span>
+              <span class="text-[10px] text-zinc-400 block">Sincronización suave</span>
+            </div>
+            <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752]">
+              <span class="text-[10px] text-zinc-400 block font-semibold">Bitrate de Video</span>
+              <span class="text-lg font-black text-white font-mono">6,000 kbps</span>
+              <span class="text-[10px] text-cyan-300 block">CBR Estable • Audio 160k</span>
+            </div>
+            <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752]">
+              <span class="text-[10px] text-zinc-400 block font-semibold">Cuadros Perdidos</span>
+              <span class="text-lg font-black text-emerald-400 font-mono">0.02%</span>
+              <span class="text-[10px] text-emerald-400 block">12 de 58,000 cuadros</span>
+            </div>
+            <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752]">
+              <span class="text-[10px] text-zinc-400 block font-semibold">Carga de CPU (OBS)</span>
+              <span class="text-lg font-black text-cyan-300 font-mono">18.4%</span>
+              <span class="text-[10px] text-zinc-400 block">GPU NVENC Activo</span>
+            </div>
+            <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752]">
+              <span class="text-[10px] text-zinc-400 block font-semibold">Tiempo Transmitido</span>
+              <span class="text-lg font-black text-purple-300 font-mono">01:42:15</span>
+              <span class="text-[10px] text-zinc-400 block">Sin desconexiones</span>
+            </div>
+          </div>
+          <p class="text-[11px] text-zinc-400 pt-1">
+            <strong>Diagnóstico Automático:</strong> Transmisión óptima a 1080p60. La red y la tarjeta gráfica operan dentro de los umbrales seguros recomendados para espectáculos de alta fidelidad.
+          </p>
+        </div>
+
       </div>
     </section>
 
@@ -6829,6 +7093,106 @@
       document.getElementById('sim-res-total-cost').innerText = `$${hourlyCost} USD / hora`;
 
       showSystemChatNotice(`🚀 [Simulación SRE] Concurrencia de ${viewers.toLocaleString()} espectadores proyectada exitosamente. Ancho de banda total: ${totalBw} Gbps.`);
+    }
+
+    // =========================================================================
+    // FASE 7: CENTRO DE CONTROL OBS STUDIO & OVERLAYS PROFESIONALES
+    // =========================================================================
+    function testObsWebSocketConnection() {
+      const badge = document.getElementById('obs-ws-status-badge');
+      if (badge) {
+        badge.className = 'px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 animate-pulse';
+        badge.innerText = '● OBS v5: VERIFICANDO ENLACE LOOPBACK...';
+        setTimeout(() => {
+          badge.className = 'px-3 py-1 rounded-full text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+          badge.innerText = '● OBS v5: CONECTADO (127.0.0.1:4455)';
+          showSystemChatNotice('🎬 [OBS WebSocket v5] Handshake loopback verificado exitosamente. OBS Studio v30 respondiendo.');
+        }, 350);
+      }
+    }
+
+    function switchObsScene(sceneId, sceneName) {
+      const sceneIds = ['SCENE_CHATTING', 'SCENE_MAIN_SHOW', 'SCENE_PRIVATE_VIP', 'SCENE_BRB_PAUSE'];
+      sceneIds.forEach(id => {
+        const btn = document.getElementById('btn-scene-' + id);
+        if (btn) {
+          btn.className = id === sceneId 
+            ? 'p-3.5 rounded-xl gradient-luxury border border-[#EC4899]/50 text-left transition flex flex-col justify-between space-y-1 shadow-md glow-fuchsia'
+            : 'p-3.5 rounded-xl bg-[#211A35] hover:bg-[#2b2146] border border-[#342752] text-left transition flex flex-col justify-between space-y-1';
+        }
+      });
+
+      const badge = document.getElementById('active-scene-badge');
+      if (badge) {
+        badge.innerText = 'Activa: ' + sceneName;
+      }
+
+      showSystemChatNotice(`🎛️ [OBS Control] Escena cambiada en OBS Studio a: "${sceneName}".`);
+    }
+
+    function copyObsDockUrl(dockType) {
+      const titles = {
+        CHAT_DOCK: 'Chat de Sala',
+        TIPS_GOALS_DOCK: 'Metas y Propinas',
+        SCENE_CONTROL_DOCK: 'Botonera de Control'
+      };
+      const dummyUrl = `https://stream.liveluxury.co/obs-dock/${dockType.toLowerCase()}?modelId=usr_model_valentina&token=a7c8e9f2b1d4e3&exp=2026-11-22T00:00:00Z`;
+      navigator.clipboard?.writeText(dummyUrl).catch(() => {});
+      showSystemChatNotice(`📋 [OBS Dock] URL para "${titles[dockType] || dockType}" copiada al portapapeles. Pégala en OBS Studio -> Docks.`);
+    }
+
+    function updateOverlayPreviewType(type) {
+      const alertBox = document.getElementById('preview-overlay-alert-box');
+      const tipGoal = document.getElementById('preview-overlay-tip-goal');
+      const urlInput = document.getElementById('obs-browser-source-url-input');
+
+      if (type === 'TIP_GOAL') {
+        alertBox?.classList.add('hidden');
+        tipGoal?.classList.remove('hidden');
+        if (urlInput) urlInput.value = 'https://stream.liveluxury.co/overlays/render/ovl_goal_7712?auth=c8e9f2b1d4a7...';
+      } else {
+        tipGoal?.classList.add('hidden');
+        alertBox?.classList.remove('hidden');
+        if (urlInput) urlInput.value = 'https://stream.liveluxury.co/overlays/render/ovl_alert_8912?auth=a7c8e9f2b1d4...';
+      }
+      showSystemChatNotice(`🎨 [Overlay Preview] Tipo de overlay seleccionado: ${type}.`);
+    }
+
+    function updateOverlayColor(colorHex) {
+      const alertBox = document.getElementById('preview-overlay-alert-box');
+      if (alertBox) {
+        alertBox.style.borderColor = colorHex;
+      }
+      showSystemChatNotice(`🎨 [Overlay Preview] Color de acento actualizado a: ${colorHex}.`);
+    }
+
+    function triggerOverlayTestAlert() {
+      const alertBox = document.getElementById('preview-overlay-alert-box');
+      const amountEl = document.getElementById('preview-alert-amount');
+      const userEl = document.getElementById('preview-alert-username');
+
+      if (alertBox) {
+        // Disparar animación
+        alertBox.classList.remove('scale-100');
+        alertBox.classList.add('scale-110');
+        setTimeout(() => {
+          alertBox.classList.remove('scale-110');
+          alertBox.classList.add('scale-100');
+        }, 400);
+
+        if (userEl) userEl.innerText = 'Carlos_Medellin (VIP Gold)';
+        if (amountEl) amountEl.innerText = 'envió 150 FICHAS';
+      }
+
+      showSystemChatNotice('🔔 [Alerta en Vivo] Evento de propina de 150 fichas despachado al overlay de OBS Browser Source.');
+    }
+
+    function copyCurrentOverlayBrowserUrl() {
+      const urlInput = document.getElementById('obs-browser-source-url-input');
+      if (urlInput) {
+        navigator.clipboard?.writeText(urlInput.value).catch(() => {});
+      }
+      showSystemChatNotice('📋 [Browser Source] URL firmada para OBS copiada. Configura tamaño 800x600 en OBS.');
     }
 
     // Inicializar catálogo del marketplace en la carga

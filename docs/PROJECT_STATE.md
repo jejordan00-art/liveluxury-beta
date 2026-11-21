@@ -92,13 +92,24 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (7) Suite de 9 pruebas unitarias aprobadas en [apps/api/src/infrastructure/multiregion-infrastructure-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/infrastructure/multiregion-infrastructure-engine.test.ts);
   (8) Integración en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) con vista dedicada `#view-noc`, selector en barra de herramientas y drawer móvil, y simuladores interactivos de caída y rearmado;
   (9) Total plataforma: **506 pruebas automatizadas aprobadas (501 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D141` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Centro de Control OBS Studio (WebSocket v5) y Overlays Profesionales (Fase 7 - Módulos 1 y 2 - D142):
+  (1) Matriz maestra de 20 módulos del ecosistema profesional en [docs/FASE_7_MATRIZ_ECOSISTEMA_OBS_DEV.md](file:///d:/proyectos/webcams/docs/FASE_7_MATRIZ_ECOSISTEMA_OBS_DEV.md);
+  (2) Implementación de `ObsControlAndOverlaysEngine` en [apps/api/src/obs/obs-control-overlays-engine.ts](file:///d:/proyectos/webcams/apps/api/src/obs/obs-control-overlays-engine.ts) con protocolo seguro OBS WebSocket v5 y restricción loopback (`127.0.0.1:4455`);
+  (3) Conmutador de escenas autenticado con catálogo autorizado (Charla Inicial, Show Principal, Privado VIP, Cortina Pausa);
+  (4) Generador de Custom Browser Docks nativos para OBS Studio (Chat en Vivo, Metas/Propinas, StreamDeck Web);
+  (5) Diseñador de Overlays para OBS Browser Source (Alert Box, Tip Goal Bar, Contadores) con URLs firmadas con HMAC SHA-256 revocables y animación ligera a 60 FPS;
+  (6) Stream Doctor con telemetría en vivo de OBS (FPS, bitrate, dropped frames, carga CPU) y diagnóstico proactivo;
+  (7) Montaje de 10 endpoints REST en `apps/api/src/main.ts` (`/api/v1/obs/session/register`, `/session`, `/scene/switch`, `/dock-url`, `/overlays/create`, `/overlays/list`, `/overlays/source-url`, `/overlays/event/dispatch`, `/overlays/revoke`, `/telemetry/evaluate`);
+  (8) Suite de 9 pruebas unitarias aprobadas en [apps/api/src/obs/obs-control-overlays-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/obs/obs-control-overlays-engine.test.ts);
+  (9) Integración en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) dentro de Creator Studio (`#studio-panel-obs-center`) con conmutador de escenas 1-clic y simulador de alerta de propina en tiempo real;
+  (10) Total plataforma: **515 pruebas automatizadas aprobadas (510 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D142` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (501 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (510 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **506 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **515 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
