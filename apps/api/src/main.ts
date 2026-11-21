@@ -63,6 +63,7 @@ import { SecurityCommandEngine } from './security-fraud/security-command-engine.
 import { GrowthEngine } from './growth/growth-engine.ts';
 import { PremiumMonetizationEngine } from './monetization-pro/premium-monetization-engine.ts';
 import { TrustAndSafetyEngine } from './trust-safety/trust-safety-engine.ts';
+import { SmartCommunicationEngine } from './communication/smart-communication-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -147,6 +148,7 @@ export async function bootstrap(customPort?: number) {
   const growthEngine = new GrowthEngine(process.env.APP_SECRET);
   const premiumMonetizationEngine = new PremiumMonetizationEngine(process.env.APP_SECRET);
   const trustAndSafetyEngine = new TrustAndSafetyEngine(process.env.APP_SECRET);
+  const smartCommunicationEngine = new SmartCommunicationEngine(process.env.APP_SECRET);
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -2141,6 +2143,200 @@ export async function bootstrap(customPort?: number) {
         } catch (err: any) {
           sendJson(400, { status: 'error', code: 'APPEAL_REVIEW_FAILED', message: err.message });
         }
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 32. Smart Communication & Community Center (Fase 14)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/communication/inbox' && req.method === 'GET') {
+        const userId = session?.userId || query.userId || 'valeria_evi';
+        const folder = (query.folder as any) || 'ALL';
+        const search = query.search as string;
+        const convs = smartCommunicationEngine.listConversations(userId, folder, search);
+        sendJson(200, { status: 'ok', data: convs });
+        return;
+      }
+
+      if (pathname === '/api/v1/communication/messages' && req.method === 'GET') {
+        const conversationId = query.conversationId as string;
+        const userId = session?.userId || query.userId || 'valeria_evi';
+        try {
+          const msgs = smartCommunicationEngine.getMessages(conversationId, userId);
+          sendJson(200, { status: 'ok', data: msgs });
+        } catch (err: any) {
+          sendJson(403, { status: 'error', code: 'ACCESS_DENIED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/communication/send' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const result = smartCommunicationEngine.sendMessage({
+            senderId: body.senderId || session?.userId || 'anonymous_sender',
+            senderRole: body.senderRole || session?.role || 'VIEWER',
+            recipientId: body.recipientId,
+            content: body.content,
+            replyToMessageId: body.replyToMessageId,
+          });
+          sendJson(201, { status: 'ok', data: result });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'SEND_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/communication/request/respond' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const updated = smartCommunicationEngine.respondToMessageRequest(
+            body.conversationId,
+            body.modelId || session?.userId || 'valeria_evi',
+            body.action
+          );
+          sendJson(200, { status: 'ok', data: updated });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'REQUEST_RESPONSE_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/communication/ai-assistant/suggestions' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const suggestions = smartCommunicationEngine.generateAiChatSuggestions(
+            body.conversationId,
+            body.modelId || session?.userId || 'valeria_evi'
+          );
+          sendJson(200, { status: 'ok', data: suggestions });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'SUGGESTIONS_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/communication/reaction' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const reacted = smartCommunicationEngine.addReaction(
+            body.messageId,
+            body.userId || session?.userId || 'valeria_evi',
+            body.emoji
+          );
+          sendJson(200, { status: 'ok', data: reacted });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'REACTION_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/communication/pin' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const pinned = smartCommunicationEngine.togglePinMessage(
+            body.conversationId,
+            body.messageId,
+            body.modelId || session?.userId || 'valeria_evi'
+          );
+          sendJson(200, { status: 'ok', data: pinned });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'PIN_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/communication/preferences' && req.method === 'GET') {
+        const modelId = query.modelId || session?.userId || 'valeria_evi';
+        const prefs = smartCommunicationEngine.getModelPreferences(modelId);
+        sendJson(200, { status: 'ok', data: prefs });
+        return;
+      }
+
+      if (pathname === '/api/v1/communication/preferences' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const modelId = body.modelId || session?.userId || 'valeria_evi';
+        const updated = smartCommunicationEngine.updateModelPreferences(modelId, body);
+        sendJson(200, { status: 'ok', data: updated });
+        return;
+      }
+
+      if (pathname === '/api/v1/communication/community/channels' && req.method === 'GET') {
+        const modelId = query.modelId || 'valeria_evi';
+        const viewerTier = (query.viewerTier as any) || 'FREE_FOLLOWERS';
+        const channels = smartCommunicationEngine.getCommunityChannels(modelId, viewerTier);
+        sendJson(200, { status: 'ok', data: channels });
+        return;
+      }
+
+      if (pathname === '/api/v1/communication/community/posts' && req.method === 'GET') {
+        const channelId = query.channelId as string;
+        const viewerTier = (query.viewerTier as any) || 'FREE_FOLLOWERS';
+        try {
+          const posts = smartCommunicationEngine.listCommunityPosts(channelId, viewerTier);
+          sendJson(200, { status: 'ok', data: posts });
+        } catch (err: any) {
+          sendJson(403, { status: 'error', code: 'TIER_REQUIRED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/communication/community/posts' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const post = smartCommunicationEngine.publishCommunityPost({
+            modelId: body.modelId || session?.userId || 'valeria_evi',
+            channelId: body.channelId,
+            content: body.content,
+            attachments: body.attachments,
+            scheduledFor: body.scheduledFor,
+          });
+          sendJson(201, { status: 'ok', data: post });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'POST_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/communication/quick-replies' && req.method === 'GET') {
+        const modelId = query.modelId || session?.userId || 'valeria_evi';
+        const replies = smartCommunicationEngine.listQuickReplies(modelId);
+        sendJson(200, { status: 'ok', data: replies });
+        return;
+      }
+
+      if (pathname === '/api/v1/communication/quick-replies' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const created = smartCommunicationEngine.createQuickReply({
+          modelId: body.modelId || session?.userId || 'valeria_evi',
+          shortcut: body.shortcut,
+          category: body.category || 'GREETING',
+          title: body.title,
+          content: body.content,
+        });
+        sendJson(201, { status: 'ok', data: created });
+        return;
+      }
+
+      if (pathname === '/api/v1/communication/studio/messages' && req.method === 'GET') {
+        const studioId = query.studioId as string || 'studio_poblado_med';
+        const channelId = query.channelId as string || 'general';
+        const messages = smartCommunicationEngine.listStudioMessages(studioId, channelId);
+        sendJson(200, { status: 'ok', data: messages });
+        return;
+      }
+
+      if (pathname === '/api/v1/communication/studio/messages' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const msg = smartCommunicationEngine.sendStudioMessage({
+          studioId: body.studioId || 'studio_poblado_med',
+          channelId: body.channelId || 'general',
+          senderId: body.senderId || session?.userId || 'user_1',
+          senderName: body.senderName || 'Usuario Estudio',
+          senderRole: body.senderRole || session?.role || 'STUDIO',
+          content: body.content,
+        });
+        sendJson(201, { status: 'ok', data: msg });
         return;
       }
 

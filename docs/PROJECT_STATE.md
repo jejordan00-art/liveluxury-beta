@@ -161,13 +161,27 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (10) Suite de 9 pruebas unitarias aprobadas en [apps/api/src/trust-safety/trust-safety-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/trust-safety/trust-safety-engine.test.ts);
   (11) Integración en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) con vista dedicada `#view-trust-safety`, modal de consentimientos y panel soberano para modelos;
   (12) Total plataforma: **560 pruebas automatizadas aprobadas (555 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D147` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Smart Communication Center, Inbox Unificado, Comunidades VIP, Traducción y Asistente IA (Fase 14 - Módulos 1 a 28 - D148):
+  (1) Matriz maestra de 28 módulos de comunicación y comunidades en [docs/FASE_14_MATRIZ_COMUNICACION_COMUNIDADES.md](file:///d:/proyectos/webcams/docs/FASE_14_MATRIZ_COMUNICACION_COMUNIDADES.md);
+  (2) Implementación de `SmartCommunicationEngine` en [apps/api/src/communication/smart-communication-engine.ts](file:///d:/proyectos/webcams/apps/api/src/communication/smart-communication-engine.ts) con Smart Communication Center (layout de 3 columnas: inbox unificado, chat activo y asistente/comunidades);
+  (3) Inbox unificado con 7 carpetas (Todos, No leídos, Seguidores, Suscriptores, VIP, Solicitudes, Archivados) y buscador en tiempo real;
+  (4) Mensajería privada enriquecida con confirmaciones de lectura, emojis, reacciones interactivas, mensajes fijados por la modelo y traducción bidireccional automática;
+  (5) Puerta de enlace y solicitudes de mensaje (InboundPolicy: ANYONE, FOLLOWERS_ONLY, SUBSCRIBERS_ONLY, VIP_ONLY) con filtro antispam y acciones de aceptar, rechazar o bloquear;
+  (6) AI Chat Assistant (HITL) con 3 sugerencias contextuales, resumen de hilos y detección de estafas/pagos externos (Nequi, etc.);
+  (7) Comunidades VIP multinivel (Free Followers, Tier Fan, Tier VIP, Tier Elite) con canales temáticos (#anuncios, #general, #fans, #vip, #elite) y publicaciones programadas;
+  (8) Plantillas de respuestas rápidas (!horarios, !privado, !vip, !gracias);
+  (9) Canales operativos para estudios con blindaje de privacidad (los estudios no leen DMs de modelos);
+  (10) Montaje de 12 endpoints REST en `apps/api/src/main.ts` (`/api/v1/communication/*`);
+  (11) Suite de 9 pruebas unitarias aprobadas en [apps/api/src/communication/smart-communication-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/communication/smart-communication-engine.test.ts);
+  (12) Integración en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) con vista dedicada `#view-communication`, modal de publicaciones comunitarias y bandeja de entrada en tiempo real;
+  (13) Total plataforma: **569 pruebas automatizadas aprobadas (564 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D148` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (555 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (564 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **560 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **569 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.

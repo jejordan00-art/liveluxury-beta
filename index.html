@@ -293,6 +293,11 @@
               <p class="text-[11px] text-zinc-300 mt-0.5">"Gracias por seguirme desde Medellín ✨"</p>
             </div>
           </div>
+          <div class="border-t border-[#2b2146] pt-2 flex justify-end">
+            <button onclick="switchView('communication'); toggleHeaderDropdown('dm');" class="text-[11px] font-bold text-[#8B5CF6] hover:text-[#EC4899] transition">
+              Abrir Smart Communication Center (Fase 14) →
+            </button>
+          </div>
         </div>
 
         <!-- DROPDOWN FLOTANTE: CENTRO DE NOTIFICACIONES -->
@@ -398,6 +403,7 @@
           <button onclick="switchView('noc'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-purple-300 hover:text-white hover:bg-[#211A35] transition font-bold">🌐 NOC & Infraestructura SRE (Fase 6)</button>
           <button onclick="switchView('growth'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">🚀 Growth Command Center (Fase 10)</button>
           <button onclick="switchView('trust-safety'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-rose-300 hover:text-white hover:bg-[#211A35] transition font-bold">🛡️ Trust & Safety Command Center (Fase 13)</button>
+          <button onclick="switchView('communication'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-fuchsia-300 hover:text-white hover:bg-[#211A35] transition font-bold">💬 Smart Communication & Comunidades (Fase 14)</button>
         </div>
       </div>
 
@@ -469,6 +475,7 @@
           <option value="noc">🌐 NOC & Infraestructura SRE (Fase 6)</option>
           <option value="growth">🚀 Growth Command Center (Fase 10)</option>
           <option value="trust-safety">🛡️ Trust & Safety Command Center (Fase 13)</option>
+          <option value="communication">💬 Smart Communication & Comunidades (Fase 14)</option>
         </select>
       </div>
 
@@ -5791,6 +5798,396 @@
     </div>
 
     <!-- ========================================================================= -->
+    <!-- 18. VISTA: SMART COMMUNICATION & COMMUNITY CENTER (FASE 14)                 -->
+    <!-- ========================================================================= -->
+    <section id="view-communication" class="view-panel hidden space-y-6">
+      <div class="bg-[#191328] border border-[#2b2146] rounded-2xl p-6 space-y-6 shadow-xl">
+        <!-- HEADER PRINCIPAL -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#2b2146] pb-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/30 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-fuchsia-400 animate-pulse"></span> SMART COMMUNICATION ACTIVO
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                FASE 14 • COMUNIDADES VIP
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                TRADUCCIÓN EN VIVO
+              </span>
+            </div>
+            <h3 class="font-black text-xl text-white mt-1 flex items-center gap-2">
+              💬 Smart Communication & Community Center
+            </h3>
+            <p class="text-xs text-zinc-400">
+              Inbox unificado para creadoras, mensajería privada protegida, comunidades temáticas por nivel y asistente de IA
+            </p>
+          </div>
+
+          <!-- Selector de Estado de Disponibilidad Soberano -->
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-zinc-400 font-bold hidden sm:inline">Mi Estado:</span>
+            <select id="comm-availability-status" onchange="changeAvailabilityStatus(this.value)" class="bg-[#211A35] border border-[#342752] text-white text-xs font-bold rounded-xl px-3 py-1.5 focus:outline-none focus:border-[#8B5CF6] cursor-pointer">
+              <option value="AVAILABLE" selected>🟢 Disponible (En Línea)</option>
+              <option value="BUSY">🔴 Ocupada</option>
+              <option value="STREAMING">🟣 Transmitiendo</option>
+              <option value="AWAY">🟡 Ausente</option>
+              <option value="INVISIBLE">👻 Invisible</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 5 TARJETAS HUD DE COMUNICACIÓN -->
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+          <div class="p-4 rounded-xl bg-[#101018] border border-[#2b2146] space-y-1">
+            <span class="text-[10px] uppercase font-bold text-zinc-500 block">Conversaciones Activas</span>
+            <span class="text-xl font-black text-white font-mono" id="comm-kpi-convs">5 Chats</span>
+            <span class="text-[10px] text-purple-300 block">DMs 100% Cifrados</span>
+          </div>
+          <div class="p-4 rounded-xl bg-[#101018] border border-[#2b2146] space-y-1">
+            <span class="text-[10px] uppercase font-bold text-zinc-500 block">Mensajes No Leídos</span>
+            <span class="text-xl font-black text-amber-400 font-mono" id="comm-kpi-unread">1 Nuevo</span>
+            <span class="text-[10px] text-amber-300/80 block">Atención prioritaria</span>
+          </div>
+          <div class="p-4 rounded-xl bg-[#101018] border border-[#2b2146] space-y-1">
+            <span class="text-[10px] uppercase font-bold text-zinc-500 block">Miembros Comunidad</span>
+            <span class="text-xl font-black text-emerald-400 font-mono" id="comm-kpi-members">1,480</span>
+            <span class="text-[10px] text-emerald-300/80 block">+12 hoy</span>
+          </div>
+          <div class="p-4 rounded-xl bg-[#101018] border border-[#2b2146] space-y-1">
+            <span class="text-[10px] uppercase font-bold text-zinc-500 block">Solicitudes Pendientes</span>
+            <span class="text-xl font-black text-rose-400 font-mono" id="comm-kpi-requests">1 Pendiente</span>
+            <span class="text-[10px] text-zinc-400 block">Filtro antispam activo</span>
+          </div>
+          <div class="p-4 rounded-xl bg-[#101018] border border-[#2b2146] space-y-1">
+            <span class="text-[10px] uppercase font-bold text-zinc-500 block">Suscriptores VIP</span>
+            <span class="text-xl font-black text-fuchsia-400 font-mono" id="comm-kpi-vip">42 Miembros</span>
+            <span class="text-[10px] text-fuchsia-300 block">Canales exclusivos</span>
+          </div>
+        </div>
+
+        <!-- LAYOUT PRINCIPAL DE 3 COLUMNAS: INBOX, CHAT ACTIVO Y ASISTENTE/COMUNIDADES -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 min-h-[600px]">
+          
+          <!-- COLUMNA 1: SIDEBAR DE BANDEJA DE ENTRADA (3 COLS) -->
+          <div class="lg:col-span-3 bg-[#101018] border border-[#2b2146] rounded-2xl p-4 flex flex-col space-y-3">
+            <div class="flex justify-between items-center border-b border-[#2b2146] pb-2">
+              <strong class="text-white text-xs uppercase tracking-wider font-bold">📥 Bandeja de Entrada</strong>
+              <span class="text-[10px] text-purple-300 font-mono">@valeria_evi</span>
+            </div>
+
+            <!-- Buscador de Mensajes -->
+            <div class="relative">
+              <input type="text" id="comm-search-input" oninput="filterConversationsUI(this.value)" placeholder="Buscar mensaje o usuario..." class="w-full bg-[#191328] border border-[#342752] rounded-xl px-3 py-1.5 text-xs text-white focus:outline-none focus:border-[#8B5CF6]">
+            </div>
+
+            <!-- Filtros de Carpetas -->
+            <div class="flex flex-wrap gap-1 text-[11px]">
+              <button onclick="switchFolderUI('ALL')" class="comm-folder-btn px-2.5 py-1 rounded-lg bg-purple-600 text-white font-bold transition">Todos</button>
+              <button onclick="switchFolderUI('UNREAD')" class="comm-folder-btn px-2 py-1 rounded-lg bg-[#191328] text-zinc-400 hover:text-white transition">No leídos</button>
+              <button onclick="switchFolderUI('VIP')" class="comm-folder-btn px-2 py-1 rounded-lg bg-[#191328] text-amber-300 hover:text-white transition font-bold">VIP</button>
+              <button onclick="switchFolderUI('REQUESTS')" class="comm-folder-btn px-2 py-1 rounded-lg bg-[#191328] text-rose-300 hover:text-white transition">Solicitudes (1)</button>
+              <button onclick="switchFolderUI('ARCHIVED')" class="comm-folder-btn px-2 py-1 rounded-lg bg-[#191328] text-zinc-500 hover:text-white transition">Archivados</button>
+            </div>
+
+            <!-- Lista de Conversaciones -->
+            <div class="flex-1 space-y-1.5 overflow-y-auto custom-scrollbar pr-1 max-h-[460px]" id="comm-conversations-list">
+              <!-- Conversación 1: Activa -->
+              <div onclick="selectConversationUI('viewer_carlos')" class="p-3 rounded-xl bg-[#211A35] border border-[#EC4899]/50 cursor-pointer transition space-y-1">
+                <div class="flex justify-between items-center">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <strong class="text-white text-xs">Carlos Restrepo</strong>
+                    <span class="px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 text-[9px] font-bold">VIP Oro</span>
+                  </div>
+                  <span class="text-[10px] text-zinc-400">12:45 PM</span>
+                </div>
+                <p class="text-[11px] text-zinc-300 truncate">"Hola Valeria, me encantó tu show de anoche..."</p>
+                <div class="flex justify-between items-center text-[10px]">
+                  <span class="text-purple-300">Medellín, Colombia</span>
+                  <span class="px-1.5 py-0.2 rounded-full bg-[#EC4899] text-white font-bold text-[9px]">1</span>
+                </div>
+              </div>
+
+              <!-- Conversación 2 -->
+              <div onclick="selectConversationUI('andres_bogota')" class="p-3 rounded-xl bg-[#191328] hover:bg-[#211A35] border border-[#2b2146] cursor-pointer transition space-y-1">
+                <div class="flex justify-between items-center">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-zinc-600"></span>
+                    <strong class="text-zinc-200 text-xs">Andrés Gómez</strong>
+                    <span class="px-1.5 py-0.2 rounded bg-purple-500/20 text-purple-300 text-[9px] font-bold">Fan</span>
+                  </div>
+                  <span class="text-[10px] text-zinc-500">Ayer</span>
+                </div>
+                <p class="text-[11px] text-zinc-400 truncate">"¿A qué hora transmites hoy? Tengo tokens listos."</p>
+              </div>
+
+              <!-- Conversación 3 -->
+              <div onclick="selectConversationUI('diego_vip')" class="p-3 rounded-xl bg-[#191328] hover:bg-[#211A35] border border-[#2b2146] cursor-pointer transition space-y-1">
+                <div class="flex justify-between items-center">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <strong class="text-zinc-200 text-xs">Diego Knight</strong>
+                    <span class="px-1.5 py-0.2 rounded bg-cyan-500/20 text-cyan-300 text-[9px] font-bold">Elite</span>
+                  </div>
+                  <span class="text-[10px] text-zinc-500">18 Nov</span>
+                </div>
+                <p class="text-[11px] text-zinc-400 truncate">"Gracias por la dedicatoria privada 💎"</p>
+              </div>
+
+              <!-- Solicitud Pendiente -->
+              <div id="comm-item-request-99" class="p-3 rounded-xl bg-rose-950/20 border border-rose-500/30 space-y-2">
+                <div class="flex justify-between items-center">
+                  <strong class="text-rose-300 text-xs">@new_viewer_99</strong>
+                  <span class="px-1.5 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[9px] font-bold">Solicitud</span>
+                </div>
+                <p class="text-[11px] text-zinc-300 truncate">"Hola amor, ¿aceptas shows privados?"</p>
+                <div class="flex gap-1.5">
+                  <button onclick="acceptRequestUI('new_viewer_99')" class="flex-1 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10px] transition">Aceptar</button>
+                  <button onclick="rejectRequestUI('new_viewer_99')" class="flex-1 py-1 rounded bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-bold text-[10px] transition">Rechazar</button>
+                  <button onclick="blockRequestUI('new_viewer_99')" class="px-2 py-1 rounded bg-rose-600/30 hover:bg-rose-600 text-rose-200 font-bold text-[10px] transition">Bloquear</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMNA 2: VENTANA DE MENSAJERÍA RICA EN TIEMPO REAL (5 COLS) -->
+          <div class="lg:col-span-5 bg-[#101018] border border-[#2b2146] rounded-2xl flex flex-col overflow-hidden">
+            <!-- Header del Chat Activo -->
+            <div class="p-3.5 bg-[#191328] border-b border-[#2b2146] flex justify-between items-center">
+              <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full gradient-luxury text-white font-black flex items-center justify-center text-xs shadow-md">
+                  C
+                </div>
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <strong class="text-white text-xs" id="comm-active-user-title">Carlos Restrepo</strong>
+                    <span class="text-[10px] text-emerald-400">● En Línea</span>
+                  </div>
+                  <span class="text-[10px] text-zinc-400">@viewer_carlos • Miembro VIP Oro • 🇨🇴 Medellín</span>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1 text-xs">
+                <button onclick="togglePinNoticeUI()" class="p-1.5 rounded-lg bg-[#211A35] text-purple-300 hover:text-white" title="Fijar mensaje en conversación">📌</button>
+                <button onclick="toggleAutoTranslateUI()" class="p-1.5 rounded-lg bg-[#211A35] text-emerald-300 hover:text-white" title="Traductor en tiempo real">🌐 ES</button>
+                <button onclick="blockCurrentChatUserUI()" class="p-1.5 rounded-lg bg-[#211A35] text-rose-400 hover:text-white" title="Bloquear usuario">🚫</button>
+              </div>
+            </div>
+
+            <!-- Mensaje Fijado -->
+            <div id="comm-pinned-banner" class="bg-purple-950/40 border-b border-purple-500/30 px-3 py-1.5 flex justify-between items-center text-[11px] text-purple-200">
+              <div class="flex items-center gap-1.5 truncate">
+                <span>📌</span>
+                <span class="truncate"><strong>Mensaje Fijado:</strong> "Mi show privado exclusivo es de 60 TEST/minuto."</span>
+              </div>
+              <button onclick="this.parentElement.classList.add('hidden')" class="text-zinc-400 hover:text-white ml-2">✕</button>
+            </div>
+
+            <!-- Área de Mensajes con Scroll -->
+            <div class="flex-1 p-4 space-y-3 overflow-y-auto custom-scrollbar max-h-[380px]" id="comm-chat-thread">
+              <!-- Mensaje entrante -->
+              <div class="flex flex-col items-start space-y-1">
+                <div class="flex items-center gap-1.5 text-[10px] text-zinc-500">
+                  <span class="font-bold text-purple-300">@viewer_carlos</span>
+                  <span>12:45 PM</span>
+                </div>
+                <div class="p-3 rounded-2xl rounded-tl-sm bg-[#191328] border border-[#2b2146] text-xs text-zinc-200 max-w-[85%] space-y-1 shadow-md">
+                  <p>Hola Valeria, me encantó tu show de anoche en Medellín. ¿A qué hora estás conectada hoy para un privado?</p>
+                </div>
+                <!-- Reacciones -->
+                <div class="flex items-center gap-1 pl-1">
+                  <button onclick="reactToMessageUI(this, '❤️')" class="px-1.5 py-0.5 rounded-full bg-[#211A35] border border-[#342752] text-[10px] hover:border-[#EC4899] transition">❤️ 1</button>
+                  <button onclick="reactToMessageUI(this, '🔥')" class="px-1.5 py-0.5 rounded-full bg-[#211A35] border border-[#342752] text-[10px] hover:border-amber-400 transition">🔥</button>
+                </div>
+              </div>
+
+              <!-- Mensaje saliente de la modelo -->
+              <div class="flex flex-col items-end space-y-1">
+                <div class="flex items-center gap-1.5 text-[10px] text-zinc-500">
+                  <span>12:47 PM</span>
+                  <span class="font-bold text-[#EC4899]">Tú</span>
+                </div>
+                <div class="p-3 rounded-2xl rounded-tr-sm gradient-luxury text-white text-xs max-w-[85%] shadow-md">
+                  <p>¡Hola Carlos! Muchas gracias mi amor. Hoy inicio transmisión pública a las 20:00 COT y de 22:00 en adelante tengo espacio para shows privados 1-a-1 ✨</p>
+                </div>
+                <span class="text-[9px] text-emerald-400 font-mono">✓✓ Leído 12:48 PM</span>
+              </div>
+            </div>
+
+            <!-- Selector de Plantillas Rápidas & Asistente IA -->
+            <div class="px-3 pt-2 bg-[#140f21] border-t border-[#2b2146] flex items-center justify-between gap-2 overflow-x-auto custom-scrollbar">
+              <span class="text-[10px] font-bold text-zinc-500 uppercase shrink-0">Respuestas Rápidas:</span>
+              <div class="flex gap-1.5 shrink-0">
+                <button onclick="insertQuickReply('!horarios')" class="px-2 py-0.5 rounded bg-[#211A35] hover:bg-[#342752] text-zinc-300 text-[10px] font-mono transition">!horarios</button>
+                <button onclick="insertQuickReply('!privado')" class="px-2 py-0.5 rounded bg-[#211A35] hover:bg-[#342752] text-zinc-300 text-[10px] font-mono transition">!privado</button>
+                <button onclick="insertQuickReply('!vip')" class="px-2 py-0.5 rounded bg-[#211A35] hover:bg-[#342752] text-zinc-300 text-[10px] font-mono transition">!vip</button>
+                <button onclick="insertQuickReply('!gracias')" class="px-2 py-0.5 rounded bg-[#211A35] hover:bg-[#342752] text-zinc-300 text-[10px] font-mono transition">!gracias</button>
+              </div>
+              <button onclick="triggerAiSuggestionsUI()" class="px-2.5 py-0.5 rounded-lg bg-purple-600/30 hover:bg-purple-600 text-purple-200 border border-purple-500/40 text-[10px] font-bold transition shrink-0 flex items-center gap-1">
+                <span>🤖</span> Sugerencias IA
+              </button>
+            </div>
+
+            <!-- Input de Envío de Mensaje -->
+            <div class="p-3 bg-[#140f21] flex items-center gap-2">
+              <input type="text" id="comm-chat-input" onkeydown="if(event.key === 'Enter') sendChatMessageUI()" placeholder="Escribe un mensaje privado seguro..." class="flex-1 bg-[#191328] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-[#8B5CF6]">
+              <button onclick="sendChatMessageUI()" class="px-4 py-2 rounded-xl gradient-luxury text-white font-bold text-xs shadow-md glow-fuchsia hover:opacity-90 transition">
+                Enviar
+              </button>
+            </div>
+          </div>
+
+          <!-- COLUMNA 3: ASISTENTE IA, COMUNIDADES VIP & ESTUDIO (4 COLS) -->
+          <div class="lg:col-span-4 space-y-4">
+            
+            <!-- TARJETA 1: AI CHAT ASSISTANT (SUGERENCIAS HITL) -->
+            <div class="p-4 rounded-2xl bg-[#101018] border border-[#2b2146] space-y-3">
+              <div class="flex justify-between items-center border-b border-[#2b2146] pb-2">
+                <strong class="text-white text-xs flex items-center gap-1.5 font-bold">
+                  <span>🤖</span> AI Chat Assistant — Sugerencias de Respuesta
+                </strong>
+                <span class="px-2 py-0.2 rounded bg-purple-500/20 text-purple-300 text-[9px] font-bold">HITL Activo</span>
+              </div>
+
+              <p class="text-[11px] text-zinc-400 leading-relaxed">
+                Haz clic en cualquier sugerencia redactada por la IA para insertarla en el mensaje antes de enviarlo:
+              </p>
+
+              <div class="space-y-1.5" id="comm-ai-suggestions-list">
+                <div onclick="useAiSuggestion(this.innerText)" class="p-2.5 rounded-xl bg-[#191328] hover:bg-[#211A35] border border-[#342752] text-[11px] text-purple-200 cursor-pointer transition">
+                  "¡Hola Carlos! Sí, hoy transmito de 20:00 a 00:00 COT. ¿Te gustaría reservar tu privado ahora?"
+                </div>
+                <div onclick="useAiSuggestion(this.innerText)" class="p-2.5 rounded-xl bg-[#191328] hover:bg-[#211A35] border border-[#342752] text-[11px] text-zinc-300 cursor-pointer transition">
+                  "¡Muchas gracias por acompañarme anoche! Me hace muy feliz que disfrutes el show 💖"
+                </div>
+                <div onclick="useAiSuggestion(this.innerText)" class="p-2.5 rounded-xl bg-[#191328] hover:bg-[#211A35] border border-[#342752] text-[11px] text-zinc-300 cursor-pointer transition">
+                  "Recuerda que con tu membresía VIP tienes descuento especial en el tiempo de privado."
+                </div>
+              </div>
+
+              <div class="p-2 rounded-lg bg-emerald-950/30 border border-emerald-500/30 text-[10px] text-emerald-300 flex items-center gap-1.5">
+                <span>🛡️</span>
+                <span>Auditoría de seguridad: Sin enlaces sospechosos ni solicitudes de pago externo.</span>
+              </div>
+            </div>
+
+            <!-- TARJETA 2: COMUNIDADES VIP & CANALES TEMÁTICOS -->
+            <div class="p-4 rounded-2xl bg-[#101018] border border-[#2b2146] space-y-3">
+              <div class="flex justify-between items-center border-b border-[#2b2146] pb-2">
+                <strong class="text-white text-xs flex items-center gap-1.5 font-bold">
+                  <span>👑</span> Comunidades VIP & Canales
+                </strong>
+                <button onclick="toggleNewPostModal()" class="px-2 py-0.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[10px] transition">
+                  + Publicar
+                </button>
+              </div>
+
+              <!-- Selector de Canal de Comunidad -->
+              <div class="flex flex-wrap gap-1 text-[10px]">
+                <button onclick="switchCommunityChannelUI('anuncios')" class="px-2 py-1 rounded-lg bg-purple-600 text-white font-bold">📢 #anuncios</button>
+                <button onclick="switchCommunityChannelUI('general')" class="px-2 py-1 rounded-lg bg-[#191328] text-zinc-300 hover:text-white">💬 #general</button>
+                <button onclick="switchCommunityChannelUI('fans')" class="px-2 py-1 rounded-lg bg-[#191328] text-fuchsia-300 hover:text-white">💗 #fans</button>
+                <button onclick="switchCommunityChannelUI('vip')" class="px-2 py-1 rounded-lg bg-[#191328] text-amber-300 hover:text-white font-bold">👑 #vip</button>
+                <button onclick="switchCommunityChannelUI('elite')" class="px-2 py-1 rounded-lg bg-[#191328] text-cyan-300 hover:text-white font-bold">💎 #elite</button>
+              </div>
+
+              <!-- Publicación activa en canal -->
+              <div class="p-3 rounded-xl bg-[#191328] border border-[#342752] space-y-2 text-xs" id="comm-channel-feed">
+                <div class="flex justify-between items-center text-[10px]">
+                  <strong class="text-purple-300">📢 Canal #anuncios (Público Seguidores)</strong>
+                  <span class="text-zinc-500">Hace 2 horas</span>
+                </div>
+                <p class="text-[11px] text-zinc-200">
+                  "¡Hola a todos mis seguidores! Esta noche tendremos show temático de lencería roja y ruleta interactiva a las 21:00 COT. ¡Los espero con muchas sorpresas! ✨"
+                </p>
+                <div class="flex justify-between items-center text-[10px] text-zinc-400 pt-1 border-t border-[#2b2146]">
+                  <span>❤️ 48 Likes</span>
+                  <span>💬 16 Comentarios</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- TARJETA 3: CANAL OPERATIVO DE ESTUDIO (AISLADO DE DMs) -->
+            <div class="p-4 rounded-2xl bg-[#101018] border border-[#2b2146] space-y-3">
+              <div class="flex justify-between items-center border-b border-[#2b2146] pb-2">
+                <strong class="text-white text-xs flex items-center gap-1.5 font-bold">
+                  <span>🏢</span> Coordinación Operativa de Estudio
+                </strong>
+                <span class="px-2 py-0.2 rounded bg-cyan-500/20 text-cyan-300 text-[9px] font-bold">Canal Sede Poblado</span>
+              </div>
+
+              <div class="p-2.5 rounded-xl bg-[#191328] border border-[#342752] text-[11px] space-y-1">
+                <div class="flex justify-between text-zinc-400 text-[10px]">
+                  <strong class="text-cyan-300">Diego (Técnico de Sede)</strong>
+                  <span>11:30 AM</span>
+                </div>
+                <p class="text-zinc-200">"Calibración de cámara 4K y micrófono Shure completada en Cabina 2. Todo listo para tu turno."</p>
+              </div>
+
+              <div class="flex gap-2">
+                <input type="text" id="comm-studio-reply-input" placeholder="Mensaje interno para el estudio..." class="flex-1 bg-[#191328] border border-[#342752] rounded-xl px-2.5 py-1.5 text-xs text-white focus:outline-none focus:border-cyan-500">
+                <button onclick="sendStudioReplyUI()" class="px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition">
+                  Enviar
+                </button>
+              </div>
+              <p class="text-[9px] text-zinc-500">
+                🔒 Blindaje de privacidad: La administración del estudio no tiene acceso a tus conversaciones privadas con espectadores.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- MODAL DE PUBLICACIÓN EN COMUNIDAD (FASE 14)                                -->
+    <!-- ========================================================================= -->
+    <div id="new-community-post-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+      <div class="bg-[#191328] border border-[#342752] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+        <div class="flex justify-between items-center border-b border-[#2b2146] pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-xl">📢</span>
+            <h3 class="font-bold text-sm text-white">Publicar en Comunidad VIP</h3>
+          </div>
+          <button onclick="toggleNewPostModal()" class="text-zinc-400 hover:text-white p-1">✕</button>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="text-[11px] font-bold text-zinc-300 block mb-1">Canal de Destino:</label>
+            <select id="modal-post-channel" class="w-full bg-[#140f21] border border-[#342752] rounded-xl px-3 py-2 text-white focus:outline-none focus:border-[#8B5CF6]">
+              <option value="anuncios">📢 #anuncios (Todos los seguidores)</option>
+              <option value="general">💬 #general (Charla comunitaria)</option>
+              <option value="fans">💗 #fans (Tier 1 Fans)</option>
+              <option value="vip">👑 #vip (Tier 2 VIP Oro)</option>
+              <option value="elite">💎 #elite (Tier 3 Diamante Elite)</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-zinc-300 block mb-1">Contenido de la Publicación:</label>
+            <textarea id="modal-post-content" rows="4" placeholder="Escribe tu anuncio, mensaje especial o adelanto exclusivo..." class="w-full bg-[#140f21] border border-[#342752] rounded-xl p-3 text-white focus:outline-none focus:border-[#8B5CF6]"></textarea>
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-zinc-300 block mb-1">Programar Publicación (Opcional):</label>
+            <input type="datetime-local" id="modal-post-schedule" class="w-full bg-[#140f21] border border-[#342752] rounded-xl px-3 py-2 text-zinc-300 focus:outline-none focus:border-[#8B5CF6]">
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-2">
+          <button onclick="toggleNewPostModal()" class="flex-1 py-2.5 rounded-xl bg-[#211A35] hover:bg-[#342752] text-zinc-300 font-bold text-xs transition">
+            Cancelar
+          </button>
+          <button onclick="submitNewCommunityPost()" class="flex-1 py-2.5 rounded-xl gradient-luxury text-white font-bold text-xs shadow-md glow-fuchsia transition">
+            Publicar Ahora
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
     <!-- MODAL DE ACCESO A SHOW PRIVADO CON CONTRASEÑA                              -->
     <!-- ========================================================================= -->
     <div id="password-private-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -9171,6 +9568,215 @@
 
     function refreshTrustSafetyData() {
       alert('Datos de Trust & Safety Command Center sincronizados con el backend.');
+    }
+
+    // =========================================================================
+    // FUNCIONES SMART COMMUNICATION & COMMUNITY CENTER (FASE 14)
+    // =========================================================================
+    function changeAvailabilityStatus(status) {
+      const labels = {
+        'AVAILABLE': '🟢 Disponible (En Línea)',
+        'BUSY': '🔴 Ocupada',
+        'STREAMING': '🟣 Transmitiendo',
+        'AWAY': '🟡 Ausente',
+        'INVISIBLE': '👻 Invisible'
+      };
+      alert(`Estado de disponibilidad actualizado a: ${labels[status] || status}`);
+    }
+
+    function filterConversationsUI(query) {
+      const q = query.toLowerCase();
+      const items = document.querySelectorAll('#comm-conversations-list > div');
+      items.forEach(item => {
+        item.classList.toggle('hidden', !item.innerText.toLowerCase().includes(q));
+      });
+    }
+
+    function switchFolderUI(folder) {
+      document.querySelectorAll('.comm-folder-btn').forEach(btn => {
+        btn.className = 'comm-folder-btn px-2 py-1 rounded-lg bg-[#191328] text-zinc-400 hover:text-white transition';
+      });
+      event.target.className = 'comm-folder-btn px-2.5 py-1 rounded-lg bg-purple-600 text-white font-bold transition';
+
+      const reqItem = document.getElementById('comm-item-request-99');
+      if (reqItem) {
+        reqItem.classList.toggle('hidden', folder !== 'ALL' && folder !== 'REQUESTS');
+      }
+    }
+
+    function selectConversationUI(userId) {
+      const title = document.getElementById('comm-active-user-title');
+      if (userId === 'viewer_carlos') {
+        title.innerText = 'Carlos Restrepo';
+      } else if (userId === 'andres_bogota') {
+        title.innerText = 'Andrés Gómez';
+      } else if (userId === 'diego_vip') {
+        title.innerText = 'Diego Knight';
+      } else {
+        title.innerText = `@${userId}`;
+      }
+    }
+
+    function acceptRequestUI(userId) {
+      const req = document.getElementById('comm-item-request-99');
+      if (req) {
+        req.className = 'p-3 rounded-xl bg-[#211A35] border border-emerald-500/50 cursor-pointer transition space-y-1';
+        req.innerHTML = `
+          <div class="flex justify-between items-center">
+            <strong class="text-white text-xs">@${userId}</strong>
+            <span class="text-[9px] text-emerald-400 font-bold">Aceptado</span>
+          </div>
+          <p class="text-[11px] text-zinc-300">Solicitud aprobada. Conversación abierta.</p>
+        `;
+      }
+      alert(`✓ Solicitud de @${userId} aceptada. Ahora puedes conversar en privado.`);
+      const kpi = document.getElementById('comm-kpi-requests');
+      if (kpi) kpi.innerText = '0 Pendientes';
+    }
+
+    function rejectRequestUI(userId) {
+      const req = document.getElementById('comm-item-request-99');
+      if (req) req.remove();
+      alert(`Solicitud de @${userId} rechazada.`);
+      const kpi = document.getElementById('comm-kpi-requests');
+      if (kpi) kpi.innerText = '0 Pendientes';
+    }
+
+    function blockRequestUI(userId) {
+      const req = document.getElementById('comm-item-request-99');
+      if (req) req.remove();
+      alert(`🚫 Usuario @${userId} bloqueado. No podrá volver a enviarte solicitudes.`);
+      const kpi = document.getElementById('comm-kpi-requests');
+      if (kpi) kpi.innerText = '0 Pendientes';
+    }
+
+    function togglePinNoticeUI() {
+      const banner = document.getElementById('comm-pinned-banner');
+      banner.classList.toggle('hidden');
+    }
+
+    function toggleAutoTranslateUI() {
+      alert('🌐 Traductor en vivo activado: Los mensajes entrantes en otros idiomas se traducirán automáticamente al español.');
+    }
+
+    function blockCurrentChatUserUI() {
+      if (confirm('¿Bloquear a este usuario de tus mensajes privados y transmisiones?')) {
+        alert('Usuario bloqueado de tus mensajes directos.');
+      }
+    }
+
+    function reactToMessageUI(btn, emoji) {
+      if (!btn.innerText.includes('1')) {
+        btn.innerText = `${emoji} 1`;
+        btn.classList.add('bg-[#EC4899]/30', 'border-[#EC4899]');
+      } else {
+        btn.innerText = emoji;
+        btn.classList.remove('bg-[#EC4899]/30', 'border-[#EC4899]');
+      }
+    }
+
+    function insertQuickReply(shortcut) {
+      const input = document.getElementById('comm-chat-input');
+      const templates = {
+        '!horarios': 'Transmito todos los días de 20:00 a 00:00 COT (Hora Colombia). ¡Te espero!',
+        '!privado': 'Mi show privado exclusivo es de 60 TEST/minuto con Cam2Cam bidireccional y sonido HD. Puedes reservarlo directo en mi sala.',
+        '!vip': 'Con tu Membresía VIP desbloqueas mi galería completa, chat prioritario dorado y 15% de descuento en shows privados.',
+        '!gracias': '¡Muchísimas gracias por tu apoyo y tus fichas! Haces que este show sea increíble 💖'
+      };
+      input.value = templates[shortcut] || shortcut;
+      input.focus();
+    }
+
+    function triggerAiSuggestionsUI() {
+      const box = document.getElementById('comm-ai-suggestions-list');
+      box.classList.toggle('ring-2');
+      box.classList.toggle('ring-purple-500');
+    }
+
+    function useAiSuggestion(text) {
+      const clean = text.replace(/^"|"$/g, '').trim();
+      const input = document.getElementById('comm-chat-input');
+      input.value = clean;
+      input.focus();
+    }
+
+    function sendChatMessageUI() {
+      const input = document.getElementById('comm-chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const thread = document.getElementById('comm-chat-thread');
+      const msgElem = document.createElement('div');
+      msgElem.className = 'flex flex-col items-end space-y-1';
+      msgElem.innerHTML = `
+        <div class="flex items-center gap-1.5 text-[10px] text-zinc-500">
+          <span>Ahora</span>
+          <span class="font-bold text-[#EC4899]">Tú</span>
+        </div>
+        <div class="p-3 rounded-2xl rounded-tr-sm gradient-luxury text-white text-xs max-w-[85%] shadow-md">
+          <p>${text}</p>
+        </div>
+        <span class="text-[9px] text-emerald-400 font-mono">✓✓ Entregado</span>
+      `;
+      thread.appendChild(msgElem);
+      thread.scrollTop = thread.scrollHeight;
+      input.value = '';
+    }
+
+    function switchCommunityChannelUI(slug) {
+      const feed = document.getElementById('comm-channel-feed');
+      const data = {
+        'anuncios': { title: '📢 Canal #anuncios (Público Seguidores)', body: '¡Hola a todos mis seguidores! Esta noche tendremos show temático de lencería roja y ruleta interactiva a las 21:00 COT. ¡Los espero con muchas sorpresas! ✨' },
+        'general': { title: '💬 Canal #general (Charla Comunitaria)', body: 'Bienvenidos a mi sala general de charla. ¿Qué planes tienen para el fin de semana?' },
+        'fans': { title: '💗 Canal #fans (Exclusivo Miembros Fan)', body: 'Foto adelanto detrás de cámaras de la sesión de fotos de hoy en El Poblado 💖 Exclusivo para miembros Fans.' },
+        'vip': { title: '👑 Canal #vip (Exclusivo Miembros VIP Oro)', body: 'Set fotográfico VIP desbloqueado (10 fotos exclusivas) y encuesta para el vestuario de la próxima semana.' },
+        'elite': { title: '💎 Canal #elite (Exclusivo Miembros Elite)', body: 'Video saludo personalizado 4K y enlace para reunión privada VIP mensual este viernes.' },
+      };
+
+      const ch = data[slug] || data['anuncios'];
+      feed.innerHTML = `
+        <div class="flex justify-between items-center text-[10px]">
+          <strong class="text-purple-300">${ch.title}</strong>
+          <span class="text-zinc-500">Actualizado</span>
+        </div>
+        <p class="text-[11px] text-zinc-200">${ch.body}</p>
+        <div class="flex justify-between items-center text-[10px] text-zinc-400 pt-1 border-t border-[#2b2146]">
+          <span>❤️ 52 Likes</span>
+          <span>💬 19 Comentarios</span>
+        </div>
+      `;
+    }
+
+    function toggleNewPostModal() {
+      const modal = document.getElementById('new-community-post-modal');
+      modal.classList.toggle('hidden');
+    }
+
+    function submitNewCommunityPost() {
+      const channel = document.getElementById('modal-post-channel').value;
+      const content = document.getElementById('modal-post-content').value.trim();
+      const schedule = document.getElementById('modal-post-schedule').value;
+
+      if (!content) {
+        alert('Por favor escribe el contenido de la publicación.');
+        return;
+      }
+
+      toggleNewPostModal();
+      if (schedule) {
+        alert(`✓ Publicación programada con éxito para el canal #${channel} el ${schedule}.`);
+      } else {
+        alert(`✓ Publicación compartida exitosamente en el canal #${channel}.`);
+        switchCommunityChannelUI(channel);
+      }
+    }
+
+    function sendStudioReplyUI() {
+      const input = document.getElementById('comm-studio-reply-input');
+      const text = input.value.trim();
+      if (!text) return;
+      alert(`✓ Mensaje interno enviado al equipo de la sede Poblado: "${text}"`);
+      input.value = '';
     }
 
     // Inicializar catálogo del marketplace en la carga
