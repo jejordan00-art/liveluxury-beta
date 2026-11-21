@@ -72,6 +72,7 @@ import { BusinessOperationsEngine } from './business-intelligence/business-opera
 import { InnovationLabEngine } from './innovation-lab/innovation-lab-engine.ts';
 import { SmartStreamingEngineV4 } from './streaming/smart-streaming-engine-v4.ts';
 import { AiMediaStudioEngine } from './media/ai-media-studio-engine.ts';
+import { ImmersiveLiveXrEngine } from './xr/immersive-live-xr-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -165,6 +166,7 @@ export async function bootstrap(customPort?: number) {
   const innovationLabEngine = new InnovationLabEngine(process.env.APP_SECRET);
   const smartStreamingEngineV4 = new SmartStreamingEngineV4(process.env.APP_SECRET);
   const aiMediaStudioEngine = new AiMediaStudioEngine();
+  const immersiveLiveXrEngine = new ImmersiveLiveXrEngine(process.env.APP_SECRET);
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -3173,7 +3175,116 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 35. 404 No Encontrado
+      // 35. IMMERSIVE LIVE XR (FASE 23)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/immersive-xr/kpis' && req.method === 'GET') {
+        const kpis = immersiveLiveXrEngine.getXrControlCenterKPIs();
+        sendJson(200, { status: 'ok', data: kpis });
+        return;
+      }
+
+      if (pathname === '/api/v1/immersive-xr/detect' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const caps = immersiveLiveXrEngine.detectDeviceCapabilities(body.userAgent || '', body.webXrAvailable);
+        sendJson(200, { status: 'ok', data: caps });
+        return;
+      }
+
+      if (pathname === '/api/v1/immersive-xr/broadcast/start' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const session = immersiveLiveXrEngine.startXrBroadcasterSession(body);
+        sendJson(201, { status: 'ok', data: session });
+        return;
+      }
+
+      if (pathname === '/api/v1/immersive-xr/broadcast/update' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const updated = immersiveLiveXrEngine.updateXrSessionSettings(body.sessionId, body.updates);
+          sendJson(200, { status: 'ok', data: updated });
+        } catch (err: any) {
+          sendJson(404, { status: 'error', code: 'XR_SESSION_NOT_FOUND', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/immersive-xr/broadcast/stop' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const stopped = immersiveLiveXrEngine.stopXrSession(body.sessionId);
+        sendJson(stopped ? 200 : 404, { status: stopped ? 'ok' : 'error', data: { stopped } });
+        return;
+      }
+
+      if (pathname?.startsWith('/api/v1/immersive-xr/broadcast/') && req.method === 'GET') {
+        const sessionId = pathname.replace('/api/v1/immersive-xr/broadcast/', '');
+        const session = immersiveLiveXrEngine.getXrSession(decodeURIComponent(sessionId));
+        if (session) {
+          sendJson(200, { status: 'ok', data: session });
+        } else {
+          sendJson(404, { status: 'error', code: 'XR_SESSION_NOT_FOUND', message: 'Sesión XR no encontrada.' });
+        }
+        return;
+      }
+
+      if (pathname?.startsWith('/api/v1/immersive-xr/lounges/') && req.method === 'GET') {
+        const roomId = pathname.replace('/api/v1/immersive-xr/lounges/', '');
+        const lounge = immersiveLiveXrEngine.getVirtualLounge(decodeURIComponent(roomId));
+        if (lounge) {
+          sendJson(200, { status: 'ok', data: lounge });
+        } else {
+          sendJson(404, { status: 'error', code: 'LOUNGE_NOT_FOUND', message: 'Sala virtual no encontrada.' });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/immersive-xr/lounges/join' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const updatedLounge = immersiveLiveXrEngine.joinVirtualLounge(body.roomId, body.user);
+          sendJson(200, { status: 'ok', data: updatedLounge });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'JOIN_LOUNGE_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/immersive-xr/spatial-audio/calculate' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const calc = immersiveLiveXrEngine.calculateSpatialAudio(body.coords);
+        sendJson(200, { status: 'ok', data: calc });
+        return;
+      }
+
+      if (pathname === '/api/v1/immersive-xr/comfort/evaluate' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const evalResult = immersiveLiveXrEngine.evaluateXrComfortAndQuality(body.fps, body.isRotating);
+        sendJson(200, { status: 'ok', data: evalResult });
+        return;
+      }
+
+      if (pathname === '/api/v1/immersive-xr/diagnostics/ai' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const diag = immersiveLiveXrEngine.runAiImmersiveDiagnostics(body.telemetry);
+        sendJson(200, { status: 'ok', data: diag });
+        return;
+      }
+
+      if (pathname === '/api/v1/immersive-xr/finops/estimate' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const finops = immersiveLiveXrEngine.calculateFinOpsCostEstimate(body.activeStreams, body.avgBitrateKbps);
+        sendJson(200, { status: 'ok', data: finops });
+        return;
+      }
+
+      if (pathname === '/api/v1/immersive-xr/laboratory/synthetic' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const pattern = immersiveLiveXrEngine.generateSyntheticXrPattern(body.format);
+        sendJson(200, { status: 'ok', data: pattern });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 36. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {

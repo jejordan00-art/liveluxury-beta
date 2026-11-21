@@ -412,6 +412,7 @@
           <button onclick="switchView('innovation-lab'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-yellow-300 hover:text-white hover:bg-[#211A35] transition font-bold">💡 Innovation Lab & Next-Gen (Fase 20)</button>
           <button onclick="switchView('smart-streaming'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">⚡ Smart Streaming 4.0 (Fase 21)</button>
           <button onclick="switchView('media-studio'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-fuchsia-300 hover:text-white hover:bg-[#211A35] transition font-bold">🎨 AI Media Studio Pro (Fase 22)</button>
+          <button onclick="switchView('immersive-xr'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-[#211A35] transition font-bold">🥽 Immersive Live XR (Fase 23)</button>
         </div>
       </div>
 
@@ -492,6 +493,7 @@
           <option value="innovation-lab">💡 Innovation Lab & Next-Gen Streaming (Fase 20)</option>
           <option value="smart-streaming">⚡ Smart Streaming Engine 4.0 (Fase 21)</option>
           <option value="media-studio">🎨 AI Media Studio Pro (Fase 22)</option>
+          <option value="immersive-xr">🥽 Immersive Live XR & VR 360° (Fase 23)</option>
         </select>
       </div>
 
@@ -9236,6 +9238,284 @@
     </section>
 
     <!-- ========================================================================= -->
+    <!-- 27. VISTA: IMMERSIVE LIVE XR & VIRTUAL EXPERIENCES (FASE 23)              -->
+    <!-- ========================================================================= -->
+    <section id="view-immersive-xr" class="view-panel hidden space-y-6">
+      <div class="bg-[#191328] border border-[#2b2146] rounded-2xl p-6 space-y-6 shadow-xl">
+        <!-- HEADER PRINCIPAL -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#2b2146] pb-4">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span> IMMERSIVE LIVE XR
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                FASE 23 • WEBXR & THREE.JS
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-pink-500/20 text-pink-300 border border-pink-500/30">
+                VR180 STEREO SBS
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                SPATIAL AUDIO HRTF
+              </span>
+            </div>
+            <h3 class="font-black text-xl text-white mt-1 flex items-center gap-2">
+              🥽 Immersive Live XR — Realidad Virtual, 360° & Salones 3D
+            </h3>
+            <p class="text-xs text-zinc-400">
+              Arquitectura inmersiva universal: video 180° hemisférico estereoscópico, panorámico 360° orbital con mouse/touch, salones 3D interactivos, audio posicional 3D y WebXR para Meta Quest y PC VR
+            </p>
+          </div>
+          <!-- SELECTOR DE FORMATO XR -->
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-zinc-400 font-semibold">Proyección XR:</span>
+            <select id="xr-format-select" onchange="switchXrFormatUI(this.value)" class="bg-[#120d1f] border border-[#342752] text-xs text-cyan-300 font-bold rounded-xl px-3 py-1.5 focus:outline-none focus:border-[#8B5CF6] cursor-pointer shadow-sm">
+              <option value="VR180_STEREO_SBS" selected>🥽 VR180 Estéreo SBS (Meta Quest / PC VR)</option>
+              <option value="EQUIRECTANGULAR_360_MONO">🌐 Panorámico 360° (Mouse & Móvil Touch)</option>
+              <option value="VR180_STEREO_TAB">🕶️ VR180 Top-and-Bottom (3D TV / Pasivo)</option>
+              <option value="CONVENTIONAL_2D">📺 Plano Convencional 2D (Modo Clásico)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- HUD DE TELEMETRÍA Y CONTROL XR -->
+        <div class="grid grid-cols-2 md:grid-cols-6 gap-3">
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Sesiones XR Activas</p>
+            <p class="text-lg md:text-xl font-black text-white mt-0.5" id="xr-kpi-sessions">3 Salas VR</p>
+            <p class="text-[10px] text-emerald-400">WebRTC SFU XR Online</p>
+          </div>
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Tasa de Refresco</p>
+            <p class="text-lg md:text-xl font-black text-cyan-400 mt-0.5" id="xr-kpi-fps">89.4 FPS</p>
+            <p class="text-[10px] text-emerald-300">Confort Certificado (>= 72)</p>
+          </div>
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Latencia Media SFU</p>
+            <p class="text-lg md:text-xl font-black text-emerald-400 mt-0.5" id="xr-kpi-latency">195 ms</p>
+            <p class="text-[10px] text-zinc-400">Interactiva Bidireccional</p>
+          </div>
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Audio Espacial</p>
+            <p class="text-lg md:text-xl font-black text-purple-300 mt-0.5" id="xr-kpi-audio">HRTF 3D</p>
+            <p class="text-[10px] text-zinc-400">Atenuación Inversa Activa</p>
+          </div>
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Aforo Salón 3D</p>
+            <p class="text-lg md:text-xl font-black text-amber-400 mt-0.5" id="xr-kpi-lounge">18 / 25 VIP</p>
+            <p class="text-[10px] text-amber-300">Suite Presidencial</p>
+          </div>
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Ancho de Banda XR</p>
+            <p class="text-lg md:text-xl font-black text-fuchsia-300 mt-0.5" id="xr-kpi-bandwidth">18.5 Mbps</p>
+            <p class="text-[10px] text-zinc-400">~$0.04/h por espectador</p>
+          </div>
+        </div>
+
+        <!-- REPRODUCTOR UNIVERSAL XR & SIMULADOR ORBITAL -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <!-- ÁREA CENTRAL DEL REPRODUCTOR PANORÁMICO / ESTEREO (8 COLS) -->
+          <div class="lg:col-span-8 space-y-4">
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-4 space-y-3">
+              <div class="flex justify-between items-center border-b border-[#2b2146] pb-2 text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="font-bold text-white text-sm" id="xr-player-title">Show Inmersivo VR180 Estereoscópico en Vivo — Valeria</span>
+                  <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold text-[10px]" id="xr-status-badge">SESIÓN WEBRTC XR ACTIVA</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="recenterXrOrientationUI()" class="px-2.5 py-1 rounded-lg bg-[#211A35] hover:bg-[#342752] text-zinc-300 font-bold text-[11px] border border-[#342752] transition flex items-center gap-1">
+                    <span>🎯</span> Recentrar (Alt+C)
+                  </button>
+                  <button onclick="toggleXrComfortVignetteUI()" id="btn-xr-vignette" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold text-[11px] border border-emerald-500/40 transition flex items-center gap-1">
+                    <span>🛡️</span> Viñeta Confort: ON
+                  </button>
+                </div>
+              </div>
+
+              <!-- LIENZO SIMULADO DE VISTA 360° / VR180 CON CONTROLES ORBITALES -->
+              <div class="relative aspect-video bg-black rounded-xl overflow-hidden border border-[#342752] flex items-center justify-center shadow-inner group select-none">
+                <!-- Imagen panorámica con transformación CSS 3D -->
+                <img id="xr-canvas-image" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1600&q=85" alt="XR Panorama" class="w-full h-full object-cover transition-transform duration-200" style="transform: scale(1.1) translate(0px, 0px);">
+
+                <!-- Overlay de modo estereoscópico SBS (Side-by-Side) -->
+                <div id="xr-sbs-divider" class="absolute inset-y-0 left-1/2 w-0.5 bg-cyan-400/80 shadow-[0_0_10px_#06b6d4] pointer-events-none flex items-center justify-center">
+                  <span class="bg-black/80 px-2 py-0.5 rounded text-[8px] text-cyan-300 font-mono -rotate-90">OJO IZQ | OJO DER</span>
+                </div>
+
+                <!-- VIÑETEADO DINÁMICO DE CONFORT (ANTI-MAREO POR MOVIMIENTO) -->
+                <div id="xr-comfort-vignette" class="absolute inset-0 pointer-events-none transition-opacity duration-300 opacity-0 bg-[radial-gradient(ellipse_at_center,_transparent_45%,_rgba(0,0,0,0.85)_100%)]"></div>
+
+                <!-- CONTROLES ORBITALES FLOTANTES (MOUSE / TOUCH) -->
+                <div class="absolute bottom-4 left-4 flex gap-1.5 bg-black/70 backdrop-blur-md p-1.5 rounded-xl border border-white/20 text-white">
+                  <button onclick="rotate360PanoramaUI(-25, 0)" class="w-8 h-8 rounded-lg bg-[#211A35] hover:bg-[#342752] flex items-center justify-center font-bold text-xs transition" title="Girar Izquierda">◀</button>
+                  <button onclick="rotate360PanoramaUI(0, -15)" class="w-8 h-8 rounded-lg bg-[#211A35] hover:bg-[#342752] flex items-center justify-center font-bold text-xs transition" title="Mirar Arriba">▲</button>
+                  <button onclick="rotate360PanoramaUI(0, 15)" class="w-8 h-8 rounded-lg bg-[#211A35] hover:bg-[#342752] flex items-center justify-center font-bold text-xs transition" title="Mirar Abajo">▼</button>
+                  <button onclick="rotate360PanoramaUI(25, 0)" class="w-8 h-8 rounded-lg bg-[#211A35] hover:bg-[#342752] flex items-center justify-center font-bold text-xs transition" title="Girar Derecha">▶</button>
+                </div>
+
+                <!-- GIZMO 3D DE ORIENTACIÓN Y CAMPO DE VISIÓN (FOV) -->
+                <div class="absolute top-4 right-4 bg-black/70 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/20 text-[10px] text-zinc-300 flex items-center gap-2">
+                  <span class="text-cyan-400 font-bold">Yaw: <span id="xr-val-yaw">0°</span></span>
+                  <span class="text-purple-300 font-bold">Pitch: <span id="xr-val-pitch">0°</span></span>
+                  <span class="text-emerald-400 font-bold">FOV: 180°</span>
+                </div>
+
+                <!-- HUD INMERSIVO FLOTANTE: PROPINA SEGURA (ANTI-GESTO ACCIDENTAL) -->
+                <div class="absolute top-4 left-4 bg-black/80 backdrop-blur-md p-3 rounded-xl border border-purple-500/40 text-xs text-white space-y-2 max-w-[220px]">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-amber-400 font-bold">💎 Propinas 3D Seguras</span>
+                  </div>
+                  <p class="text-[10px] text-zinc-300">Las propinas en VR exigen confirmación intencional de 2 pasos para prevenir cobros accidentales.</p>
+                  <button onclick="confirmXrTipUI(25)" class="w-full py-1 rounded-lg gradient-luxury text-white font-bold text-[10px] shadow-sm glow-fuchsia transition">
+                    Confirmar Envío 25 TEST
+                  </button>
+                </div>
+
+                <!-- BOTÓN WEBXR NATIVO PARA VISORES -->
+                <div class="absolute bottom-4 right-4 flex items-center gap-2">
+                  <button onclick="enterWebXrSessionUI()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:opacity-90 text-white font-black text-xs shadow-lg flex items-center gap-2 border border-cyan-300/40 transition">
+                    <span>🥽</span> ENTRAR EN MODO VR (WEBXR)
+                  </button>
+                </div>
+              </div>
+
+              <!-- CONTROLES AUDIO ESPACIAL 3D CON POSICIONAMIENTO EN VIVO -->
+              <div class="bg-[#191328] p-3.5 rounded-xl border border-[#2b2146] space-y-2 text-xs">
+                <div class="flex justify-between items-center">
+                  <strong class="text-white flex items-center gap-1.5">
+                    <span>🔊</span> Audio Espacial 3D — Simulación Posicional Web Audio API
+                  </strong>
+                  <span class="text-[10px] text-purple-300 font-mono font-bold" id="xr-spatial-metrics">Distancia: 2.50m • Paneo: 0.00 • Ganancia: 80%</span>
+                </div>
+                <div class="flex items-center gap-3">
+                  <span class="text-zinc-400 text-[10px] shrink-0">Mover Oyente:</span>
+                  <button onclick="updateSpatialAudioListenerUI(-2.0, 2.0)" class="px-2 py-1 rounded bg-[#211A35] hover:bg-[#342752] text-zinc-300 text-[10px] font-bold border border-[#342752] transition">
+                    Izquierda (-2m)
+                  </button>
+                  <button onclick="updateSpatialAudioListenerUI(0.0, 1.5)" class="px-2 py-1 rounded bg-[#211A35] hover:bg-[#342752] text-zinc-300 text-[10px] font-bold border border-[#342752] transition">
+                    Centro (1.5m)
+                  </button>
+                  <button onclick="updateSpatialAudioListenerUI(2.0, 2.0)" class="px-2 py-1 rounded bg-[#211A35] hover:bg-[#342752] text-zinc-300 text-[10px] font-bold border border-[#342752] transition">
+                    Derecha (+2m)
+                  </button>
+                  <button onclick="updateSpatialAudioListenerUI(0.0, 5.0)" class="px-2 py-1 rounded bg-[#211A35] hover:bg-[#342752] text-zinc-300 text-[10px] font-bold border border-[#342752] transition">
+                    Atrás (+5m Lejos)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- COLUMNA DERECHA: SALAS VIRTUALES 3D & AI IMMERSIVE DIRECTOR (4 COLS) -->
+          <div class="lg:col-span-4 space-y-4 text-xs">
+            <!-- VIRTUAL LIVE LOUNGE 3D -->
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-4 space-y-3">
+              <div class="flex justify-between items-center border-b border-[#2b2146] pb-2">
+                <strong class="text-white flex items-center gap-1.5">
+                  <span>🏛️</span> Virtual Live Lounge 3D
+                </strong>
+                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">18+ VERIFICADO</span>
+              </div>
+              <p class="text-[10px] text-zinc-400">Salones virtuales tridimensionales donde los espectadores coexisten como avatares interactivos con chat y audio 3D.</p>
+              
+              <!-- SELECTOR DE SALÓN VIRTUAL -->
+              <div class="space-y-2">
+                <div class="p-2.5 rounded-xl border border-cyan-500/50 bg-[#191328] space-y-1">
+                  <div class="flex justify-between items-center text-[10px]">
+                    <span class="font-bold text-white">Suite Presidencial 3D</span>
+                    <span class="text-emerald-400 font-bold font-mono">18 / 25 VIP</span>
+                  </div>
+                  <p class="text-[10px] text-zinc-400">Ambiente exclusivo de terciopelo y mármol con pantalla gigante y palco privado.</p>
+                  <div class="flex justify-between items-center pt-1 border-t border-[#2b2146] text-[10px]">
+                    <span class="text-amber-300 font-bold">Ticket: 100 TEST</span>
+                    <button onclick="joinVirtualLoungeUI('lounge_luxury_violet')" class="px-2.5 py-0.5 rounded bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 font-bold border border-purple-500/40 transition">
+                      Entrar al Salón
+                    </button>
+                  </div>
+                </div>
+
+                <div class="p-2.5 rounded-xl border border-[#2b2146] bg-[#191328] space-y-1">
+                  <div class="flex justify-between items-center text-[10px]">
+                    <span class="font-bold text-white">Cyber Rave 360 Lounge</span>
+                    <span class="text-zinc-400 font-mono">32 / 50 VIP</span>
+                  </div>
+                  <p class="text-[10px] text-zinc-400">Discoteca virtual futurista con luces volumétricas y audio de club.</p>
+                  <div class="flex justify-between items-center pt-1 border-t border-[#2b2146] text-[10px]">
+                    <span class="text-amber-300 font-bold">Ticket: 150 TEST</span>
+                    <button onclick="joinVirtualLoungeUI('lounge_neon_cyber')" class="px-2.5 py-0.5 rounded bg-[#211A35] hover:bg-[#342752] text-zinc-300 font-bold border border-[#342752] transition">
+                      Entrar al Salón
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- AI IMMERSIVE DIRECTOR & TELEMETRÍA EN VIVO -->
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-4 space-y-3">
+              <div class="flex justify-between items-center border-b border-[#2b2146] pb-2">
+                <strong class="text-white flex items-center gap-1.5">
+                  <span>🤖</span> AI Immersive Director
+                </strong>
+                <span class="text-emerald-400 font-mono text-[10px] font-bold">Diagnóstico: Óptimo</span>
+              </div>
+              <div class="bg-[#191328] p-3 rounded-xl border border-[#2b2146] space-y-1.5" id="ai-xr-diagnostics-box">
+                <p class="text-emerald-400 font-bold text-[11px]">✓ Confort y Estabilidad Verificados</p>
+                <ul class="text-[10px] text-zinc-300 space-y-0.5 list-disc pl-4">
+                  <li><strong>Tasa de Refresco:</strong> 89.4 FPS (Supera el umbral de 72 FPS)</li>
+                  <li><strong>Alineación Estéreo IPD:</strong> 63.5 mm (Desviación angular: 0.1°)</li>
+                  <li><strong>Riesgo Cinetosis:</strong> BAJO (Viñeteado dinámico habilitado)</li>
+                </ul>
+              </div>
+              <button onclick="runAiXrDiagnosticsUI()" class="w-full py-2 rounded-xl gradient-luxury text-white font-bold text-xs shadow-md glow-fuchsia transition">
+                🔍 Diagnosticar Sensores y Calibración Estéreo
+              </button>
+            </div>
+
+            <!-- XR DEVICE LABORATORY & DETECCIÓN -->
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-4 space-y-2.5">
+              <strong class="text-white flex items-center gap-1.5">
+                <span>🧪</span> XR Device Laboratory
+              </strong>
+              <p class="text-[10px] text-zinc-400">Banco de compatibilidad multiplataforma con simulación de hardware:</p>
+              <div class="grid grid-cols-2 gap-1.5">
+                <button onclick="simulateDeviceDetectionUI('META_QUEST_3')" class="p-1.5 rounded-lg bg-[#191328] hover:bg-[#211A35] border border-cyan-500/30 text-left text-cyan-300 font-bold text-[10px] transition truncate">
+                  🥽 Meta Quest 3
+                </button>
+                <button onclick="simulateDeviceDetectionUI('PC_VR_OPENXR')" class="p-1.5 rounded-lg bg-[#191328] hover:bg-[#211A35] border border-purple-500/30 text-left text-purple-300 font-bold text-[10px] transition truncate">
+                  💻 PC VR (OpenXR)
+                </button>
+                <button onclick="simulateDeviceDetectionUI('MOBILE_TOUCH')" class="p-1.5 rounded-lg bg-[#191328] hover:bg-[#211A35] border border-amber-500/30 text-left text-amber-300 font-bold text-[10px] transition truncate">
+                  📱 Móvil Touch 360°
+                </button>
+                <button onclick="simulateDeviceDetectionUI('DESKTOP_BROWSER')" class="p-1.5 rounded-lg bg-[#191328] hover:bg-[#211A35] border border-zinc-700 text-left text-zinc-300 font-bold text-[10px] transition truncate">
+                  🖥️ Escritorio 2D
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- BARRA INFERIOR: FINOPS Y FUENTES SINTÉTICAS SMPTE -->
+        <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+          <div class="flex items-center gap-3">
+            <span class="px-2.5 py-1 rounded-lg bg-purple-500/20 text-purple-300 font-bold flex items-center gap-1.5">
+              <span>📊</span> FinOps XR: 18.5 Mbps promedio
+            </span>
+            <span class="text-zinc-400 text-[11px]" id="xr-finops-status">
+              Costo CDN estimado: <strong>$0.041 USD/hora por viewer</strong> en VR180 4K (4x estándar 2D).
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="generateXrPatternUI()" class="px-3 py-1.5 rounded-xl bg-[#211A35] hover:bg-[#342752] text-cyan-300 font-bold border border-cyan-500/30 transition flex items-center gap-1.5">
+              <span>🧪</span> Generar Patrón SMPTE VR180 (0 PII)
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
     <!-- MODAL DE PUBLICACIÓN EN COMUNIDAD (FASE 14)                                -->
     <!-- ========================================================================= -->
     <div id="new-community-post-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -14042,6 +14322,166 @@
 
     function uploadMediaSimulationUI() {
       showSystemChatNotice('📥 Simulador de importación RAW: Archivo "CANON_R5_RAW_SESSION.CR3" cargado en bóveda cifrada.');
+    }
+
+    // =========================================================================
+    // FASE 23: IMMERSIVE LIVE XR CLIENT FUNCTIONS
+    // =========================================================================
+    let xrCurrentYaw = 0;
+    let xrCurrentPitch = 0;
+    let xrComfortVignetteActive = true;
+    let xrActiveFormat = 'VR180_STEREO_SBS';
+
+    function switchXrFormatUI(format) {
+      xrActiveFormat = format;
+      const sbsDivider = document.getElementById('xr-sbs-divider');
+      const canvasImg = document.getElementById('xr-canvas-image');
+      const titleEl = document.getElementById('xr-player-title');
+      const badgeEl = document.getElementById('xr-status-badge');
+
+      if (format === 'VR180_STEREO_SBS') {
+        if (sbsDivider) sbsDivider.classList.remove('hidden');
+        if (canvasImg) canvasImg.src = 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=1600&q=85';
+        if (titleEl) titleEl.textContent = 'Show Inmersivo VR180 Estereoscópico SBS — Valeria';
+        if (badgeEl) badgeEl.textContent = 'VR180 ESTÉREO SBS (72 FPS)';
+        showSystemChatNotice('🥽 Formato VR180 Estereoscópico Side-by-Side activado: 3840x1920 calibrado para Meta Quest y PC VR.');
+      } else if (format === 'EQUIRECTANGULAR_360_MONO') {
+        if (sbsDivider) sbsDivider.classList.add('hidden');
+        if (canvasImg) canvasImg.src = 'https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1600&q=85';
+        if (titleEl) titleEl.textContent = 'Transmisión Panorámica 360° Equirectangular — Valeria';
+        if (badgeEl) badgeEl.textContent = 'PANORÁMICO 360° (MOUSE/TOUCH)';
+        showSystemChatNotice('🌐 Proyección esférica 360° equirectangular activada: Navega con mouse o pantalla táctil.');
+      } else if (format === 'VR180_STEREO_TAB') {
+        if (sbsDivider) sbsDivider.classList.add('hidden');
+        if (titleEl) titleEl.textContent = 'Show Inmersivo VR180 Top-and-Bottom — Valeria';
+        if (badgeEl) badgeEl.textContent = 'VR180 TOP-AND-BOTTOM';
+        showSystemChatNotice('🕶️ Formato VR180 Top-and-Bottom activado para displays 3D pasivos.');
+      } else {
+        if (sbsDivider) sbsDivider.classList.add('hidden');
+        if (canvasImg) canvasImg.src = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85';
+        if (titleEl) titleEl.textContent = 'Transmisión Convencional 2D — Valeria';
+        if (badgeEl) badgeEl.textContent = 'MODO PLANO 2D (ESTÁNDAR)';
+        showSystemChatNotice('📺 Modo convencional 2D restaurado.');
+      }
+    }
+
+    function rotate360PanoramaUI(deltaYaw, deltaPitch) {
+      xrCurrentYaw = (xrCurrentYaw + deltaYaw) % 360;
+      xrCurrentPitch = Math.max(-60, Math.min(60, xrCurrentPitch + deltaPitch));
+
+      const yawEl = document.getElementById('xr-val-yaw');
+      const pitchEl = document.getElementById('xr-val-pitch');
+      if (yawEl) yawEl.textContent = `${xrCurrentYaw}°`;
+      if (pitchEl) pitchEl.textContent = `${xrCurrentPitch}°`;
+
+      const canvasImg = document.getElementById('xr-canvas-image');
+      if (canvasImg) {
+        const transX = (xrCurrentYaw / 360) * 120;
+        const transY = (xrCurrentPitch / 60) * 30;
+        canvasImg.style.transform = `scale(1.2) translate(${transX}px, ${transY}px)`;
+      }
+
+      // Viñeteado dinámico temporal anti-mareo si está activado
+      if (xrComfortVignetteActive) {
+        const vig = document.getElementById('xr-comfort-vignette');
+        if (vig) {
+          vig.style.opacity = '1';
+          setTimeout(() => { vig.style.opacity = '0'; }, 300);
+        }
+      }
+    }
+
+    function recenterXrOrientationUI() {
+      xrCurrentYaw = 0;
+      xrCurrentPitch = 0;
+      const yawEl = document.getElementById('xr-val-yaw');
+      const pitchEl = document.getElementById('xr-val-pitch');
+      if (yawEl) yawEl.textContent = '0°';
+      if (pitchEl) pitchEl.textContent = '0°';
+
+      const canvasImg = document.getElementById('xr-canvas-image');
+      if (canvasImg) {
+        canvasImg.style.transform = 'scale(1.1) translate(0px, 0px)';
+      }
+      showSystemChatNotice('🎯 Orientación XR recentrada al punto de visión frontal.');
+    }
+
+    function toggleXrComfortVignetteUI() {
+      xrComfortVignetteActive = !xrComfortVignetteActive;
+      const btn = document.getElementById('btn-xr-vignette');
+      if (btn) {
+        if (xrComfortVignetteActive) {
+          btn.className = 'px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold text-[11px] border border-emerald-500/40 transition flex items-center gap-1';
+          btn.innerHTML = '<span>🛡️</span> Viñeta Confort: ON';
+          showSystemChatNotice('🛡️ Viñeteado dinámico anti-cinetosis activado: Atenúa periferia visual en giros.');
+        } else {
+          btn.className = 'px-2.5 py-1 rounded-lg bg-[#211A35] text-zinc-400 font-bold text-[11px] border border-[#342752] transition flex items-center gap-1';
+          btn.innerHTML = '<span>🛡️</span> Viñeta Confort: OFF';
+          showSystemChatNotice('⚠️ Viñeteado desactivado: Campo visual completo continuo.');
+        }
+      }
+    }
+
+    function enterWebXrSessionUI() {
+      showSystemChatNotice('🥽 Solicitando sesión WebXR "immersive-vr"... Si estás en Meta Quest o visor OpenXR, confirma la entrada en el panel inmersivo.');
+    }
+
+    function updateSpatialAudioListenerUI(x, z) {
+      const metricsEl = document.getElementById('xr-spatial-metrics');
+      const dist = Math.sqrt(x * x + z * z);
+      const gain = Math.max(20, Math.round((1.0 / (1.0 + (dist - 1.0) * 0.5)) * 100));
+      const pan = dist > 0.1 ? (x / dist).toFixed(2) : '0.00';
+
+      if (metricsEl) {
+        metricsEl.textContent = `Distancia: ${dist.toFixed(2)}m • Paneo: ${pan > 0 ? '+' : ''}${pan} • Ganancia: ${gain}%`;
+      }
+      showSystemChatNotice(`🔊 Posición del oyente 3D actualizada: (${x}m, 0m, ${z}m). Nodo Panner HRTF recalculado.`);
+    }
+
+    function joinVirtualLoungeUI(roomId) {
+      const roomNames = {
+        lounge_luxury_violet: 'Suite Presidencial 3D',
+        lounge_neon_cyber: 'Cyber Rave 360 Lounge'
+      };
+      showSystemChatNotice(`🏛️ Ingreso autorizado a salón virtual 3D "${roomNames[roomId] || roomId}". Avatar posicionado en órbita con chat espacial.`);
+    }
+
+    function confirmXrTipUI(tokens) {
+      showSystemChatNotice(`💎 Propina 3D de ${tokens} TEST enviada a Valeria con confirmación explícita anti-gesto accidental.`);
+    }
+
+    function runAiXrDiagnosticsUI() {
+      const box = document.getElementById('ai-xr-diagnostics-box');
+      if (box) {
+        box.innerHTML = `
+          <p class="text-cyan-300 font-bold text-[11px] animate-pulse">🔍 Analizando giroscopios, alineación estéreo y FPS...</p>
+        `;
+        setTimeout(() => {
+          box.innerHTML = `
+            <p class="text-emerald-400 font-bold text-[11px]">✓ Diagnóstico IA Immersive Director: Calibración Óptima</p>
+            <ul class="text-[10px] text-zinc-300 space-y-0.5 list-disc pl-4 mt-1">
+              <li><strong>Refresco Mediano:</strong> 89.8 FPS (Rango seguro anti-cinetosis)</li>
+              <li><strong>Desviación IPD:</strong> 0.05° (Paralaje binocular exacto)</li>
+              <li><strong>Recomendación:</strong> Flujo WebRTC SFU XR estable a 18.5 Mbps.</li>
+            </ul>
+          `;
+          showSystemChatNotice('🤖 AI Immersive Director: Sensores y estereofonía verificados al 100%.');
+        }, 800);
+      }
+    }
+
+    function simulateDeviceDetectionUI(device) {
+      const labels = {
+        META_QUEST_3: 'Meta Quest 3 (OculusBrowser 31.0 — WebXR Immersive 90Hz)',
+        PC_VR_OPENXR: 'PC VR OpenXR (SteamVR / Virtual Desktop — WebXR 72Hz)',
+        MOBILE_TOUCH: 'Smartphone Táctil (Android/iOS — Fallback 360° Touch)',
+        DESKTOP_BROWSER: 'Navegador Escritorio (Fallback Panorámico Mouse)'
+      };
+      showSystemChatNotice(`🧪 XR Device Lab: Dispositivo detectado "${labels[device] || device}". Perfil de renderizado adaptado.`);
+    }
+
+    function generateXrPatternUI() {
+      showSystemChatNotice('🧪 Patrón sintético SMPTE VR180 3840x1920 con rejilla de convergencia binocular generado (0 PII).');
     }
 
     // Inicializar checklist de modelo en carga inicial
