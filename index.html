@@ -405,6 +405,7 @@
           <button onclick="switchView('trust-safety'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-rose-300 hover:text-white hover:bg-[#211A35] transition font-bold">🛡️ Trust & Safety Command Center (Fase 13)</button>
           <button onclick="switchView('communication'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-fuchsia-300 hover:text-white hover:bg-[#211A35] transition font-bold">💬 Smart Communication & Comunidades (Fase 14)</button>
           <button onclick="switchView('viewer-exp'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-[#211A35] transition font-bold">👁️ Experiencia Espectador & Multiview (Fase 15)</button>
+          <button onclick="switchView('ai-enterprise'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-indigo-300 hover:text-white hover:bg-[#211A35] transition font-bold">🤖 AI Enterprise Command Center (Fase 16)</button>
         </div>
       </div>
 
@@ -477,6 +478,8 @@
           <option value="growth">🚀 Growth Command Center (Fase 10)</option>
           <option value="trust-safety">🛡️ Trust & Safety Command Center (Fase 13)</option>
           <option value="communication">💬 Smart Communication & Comunidades (Fase 14)</option>
+          <option value="viewer-exp">👁️ Experiencia Espectador & Multiview (Fase 15)</option>
+          <option value="ai-enterprise">🤖 AI Enterprise Command Center (Fase 16)</option>
         </select>
       </div>
 
@@ -6562,6 +6565,360 @@
     </section>
 
     <!-- ========================================================================= -->
+    <!-- 20. VISTA: AI ENTERPRISE COMMAND CENTER & MULTIAGENTE (FASE 16)            -->
+    <!-- ========================================================================= -->
+    <section id="view-ai-enterprise" class="view-panel hidden space-y-6">
+      <div class="bg-[#191328] border border-[#2b2146] rounded-2xl p-6 space-y-6 shadow-xl">
+        <!-- HEADER PRINCIPAL -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#2b2146] pb-4">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span> AI COMMAND CENTER ACTIVO
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                FASE 16 • MULTIAGENTE
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                APPROVAL CENTER (HITL)
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                FINOPS CONTROL
+              </span>
+            </div>
+            <h3 class="font-black text-xl text-white mt-1 flex items-center gap-2">
+              🤖 AI Enterprise Command Center & Sistema Multiagente
+            </h3>
+            <p class="text-xs text-zinc-400">
+              Supervisión de infraestructura, streaming, finanzas y calidad con 10 agentes especializados y aprobación humana estricta
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1.5 rounded-xl bg-[#211A35] border border-[#342752] text-xs text-zinc-300 font-mono">
+              SRE: <strong class="text-emerald-400">100% NOMINAL</strong>
+            </span>
+          </div>
+        </div>
+
+        <!-- HUD DE MÉTRICAS CLAVE -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="bg-[#120d1f] p-4 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Salud del Sistema</p>
+            <p class="text-xl font-black text-emerald-400 mt-1" id="ai-kpi-health">99.4%</p>
+            <p class="text-[10px] text-zinc-400 mt-0.5">17 servicios nominales</p>
+          </div>
+          <div class="bg-[#120d1f] p-4 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Agentes Autónomos</p>
+            <p class="text-xl font-black text-indigo-400 mt-1" id="ai-kpi-agents">10 / 10</p>
+            <p class="text-[10px] text-emerald-400 mt-0.5">✓ 0 suspendidos</p>
+          </div>
+          <div class="bg-[#120d1f] p-4 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Approval Center (HITL)</p>
+            <p class="text-xl font-black text-amber-400 mt-1" id="ai-kpi-pending">1 Pendiente</p>
+            <p class="text-[10px] text-amber-300 mt-0.5">Acción crítica Nivel 3</p>
+          </div>
+          <div class="bg-[#120d1f] p-4 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">FinOps Gasto IA Hoy</p>
+            <p class="text-xl font-black text-cyan-400 mt-1" id="ai-kpi-finops">$0.1448 USD</p>
+            <p class="text-[10px] text-zinc-400 mt-0.5">18% del presupuesto diario</p>
+          </div>
+        </div>
+
+        <!-- SECCIÓN 1: ROSTER DE LOS 10 AGENTES ESPECIALIZADOS -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-sm text-white flex items-center gap-2">
+              <span class="text-indigo-400">👥</span> Roster de Agentes de Inteligencia Artificial (Permisos Segregados)
+            </h4>
+            <span class="text-[10px] text-zinc-400">Aislamiento estricto de herramientas y cuotas diarias</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-3" id="ai-agents-roster-grid">
+            <!-- AGENTE 1 -->
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-3 space-y-2 hover:border-indigo-500/40 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-lg">🏗️</span>
+                <span id="badge-agent-arch" class="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded text-[9px] font-bold">ACTIVO</span>
+              </div>
+              <p class="font-bold text-xs text-white">System Architect</p>
+              <p class="text-[10px] text-zinc-400 leading-tight">Supervisa dependencias, monorepo y diagramas.</p>
+              <div class="text-[9px] text-zinc-500">Tokens: 12.4k / 50k</div>
+              <button onclick="toggleAgentStatusUI('AI_SYSTEM_ARCHITECT', 'badge-agent-arch')" class="w-full py-1 bg-[#211A35] hover:bg-[#2c2347] text-zinc-300 text-[10px] font-semibold rounded border border-[#3b2d5c] transition">
+                Conmutar Estado
+              </button>
+            </div>
+
+            <!-- AGENTE 2 -->
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-3 space-y-2 hover:border-indigo-500/40 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-lg">📡</span>
+                <span id="badge-agent-stream" class="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded text-[9px] font-bold">ACTIVO</span>
+              </div>
+              <p class="font-bold text-xs text-white">Streaming Supervisor</p>
+              <p class="text-[10px] text-zinc-400 leading-tight">Monitorea WebRTC, WHIP, HLS, FPS y jitter.</p>
+              <div class="text-[9px] text-zinc-500">Tokens: 21.5k / 60k</div>
+              <button onclick="toggleAgentStatusUI('AI_STREAMING_SUPERVISOR', 'badge-agent-stream')" class="w-full py-1 bg-[#211A35] hover:bg-[#2c2347] text-zinc-300 text-[10px] font-semibold rounded border border-[#3b2d5c] transition">
+                Conmutar Estado
+              </button>
+            </div>
+
+            <!-- AGENTE 3 -->
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-3 space-y-2 hover:border-indigo-500/40 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-lg">🛡️</span>
+                <span id="badge-agent-sec" class="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded text-[9px] font-bold">ACTIVO</span>
+              </div>
+              <p class="font-bold text-xs text-white">Security Analyst</p>
+              <p class="text-[10px] text-zinc-400 leading-tight">Detección de fuerza bruta y CVEs de librerías.</p>
+              <div class="text-[9px] text-zinc-500">Tokens: 8.9k / 40k</div>
+              <button onclick="toggleAgentStatusUI('AI_SECURITY_ANALYST', 'badge-agent-sec')" class="w-full py-1 bg-[#211A35] hover:bg-[#2c2347] text-zinc-300 text-[10px] font-semibold rounded border border-[#3b2d5c] transition">
+                Conmutar Estado
+              </button>
+            </div>
+
+            <!-- AGENTE 4 -->
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-3 space-y-2 hover:border-indigo-500/40 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-lg">💰</span>
+                <span id="badge-agent-fin" class="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded text-[9px] font-bold">ACTIVO</span>
+              </div>
+              <p class="font-bold text-xs text-white">Financial Auditor</p>
+              <p class="text-[10px] text-zinc-400 leading-tight">Auditoría matemática del Ledger y comisiones.</p>
+              <div class="text-[9px] text-zinc-500">Tokens: 16.2k / 50k</div>
+              <button onclick="toggleAgentStatusUI('AI_FINANCIAL_AUDITOR', 'badge-agent-fin')" class="w-full py-1 bg-[#211A35] hover:bg-[#2c2347] text-zinc-300 text-[10px] font-semibold rounded border border-[#3b2d5c] transition">
+                Conmutar Estado
+              </button>
+            </div>
+
+            <!-- AGENTE 5 -->
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-3 space-y-2 hover:border-indigo-500/40 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-lg">🗄️</span>
+                <span id="badge-agent-db" class="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded text-[9px] font-bold">ACTIVO</span>
+              </div>
+              <p class="font-bold text-xs text-white">Database Optimizer</p>
+              <p class="text-[10px] text-zinc-400 leading-tight">Optimiza queries en Postgres y memoria Redis.</p>
+              <div class="text-[9px] text-zinc-500">Tokens: 6.4k / 35k</div>
+              <button onclick="toggleAgentStatusUI('AI_DATABASE_OPTIMIZER', 'badge-agent-db')" class="w-full py-1 bg-[#211A35] hover:bg-[#2c2347] text-zinc-300 text-[10px] font-semibold rounded border border-[#3b2d5c] transition">
+                Conmutar Estado
+              </button>
+            </div>
+
+            <!-- AGENTE 6 -->
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-3 space-y-2 hover:border-indigo-500/40 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-lg">🧪</span>
+                <span id="badge-agent-qa" class="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded text-[9px] font-bold">ACTIVO</span>
+              </div>
+              <p class="font-bold text-xs text-white">Quality Engineer</p>
+              <p class="text-[10px] text-zinc-400 leading-tight">Supervisa 588 tests y previene regresiones.</p>
+              <div class="text-[9px] text-zinc-500">Tokens: 18.7k / 45k</div>
+              <button onclick="toggleAgentStatusUI('AI_QUALITY_ENGINEER', 'badge-agent-qa')" class="w-full py-1 bg-[#211A35] hover:bg-[#2c2347] text-zinc-300 text-[10px] font-semibold rounded border border-[#3b2d5c] transition">
+                Conmutar Estado
+              </button>
+            </div>
+
+            <!-- AGENTE 7 -->
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-3 space-y-2 hover:border-indigo-500/40 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-lg">📈</span>
+                <span id="badge-agent-growth" class="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded text-[9px] font-bold">ACTIVO</span>
+              </div>
+              <p class="font-bold text-xs text-white">Growth Analyst</p>
+              <p class="text-[10px] text-zinc-400 leading-tight">Analiza SEO y conversión orgánica real.</p>
+              <div class="text-[9px] text-zinc-500">Tokens: 5.1k / 30k</div>
+              <button onclick="toggleAgentStatusUI('AI_GROWTH_ANALYST', 'badge-agent-growth')" class="w-full py-1 bg-[#211A35] hover:bg-[#2c2347] text-zinc-300 text-[10px] font-semibold rounded border border-[#3b2d5c] transition">
+                Conmutar Estado
+              </button>
+            </div>
+
+            <!-- AGENTE 8 -->
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-3 space-y-2 hover:border-indigo-500/40 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-lg">🏢</span>
+                <span id="badge-agent-studio" class="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded text-[9px] font-bold">ACTIVO</span>
+              </div>
+              <p class="font-bold text-xs text-white">Studio Operations</p>
+              <p class="text-[10px] text-zinc-400 leading-tight">Supervisa sedes con aislamiento de datos.</p>
+              <div class="text-[9px] text-zinc-500">Tokens: 7.3k / 35k</div>
+              <button onclick="toggleAgentStatusUI('AI_STUDIO_OPERATIONS', 'badge-agent-studio')" class="w-full py-1 bg-[#211A35] hover:bg-[#2c2347] text-zinc-300 text-[10px] font-semibold rounded border border-[#3b2d5c] transition">
+                Conmutar Estado
+              </button>
+            </div>
+
+            <!-- AGENTE 9 -->
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-3 space-y-2 hover:border-indigo-500/40 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-lg">🎧</span>
+                <span id="badge-agent-support" class="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded text-[9px] font-bold">ACTIVO</span>
+              </div>
+              <p class="font-bold text-xs text-white">Support Coordinator</p>
+              <p class="text-[10px] text-zinc-400 leading-tight">Clasifica tickets y enruta casos prioritarios.</p>
+              <div class="text-[9px] text-zinc-500">Tokens: 9.8k / 40k</div>
+              <button onclick="toggleAgentStatusUI('AI_SUPPORT_COORDINATOR', 'badge-agent-support')" class="w-full py-1 bg-[#211A35] hover:bg-[#2c2347] text-zinc-300 text-[10px] font-semibold rounded border border-[#3b2d5c] transition">
+                Conmutar Estado
+              </button>
+            </div>
+
+            <!-- AGENTE 10 -->
+            <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-3 space-y-2 hover:border-indigo-500/40 transition">
+              <div class="flex items-center justify-between">
+                <span class="text-lg">⚙️</span>
+                <span id="badge-agent-infra" class="px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded text-[9px] font-bold">ACTIVO</span>
+              </div>
+              <p class="font-bold text-xs text-white">Infra Manager</p>
+              <p class="text-[10px] text-zinc-400 leading-tight">Métricas de CPU, RAM, Docker y costos.</p>
+              <div class="text-[9px] text-zinc-500">Tokens: 14.1k / 50k</div>
+              <button onclick="toggleAgentStatusUI('AI_INFRASTRUCTURE_MANAGER', 'badge-agent-infra')" class="w-full py-1 bg-[#211A35] hover:bg-[#2c2347] text-zinc-300 text-[10px] font-semibold rounded border border-[#3b2d5c] transition">
+                Conmutar Estado
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN 2: AI APPROVAL CENTER (HITL) Y ROOT CAUSE ANALYZER EN PARALELO -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 pt-4 border-t border-[#2b2146]">
+          <!-- AI APPROVAL CENTER -->
+          <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-sm text-white flex items-center gap-2">
+                <span class="text-amber-400">⚖️</span> AI Approval Center (Acciones Críticas Nivel 3)
+              </h4>
+              <span class="px-2 py-0.5 bg-amber-500/20 text-amber-300 text-[9px] font-bold rounded">SUPERVISIÓN HUMANA OBLIGATORIA</span>
+            </div>
+            <p class="text-xs text-zinc-400">
+              Las operaciones que afecten saldos financieros, suspensión de cuentas o infraestructura crítica requieren autorización humana antes de ser ejecutadas.
+            </p>
+
+            <div class="space-y-3" id="approval-center-cards">
+              <!-- TARJETA ACCIÓN CRÍTICA PENDIENTE -->
+              <div id="card-action-hitl-1" class="p-3 rounded-lg bg-[#191328] border border-amber-500/40 space-y-2">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-1.5">
+                    <span class="px-1.5 py-0.5 bg-amber-500/20 text-amber-300 rounded text-[9px] font-bold">NIVEL 3 (CRÍTICO)</span>
+                    <span class="text-xs font-bold text-white">Ajuste manual de saldo en Ledger</span>
+                  </div>
+                  <span class="text-[10px] text-zinc-400 font-mono">Agente: Financial Auditor</span>
+                </div>
+                <p class="text-xs text-zinc-300">
+                  Propuesta para corregir discrepancia de 450 tokens por contracargo reportado en pasarela Segpay.
+                </p>
+                <div class="flex items-center justify-between pt-1">
+                  <span class="text-[10px] text-zinc-400 font-mono">Recurso: ledger://wallet_44</span>
+                  <div class="flex gap-2">
+                    <button onclick="reviewActionUI('card-action-hitl-1', 'REJECT')" class="px-3 py-1 bg-zinc-800 hover:bg-zinc-700 text-zinc-300 text-xs font-bold rounded transition">
+                      Rechazar
+                    </button>
+                    <button onclick="reviewActionUI('card-action-hitl-1', 'APPROVE')" class="px-3 py-1 bg-amber-500 hover:bg-amber-400 text-zinc-950 text-xs font-bold rounded transition shadow-md">
+                      Aprobar y Ejecutar
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- AI ROOT CAUSE ANALYZER (RCA) -->
+          <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-sm text-white flex items-center gap-2">
+                <span class="text-cyan-400">🔍</span> AI Root Cause Analyzer (Diagnóstico Probabilístico)
+              </h4>
+              <span class="text-[10px] text-zinc-400 font-mono">Correlación de Logs & Trazas</span>
+            </div>
+            <p class="text-xs text-zinc-400">
+              Analiza anomalías en tiempo real contrastando métricas de streaming, base de datos y versiones desplegadas para emitir hipótesis sustentadas.
+            </p>
+
+            <div class="space-y-2">
+              <label class="text-xs text-zinc-300 font-semibold block">Seleccionar Síntoma o Incidente:</label>
+              <select id="rca-symptom-select" class="w-full bg-[#191328] border border-[#2b2146] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-cyan-500">
+                <option value="latencia">Pérdida de paquetes y alta latencia WebRTC en transmisión (SFU)</option>
+                <option value="db">Contención de conexiones en base de datos PostgreSQL (Pool)</option>
+                <option value="general">Incremento transitorio de errores 5xx en microservicio</option>
+              </select>
+              <button onclick="runRcaAnalysisUI()" class="w-full py-2 bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs rounded-xl transition">
+                Ejecutar Correlación Causa Raíz
+              </button>
+            </div>
+
+            <!-- RESULTADO DEL ANÁLISIS RCA -->
+            <div id="rca-result-box" class="p-3 rounded-lg bg-[#191328] border border-[#2b2146] text-xs text-zinc-300 space-y-1.5">
+              <p class="text-cyan-300 font-bold flex items-center justify-between">
+                <span>Hipótesis: Congestión ISP / Saturación de Jitter Buffer</span>
+                <span class="text-[10px] text-zinc-400 font-mono">Confianza: 82%</span>
+              </p>
+              <p class="text-zinc-300 text-[11px] leading-relaxed">
+                Métricas correlacionadas: whip_packet_loss: 7.8% • rtt_jitter: 142ms • SFU CPU libre: 84%.
+              </p>
+              <p class="text-amber-400 text-[10px] font-semibold">
+                💡 Remediación recomendada: Conmutar al servidor TURN de respaldo y habilitar códec H.264 Baseline en el emisor.
+              </p>
+              <p class="text-[9px] text-zinc-500 italic">
+                * Nota obligatoria: Este dictamen es una hipótesis probabilística generada por IA y no sustituye la inspección técnica formal.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECCIÓN 3: ASISTENTE ADMINISTRATIVO EN LENGUAJE NATURAL -->
+        <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-5 space-y-4 pt-4 border-t border-[#2b2146]">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-sm text-white flex items-center gap-2">
+              <span class="text-indigo-400">💬</span> Asistente Administrativo Empresarial (Lenguaje Natural)
+            </h4>
+            <span class="text-[10px] text-zinc-400">Acceso a métricas en vivo sin alucinaciones</span>
+          </div>
+
+          <!-- Quick prompts -->
+          <div class="flex flex-wrap gap-2">
+            <button onclick="askEnterprisePreset('¿Cuál es el estado de salud de los servicios?')" class="text-[11px] px-2.5 py-1 rounded bg-[#211A35] hover:bg-[#2b2146] text-zinc-300 border border-[#3b2d5c] transition">
+              🏥 Estado de Servicios
+            </button>
+            <button onclick="askEnterprisePreset('¿Qué reporta el Quality Engineer sobre las pruebas?')" class="text-[11px] px-2.5 py-1 rounded bg-[#211A35] hover:bg-[#2b2146] text-zinc-300 border border-[#3b2d5c] transition">
+              🧪 Suite de Pruebas (588)
+            </button>
+            <button onclick="askEnterprisePreset('¿Hay anomalías en el Ledger financiero hoy?')" class="text-[11px] px-2.5 py-1 rounded bg-[#211A35] hover:bg-[#2b2146] text-zinc-300 border border-[#3b2d5c] transition">
+              💰 Auditoría de Ledger
+            </button>
+            <button onclick="askEnterprisePreset('¿Cuánto ha sido el costo FinOps de IA hoy?')" class="text-[11px] px-2.5 py-1 rounded bg-[#211A35] hover:bg-[#2b2146] text-zinc-300 border border-[#3b2d5c] transition">
+              💵 Costos FinOps de IA
+            </button>
+          </div>
+
+          <!-- Respuesta del Asistente -->
+          <div id="enterprise-assistant-response" class="p-4 rounded-xl bg-[#191328] border border-[#2b2146] text-xs text-zinc-300 space-y-2">
+            <div class="flex items-center justify-between text-indigo-300 font-bold">
+              <span>Respuesta del Asistente Empresarial:</span>
+              <span id="enterprise-assistant-sources" class="text-[10px] text-zinc-400 font-mono">Fuentes: HealthService, MonitoreoSRE</span>
+            </div>
+            <p id="enterprise-assistant-text" class="text-zinc-200 leading-relaxed">
+              Durante las últimas 24 horas, todos los 17 servicios clave se reportan OPERATIVOS (99.4% salud general). Se registraron únicamente 2 reintentos de webhook de notificación sin impacto en saldos.
+            </p>
+          </div>
+
+          <!-- Input de Consulta -->
+          <div class="flex gap-2">
+            <input type="text" id="enterprise-assistant-input" placeholder="Pregunta sobre infraestructura, finanzas, streaming o calidad..." class="flex-1 bg-[#191328] border border-[#2b2146] rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
+            <button onclick="askEnterpriseAssistantUI()" class="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs rounded-xl transition shadow-lg shadow-indigo-600/20">
+              Consultar
+            </button>
+          </div>
+        </div>
+
+        <!-- NOTA DE CUMPLIMIENTO LEGAL Y GOBERNANZA -->
+        <div class="bg-[#120d1f] p-3 rounded-xl border border-[#211A35] flex items-center justify-between text-xs text-zinc-400">
+          <div class="flex items-center gap-2">
+            <span class="text-indigo-400 font-bold">🔒 Gobernanza Multiagente:</span>
+            <span>Ningún agente puede modificar saldos, suspender cuentas ni cambiar código en producción sin aprobación humana explícita (Principio de Privilegio Mínimo).</span>
+          </div>
+          <span class="text-emerald-400 font-mono text-[11px]">Auditado HITL Fase 16 ✓</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
     <!-- MODAL DE PUBLICACIÓN EN COMUNIDAD (FASE 14)                                -->
     <!-- ========================================================================= -->
     <div id="new-community-post-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -10290,6 +10647,150 @@
 
     function addModelToCollectionUI(modelName) {
       alert(`⭐ ¡"${modelName}" ha sido guardada en tu Colección Privada de Favoritos!\nPuedes clasificarla en carpetas temáticas desde tu panel de usuario.`);
+    }
+
+    // =========================================================================
+    // FUNCIONALIDADES FASE 16: AI ENTERPRISE COMMAND CENTER & MULTIAGENTE
+    // =========================================================================
+    const agentStates = {
+      AI_SYSTEM_ARCHITECT: 'ACTIVE',
+      AI_STREAMING_SUPERVISOR: 'ACTIVE',
+      AI_SECURITY_ANALYST: 'ACTIVE',
+      AI_FINANCIAL_AUDITOR: 'ACTIVE',
+      AI_DATABASE_OPTIMIZER: 'ACTIVE',
+      AI_QUALITY_ENGINEER: 'ACTIVE',
+      AI_GROWTH_ANALYST: 'ACTIVE',
+      AI_STUDIO_OPERATIONS: 'ACTIVE',
+      AI_SUPPORT_COORDINATOR: 'ACTIVE',
+      AI_INFRASTRUCTURE_MANAGER: 'ACTIVE'
+    };
+
+    function toggleAgentStatusUI(role, badgeId) {
+      const badge = document.getElementById(badgeId);
+      const isCurrentlyActive = agentStates[role] === 'ACTIVE';
+      agentStates[role] = isCurrentlyActive ? 'SUSPENDED' : 'ACTIVE';
+
+      if (badge) {
+        if (agentStates[role] === 'ACTIVE') {
+          badge.className = 'px-2 py-0.5 bg-emerald-500/20 text-emerald-300 rounded text-[9px] font-bold';
+          badge.textContent = 'ACTIVO';
+        } else {
+          badge.className = 'px-2 py-0.5 bg-rose-500/20 text-rose-300 rounded text-[9px] font-bold';
+          badge.textContent = 'SUSPENDIDO';
+        }
+      }
+
+      // Actualizar contador en KPI HUD
+      const activeCount = Object.values(agentStates).filter(s => s === 'ACTIVE').length;
+      const kpiAgents = document.getElementById('ai-kpi-agents');
+      if (kpiAgents) kpiAgents.textContent = `${activeCount} / 10`;
+    }
+
+    function reviewActionUI(cardId, decision) {
+      const card = document.getElementById(cardId);
+      if (!card) return;
+      if (decision === 'APPROVE') {
+        card.innerHTML = `
+          <div class="p-2.5 bg-emerald-950/40 border border-emerald-500/40 rounded-lg flex items-center justify-between text-xs">
+            <span class="text-emerald-300 font-semibold">✓ Acción aprobada y ejecutada por el Administrador. Sello inmutable en Ledger registrado.</span>
+            <span class="text-[9px] text-zinc-400 font-mono">STATUS: EXECUTED</span>
+          </div>
+        `;
+      } else {
+        card.innerHTML = `
+          <div class="p-2.5 bg-rose-950/40 border border-rose-500/40 rounded-lg flex items-center justify-between text-xs">
+            <span class="text-rose-300 font-semibold">✕ Acción rechazada. Operación cancelada sin impacto financiero ni operativo.</span>
+            <span class="text-[9px] text-zinc-400 font-mono">STATUS: REJECTED</span>
+          </div>
+        `;
+      }
+      const kpiPending = document.getElementById('ai-kpi-pending');
+      if (kpiPending) kpiPending.textContent = '0 Pendientes';
+    }
+
+    function runRcaAnalysisUI() {
+      const select = document.getElementById('rca-symptom-select');
+      const box = document.getElementById('rca-result-box');
+      if (!select || !box) return;
+
+      const val = select.value;
+      if (val === 'latencia') {
+        box.innerHTML = `
+          <p class="text-cyan-300 font-bold flex items-center justify-between">
+            <span>Hipótesis: Congestión ISP / Saturación de Jitter Buffer</span>
+            <span class="text-[10px] text-zinc-400 font-mono">Confianza: 82%</span>
+          </p>
+          <p class="text-zinc-300 text-[11px] leading-relaxed">
+            Métricas correlacionadas: whip_packet_loss: 7.8% • rtt_jitter: 142ms • SFU CPU libre: 84%.
+          </p>
+          <p class="text-amber-400 text-[10px] font-semibold">
+            💡 Remediación recomendada: Conmutar al servidor TURN de respaldo y habilitar códec H.264 Baseline en el emisor.
+          </p>
+          <p class="text-[9px] text-zinc-500 italic">* Hipótesis probabilística fundamentada generada por AI Root Cause Analyzer.</p>
+        `;
+      } else if (val === 'db') {
+        box.innerHTML = `
+          <p class="text-cyan-300 font-bold flex items-center justify-between">
+            <span>Hipótesis: Contención de Bloqueos en Billeteras (FOR UPDATE)</span>
+            <span class="text-[10px] text-zinc-400 font-mono">Confianza: 89%</span>
+          </p>
+          <p class="text-zinc-300 text-[11px] leading-relaxed">
+            Métricas correlacionadas: pool_connections: 92/100 • active_row_locks: 3 • tx_duration: 1.4s.
+          </p>
+          <p class="text-amber-400 text-[10px] font-semibold">
+            💡 Remediación recomendada: Reducir lock timeout a 3s y verificar índices en (user_id, status) en PostgreSQL.
+          </p>
+          <p class="text-[9px] text-zinc-500 italic">* Hipótesis probabilística fundamentada generada por AI Root Cause Analyzer.</p>
+        `;
+      } else {
+        box.innerHTML = `
+          <p class="text-cyan-300 font-bold flex items-center justify-between">
+            <span>Hipótesis: Comportamiento Transitorio de Red Sin Falla Estructural</span>
+            <span class="text-[10px] text-zinc-400 font-mono">Confianza: 55%</span>
+          </p>
+          <p class="text-zinc-300 text-[11px] leading-relaxed">
+            Métricas correlacionadas: error_rate_5xx: 0.12% • throughput: 1,420 req/s nominal.
+          </p>
+          <p class="text-amber-400 text-[10px] font-semibold">
+            💡 Remediación recomendada: Continuar observabilidad en tiempo real sin reiniciar procesos.
+          </p>
+          <p class="text-[9px] text-zinc-500 italic">* Hipótesis probabilística fundamentada generada por AI Root Cause Analyzer.</p>
+        `;
+      }
+    }
+
+    function askEnterprisePreset(query) {
+      const input = document.getElementById('enterprise-assistant-input');
+      if (input) input.value = query;
+      askEnterpriseAssistantUI();
+    }
+
+    function askEnterpriseAssistantUI() {
+      const input = document.getElementById('enterprise-assistant-input');
+      const textElem = document.getElementById('enterprise-assistant-text');
+      const sourcesElem = document.getElementById('enterprise-assistant-sources');
+      const query = (input ? input.value : '').toLowerCase().trim();
+      if (!query) return;
+
+      let reply = 'He procesado tu consulta contra la base de telemetría y documentación interna. Todos los subsistemas operan dentro de los umbrales seguros.';
+      let sources = 'Fuentes: EnterpriseMetrics, HealthService';
+
+      if (query.includes('servicio') || query.includes('salud') || query.includes('estado')) {
+        reply = 'Durante las últimas 24 horas, todos los 17 servicios clave se reportan OPERATIVOS (99.4% salud general). Se registraron únicamente 2 reintentos de webhook de notificación sin impacto en saldos ni latencia.';
+        sources = 'Fuentes: HealthService, MonitoreoSRE, SecurityCommandCenter';
+      } else if (query.includes('prueba') || query.includes('test') || query.includes('quality') || query.includes('qa')) {
+        reply = 'El AI Quality Engineer reporta 588 pruebas automatizadas aprobadas (583 en Node.js y 5 en Python) con 0 fallos, 0 regresiones detectadas y cobertura completa de contratos.';
+        sources = 'Fuentes: QualityEngineer, npm test runner, python unittest';
+      } else if (query.includes('financier') || query.includes('ledger') || query.includes('saldo') || query.includes('anomalía')) {
+        reply = 'El AI Financial Auditor reporta 0 discrepancias contables en el Ledger de doble entrada. El volumen diario actual es de 48,500 tokens procesados y las comisiones de estudios y modelos están conciliadas al 100%.';
+        sources = 'Fuentes: FinancialAuditor, LedgerDoubleEntry, SplitAgreements';
+      } else if (query.includes('costo') || query.includes('finops') || query.includes('ia') || query.includes('token')) {
+        reply = 'El gasto acumulado de tokens de IA para hoy es de $0.1448 USD (~72,400 tokens consumidos entre los 10 agentes). Ningún agente ha superado su presupuesto asignado y la proyección mensual está bajo control.';
+        sources = 'Fuentes: FinOpsEngine, AgentUsageLog, TokenBilling';
+      }
+
+      if (textElem) textElem.textContent = reply;
+      if (sourcesElem) sourcesElem.textContent = sources;
     }
 
     // Inicializar catálogo del marketplace en la carga

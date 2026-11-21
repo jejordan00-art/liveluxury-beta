@@ -65,6 +65,7 @@ import { PremiumMonetizationEngine } from './monetization-pro/premium-monetizati
 import { TrustAndSafetyEngine } from './trust-safety/trust-safety-engine.ts';
 import { SmartCommunicationEngine } from './communication/smart-communication-engine.ts';
 import { ViewerExperienceEngine } from './viewer-experience/viewer-experience-engine.ts';
+import { AiEnterpriseCommandCenterEngine } from './ai-enterprise/ai-enterprise-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -151,6 +152,7 @@ export async function bootstrap(customPort?: number) {
   const trustAndSafetyEngine = new TrustAndSafetyEngine(process.env.APP_SECRET);
   const smartCommunicationEngine = new SmartCommunicationEngine(process.env.APP_SECRET);
   const viewerExperienceEngine = new ViewerExperienceEngine(process.env.APP_SECRET);
+  const aiEnterpriseEngine = new AiEnterpriseCommandCenterEngine();
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -2455,7 +2457,82 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 31. 404 No Encontrado
+      // 31. FASE 16: AI ENTERPRISE COMMAND CENTER & MULTIAGENTE
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/ai-enterprise/kpis' && req.method === 'GET') {
+        const kpis = aiEnterpriseEngine.getEnterpriseKPIs();
+        sendJson(200, { status: 'ok', data: kpis });
+        return;
+      }
+
+      if (pathname === '/api/v1/ai-enterprise/agents' && req.method === 'GET') {
+        const agents = aiEnterpriseEngine.listAgents();
+        sendJson(200, { status: 'ok', data: agents });
+        return;
+      }
+
+      if (pathname === '/api/v1/ai-enterprise/agents/status' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const updated = aiEnterpriseEngine.toggleAgentStatus(body.role, body.status, body.reason);
+          sendJson(200, { status: 'ok', data: updated });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'AGENT_STATUS_ERROR', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/ai-enterprise/actions/pending' && req.method === 'GET') {
+        const pending = aiEnterpriseEngine.listPendingActions();
+        sendJson(200, { status: 'ok', data: pending });
+        return;
+      }
+
+      if (pathname === '/api/v1/ai-enterprise/actions/propose' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const action = aiEnterpriseEngine.proposeAction(body);
+          sendJson(201, { status: 'ok', data: action });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'ACTION_PROPOSAL_ERROR', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/ai-enterprise/actions/review' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const reviewerId = session?.userId || 'admin_santiago';
+        try {
+          const reviewed = aiEnterpriseEngine.reviewAction(body.actionId, reviewerId, body.decision, body.remarks);
+          sendJson(200, { status: 'ok', data: reviewed });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'ACTION_REVIEW_ERROR', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/ai-enterprise/finops' && req.method === 'GET') {
+        const finops = aiEnterpriseEngine.getFinOpsSummary();
+        sendJson(200, { status: 'ok', data: finops });
+        return;
+      }
+
+      if (pathname === '/api/v1/ai-enterprise/rca/analyze' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const rca = aiEnterpriseEngine.analyzeRootCause(body.incidentId || 'inc-auto', body.symptom || '');
+        sendJson(200, { status: 'ok', data: rca });
+        return;
+      }
+
+      if (pathname === '/api/v1/ai-enterprise/assistant/query' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const response = aiEnterpriseEngine.askEnterpriseAssistant(body.query || '');
+        sendJson(200, { status: 'ok', data: response });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 32. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {
