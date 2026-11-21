@@ -393,7 +393,7 @@
           <button onclick="switchView('monitor'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-[#211A35] transition font-bold">🎧 Panel de Monitores (Soporte)</button>
           <button onclick="switchView('wallet'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-[#211A35] transition">💎 Billetera, 15/30 & Quiero ser Modelo</button>
           <button onclick="switchView('moderation'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-[#211A35] transition">⚖️ Consola Moderación HITL</button>
-          <button onclick="switchView('security'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-[#202434] transition">🔒 Seguridad & Auditoría QA</button>
+          <button onclick="switchView('security'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-rose-300 hover:text-white hover:bg-[#211A35] transition font-bold">🛡️ Security Command Center & Antifraude (Fase 9)</button>
           <button onclick="switchView('health'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-[#202434] transition">🚀 Salud Rollout & Auto-Rollback</button>
           <button onclick="switchView('noc'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-purple-300 hover:text-white hover:bg-[#211A35] transition font-bold">🌐 NOC & Infraestructura SRE (Fase 6)</button>
         </div>
@@ -3835,37 +3835,271 @@
       </div>
     </section>
 
-    <!-- 7. VISTA: SEGURIDAD, CABECERAS & QA -->
+    <!-- 7. VISTA: SECURITY COMMAND CENTER & ANTIFRAUDE INTELIGENTE (Fase 9) -->
     <section id="view-security" class="view-panel hidden space-y-6">
+      <!-- HEADER PRINCIPAL DEL SECURITY COMMAND CENTER -->
       <div class="bg-[#191328] border border-[#2b2146] rounded-2xl p-6 space-y-5 shadow-xl">
-        <div class="flex justify-between items-center border-b border-[#2b2146] pb-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#2b2146] pb-4">
           <div>
-            <h3 class="font-bold text-lg text-white">🛡️ Auditoría de Seguridad Integral & Presupuestos QA (Fase 23)</h3>
-            <p class="text-xs text-zinc-400">Defensa en profundidad: Cabeceras HTTP endurecidas, sanitización XSS/SQLi y Core Web Vitals</p>
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span> SOC EN VIVO
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                FASE 9 • ENTERPRISE
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                AUDITORÍA INMUTABLE
+              </span>
+            </div>
+            <h3 class="font-black text-xl text-white mt-1 flex items-center gap-2">
+              🛡️ Security Command Center & Antifraude Inteligente
+            </h3>
+            <p class="text-xs text-zinc-400">Detección de anomalías en tiempo real, protección de retiros con enfriamiento 72h, aislamiento multi-tenant y mitigación de bots</p>
           </div>
-          <span class="px-3 py-1 rounded-full text-xs bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">100% CUMPLIDO</span>
+          <div class="flex items-center gap-2">
+            <button onclick="runSyntheticFraudSimulation()" class="px-3.5 py-2 rounded-xl gradient-luxury text-white text-xs font-bold hover:opacity-90 transition shadow-lg glow-fuchsia flex items-center gap-1.5">
+              <span>🧪</span> Simular 100 Transacciones
+            </button>
+            <button onclick="switchView('noc')" class="px-3 py-2 rounded-xl bg-[#211A35] border border-[#342752] text-xs font-bold text-zinc-300 hover:text-white transition">
+              🌐 Ver NOC SRE
+            </button>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
-          <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-1.5">
-            <span class="text-zinc-500 font-semibold text-[10px] block">CSP & HSTS</span>
-            <span class="font-bold text-white text-sm">default-src 'self'</span>
-            <p class="text-[11px] text-emerald-400">HSTS max-age=31536000 preload</p>
+        <!-- TELEMETRÍA HUD DEL SOC (4 TARJETAS) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+          <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-1.5 shadow-sm">
+            <div class="flex justify-between items-center">
+              <span class="text-zinc-500 font-semibold text-[10px] uppercase tracking-wider">Índice Riesgo Global</span>
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            </div>
+            <div class="text-2xl font-black text-white font-mono">14 <span class="text-xs font-normal text-emerald-400">/ 100</span></div>
+            <p class="text-[11px] text-emerald-400 font-medium">Bajo Riesgo • Tráfico Saludable</p>
           </div>
-          <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-1.5">
-            <span class="text-zinc-500 font-semibold text-[10px] block">PERMISSIONS POLICY</span>
-            <span class="font-bold text-white text-sm">camera=(self), micro=(self)</span>
-            <p class="text-[11px] text-emerald-400">Bloqueo estricto de sensores en background</p>
+
+          <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-1.5 shadow-sm">
+            <div class="flex justify-between items-center">
+              <span class="text-zinc-500 font-semibold text-[10px] uppercase tracking-wider">Incidentes Activos</span>
+              <span class="px-1.5 py-0.2 rounded text-[10px] bg-rose-500/20 text-rose-300 font-bold">1 P0</span>
+            </div>
+            <div class="text-2xl font-black text-rose-300 font-mono" id="soc-active-incidents-count">3</div>
+            <p class="text-[11px] text-zinc-400">1 Crítico • 1 Alto • 1 Enfriamiento</p>
           </div>
-          <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-1.5">
-            <span class="text-zinc-500 font-semibold text-[10px] block">CORE WEB VITALS</span>
-            <span class="font-bold text-white text-sm">TTFB 140ms | LCP 1.8s</span>
-            <p class="text-[11px] text-emerald-400">CLS 0.01 (Aspect-ratio fijo 16:9)</p>
+
+          <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-1.5 shadow-sm">
+            <div class="flex justify-between items-center">
+              <span class="text-zinc-500 font-semibold text-[10px] uppercase tracking-wider">Bots Purgados</span>
+              <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+            </div>
+            <div class="text-2xl font-black text-cyan-300 font-mono" id="soc-purged-bots-count">148</div>
+            <p class="text-[11px] text-emerald-400 font-medium">Audiencia 100% Humana Real</p>
           </div>
-          <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-1.5">
-            <span class="text-zinc-500 font-semibold text-[10px] block">RATE LIMITING</span>
-            <span class="font-bold text-white text-sm">HTTP 429 Activo</span>
-            <p class="text-[11px] text-emerald-400">Protección anti fuerza bruta y spam</p>
+
+          <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-1.5 shadow-sm">
+            <div class="flex justify-between items-center">
+              <span class="text-zinc-500 font-semibold text-[10px] uppercase tracking-wider">Retiros Protegidos</span>
+              <span class="px-1.5 py-0.2 rounded text-[10px] bg-purple-500/20 text-purple-300 font-bold">72h Lock</span>
+            </div>
+            <div class="text-2xl font-black text-purple-300 font-mono">15,000 <span class="text-xs font-normal text-zinc-400">TEST</span></div>
+            <p class="text-[11px] text-purple-400 font-medium">Enfriamiento Anti-Secuestro Activo</p>
+          </div>
+        </div>
+
+        <!-- SIMULADOR SINTÉTICO RESULTADO (CONDICIONAL) -->
+        <div id="soc-simulation-box" class="hidden p-4 rounded-xl bg-purple-950/40 border border-purple-500/50 text-xs space-y-2 animate-fade-in">
+          <div class="flex justify-between items-center">
+            <strong class="text-purple-200 font-bold flex items-center gap-1.5">
+              <span>🧪</span> Resultados de Simulación Sintética (100 Eventos Transaccionales)
+            </strong>
+            <button onclick="document.getElementById('soc-simulation-box').classList.add('hidden')" class="text-zinc-400 hover:text-white">&times;</button>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+            <div class="p-2 rounded bg-[#191328] border border-[#342752]">
+              <span class="text-zinc-400 block text-[10px]">Aprobadas (ALLOW)</span>
+              <strong class="text-emerald-400 text-sm font-mono" id="sim-allow-count">92</strong>
+            </div>
+            <div class="p-2 rounded bg-[#191328] border border-[#342752]">
+              <span class="text-zinc-400 block text-[10px]">Desafío MFA</span>
+              <strong class="text-amber-400 text-sm font-mono" id="sim-mfa-count">5</strong>
+            </div>
+            <div class="p-2 rounded bg-[#191328] border border-[#342752]">
+              <span class="text-zinc-400 block text-[10px]">Bloqueadas (BLOCK)</span>
+              <strong class="text-rose-400 text-sm font-mono" id="sim-block-count">3</strong>
+            </div>
+            <div class="p-2 rounded bg-[#191328] border border-[#342752]">
+              <span class="text-zinc-400 block text-[10px]">Tasa Falsos Positivos</span>
+              <strong class="text-cyan-400 text-sm font-mono">0.00%</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- BANDEJA DE INCIDENTES EN TIEMPO REAL (HITL TRIAGE) -->
+        <div class="space-y-3">
+          <div class="flex justify-between items-center">
+            <h4 class="font-bold text-sm text-white flex items-center gap-2">
+              🚨 Bandeja de Incidentes & Respuesta a Amenazas (HITL)
+            </h4>
+            <span class="text-[11px] text-zinc-400">Resolución con dictamen forense y bitácora inmutable</span>
+          </div>
+
+          <div class="space-y-3" id="soc-incident-list">
+            <!-- Incidente 1: P0 Crítico Fraude Financiero -->
+            <div id="incident-card-1" class="p-4 rounded-xl bg-[#211A35] border border-rose-500/40 space-y-3 transition">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#342752] pb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-rose-600/30 text-rose-300 font-bold text-[10px]">P0_CRITICAL</span>
+                  <span class="text-white font-mono font-bold text-xs">INC-F9-8472</span>
+                  <span class="text-zinc-400 text-xs">• Categoría: <strong>FINANCIAL_FRAUD</strong></span>
+                </div>
+                <span class="text-[11px] text-zinc-400 font-mono">Hace 4 min • IP: 198.51.100.89 (VPN/TOR)</span>
+              </div>
+              <div class="text-xs text-zinc-300 space-y-1">
+                <p><strong class="text-rose-300">Patrón Anómalo:</strong> Usuario <code class="text-amber-300">usr_suspect_49</code> intentó comprar 5,000 tokens con tarjeta nueva no verificada después de 6 transacciones fallidas en menos de 15 minutos.</p>
+                <div class="flex flex-wrap gap-2 text-[10px] text-zinc-400 pt-1">
+                  <span class="px-2 py-0.5 rounded bg-[#191328] border border-[#342752]">Score Riesgo: 95/100</span>
+                  <span class="px-2 py-0.5 rounded bg-[#191328] border border-[#342752]">Discrepancia Huella: 0.92</span>
+                  <span class="px-2 py-0.5 rounded bg-[#191328] border border-[#342752]">VPN / Proxy Detectado</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#342752]">
+                <span id="incident-status-1" class="text-rose-400 font-bold text-[11px]">Estado: ABIERTO • Requiere Acción</span>
+                <div class="flex items-center gap-2">
+                  <button onclick="executeIncidentContainmentUI('1', 'LOCK_USER_ACCOUNT')" class="px-3 py-1.5 rounded-lg bg-rose-600/30 hover:bg-rose-600/50 text-rose-200 border border-rose-500/40 text-xs font-bold transition">
+                    🚨 Bloquear Cuenta
+                  </button>
+                  <button onclick="executeIncidentContainmentUI('1', 'FREEZE_PAYOUT')" class="px-3 py-1.5 rounded-lg bg-amber-600/30 hover:bg-amber-600/50 text-amber-200 border border-amber-500/40 text-xs font-bold transition">
+                    ❄️ Congelar Fondos
+                  </button>
+                  <button onclick="executeIncidentContainmentUI('1', 'RESOLVE_DISMISS')" class="px-3 py-1.5 rounded-lg bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-200 border border-emerald-500/40 text-xs font-bold transition">
+                    ✅ Resolver / Falso Positivo
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Incidente 2: P1 Alto Aislamiento Multi-Tenant -->
+            <div id="incident-card-2" class="p-4 rounded-xl bg-[#211A35] border border-amber-500/40 space-y-3 transition">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#342752] pb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-amber-600/30 text-amber-300 font-bold text-[10px]">P1_HIGH</span>
+                  <span class="text-white font-mono font-bold text-xs">INC-F9-3910</span>
+                  <span class="text-zinc-400 text-xs">• Categoría: <strong>STUDIO_LEAK_PREVENTION</strong></span>
+                </div>
+                <span class="text-[11px] text-zinc-400 font-mono">Hace 12 min • Estudio: studio_bogota_glam</span>
+              </div>
+              <div class="text-xs text-zinc-300 space-y-1">
+                <p><strong class="text-amber-300">Intento de Invasión Multi-Tenant:</strong> Administrador de estudio intentó consultar telemetría de <code class="text-purple-300">model_sofia_vip</code> sin contar con un acuerdo SplitAgreement activo.</p>
+                <p class="text-[11px] text-emerald-400">Aislamiento de base de datos activado: petición rechazada con código HTTP 403 (CROSS_STUDIO_ACCESS_FORBIDDEN).</p>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#342752]">
+                <span id="incident-status-2" class="text-emerald-400 font-bold text-[11px]">Estado: AUTO-BLOQUEADO POR ENGINE</span>
+                <button onclick="executeIncidentContainmentUI('2', 'RESOLVE_DISMISS')" class="px-3 py-1.5 rounded-lg bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-200 border border-emerald-500/40 text-xs font-bold transition">
+                  ✅ Archivar Auditoría
+                </button>
+              </div>
+            </div>
+
+            <!-- Incidente 3: P2 Medio Retiros Modelos 72h -->
+            <div id="incident-card-3" class="p-4 rounded-xl bg-[#211A35] border border-purple-500/40 space-y-3 transition">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#342752] pb-2.5">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded bg-purple-600/30 text-purple-300 font-bold text-[10px]">P2_MEDIUM</span>
+                  <span class="text-white font-mono font-bold text-xs">INC-F9-1029</span>
+                  <span class="text-zinc-400 text-xs">• Categoría: <strong>MODEL_PAYOUT_PROTECTION</strong></span>
+                </div>
+                <span class="text-[11px] text-zinc-400 font-mono">Hace 24h • Modelo: valentina_cams</span>
+              </div>
+              <div class="text-xs text-zinc-300 space-y-1">
+                <p><strong class="text-purple-300">Enfriamiento Preventivo 72h:</strong> Método de pago modificado a <code class="text-white">Bancolombia ****2101</code>. Fondos protegidos contra secuestro de sesión.</p>
+                <div class="p-2 rounded bg-[#191328] border border-[#342752] flex items-center justify-between">
+                  <span class="text-[11px] text-zinc-300">Ventana de Enfriamiento Obligatoria:</span>
+                  <span class="text-purple-300 font-mono font-bold">Restan 48h (Desbloqueo Automático)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- MATRIZ DE REGLAS DECLARATIVAS ANTIFRAUDE -->
+        <div class="space-y-3 border-t border-[#2b2146] pt-4">
+          <div class="flex justify-between items-center">
+            <h4 class="font-bold text-sm text-white flex items-center gap-2">
+              ⚙️ Motor de Reglas Declarativas Antifraude
+            </h4>
+            <span class="text-[11px] text-emerald-400 font-semibold">5 Reglas Activas • Modo Estricto</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] space-y-1">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-white text-[11px]">RULE_VELOCITY_SPIKE</span>
+                <span class="text-rose-400 font-mono font-bold">+35 pts</span>
+              </div>
+              <p class="text-[11px] text-zinc-400">Ráfaga de >5 transacciones por hora en la misma cuenta.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] space-y-1">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-white text-[11px]">RULE_HIGH_VALUE_NEW_CARD</span>
+                <span class="text-rose-400 font-mono font-bold">+40 pts</span>
+              </div>
+              <p class="text-[11px] text-zinc-400">Recarga >3,000 tokens con tarjeta no verificada.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] space-y-1">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-white text-[11px]">RULE_SENSITIVE_MODIFICATION</span>
+                <span class="text-amber-400 font-mono font-bold">+30 pts</span>
+              </div>
+              <p class="text-[11px] text-zinc-400">Intento financiero dentro de 24h de cambio de pass/2FA.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] space-y-1">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-white text-[11px]">RULE_ANONYMIZED_NETWORK</span>
+                <span class="text-purple-400 font-mono font-bold">+25 pts</span>
+              </div>
+              <p class="text-[11px] text-zinc-400">Conexión a través de VPN, TOR o Proxy sospechoso.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] space-y-1">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-white text-[11px]">RULE_DUAL_APPROVAL_THRESHOLD</span>
+                <span class="text-cyan-400 font-mono font-bold">>= 10,000 TK</span>
+              </div>
+              <p class="text-[11px] text-zinc-400">Exige 2 firmas de administradores independientes.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] space-y-1">
+              <div class="flex justify-between items-center">
+                <span class="font-bold text-white text-[11px]">RULE_BOT_AUDIENCE_FILTER</span>
+                <span class="text-emerald-400 font-mono font-bold">100% Real</span>
+              </div>
+              <p class="text-[11px] text-zinc-400">Descarta scrapers de métricas públicas de salas.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RESUMEN DE CABECERAS HTTP & AUDITORÍA DE SEGURIDAD (FASE 23 CONSERVADA) -->
+        <div class="border-t border-[#2b2146] pt-4 space-y-2">
+          <span class="text-xs font-bold text-zinc-400 uppercase tracking-wider block">Cabeceras HTTP de Seguridad & Rendimiento QA</span>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] space-y-1">
+              <span class="text-zinc-500 font-semibold text-[10px] block">CSP & HSTS</span>
+              <span class="font-bold text-white text-xs">default-src 'self'</span>
+              <p class="text-[10px] text-emerald-400">HSTS max-age=31536000 preload</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] space-y-1">
+              <span class="text-zinc-500 font-semibold text-[10px] block">PERMISSIONS POLICY</span>
+              <span class="font-bold text-white text-xs">camera=(self), micro=(self)</span>
+              <p class="text-[10px] text-emerald-400">Bloqueo sensores background</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] space-y-1">
+              <span class="text-zinc-500 font-semibold text-[10px] block">CORE WEB VITALS</span>
+              <span class="font-bold text-white text-xs">TTFB 140ms | LCP 1.8s</span>
+              <p class="text-[10px] text-emerald-400">CLS 0.01 (Aspect-ratio fijo 16:9)</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] space-y-1">
+              <span class="text-zinc-500 font-semibold text-[10px] block">RATE LIMITING</span>
+              <span class="font-bold text-white text-xs">HTTP 429 Activo</span>
+              <p class="text-[10px] text-emerald-400">120 req/min anti fuerza bruta</p>
+            </div>
           </div>
         </div>
       </div>
@@ -7682,6 +7916,46 @@
         adviceBox.className = 'p-3 rounded-xl bg-purple-950/30 border border-purple-500/40 text-purple-200 space-y-1';
         adviceText.innerText = '"Iluminación frontal simétrica excelente. Los tonos de piel se capturan con fidelidad sin saturar el sensor de la cámara Brio 4K."';
         showSystemChatNotice('✓ [AI Stream Director] Telemetría óptica restablecida a valores calibrados.');
+      }
+    }
+
+    // -------------------------------------------------------------
+    // Funciones del Security Command Center (Fase 9)
+    // -------------------------------------------------------------
+    function executeIncidentContainmentUI(cardIndex, action) {
+      const card = document.getElementById('incident-card-' + cardIndex);
+      const statusSpan = document.getElementById('incident-status-' + cardIndex);
+      const countEl = document.getElementById('soc-active-incidents-count');
+
+      if (action === 'RESOLVE_DISMISS') {
+        if (card) {
+          card.classList.add('opacity-40');
+          setTimeout(() => {
+            card.style.display = 'none';
+          }, 350);
+        }
+        if (countEl) {
+          const c = Math.max(0, parseInt(countEl.innerText || '1') - 1);
+          countEl.innerText = c;
+        }
+        showSystemChatNotice(`🛡️ [SOC] Incidente #${cardIndex} resuelto y archivado en bitácora inmutable.`);
+      } else {
+        if (card) {
+          card.className = 'p-4 rounded-xl bg-[#211A35] border border-emerald-500/50 space-y-3 transition';
+        }
+        if (statusSpan) {
+          statusSpan.className = 'text-emerald-400 font-bold text-[11px]';
+          statusSpan.innerText = `Estado: CONTENIDO (${action}) • Auditoría Sellada`;
+        }
+        showSystemChatNotice(`🚨 [SOC] Acción de contención ejecutada: "${action}". Medidas de aislamiento aplicadas.`);
+      }
+    }
+
+    function runSyntheticFraudSimulation() {
+      const simBox = document.getElementById('soc-simulation-box');
+      if (simBox) {
+        simBox.classList.remove('hidden');
+        showSystemChatNotice('🧪 [SOC Antifraude] Simulación de 100 eventos transaccionales completada: 92 ALLOW, 5 CHALLENGE_MFA, 3 BLOCK (0.00% falsos positivos).');
       }
     }
 

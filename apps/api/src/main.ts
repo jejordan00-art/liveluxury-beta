@@ -59,6 +59,7 @@ import { InternationalExpansionEngine } from './international/international-expa
 import { MultiregionInfrastructureEngine } from './infrastructure/multiregion-infrastructure-engine.ts';
 import { ObsControlAndOverlaysEngine } from './obs/obs-control-overlays-engine.ts';
 import { StudioProProductionEngine } from './production/studio-pro-production-engine.ts';
+import { SecurityCommandEngine } from './security-fraud/security-command-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -139,6 +140,7 @@ export async function bootstrap(customPort?: number) {
   const multiregionInfrastructureEngine = new MultiregionInfrastructureEngine();
   const obsControlAndOverlaysEngine = new ObsControlAndOverlaysEngine(process.env.APP_SECRET);
   const studioProProductionEngine = new StudioProProductionEngine();
+  const securityCommandEngine = new SecurityCommandEngine(process.env.APP_SECRET);
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -1646,7 +1648,105 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 28. 404 No Encontrado
+      // 28. Security Command Center, Antifraude y Protección Financiera (Fase 9)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/security-command/telemetry' && req.method === 'GET') {
+        const telemetry = securityCommandEngine.getSecurityDashboardTelemetry();
+        sendJson(200, { status: 'ok', data: telemetry });
+        return;
+      }
+
+      if (pathname === '/api/v1/security-command/incidents' && req.method === 'GET') {
+        const severity = query.severity as any;
+        const status = query.status as any;
+        const category = query.category as any;
+        const incidents = securityCommandEngine.listIncidents({ severity, status, category });
+        sendJson(200, { status: 'ok', data: incidents });
+        return;
+      }
+
+      if (pathname === '/api/v1/security-command/incidents/contain' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const adminId = session?.userId || 'admin_soc_security';
+          const containment = securityCommandEngine.executeIncidentContainment(
+            body.incidentId,
+            body.action || 'LOCK_USER_ACCOUNT',
+            adminId,
+            body.notes
+          );
+          sendJson(200, { status: 'ok', data: containment });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'CONTAINMENT_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/security-command/fraud/evaluate' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const evaluation = securityCommandEngine.evaluateTransactionRisk({
+          userId: body.userId || session?.userId || 'user_anon',
+          amountTokens: body.amountTokens || 100,
+          paymentMethod: body.paymentMethod || 'CARD',
+          isNewPaymentMethod: Boolean(body.isNewPaymentMethod),
+          transactionsLastHour: body.transactionsLastHour || 1,
+          isVpnOrProxy: Boolean(body.isVpnOrProxy),
+          recentSecurityModificationHours: body.recentSecurityModificationHours,
+          deviceFingerprintScore: body.deviceFingerprintScore || 0.1,
+        });
+        sendJson(200, { status: 'ok', data: evaluation });
+        return;
+      }
+
+      if (pathname === '/api/v1/security-command/payout/update-method' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const modelId = session?.userId || body.modelId || 'usr_model_valentina';
+        try {
+          const record = securityCommandEngine.updateModelPayoutMethod(modelId, {
+            method: body.method || 'BANK_COLOMBIA',
+            accountNumber: body.accountNumber || '1234567890',
+            bankName: body.bankName,
+          });
+          sendJson(200, { status: 'ok', data: record });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'PAYOUT_UPDATE_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/security-command/payout/request-withdrawal' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const modelId = session?.userId || body.modelId || 'usr_model_valentina';
+        const res = securityCommandEngine.requestModelWithdrawal(modelId, body.amountTokens || 1000);
+        if (!res.success) {
+          sendJson(400, { status: 'error', code: res.error, coolingOffRemainingHours: res.coolingOffRemainingHours });
+          return;
+        }
+        sendJson(200, { status: 'ok', data: res.withdrawal });
+        return;
+      }
+
+      if (pathname === '/api/v1/security-command/payout/approve-dual' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const adminId = session?.userId || body.adminId || 'admin_dual_1';
+        try {
+          const res = securityCommandEngine.approveDualWithdrawal(body.withdrawalId, adminId);
+          sendJson(200, { status: 'ok', data: res });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'APPROVAL_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/security-command/rules/simulate' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const sim = securityCommandEngine.simulateRules(body.events || []);
+        sendJson(200, { status: 'ok', data: sim });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 29. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {

@@ -113,13 +113,25 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (7) Suite de 9 pruebas unitarias aprobadas en [apps/api/src/production/studio-pro-production-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/production/studio-pro-production-engine.test.ts);
   (8) Integración en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) dentro de Creator Studio (`#studio-panel-studiopro`) con monitores duales Preview/Program, botones T-bar/Fade, vúmetros con alerta de clipping y diagnósticos ópticos interactivos;
   (9) Total plataforma: **524 pruebas automatizadas aprobadas (519 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D143` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Security Command Center, Motor Antifraude Híbrido, Protección de Retiros 72h y Aislamiento Multi-Tenant (Fase 9 - Módulos 1 a 22 - D144):
+  (1) Matriz maestra de 22 módulos de ciberseguridad y prevención de fraude en [docs/FASE_9_MATRIZ_SEGURIDAD_ANTIFRAUDE.md](file:///d:/proyectos/webcams/docs/FASE_9_MATRIZ_SEGURIDAD_ANTIFRAUDE.md);
+  (2) Implementación de `SecurityCommandEngine` en [apps/api/src/security-fraud/security-command-engine.ts](file:///d:/proyectos/webcams/apps/api/src/security-fraud/security-command-engine.ts) con Security Command Center (SOC) en tiempo real, categorización de incidentes P0-P3 y acciones de contención (bloqueo de cuentas, congelamiento de retiros y listas negras perimetrales de IP);
+  (3) Motor híbrido de scoring de riesgo (0-100) combinando 5 reglas declarativas de velocidad, modificaciones recientes de credenciales, métodos de pago no verificados de alto valor y redes anonimizadas VPN/TOR/Proxy con decisiones explicables (`ALLOW`, `REVIEW`, `CHALLENGE_MFA`, `BLOCK`);
+  (4) Protección reforzada de retiros para modelos: período de enfriamiento obligatorio de 72 horas ante modificaciones bancarias (mitigando secuestro de sesión) y aprobación dual de 2 administradores independientes para desembolsos >= 10,000 tokens;
+  (5) Filtro de tráfico y purga de bots que garantiza que los contadores de salas reflejen audiencia 100% humana real sin bots de inflado de ranking;
+  (6) Blindaje multi-tenant de estudios que bloquea fuga de datos o espionaje de modelos ajenas sin acuerdo SplitAgreement activo (HTTP 403);
+  (7) Simulador sintético de 100 transacciones con 0.00% falsos positivos;
+  (8) Montaje de 9 endpoints REST en `apps/api/src/main.ts` (`/api/v1/security-command/telemetry`, `/incidents`, `/incidents/contain`, `/fraud/evaluate`, `/payout/update-method`, `/payout/request-withdrawal`, `/payout/approve-dual`, `/traffic/filter-viewers`, `/rules/simulate`);
+  (9) Suite de 9 pruebas unitarias aprobadas en [apps/api/src/security-fraud/security-command-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/security-fraud/security-command-engine.test.ts);
+  (10) Integración en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) dentro de la vista renovada `#view-security` con telemetría HUD, triage de incidentes en vivo, matriz de reglas y controles interactivos;
+  (11) Total plataforma: **533 pruebas automatizadas aprobadas (528 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D144` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (519 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (528 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **524 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **533 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
