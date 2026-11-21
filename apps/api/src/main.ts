@@ -74,6 +74,7 @@ import { SmartStreamingEngineV4 } from './streaming/smart-streaming-engine-v4.ts
 import { AiMediaStudioEngine } from './media/ai-media-studio-engine.ts';
 import { ImmersiveLiveXrEngine } from './xr/immersive-live-xr-engine.ts';
 import { LiveInteractionEngine } from './interaction/live-interaction-engine.ts';
+import { CreatorOsEngine } from './creator-os/creator-os-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -169,6 +170,7 @@ export async function bootstrap(customPort?: number) {
   const aiMediaStudioEngine = new AiMediaStudioEngine();
   const immersiveLiveXrEngine = new ImmersiveLiveXrEngine(process.env.APP_SECRET);
   const liveInteractionEngine = new LiveInteractionEngine(process.env.APP_SECRET);
+  const creatorOsEngine = new CreatorOsEngine(process.env.APP_SECRET);
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -3511,6 +3513,180 @@ export async function bootstrap(customPort?: number) {
         const roomId = (queryParams.get('roomId') as string) || 'room_valeria_colombia';
         const telemetry = liveInteractionEngine.getInteractionTelemetry(roomId);
         sendJson(200, { status: 'ok', data: telemetry });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 37. Fase 25: Creator OS 6.0 & Intelligent Workspace Endpoints
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/creator-os/desktop' && req.method === 'GET') {
+        const userId = (queryParams.get('userId') as string) || 'usr_valeria_model_kyc';
+        const role = ((queryParams.get('role') as string) || 'MODEL') as UserRole;
+        const state = creatorOsEngine.getDesktopState(userId, role);
+        sendJson(200, { status: 'ok', data: state });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-os/apps' && req.method === 'GET') {
+        const role = ((queryParams.get('role') as string) || 'MODEL') as UserRole;
+        const apps = creatorOsEngine.getAvailableAppsForRole(role);
+        sendJson(200, { status: 'ok', data: apps });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-os/windows/open' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const win = creatorOsEngine.openWindow(
+            body.userId || 'usr_valeria_model_kyc',
+            body.role || 'MODEL',
+            body.appId,
+            body.workspaceId
+          );
+          sendJson(200, { status: 'ok', data: win });
+        } catch (e: any) {
+          sendJson(403, { status: 'error', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-os/windows/close' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        creatorOsEngine.closeWindow(body.userId || 'usr_valeria_model_kyc', body.windowId);
+        sendJson(200, { status: 'ok', message: 'Ventana cerrada.' });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-os/windows/minimize' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const win = creatorOsEngine.minimizeWindow(body.userId || 'usr_valeria_model_kyc', body.windowId);
+          sendJson(200, { status: 'ok', data: win });
+        } catch (e: any) {
+          sendJson(404, { status: 'error', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-os/windows/maximize' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const win = creatorOsEngine.maximizeWindow(body.userId || 'usr_valeria_model_kyc', body.windowId);
+          sendJson(200, { status: 'ok', data: win });
+        } catch (e: any) {
+          sendJson(404, { status: 'error', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-os/windows/focus' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const win = creatorOsEngine.focusWindow(body.userId || 'usr_valeria_model_kyc', body.windowId);
+          sendJson(200, { status: 'ok', data: win });
+        } catch (e: any) {
+          sendJson(404, { status: 'error', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-os/windows/move-resize' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const win = creatorOsEngine.moveResizeWindow(
+            body.userId || 'usr_valeria_model_kyc',
+            body.windowId,
+            body.bounds || {}
+          );
+          sendJson(200, { status: 'ok', data: win });
+        } catch (e: any) {
+          sendJson(400, { status: 'error', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-os/workspaces/switch' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const ws = creatorOsEngine.switchWorkspace(body.userId || 'usr_valeria_model_kyc', body.workspaceId);
+          sendJson(200, { status: 'ok', data: ws });
+        } catch (e: any) {
+          sendJson(404, { status: 'error', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-os/settings/update' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const settings = creatorOsEngine.updateDesktopSettings(body.userId || 'usr_valeria_model_kyc', body.settings);
+        sendJson(200, { status: 'ok', data: settings });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-os/copilot/command' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const resCopilot = creatorOsEngine.executeCopilotCommand(
+          body.userId || 'usr_valeria_model_kyc',
+          body.role || 'MODEL',
+          body.prompt || ''
+        );
+        sendJson(200, { status: 'ok', data: resCopilot });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-os/calendar/events' && req.method === 'GET') {
+        const userId = (queryParams.get('userId') as string) || 'usr_valeria_model_kyc';
+        const events = creatorOsEngine.getUserCalendarEvents(userId);
+        sendJson(200, { status: 'ok', data: events });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-os/calendar/events' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const event = creatorOsEngine.createCalendarEvent(body.userId || 'usr_valeria_model_kyc', body.event);
+        sendJson(201, { status: 'ok', data: event });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-os/tasks' && req.method === 'GET') {
+        const userId = (queryParams.get('userId') as string) || 'usr_valeria_model_kyc';
+        const tasks = creatorOsEngine.getUserTasks(userId);
+        sendJson(200, { status: 'ok', data: tasks });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-os/tasks' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const task = creatorOsEngine.createTask(body.userId || 'usr_valeria_model_kyc', body.task);
+        sendJson(201, { status: 'ok', data: task });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-os/files' && req.method === 'GET') {
+        const userId = (queryParams.get('userId') as string) || 'usr_valeria_model_kyc';
+        const files = creatorOsEngine.getUserFiles(userId);
+        sendJson(200, { status: 'ok', data: files });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-os/files' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const file = creatorOsEngine.registerVirtualFile(body.userId || 'usr_valeria_model_kyc', body.file);
+        sendJson(201, { status: 'ok', data: file });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-os/notifications' && req.method === 'GET') {
+        const userId = (queryParams.get('userId') as string) || 'usr_valeria_model_kyc';
+        const notifs = creatorOsEngine.getUserNotifications(userId);
+        sendJson(200, { status: 'ok', data: notifs });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-os/notifications/read' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        creatorOsEngine.markNotificationAsRead(body.userId || 'usr_valeria_model_kyc', body.notificationId);
+        sendJson(200, { status: 'ok', message: 'Notificación leída.' });
         return;
       }
 

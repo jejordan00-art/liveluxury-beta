@@ -414,6 +414,7 @@
           <button onclick="switchView('media-studio'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-fuchsia-300 hover:text-white hover:bg-[#211A35] transition font-bold">🎨 AI Media Studio Pro (Fase 22)</button>
           <button onclick="switchView('immersive-xr'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-[#211A35] transition font-bold">🥽 Immersive Live XR (Fase 23)</button>
           <button onclick="switchView('interaction'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-amber-300 hover:text-white hover:bg-[#211A35] transition font-bold">⚡ Live Interaction 5.0 (Fase 24)</button>
+          <button onclick="switchView('creator-os'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">🖥️ Creator OS 6.0 (Fase 25)</button>
         </div>
       </div>
 
@@ -496,6 +497,7 @@
           <option value="media-studio">🎨 AI Media Studio Pro (Fase 22)</option>
           <option value="immersive-xr">🥽 Immersive Live XR & VR 360° (Fase 23)</option>
           <option value="interaction">⚡ Live Interaction Engine 5.0 (Fase 24)</option>
+          <option value="creator-os">🖥️ Creator OS 6.0 & Desktop (Fase 25)</option>
         </select>
       </div>
 
@@ -10228,6 +10230,334 @@
     </section>
 
     <!-- ========================================================================= -->
+    <!-- FASE 25: CREATOR OS 6.0 (SISTEMA OPERATIVO WEB & INTELLIGENT WORKSPACE)     -->
+    <!-- ========================================================================= -->
+    <section id="view-creator-os" class="view-panel hidden space-y-6">
+      
+      <!-- Contenedor Maestro de Creator OS 6.0 (Escritorio Web Inmersivo) -->
+      <div id="creator-os-desktop-shell" class="bg-[#0c0d14] border-2 border-[#2b2146] rounded-3xl overflow-hidden shadow-2xl relative min-h-[820px] flex flex-col justify-between select-none">
+        
+        <!-- ========================================================================= -->
+        <!-- BARRA SUPERIOR DEL SISTEMA (TOP OS BAR)                                    -->
+        <!-- ========================================================================= -->
+        <div class="bg-[#12111f]/90 backdrop-blur-md border-b border-[#211A35] px-5 py-3 flex items-center justify-between text-xs z-30">
+          
+          <!-- Logo & Título del Sistema Operativo -->
+          <div class="flex items-center gap-3">
+            <button onclick="toggleOsAppLauncherUI()" class="p-1.5 rounded-lg bg-[#211A35] hover:bg-[#342752] text-[#8B5CF6] transition flex items-center justify-center text-sm font-black shadow">
+              ⊞
+            </button>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-white text-sm tracking-wide flex items-center gap-1.5">
+                Creator OS 6.0
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-[#8B5CF6]/20 text-[#C4B5FD] text-[10px] font-bold border border-[#8B5CF6]/40">
+                PRO WORKSPACE
+              </span>
+            </div>
+          </div>
+
+          <!-- Selector de Workspaces Inteligentes -->
+          <div class="hidden md:flex items-center gap-1.5 bg-[#19152b] p-1 rounded-xl border border-[#2b2146] text-[11px] font-semibold">
+            <button onclick="switchOsWorkspaceUI('ws_production')" id="os-ws-btn-ws_production" class="os-ws-pill px-3 py-1 rounded-lg bg-[#8B5CF6] text-white shadow font-bold transition">
+              🎥 Producción en Vivo
+            </button>
+            <button onclick="switchOsWorkspaceUI('ws_media')" id="os-ws-btn-ws_media" class="os-ws-pill px-3 py-1 rounded-lg text-zinc-400 hover:text-white transition">
+              🎨 Edición Multimedia
+            </button>
+            <button onclick="switchOsWorkspaceUI('ws_finances')" id="os-ws-btn-ws_finances" class="os-ws-pill px-3 py-1 rounded-lg text-zinc-400 hover:text-white transition">
+              💎 Finanzas & Liquidaciones
+            </button>
+            <button onclick="switchOsWorkspaceUI('ws_studio')" id="os-ws-btn-ws_studio" class="os-ws-pill px-3 py-1 rounded-lg text-zinc-400 hover:text-white transition">
+              🏢 Estudio ERP
+            </button>
+          </div>
+
+          <!-- Indicadores de Estado y Acciones Rápidas -->
+          <div class="flex items-center gap-3">
+            <!-- Paleta de Comandos (Ctrl+K) -->
+            <button onclick="toggleCommandPaletteUI()" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#211A35] hover:bg-[#342752] text-zinc-300 font-mono text-[11px] border border-[#342752] transition">
+              <span>⌨️</span> <kbd class="text-[10px] bg-black/40 px-1 py-0.5 rounded text-[#C4B5FD]">Ctrl+K</kbd>
+            </button>
+
+            <!-- WiFi & Conectividad -->
+            <div class="flex items-center gap-1 text-emerald-400 text-[11px] font-mono">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+              <span class="hidden sm:inline">1080p60 WebRTC</span>
+            </div>
+
+            <!-- Notificaciones OS -->
+            <button onclick="toggleOsNotificationsUI()" class="relative p-1.5 rounded-lg bg-[#211A35] hover:bg-[#342752] text-zinc-300 transition">
+              <span>🔔</span>
+              <span id="os-notif-badge" class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-pink-600 text-white font-bold text-[9px] flex items-center justify-center">2</span>
+            </button>
+
+            <!-- Ajustes OS -->
+            <button onclick="toggleOsSettingsModalUI()" class="p-1.5 rounded-lg bg-[#211A35] hover:bg-[#342752] text-zinc-300 transition">
+              <span>⚙️</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- ÁREA CENTRAL DEL ESCRITORIO (DESKTOP CANVAS & APPS GRID)                  -->
+        <!-- ========================================================================= -->
+        <div id="creator-os-canvas" class="flex-1 p-6 relative overflow-hidden flex flex-col justify-between">
+          
+          <!-- Cuadrícula Principal de Aplicaciones (Fiel a la Referencia Visual del Usuario) -->
+          <div id="os-hero-app-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-4xl mx-auto w-full pt-4 transition-all duration-300">
+            
+            <!-- App Card 1: Streaming Studio -->
+            <div onclick="openOsWindowUI('streaming-studio')" class="os-app-card group bg-[#161b2b]/80 hover:bg-[#1f263d] border border-[#232a42] hover:border-[#8B5CF6] rounded-2xl p-5 cursor-pointer transition-all duration-200 shadow-lg hover:shadow-[#8B5CF6]/10 flex items-start gap-4">
+              <div class="p-3.5 rounded-xl bg-[#212b48] text-cyan-400 group-hover:scale-110 transition text-2xl shrink-0">
+                ((●))
+              </div>
+              <div class="space-y-1">
+                <h3 class="font-extrabold text-white text-base group-hover:text-cyan-300 transition">Streaming Studio</h3>
+                <p class="text-xs text-zinc-400">Producción en vivo</p>
+              </div>
+            </div>
+
+            <!-- App Card 2: Media Studio -->
+            <div onclick="openOsWindowUI('media-studio')" class="os-app-card group bg-[#161b2b]/80 hover:bg-[#1f263d] border border-[#232a42] hover:border-[#EC4899] rounded-2xl p-5 cursor-pointer transition-all duration-200 shadow-lg hover:shadow-[#EC4899]/10 flex items-start gap-4">
+              <div class="p-3.5 rounded-xl bg-[#212b48] text-pink-400 group-hover:scale-110 transition text-2xl shrink-0">
+                🎬
+              </div>
+              <div class="space-y-1">
+                <h3 class="font-extrabold text-white text-base group-hover:text-pink-300 transition">Media Studio</h3>
+                <p class="text-xs text-zinc-400">Fotos RAW y video</p>
+              </div>
+            </div>
+
+            <!-- App Card 3: Financial Center -->
+            <div onclick="openOsWindowUI('financial-center')" class="os-app-card group bg-[#161b2b]/80 hover:bg-[#1f263d] border border-[#232a42] hover:border-amber-500 rounded-2xl p-5 cursor-pointer transition-all duration-200 shadow-lg hover:shadow-amber-500/10 flex items-start gap-4">
+              <div class="p-3.5 rounded-xl bg-[#212b48] text-amber-400 group-hover:scale-110 transition text-2xl shrink-0">
+                💳
+              </div>
+              <div class="space-y-1">
+                <h3 class="font-extrabold text-white text-base group-hover:text-amber-300 transition">Financial Center</h3>
+                <p class="text-xs text-zinc-400">Ingresos y reportes</p>
+              </div>
+            </div>
+
+            <!-- App Card 4: AI Copilot -->
+            <div onclick="openOsWindowUI('ai-copilot')" class="os-app-card group bg-[#161b2b]/80 hover:bg-[#1f263d] border border-[#232a42] hover:border-indigo-400 rounded-2xl p-5 cursor-pointer transition-all duration-200 shadow-lg hover:shadow-indigo-500/10 flex items-start gap-4">
+              <div class="p-3.5 rounded-xl bg-[#212b48] text-indigo-400 group-hover:scale-110 transition text-2xl shrink-0">
+                🤖
+              </div>
+              <div class="space-y-1">
+                <h3 class="font-extrabold text-white text-base group-hover:text-indigo-300 transition">AI Copilot</h3>
+                <p class="text-xs text-zinc-400">Asistente inteligente</p>
+              </div>
+            </div>
+
+            <!-- App Card 5: Communication -->
+            <div onclick="openOsWindowUI('communication')" class="os-app-card group bg-[#161b2b]/80 hover:bg-[#1f263d] border border-[#232a42] hover:border-fuchsia-400 rounded-2xl p-5 cursor-pointer transition-all duration-200 shadow-lg hover:shadow-fuchsia-500/10 flex items-start gap-4">
+              <div class="p-3.5 rounded-xl bg-[#212b48] text-fuchsia-400 group-hover:scale-110 transition text-2xl shrink-0">
+                💬
+              </div>
+              <div class="space-y-1">
+                <h3 class="font-extrabold text-white text-base group-hover:text-fuchsia-300 transition">Communication</h3>
+                <p class="text-xs text-zinc-400">Chat y comunidades</p>
+              </div>
+            </div>
+
+            <!-- App Card 6: Creator Calendar -->
+            <div onclick="openOsWindowUI('creator-calendar')" class="os-app-card group bg-[#161b2b]/80 hover:bg-[#1f263d] border border-[#232a42] hover:border-emerald-400 rounded-2xl p-5 cursor-pointer transition-all duration-200 shadow-lg hover:shadow-emerald-500/10 flex items-start gap-4">
+              <div class="p-3.5 rounded-xl bg-[#212b48] text-emerald-400 group-hover:scale-110 transition text-2xl shrink-0">
+                📅
+              </div>
+              <div class="space-y-1">
+                <h3 class="font-extrabold text-white text-base group-hover:text-emerald-300 transition">Creator Calendar</h3>
+                <p class="text-xs text-zinc-400">Eventos y tareas</p>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- ========================================================================= -->
+          <!-- CONTENEDOR FLOTANTE DE VENTANAS ACTIVAS (WINDOW MANAGER CANVAS)             -->
+          <!-- ========================================================================= -->
+          <div id="os-window-canvas" class="relative w-full h-[540px] pointer-events-none mt-2">
+            
+            <!-- VENTANA 1: STREAMING STUDIO PRO -->
+            <div id="os-win-streaming-studio" class="os-window pointer-events-auto absolute top-2 left-4 w-[640px] bg-[#161426] border border-[#3b2d5c] rounded-2xl shadow-2xl overflow-hidden flex flex-col z-20 transition-transform">
+              <div class="os-window-header bg-[#211A35] px-4 py-2.5 flex items-center justify-between border-b border-[#342752] cursor-move">
+                <div class="flex items-center gap-2 text-xs font-bold text-white">
+                  <span>📡</span> Streaming Studio Pro (1080p60 WebRTC)
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="minimizeOsWindowUI('streaming-studio')" class="text-zinc-400 hover:text-white px-1.5 py-0.5 rounded hover:bg-white/10 font-bold">_</button>
+                  <button onclick="maximizeOsWindowUI('streaming-studio')" class="text-zinc-400 hover:text-white px-1.5 py-0.5 rounded hover:bg-white/10 font-bold">□</button>
+                  <button onclick="closeOsWindowUI('streaming-studio')" class="text-zinc-400 hover:text-red-400 px-1.5 py-0.5 rounded hover:bg-red-500/20 font-bold">✕</button>
+                </div>
+              </div>
+              <div class="p-4 space-y-3 text-xs bg-[#100e1c]">
+                <div class="relative bg-black rounded-xl h-[220px] flex items-center justify-center border border-zinc-800 overflow-hidden">
+                  <div class="text-center space-y-2">
+                    <span class="text-3xl">📹</span>
+                    <div class="font-bold text-white">Retorno Local WebRTC SFU (60 FPS)</div>
+                    <div class="text-[11px] text-emerald-400 font-mono">Bitrate: 4,500 kbps | Latencia: 180 ms</div>
+                  </div>
+                  <div class="absolute top-2 left-2 px-2 py-0.5 rounded bg-red-600 text-white font-bold text-[10px] flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span> EN EL AIRE
+                  </div>
+                </div>
+                <div class="flex items-center justify-between text-xs pt-1">
+                  <div class="flex items-center gap-2">
+                    <button class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold transition">Detener Stream</button>
+                    <button onclick="switchView('studio')" class="px-3 py-1.5 rounded-lg bg-[#211A35] hover:bg-[#342752] text-zinc-300 font-bold transition">Abrir Studio Completo</button>
+                  </div>
+                  <span class="text-zinc-400 font-mono">Tiempo online: 01:24:18</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- VENTANA 2: CREATOR AI COPILOT -->
+            <div id="os-win-ai-copilot" class="os-window pointer-events-auto absolute top-10 right-4 w-[420px] bg-[#161426] border border-[#3b2d5c] rounded-2xl shadow-2xl overflow-hidden flex flex-col z-30 transition-transform">
+              <div class="os-window-header bg-[#211A35] px-4 py-2.5 flex items-center justify-between border-b border-[#342752] cursor-move">
+                <div class="flex items-center gap-2 text-xs font-bold text-white">
+                  <span>🤖</span> Creator AI Copilot
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="minimizeOsWindowUI('ai-copilot')" class="text-zinc-400 hover:text-white px-1.5 py-0.5 rounded hover:bg-white/10 font-bold">_</button>
+                  <button onclick="maximizeOsWindowUI('ai-copilot')" class="text-zinc-400 hover:text-white px-1.5 py-0.5 rounded hover:bg-white/10 font-bold">□</button>
+                  <button onclick="closeOsWindowUI('ai-copilot')" class="text-zinc-400 hover:text-red-400 px-1.5 py-0.5 rounded hover:bg-red-500/20 font-bold">✕</button>
+                </div>
+              </div>
+              <div class="p-4 space-y-3 text-xs bg-[#100e1c] flex flex-col justify-between h-[340px]">
+                <div id="os-copilot-messages" class="space-y-2.5 overflow-y-auto custom-scrollbar flex-1 pr-1">
+                  <div class="p-2.5 rounded-xl bg-[#211A35] border border-purple-500/30 text-zinc-200">
+                    <span class="font-bold text-purple-300">Copilot:</span> ¡Hola Valeria! Estoy listo para ayudarte a administrar tus aplicaciones, eventos de sala y métricas. ¿Qué deseas hacer?
+                  </div>
+                </div>
+                <div class="space-y-2 border-t border-[#2b2146] pt-2">
+                  <div class="flex flex-wrap gap-1.5 text-[10px]">
+                    <button onclick="sendOsCopilotPromptUI('Abre mis finanzas')" class="px-2 py-1 rounded bg-[#211A35] hover:bg-[#342752] text-amber-300 border border-amber-500/30">💎 Finanzas</button>
+                    <button onclick="sendOsCopilotPromptUI('Abre mi calendario')" class="px-2 py-1 rounded bg-[#211A35] hover:bg-[#342752] text-emerald-300 border border-emerald-500/30">📅 Calendario</button>
+                    <button onclick="sendOsCopilotPromptUI('Abre el editor de fotos')" class="px-2 py-1 rounded bg-[#211A35] hover:bg-[#342752] text-pink-300 border border-pink-500/30">🎨 Media Studio</button>
+                  </div>
+                  <div class="flex gap-2">
+                    <input id="os-copilot-input" type="text" placeholder="Escribe un comando o petición..." class="flex-1 bg-[#19152b] border border-[#342752] rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-[#8B5CF6]" onkeydown="if(event.key==='Enter') executeOsCopilotSubmitUI()" />
+                    <button onclick="executeOsCopilotSubmitUI()" class="px-3 py-2 rounded-xl bg-[#8B5CF6] hover:bg-purple-600 text-white font-bold transition">Enviar</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- VENTANA 3: FINANCIAL CENTER -->
+            <div id="os-win-financial-center" class="os-window pointer-events-auto absolute top-20 left-16 w-[560px] bg-[#161426] border border-[#3b2d5c] rounded-2xl shadow-2xl overflow-hidden flex flex-col z-10 hidden transition-transform">
+              <div class="os-window-header bg-[#211A35] px-4 py-2.5 flex items-center justify-between border-b border-[#342752] cursor-move">
+                <div class="flex items-center gap-2 text-xs font-bold text-white">
+                  <span>💎</span> Financial Center (Ledger Doble Entrada)
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="minimizeOsWindowUI('financial-center')" class="text-zinc-400 hover:text-white px-1.5 py-0.5 rounded hover:bg-white/10 font-bold">_</button>
+                  <button onclick="maximizeOsWindowUI('financial-center')" class="text-zinc-400 hover:text-white px-1.5 py-0.5 rounded hover:bg-white/10 font-bold">□</button>
+                  <button onclick="closeOsWindowUI('financial-center')" class="text-zinc-400 hover:text-red-400 px-1.5 py-0.5 rounded hover:bg-red-500/20 font-bold">✕</button>
+                </div>
+              </div>
+              <div class="p-4 space-y-4 text-xs bg-[#100e1c]">
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="p-3 rounded-xl bg-[#1d1730] border border-amber-500/30">
+                    <div class="text-[11px] text-zinc-400">Balance Acumulado:</div>
+                    <div class="text-xl font-black text-amber-400">1,250 TEST</div>
+                    <div class="text-[10px] text-zinc-500">≈ COL$ 271,875 (USD 62.50)</div>
+                  </div>
+                  <div class="p-3 rounded-xl bg-[#1d1730] border border-emerald-500/30">
+                    <div class="text-[11px] text-zinc-400">Próxima Liquidación:</div>
+                    <div class="text-xl font-black text-emerald-400">30 de Mes (00:00 COT)</div>
+                    <div class="text-[10px] text-zinc-500">Reparto 80% Modelo / 20% Plataforma</div>
+                  </div>
+                </div>
+                <div class="border-t border-[#2b2146] pt-3 flex justify-between items-center">
+                  <span class="text-zinc-400 text-[11px]">Cuentas Bancarias Registradas: Bancolombia (***4812)</span>
+                  <button onclick="showSystemChatNotice('💎 Solicitud de retiro procesada en sandbox hacia Bancolombia.')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">Solicitar Retiro</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- VENTANA 4: CREATOR CALENDAR -->
+            <div id="os-win-creator-calendar" class="os-window pointer-events-auto absolute top-24 left-24 w-[520px] bg-[#161426] border border-[#3b2d5c] rounded-2xl shadow-2xl overflow-hidden flex flex-col z-10 hidden transition-transform">
+              <div class="os-window-header bg-[#211A35] px-4 py-2.5 flex items-center justify-between border-b border-[#342752] cursor-move">
+                <div class="flex items-center gap-2 text-xs font-bold text-white">
+                  <span>📅</span> Creator Calendar & Tareas
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="minimizeOsWindowUI('creator-calendar')" class="text-zinc-400 hover:text-white px-1.5 py-0.5 rounded hover:bg-white/10 font-bold">_</button>
+                  <button onclick="maximizeOsWindowUI('creator-calendar')" class="text-zinc-400 hover:text-white px-1.5 py-0.5 rounded hover:bg-white/10 font-bold">□</button>
+                  <button onclick="closeOsWindowUI('creator-calendar')" class="text-zinc-400 hover:text-red-400 px-1.5 py-0.5 rounded hover:bg-red-500/20 font-bold">✕</button>
+                </div>
+              </div>
+              <div class="p-4 space-y-3 text-xs bg-[#100e1c]">
+                <div class="p-3 rounded-xl bg-[#19152b] border border-emerald-500/30 space-y-1">
+                  <div class="font-bold text-white text-sm">Show Especial de Salsa en Vivo 🇨🇴</div>
+                  <div class="text-zinc-400 text-[11px]">Hoy • 21:00 - 23:00 COT • Meta 500 tokens</div>
+                </div>
+                <div class="p-3 rounded-xl bg-[#19152b] border border-[#2b2146] space-y-1">
+                  <div class="font-bold text-white text-sm">Sesión Fotográfica RAW Estudio Medellín</div>
+                  <div class="text-zinc-400 text-[11px]">Mañana • 15:00 COT • 12 fotos DNG</div>
+                </div>
+                <button onclick="showSystemChatNotice('📅 Nuevo evento programado en Creator Calendar.')" class="w-full py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold transition">➕ Programar Nuevo Evento</button>
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- BARRA DE TAREAS & DOCK INFERIOR (TASKBAR DOCK)                             -->
+        <!-- ========================================================================= -->
+        <div class="bg-[#12111f]/95 backdrop-blur-md border-t border-[#211A35] px-6 py-2.5 flex items-center justify-between text-xs z-30">
+          
+          <!-- Accesos Rápidos del Dock -->
+          <div class="flex items-center gap-3">
+            <button onclick="toggleOsAppLauncherUI()" title="Lanzador de Apps" class="p-2 rounded-xl bg-[#211A35] hover:bg-[#342752] text-[#8B5CF6] text-sm font-black transition shadow">
+              ⊞
+            </button>
+            <button onclick="openOsWindowUI('file-manager')" title="Explorador de Archivos" class="p-2 rounded-xl bg-[#19152b] hover:bg-[#2b2146] text-cyan-300 transition text-sm">
+              📁
+            </button>
+            <button onclick="openOsWindowUI('streaming-studio')" title="Streaming Studio" class="p-2 rounded-xl bg-[#19152b] hover:bg-[#2b2146] text-purple-300 transition text-sm">
+              🖥️
+            </button>
+            <button onclick="openOsWindowUI('communication')" title="Mensajería & Whispers" class="p-2 rounded-xl bg-[#19152b] hover:bg-[#2b2146] text-fuchsia-300 transition text-sm">
+              💬
+            </button>
+          </div>
+
+          <!-- Ventanas Activas en Ejecución -->
+          <div id="os-dock-active-windows" class="hidden sm:flex items-center gap-2">
+            <button onclick="focusOsWindowUI('streaming-studio')" id="dock-btn-streaming-studio" class="px-3 py-1.5 rounded-xl bg-[#211A35] border border-cyan-500/40 text-cyan-300 font-bold flex items-center gap-1.5 transition">
+              <span>📡</span> Streaming Studio
+            </button>
+            <button onclick="focusOsWindowUI('ai-copilot')" id="dock-btn-ai-copilot" class="px-3 py-1.5 rounded-xl bg-[#211A35] border border-indigo-500/40 text-indigo-300 font-bold flex items-center gap-1.5 transition">
+              <span>🤖</span> AI Copilot
+            </button>
+            <button onclick="focusOsWindowUI('financial-center')" id="dock-btn-financial-center" class="hidden px-3 py-1.5 rounded-xl bg-[#19152b] hover:bg-[#211A35] text-amber-300 font-bold flex items-center gap-1.5 transition">
+              <span>💎</span> Financial Center
+            </button>
+          </div>
+
+          <!-- Información del Workspace & Reloj COT -->
+          <div class="flex items-center gap-4 text-zinc-400">
+            <span class="text-xs font-semibold text-zinc-300 hidden md:inline">Espacio de trabajo</span>
+            <div class="font-mono text-xs font-bold text-white bg-[#19152b] px-3 py-1 rounded-lg border border-[#2b2146]">
+              <span id="os-live-clock">16:05:00 COT</span>
+            </div>
+            <button onclick="triggerDeviceEmergencyStopUI()" class="px-2.5 py-1 rounded-lg bg-red-600 hover:bg-red-700 text-white font-extrabold text-[11px] shadow transition">
+              Alt+X
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================================================= -->
     <!-- MODAL DE PUBLICACIÓN EN COMUNIDAD (FASE 14)                                -->
     <!-- ========================================================================= -->
     <div id="new-community-post-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -15459,6 +15789,194 @@
     function runAiInteractionDiagnosticsUI() {
       showSystemChatNotice('🤖 AI Interaction Assistant: Reglas re-evaluadas. Puntaje de seguridad 95/100. Cero bucles infinitos.');
     }
+
+    // =========================================================================
+    // FASE 25: CREATOR OS 6.0 & INTELLIGENT WORKSPACE (CLIENT-SIDE SCRIPTS)
+    // =========================================================================
+    let osZIndexTop = 30;
+
+    function openOsWindowUI(appId) {
+      const winEl = document.getElementById('os-win-' + appId);
+      const dockBtn = document.getElementById('dock-btn-' + appId);
+
+      if (winEl) {
+        winEl.classList.remove('hidden');
+        winEl.style.zIndex = ++osZIndexTop;
+      }
+      if (dockBtn) {
+        dockBtn.classList.remove('hidden');
+        dockBtn.classList.add('border-purple-500/50', 'bg-[#211A35]');
+      }
+
+      showSystemChatNotice(`🖥️ Creator OS: Aplicación "${appId}" abierta en el espacio de trabajo.`);
+    }
+
+    function closeOsWindowUI(appId) {
+      const winEl = document.getElementById('os-win-' + appId);
+      const dockBtn = document.getElementById('dock-btn-' + appId);
+
+      if (winEl) winEl.classList.add('hidden');
+      if (dockBtn) dockBtn.classList.add('hidden');
+    }
+
+    function minimizeOsWindowUI(appId) {
+      const winEl = document.getElementById('os-win-' + appId);
+      const dockBtn = document.getElementById('dock-btn-' + appId);
+
+      if (winEl) winEl.classList.add('hidden');
+      if (dockBtn) {
+        dockBtn.classList.remove('bg-[#211A35]');
+        dockBtn.classList.add('bg-[#19152b]', 'opacity-60');
+      }
+    }
+
+    function maximizeOsWindowUI(appId) {
+      const winEl = document.getElementById('os-win-' + appId);
+      if (!winEl) return;
+
+      if (winEl.classList.contains('w-full')) {
+        // Restaurar
+        winEl.classList.remove('w-full', 'h-full', 'top-0', 'left-0', 'right-0', 'bottom-0');
+        if (appId === 'streaming-studio') winEl.classList.add('w-[640px]', 'top-2', 'left-4');
+        if (appId === 'ai-copilot') winEl.classList.add('w-[420px]', 'top-10', 'right-4');
+        if (appId === 'financial-center') winEl.classList.add('w-[560px]', 'top-20', 'left-16');
+        if (appId === 'creator-calendar') winEl.classList.add('w-[520px]', 'top-24', 'left-24');
+      } else {
+        // Maximizar
+        winEl.classList.remove('w-[640px]', 'w-[420px]', 'w-[560px]', 'w-[520px]', 'top-2', 'top-10', 'top-20', 'top-24', 'left-4', 'right-4', 'left-16', 'left-24');
+        winEl.classList.add('w-full', 'h-full', 'top-0', 'left-0');
+      }
+      winEl.style.zIndex = ++osZIndexTop;
+    }
+
+    function focusOsWindowUI(appId) {
+      const winEl = document.getElementById('os-win-' + appId);
+      const dockBtn = document.getElementById('dock-btn-' + appId);
+
+      if (winEl) {
+        winEl.classList.remove('hidden');
+        winEl.style.zIndex = ++osZIndexTop;
+      }
+      if (dockBtn) {
+        dockBtn.classList.remove('opacity-60', 'bg-[#19152b]');
+        dockBtn.classList.add('bg-[#211A35]');
+      }
+    }
+
+    function switchOsWorkspaceUI(wsId) {
+      document.querySelectorAll('.os-ws-pill').forEach(b => {
+        b.className = 'os-ws-pill px-3 py-1 rounded-lg text-zinc-400 hover:text-white transition';
+      });
+
+      const activeBtn = document.getElementById('os-ws-btn-' + wsId);
+      if (activeBtn) {
+        activeBtn.className = 'os-ws-pill px-3 py-1 rounded-lg bg-[#8B5CF6] text-white shadow font-bold transition';
+      }
+
+      const names = {
+        'ws_production': 'Producción en Vivo',
+        'ws_media': 'Edición Multimedia',
+        'ws_finances': 'Finanzas & Liquidaciones',
+        'ws_studio': 'Estudio ERP'
+      };
+
+      showSystemChatNotice(`🖥️ Conmutado a espacio de trabajo: "${names[wsId] || wsId}" (Preservando transmisiones en segundo plano).`);
+    }
+
+    function toggleOsAppLauncherUI() {
+      const hero = document.getElementById('os-hero-app-grid');
+      if (hero) {
+        hero.classList.toggle('opacity-30');
+      }
+      showSystemChatNotice('⊞ Lanzador de aplicaciones Creator OS 6.0: 16 aplicaciones disponibles.');
+    }
+
+    function toggleOsNotificationsUI() {
+      showSystemChatNotice('🔔 Creator OS: 2 notificaciones del sistema: 1) Propina de 50 TEST en Ledger. 2) OBS Studio conectado a 60 FPS.');
+    }
+
+    function toggleOsSettingsModalUI() {
+      showSystemChatNotice('⚙️ Creator OS Ajustes: Tema Midnight Luxury Violet activo | Fondo Obsidian | Dock inferior anclado.');
+    }
+
+    function toggleCommandPaletteUI() {
+      const cmd = prompt('⌨️ Paleta de Comandos Creator OS (Ctrl+K):\nEscribe: "stream", "finanzas", "fotos", "calendario" o "panico"');
+      if (cmd) {
+        sendOsCopilotPromptUI(cmd);
+      }
+    }
+
+    function sendOsCopilotPromptUI(promptText) {
+      const input = document.getElementById('os-copilot-input');
+      if (input) {
+        input.value = promptText;
+        executeOsCopilotSubmitUI();
+      }
+    }
+
+    function executeOsCopilotSubmitUI() {
+      const input = document.getElementById('os-copilot-input');
+      const box = document.getElementById('os-copilot-messages');
+      if (!input || !box || !input.value.trim()) return;
+
+      const userTxt = input.value.trim();
+      input.value = '';
+
+      // Mensaje de usuario
+      box.insertAdjacentHTML('beforeend', `
+        <div class="p-2 rounded-xl bg-[#2b2146] text-right text-zinc-100 animate-fade-in">
+          <strong class="text-white">Tú:</strong> ${userTxt}
+        </div>
+      `);
+
+      const lower = userTxt.toLowerCase();
+      let reply = 'He analizado tu solicitud. ¿Deseas que abra alguna aplicación específica?';
+
+      if (lower.includes('finanz') || lower.includes('dinero') || lower.includes('ingreso') || lower.includes('token')) {
+        openOsWindowUI('financial-center');
+        reply = 'He abierto el Financial Center. Tu saldo disponible es de 1,250 TEST y la próxima liquidación se ejecutará el día 30.';
+      } else if (lower.includes('stream') || lower.includes('obs') || lower.includes('vivo') || lower.includes('cam')) {
+        openOsWindowUI('streaming-studio');
+        reply = 'He enfocado el Streaming Studio. La conexión WebRTC SFU está activa a 60 FPS y 4,500 kbps.';
+      } else if (lower.includes('foto') || lower.includes('media') || lower.includes('raw') || lower.includes('edit')) {
+        switchView('media-studio');
+        reply = 'Abriendo AI Media Studio Pro para revelado fotográfico RAW no destructivo.';
+      } else if (lower.includes('calendario') || lower.includes('evento') || lower.includes('agenda')) {
+        openOsWindowUI('creator-calendar');
+        reply = 'He abierto Creator Calendar. Tienes programado el Show Especial de Salsa hoy a las 21:00 COT.';
+      } else if (lower.includes('panico') || lower.includes('emergencia')) {
+        triggerDeviceEmergencyStopUI();
+        reply = '🛑 Parada de emergencia ejecutada: dispositivos físicos apagados y cortina OBS activada.';
+      }
+
+      // Mensaje de Copilot
+      setTimeout(() => {
+        box.insertAdjacentHTML('beforeend', `
+          <div class="p-2.5 rounded-xl bg-[#211A35] border border-purple-500/30 text-zinc-200 animate-fade-in">
+            <span class="font-bold text-purple-300">Copilot:</span> ${reply}
+          </div>
+        `);
+        box.scrollTop = box.scrollHeight;
+      }, 300);
+    }
+
+    // Actualizador de reloj en tiempo real para Creator OS
+    setInterval(() => {
+      const clockEl = document.getElementById('os-live-clock');
+      if (clockEl) {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString('es-CO', { hour12: false });
+        clockEl.innerText = `${timeStr} COT`;
+      }
+    }, 1000);
+
+    // Atajo global Ctrl+K para Paleta de Comandos
+    window.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        toggleCommandPaletteUI();
+      }
+    });
 
     // Inicializar checklist de modelo en carga inicial
     setTimeout(() => {
