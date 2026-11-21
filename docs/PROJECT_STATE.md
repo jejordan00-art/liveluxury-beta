@@ -250,13 +250,29 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (11) Suite de 14 pruebas unitarias aprobadas en [apps/api/src/innovation-lab/innovation-lab-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/innovation-lab/innovation-lab-engine.test.ts);
   (12) Interfaz interactiva (#view-innovation-lab) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con sincronización de artefacto y paquete limpio;
   (13) Total plataforma: **633 pruebas automatizadas aprobadas (628 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D154` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Smart Streaming Engine 4.0, Ingesta Universal WHIP RFC 9725, Dual Format Live (16:9 & 9:16), Distribución Híbrida WebRTC SFU/LL-HLS, ABR y Diagnóstico IA (Fase 21 - Módulos 1 a 23 - D155):
+  (1) Matriz diferencial en [docs/FASE_21_MATRIZ_SMART_STREAMING.md](file:///d:/proyectos/webcams/docs/FASE_21_MATRIZ_SMART_STREAMING.md) auditando los 23 módulos de streaming contra 5 competidores;
+  (2) Implementación de `SmartStreamingEngineV4` en [apps/api/src/streaming/smart-streaming-engine-v4.ts](file:///d:/proyectos/webcams/apps/api/src/streaming/smart-streaming-engine-v4.ts);
+  (3) Smart Streaming Control Center con KPIs en vivo (14 salas, 320 espectadores, 1.44 Gbps, latencia 180ms, salud 99.8%);
+  (4) Ingesta Universal con WebRTC, OBS WHIP RFC 9725, RTMP y SRT con stream keys HMAC SHA-256 rotativas y revocación inmediata;
+  (5) Dual Format Live con encuadre horizontal 16:9 y vertical 9:16 móvil, safe margin 10% y aprobación de la creadora;
+  (6) Distribución Híbrida Inteligente: WebRTC SFU sub-200ms para Cam2Cam y salas interactivas, y LL-HLS vía CDN (500ms chunks) para eventos de más de 500 espectadores;
+  (7) Adaptive Bitrate Engine (ABR) con 5 escalones simulcast (1080p60 a audio Opus 64kbps) y toggle manual 'Modo Conexión Lenta' (360p24 a 450kbps);
+  (8) Smart Reconnection Engine con backoff exponencial (1s, 2s, 4s, 8s, 16s) y jitter preventivo (hasta 5 intentos sin perder sesión);
+  (9) Smart Codec Selector (H.264, VP9, AV1, HEVC) adaptado a hardware, CPU y batería;
+  (10) Analítica QoE (TTFF < 800ms, Connection Health Score 0-100) y Motor de Diagnóstico con IA para prevención de cuellos de botella;
+  (11) Laboratorio de Video con fuentes sintéticas SMPTE para pruebas de estrés audiovisual sin personas reales;
+  (12) Montaje de 12 endpoints REST en `apps/api/src/main.ts` (`/api/v1/smart-streaming/*`);
+  (13) Suite de 16 pruebas unitarias aprobadas en [apps/api/src/streaming/smart-streaming-engine-v4.test.ts](file:///d:/proyectos/webcams/apps/api/src/streaming/smart-streaming-engine-v4.test.ts);
+  (14) Interfaz interactiva (#view-smart-streaming) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con sincronización de artefactos y paquete limpio;
+  (15) Total plataforma: **649 pruebas automatizadas aprobadas (644 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D155` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (628 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (644 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **633 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **649 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.

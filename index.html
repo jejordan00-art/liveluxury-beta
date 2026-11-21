@@ -410,6 +410,7 @@
           <button onclick="switchView('commercial-launch'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-amber-300 hover:text-white hover:bg-[#211A35] transition font-bold">🌐 Commercial Launch Command Center (Fase 18)</button>
           <button onclick="switchView('business-ops'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-[#211A35] transition font-bold">📈 Post-Launch Intelligence & Ops (Fase 19)</button>
           <button onclick="switchView('innovation-lab'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-yellow-300 hover:text-white hover:bg-[#211A35] transition font-bold">💡 Innovation Lab & Next-Gen (Fase 20)</button>
+          <button onclick="switchView('smart-streaming'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">⚡ Smart Streaming 4.0 (Fase 21)</button>
         </div>
       </div>
 
@@ -488,6 +489,7 @@
           <option value="commercial-launch">🌐 Commercial Launch Command Center (Fase 18)</option>
           <option value="business-ops">📈 Post-Launch Intelligence & Ops (Fase 19)</option>
           <option value="innovation-lab">💡 Innovation Lab & Next-Gen Streaming (Fase 20)</option>
+          <option value="smart-streaming">⚡ Smart Streaming Engine 4.0 (Fase 21)</option>
         </select>
       </div>
 
@@ -8494,6 +8496,318 @@
     </section>
 
     <!-- ========================================================================= -->
+    <!-- 25. VISTA: SMART STREAMING ENGINE 4.0 (FASE 21)                            -->
+    <!-- ========================================================================= -->
+    <section id="view-smart-streaming" class="view-panel hidden space-y-6">
+      <div class="bg-[#191328] border border-[#2b2146] rounded-2xl p-6 space-y-6 shadow-xl">
+        <!-- HEADER PRINCIPAL -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#2b2146] pb-4">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> SMART STREAMING 4.0
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                FASE 21 • ULTRA BAJA LATENCIA
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                DUAL FORMAT LIVE (16:9 & 9:16)
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                WEBRTC SFU + LL-HLS
+              </span>
+            </div>
+            <h3 class="font-black text-xl text-white mt-1 flex items-center gap-2">
+              ⚡ Smart Streaming Control Center 4.0
+            </h3>
+            <p class="text-xs text-zinc-400">
+              Infraestructura audiovisual avanzada de nivel empresarial: ingesta universal WHIP RFC 9725, streaming multiformato, distribución híbrida, ABR y diagnóstico con IA
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-xs text-emerald-300 font-bold flex items-center gap-1.5">
+              <span>📡</span> CLÚSTER SFU ONLINE (LATENCIA &lt; 200MS)
+            </span>
+          </div>
+        </div>
+
+        <!-- HUD DE TELEMETRÍA MACRO -->
+        <div class="grid grid-cols-2 md:grid-cols-6 gap-3">
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Salas en Vivo</p>
+            <p class="text-lg md:text-xl font-black text-white mt-0.5" id="v4-kpi-streams">14 Salas</p>
+            <p class="text-[10px] text-emerald-400">100% Ingesta Activa</p>
+          </div>
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Espectadores Reales</p>
+            <p class="text-lg md:text-xl font-black text-cyan-400 mt-0.5" id="v4-kpi-viewers">320 Conectados</p>
+            <p class="text-[10px] text-zinc-400">WebRTC + LL-HLS</p>
+          </div>
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Ancho de Banda Agregado</p>
+            <p class="text-lg md:text-xl font-black text-purple-300 mt-0.5" id="v4-kpi-bandwidth">1.44 Gbps</p>
+            <p class="text-[10px] text-zinc-400">Tráfico optimizado</p>
+          </div>
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Latencia Media</p>
+            <p class="text-lg md:text-xl font-black text-emerald-400 mt-0.5" id="v4-kpi-latency">180 ms</p>
+            <p class="text-[10px] text-emerald-300">WebRTC SFU Directo</p>
+          </div>
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Salud de Nodos</p>
+            <p class="text-lg md:text-xl font-black text-white mt-0.5" id="v4-kpi-health">99.8%</p>
+            <p class="text-[10px] text-emerald-400">4 Nodos en línea</p>
+          </div>
+          <div class="bg-[#120d1f] p-3.5 rounded-xl border border-[#2b2146]">
+            <p class="text-[10px] text-zinc-400 uppercase font-semibold">Costo Streaming / Hora</p>
+            <p class="text-lg md:text-xl font-black text-amber-400 mt-0.5" id="v4-kpi-cost">$3.74 USD</p>
+            <p class="text-[10px] text-zinc-400">~$0.00035/min viewer</p>
+          </div>
+        </div>
+
+        <!-- 1. DUAL FORMAT LIVE (HORIZONTAL 16:9 & VERTICAL 9:16) -->
+        <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#2b2146] pb-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-lg">📱</span>
+                <h4 class="font-bold text-sm text-white">Dual Format Live — Emisión Horizontal (16:9) & Vertical Móvil (9:16)</h4>
+              </div>
+              <p class="text-xs text-zinc-400">Encuadre adaptable inteligente con recorte guiado y control de áreas seguras aprobado por la modelo</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-zinc-400 font-semibold">Formato Activo:</span>
+              <button onclick="switchDualFormatOrientation('HORIZONTAL_16_9')" id="btn-format-16-9" class="px-3 py-1 rounded-lg bg-[#8B5CF6]/30 text-purple-300 border border-[#8B5CF6]/50 text-xs font-bold transition">
+                🖥️ Horizontal (16:9)
+              </button>
+              <button onclick="switchDualFormatOrientation('VERTICAL_9_16')" id="btn-format-9-16" class="px-3 py-1 rounded-lg bg-[#211A35] text-zinc-400 border border-[#342752] text-xs font-bold transition">
+                📱 Vertical (9:16 Móvil)
+              </button>
+            </div>
+          </div>
+
+          <!-- COMPARATIVA VISUAL DE ENCUADRE -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- VISTA HORIZONTAL 16:9 -->
+            <div class="bg-[#191328] p-4 rounded-xl border border-[#2b2146] space-y-2 text-xs">
+              <div class="flex justify-between items-center text-zinc-300">
+                <strong class="text-white">🖥️ Versión Horizontal Estándar (1920x1080)</strong>
+                <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px] font-bold">DESKTOP & SMART TV</span>
+              </div>
+              <div class="relative aspect-video bg-black rounded-xl overflow-hidden border border-[#342752] flex items-center justify-center">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Horizontal preview" class="w-full h-full object-cover">
+                <!-- Marco de recorte vertical visible -->
+                <div class="absolute inset-y-0 left-1/4 right-1/4 border-2 border-dashed border-pink-400 bg-pink-500/10 pointer-events-none flex items-center justify-center">
+                  <span class="bg-black/80 px-2 py-0.5 rounded text-[9px] text-pink-300 font-mono">Zona Recorte 9:16</span>
+                </div>
+              </div>
+              <p class="text-[10px] text-zinc-400">Captura completa del codificador con área de safe-margin del 10% en bordes.</p>
+            </div>
+
+            <!-- VISTA VERTICAL 9:16 -->
+            <div class="bg-[#191328] p-4 rounded-xl border border-[#2b2146] space-y-2 text-xs">
+              <div class="flex justify-between items-center text-zinc-300">
+                <strong class="text-white">📱 Versión Vertical Móvil (1080x1920)</strong>
+                <span class="px-2 py-0.5 rounded bg-pink-500/20 text-pink-300 text-[10px] font-bold">SMARTPHONES & FEED</span>
+              </div>
+              <div class="relative aspect-[9/16] max-h-60 mx-auto bg-black rounded-xl overflow-hidden border-2 border-pink-500/50 flex items-center justify-center shadow-xl">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80" alt="Vertical cropped preview" class="w-full h-full object-cover object-center">
+                <div class="absolute bottom-2 left-2 right-2 bg-[#101018]/90 p-1.5 rounded-lg text-center text-[9px] text-white backdrop-blur-sm border border-white/10">
+                  <span>Encuadre Centrado Aprobado ✓</span>
+                </div>
+              </div>
+              <p class="text-[10px] text-emerald-400 text-center font-bold">Recorte inteligente centrado en el sujeto sin distorsión óptica.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. DISTRIBUCIÓN HÍBRIDA INTELIGENTE -->
+        <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#2b2146] pb-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-lg">🔀</span>
+                <h4 class="font-bold text-sm text-white">Distribución Híbrida Inteligente — Enrutamiento Dinámico</h4>
+              </div>
+              <p class="text-xs text-zinc-400">WebRTC SFU para ultra-baja latencia interactiva y Low-Latency HLS para escalabilidad masiva</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select onchange="switchDistributionScenario(this.value)" id="distribution-scenario-select" class="bg-[#191328] border border-[#342752] rounded-lg px-2.5 py-1 text-xs text-cyan-300 font-bold focus:outline-none">
+                <option value="private">🔒 Show Privado / Cam2Cam (1 Espectador)</option>
+                <option value="public_medium" selected>👥 Sala Pública Estándar (320 Espectadores)</option>
+                <option value="massive_arena">🏟️ Evento Masivo Arena (&gt; 500 Espectadores)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs" id="distribution-cards-container">
+            <!-- ESCENARIO WEBRTC SFU PRIVADO -->
+            <div id="route-card-private" class="bg-[#191328] p-4 rounded-xl border border-[#2b2146] space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">WEBRTC SFU</span>
+                <span class="font-mono font-bold text-emerald-400">Latencia: &lt; 180 ms</span>
+              </div>
+              <h5 class="font-bold text-white text-sm">Privado 1-a-1 & Cam2Cam</h5>
+              <p class="text-[11px] text-zinc-400">Audio y video bidireccional en tiempo real estricto para respuesta instantánea sin retrasos.</p>
+              <div class="pt-2 border-t border-[#2b2146] text-[10px] text-emerald-400 font-bold">
+                ✓ Enrutado automáticamente por protocolo SFU
+              </div>
+            </div>
+
+            <!-- ESCENARIO SALA PÚBLICA -->
+            <div id="route-card-public" class="bg-[#191328] p-4 rounded-xl border border-cyan-500/50 space-y-2 shadow-lg">
+              <div class="flex justify-between items-center">
+                <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px] font-bold">WEBRTC SFU MESH</span>
+                <span class="font-mono font-bold text-cyan-400">Latencia: ~280 ms</span>
+              </div>
+              <h5 class="font-bold text-white text-sm">Sala Pública Interactiva</h5>
+              <p class="text-[11px] text-zinc-400">Hasta 500 espectadores concurrentes disfrutando interacción sincrónica de propinas y chat.</p>
+              <div class="pt-2 border-t border-[#2b2146] text-[10px] text-cyan-300 font-bold">
+                ● Enrutamiento Activo Actualmente (320 Viewers)
+              </div>
+            </div>
+
+            <!-- ESCENARIO LL-HLS MASIVO -->
+            <div id="route-card-massive" class="bg-[#191328] p-4 rounded-xl border border-[#2b2146] space-y-2">
+              <div class="flex justify-between items-center">
+                <span class="px-2 py-0.5 rounded bg-purple-500/20 text-purple-300 text-[10px] font-bold">LOW-LATENCY HLS</span>
+                <span class="font-mono font-bold text-purple-300">Latencia: ~1.8 s</span>
+              </div>
+              <h5 class="font-bold text-white text-sm">Audiencias Masivas (&gt; 500)</h5>
+              <p class="text-[11px] text-zinc-400">Distribución vía CDN global con micro-segmentos HLS de 500ms para miles de usuarios.</p>
+              <div class="pt-2 border-t border-[#2b2146] text-[10px] text-zinc-500 font-bold">
+                Escala elástica a costo de $0.005/GB
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. ADAPTIVE BITRATE ENGINE & MODO CONEXIÓN LENTA -->
+        <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-5 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#2b2146] pb-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="text-lg">📶</span>
+                <h4 class="font-bold text-sm text-white">Adaptive Bitrate Engine (ABR) & Modo Conexión Lenta</h4>
+              </div>
+              <p class="text-xs text-zinc-400">Escalones de calidad reales y opción explícita de ahorro de datos para redes inestables</p>
+            </div>
+            <button onclick="toggleLowBandwidthModeUI()" id="btn-low-bandwidth-toggle" class="px-3 py-1.5 rounded-xl bg-[#211A35] hover:bg-[#342752] text-amber-300 font-bold text-xs border border-amber-500/40 transition flex items-center gap-1.5">
+              <span>📶</span> MODO CONEXIÓN LENTA: DESACTIVADO
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+            <div onclick="selectSimulcastLayerUI('HIGH')" id="layer-HIGH" class="p-3 rounded-xl border border-emerald-500/50 bg-[#191328] cursor-pointer hover:border-[#8B5CF6] transition">
+              <div class="flex justify-between text-[10px] mb-1">
+                <span class="text-zinc-400">Capa 1: HIGH</span>
+                <span class="text-emerald-400 font-bold">ACTIVA</span>
+              </div>
+              <p class="text-sm font-bold text-white">1080p60 Full HD</p>
+              <p class="text-[10px] font-mono text-zinc-400 mt-0.5">4,500 kbps • H.264 High</p>
+            </div>
+
+            <div onclick="selectSimulcastLayerUI('MEDIUM')" id="layer-MEDIUM" class="p-3 rounded-xl border border-[#2b2146] bg-[#191328] cursor-pointer hover:border-[#8B5CF6] transition">
+              <div class="flex justify-between text-[10px] mb-1">
+                <span class="text-zinc-400">Capa 2: MEDIUM</span>
+                <span class="text-zinc-500">DISPONIBLE</span>
+              </div>
+              <p class="text-sm font-bold text-white">720p30 HD</p>
+              <p class="text-[10px] font-mono text-zinc-400 mt-0.5">2,200 kbps • Balanceada</p>
+            </div>
+
+            <div onclick="selectSimulcastLayerUI('LOW')" id="layer-LOW" class="p-3 rounded-xl border border-[#2b2146] bg-[#191328] cursor-pointer hover:border-[#8B5CF6] transition">
+              <div class="flex justify-between text-[10px] mb-1">
+                <span class="text-zinc-400">Capa 3: LOW</span>
+                <span class="text-zinc-500">DISPONIBLE</span>
+              </div>
+              <p class="text-sm font-bold text-white">480p30 SD</p>
+              <p class="text-[10px] font-mono text-zinc-400 mt-0.5">1,000 kbps • Red móvil</p>
+            </div>
+
+            <div onclick="selectSimulcastLayerUI('DATA_SAVER')" id="layer-DATA_SAVER" class="p-3 rounded-xl border border-[#2b2146] bg-[#191328] cursor-pointer hover:border-[#8B5CF6] transition">
+              <div class="flex justify-between text-[10px] mb-1">
+                <span class="text-zinc-400">Capa 4: AHORRO</span>
+                <span class="text-amber-300 font-bold">LENTA</span>
+              </div>
+              <p class="text-sm font-bold text-white">360p24 Fluido</p>
+              <p class="text-[10px] font-mono text-zinc-400 mt-0.5">450 kbps • Bajo buffer</p>
+            </div>
+
+            <div onclick="selectSimulcastLayerUI('AUDIO_ONLY')" id="layer-AUDIO_ONLY" class="p-3 rounded-xl border border-[#2b2146] bg-[#191328] cursor-pointer hover:border-[#8B5CF6] transition">
+              <div class="flex justify-between text-[10px] mb-1">
+                <span class="text-zinc-400">Capa 5: AUDIO</span>
+                <span class="text-zinc-500">EXTREMA</span>
+              </div>
+              <p class="text-sm font-bold text-white">Solo Audio</p>
+              <p class="text-[10px] font-mono text-zinc-400 mt-0.5">64 kbps • Opus Hi-Fi</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. RECONEXIÓN INTELIGENTE & DIAGNÓSTICO IA -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- SMART RECONNECTION ENGINE -->
+          <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-5 space-y-3 text-xs">
+            <div class="flex justify-between items-center border-b border-[#2b2146] pb-2">
+              <strong class="text-white flex items-center gap-1.5"><span>🔌</span> Smart Reconnection Engine</strong>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">ESTADO: CONECTADO</span>
+            </div>
+            <p class="text-zinc-400 text-[11px]">
+              Estrategia de recuperación resiliente con backoff exponencial y jitter preventivo (1s, 2s, 4s, 8s, 16s) evitando saturación del SFU.
+            </p>
+            <div class="bg-[#191328] p-3 rounded-xl border border-[#2b2146] space-y-1" id="reconnection-status-box">
+              <p class="text-emerald-400 font-bold text-[11px]">● Sesión Estable (Heartbeat cada 2s activo)</p>
+              <p class="text-zinc-500 text-[10px]">Reintentos acumulados: 0 / 5 permitidos</p>
+            </div>
+            <button onclick="simulateStreamReconnectionUI()" class="w-full py-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 font-bold border border-purple-500/40 transition">
+              ⚡ Simular Caída de Red y Reconexión Automática
+            </button>
+          </div>
+
+          <!-- AI STREAM DIAGNOSTICS -->
+          <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-5 space-y-3 text-xs">
+            <div class="flex justify-between items-center border-b border-[#2b2146] pb-2">
+              <strong class="text-white flex items-center gap-1.5"><span>🤖</span> AI Stream Diagnostics</strong>
+              <span class="text-emerald-400 font-mono text-[10px] font-bold">Confianza: 96%</span>
+            </div>
+            <p class="text-zinc-400 text-[11px]">
+              Análisis predictivo de cuellos de botella en tiempo real para configuraciones de OBS Studio y WebRTC móvil.
+            </p>
+            <div class="bg-[#191328] p-3 rounded-xl border border-[#2b2146] space-y-1.5" id="ai-diagnostics-box">
+              <p class="text-white font-bold text-[11px]">Diagnóstico: Calidad Óptima (1080p60 Estable)</p>
+              <ul class="text-[10px] text-zinc-300 space-y-0.5 list-disc pl-4">
+                <li>Latencia sub-200ms ideal para Cam2Cam y propinas.</li>
+                <li>0 fotogramas caídos en los últimos 30 minutos.</li>
+              </ul>
+            </div>
+            <button onclick="runAiStreamDiagnosticsUI()" class="w-full py-2 rounded-xl gradient-luxury text-white font-bold shadow-md glow-fuchsia transition">
+              🔍 Ejecutar Diagnóstico Audiovisual con IA
+            </button>
+          </div>
+        </div>
+
+        <!-- 5. VIDEO LABORATORY (FUENTES SINTÉTICAS) -->
+        <div class="bg-[#120d1f] border border-[#2b2146] rounded-xl p-5 space-y-3 text-xs">
+          <div class="flex justify-between items-center border-b border-[#2b2146] pb-2">
+            <div>
+              <strong class="text-white flex items-center gap-1.5"><span>🧪</span> Video Laboratory — Banco de Pruebas con Fuentes Sintéticas</strong>
+              <p class="text-zinc-400 text-[11px]">Ensayos de carga y estrés audiovisual con patrones de prueba SMPTE sin personas reales</p>
+            </div>
+            <button onclick="generateLaboratoryPatternUI()" class="px-3 py-1 rounded-xl bg-[#211A35] hover:bg-[#342752] text-cyan-300 font-bold border border-cyan-500/40 transition">
+              + Generar Patrón SMPTE
+            </button>
+          </div>
+          <div class="p-3 bg-[#191328] rounded-xl border border-[#2b2146] flex items-center justify-between text-[11px]" id="video-lab-status">
+            <span class="text-zinc-300">Fuente Sintética Activa: <strong>SMPTE_COLOR_BARS_1080P60</strong></span>
+            <span class="text-emerald-400 font-mono font-bold">60 FPS • Audio 1kHz • 0 PII</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
     <!-- MODAL DE PUBLICACIÓN EN COMUNIDAD (FASE 14)                                -->
     <!-- ========================================================================= -->
     <div id="new-community-post-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -12924,6 +13238,185 @@
         btn.textContent = 'Revocado';
       }
       showSystemChatNotice(`🛡️ Derechos de publicación de ${mediaId} revocados conforme a políticas USC 2257.`);
+    }
+
+    // =========================================================================
+    // FASE 21: SMART STREAMING ENGINE 4.0 CLIENT FUNCTIONS
+    // =========================================================================
+    let activeDualFormat = 'HORIZONTAL_16_9';
+    let lowBandwidthModeEnabled = false;
+    let activeSimulcastLayer = 'HIGH';
+    let labPatternIndex = 0;
+    const labPatterns = [
+      { name: 'SMPTE_COLOR_BARS_1080P60', desc: '60 FPS • Audio 1kHz • 0 PII' },
+      { name: 'EBU_COLOR_BARS_720P30', desc: '30 FPS • Audio 440Hz • 0 PII' },
+      { name: 'GRADIENT_GRID_VERTICAL_9_16', desc: '60 FPS • Recorte Guiado 9:16' },
+      { name: 'AUDIO_TONE_1KHZ_SYNC', desc: 'Opus 64kbps • Sync Latencia < 5ms' }
+    ];
+
+    function switchDualFormatOrientation(orient) {
+      activeDualFormat = orient;
+      const btn169 = document.getElementById('btn-format-16-9');
+      const btn916 = document.getElementById('btn-format-9-16');
+
+      if (btn169 && btn916) {
+        if (orient === 'HORIZONTAL_16_9') {
+          btn169.className = 'px-3 py-1 rounded-lg bg-[#8B5CF6]/30 text-purple-300 border border-[#8B5CF6]/50 text-xs font-bold transition';
+          btn916.className = 'px-3 py-1 rounded-lg bg-[#211A35] text-zinc-400 border border-[#342752] text-xs font-bold transition';
+        } else {
+          btn916.className = 'px-3 py-1 rounded-lg bg-pink-500/30 text-pink-300 border border-pink-500/50 text-xs font-bold transition';
+          btn169.className = 'px-3 py-1 rounded-lg bg-[#211A35] text-zinc-400 border border-[#342752] text-xs font-bold transition';
+        }
+      }
+      showSystemChatNotice(`📐 Formato de visualización conmutado a ${orient === 'HORIZONTAL_16_9' ? 'Horizontal (16:9 Estándar)' : 'Vertical Móvil (9:16 Feed)'}. Recorte dinámico seguro activo.`);
+    }
+
+    function switchDistributionScenario(scenario) {
+      const cardPrivate = document.getElementById('route-card-private');
+      const cardPublic = document.getElementById('route-card-public');
+      const cardMassive = document.getElementById('route-card-massive');
+
+      const kpiViewers = document.getElementById('v4-kpi-viewers');
+      const kpiBandwidth = document.getElementById('v4-kpi-bandwidth');
+      const kpiLatency = document.getElementById('v4-kpi-latency');
+      const kpiCost = document.getElementById('v4-kpi-cost');
+
+      [cardPrivate, cardPublic, cardMassive].forEach(card => {
+        if (card) {
+          card.classList.remove('border-emerald-500/60', 'border-cyan-500/60', 'border-purple-500/60', 'shadow-lg');
+          card.classList.add('border-[#2b2146]');
+        }
+      });
+
+      if (scenario === 'private') {
+        if (cardPrivate) {
+          cardPrivate.classList.remove('border-[#2b2146]');
+          cardPrivate.classList.add('border-emerald-500/60', 'shadow-lg');
+        }
+        if (kpiViewers) kpiViewers.textContent = '1 Espectador';
+        if (kpiBandwidth) kpiBandwidth.textContent = '4.5 Mbps';
+        if (kpiLatency) kpiLatency.textContent = '145 ms';
+        if (kpiCost) kpiCost.textContent = '$0.04 USD';
+        showSystemChatNotice('🔒 Enrutamiento SFU 1-a-1 activado: Latencia sub-180ms estricta para Show Privado/Cam2Cam.');
+      } else if (scenario === 'public_medium') {
+        if (cardPublic) {
+          cardPublic.classList.remove('border-[#2b2146]');
+          cardPublic.classList.add('border-cyan-500/60', 'shadow-lg');
+        }
+        if (kpiViewers) kpiViewers.textContent = '320 Conectados';
+        if (kpiBandwidth) kpiBandwidth.textContent = '1.44 Gbps';
+        if (kpiLatency) kpiLatency.textContent = '280 ms';
+        if (kpiCost) kpiCost.textContent = '$3.74 USD';
+        showSystemChatNotice('👥 Enrutamiento WebRTC SFU Mesh activado: Sala pública con interactividad en tiempo real.');
+      } else if (scenario === 'massive_arena') {
+        if (cardMassive) {
+          cardMassive.classList.remove('border-[#2b2146]');
+          cardMassive.classList.add('border-purple-500/60', 'shadow-lg');
+        }
+        if (kpiViewers) kpiViewers.textContent = '2,450 Conectados';
+        if (kpiBandwidth) kpiBandwidth.textContent = '5.85 Gbps';
+        if (kpiLatency) kpiLatency.textContent = '1.8 s';
+        if (kpiCost) kpiCost.textContent = '$12.25 USD';
+        showSystemChatNotice('🏟️ Handoff elástico a Low-Latency HLS vía CDN: Escalabilidad global a $0.005/GB.');
+      }
+    }
+
+    function selectSimulcastLayerUI(layer) {
+      activeSimulcastLayer = layer;
+      const layers = ['HIGH', 'MEDIUM', 'LOW', 'SAVINGS', 'AUDIO_ONLY'];
+      layers.forEach(l => {
+        const el = document.getElementById(`layer-${l}`);
+        if (el) {
+          if (l === layer) {
+            el.className = 'p-3 rounded-xl border border-emerald-500/60 bg-[#211A35] cursor-pointer shadow-md transition';
+          } else {
+            el.className = 'p-3 rounded-xl border border-[#2b2146] bg-[#191328] cursor-pointer hover:border-[#8B5CF6] transition';
+          }
+        }
+      });
+      const bitrates = { HIGH: '4500 kbps (1080p60)', MEDIUM: '2200 kbps (720p30)', LOW: '1000 kbps (480p30)', SAVINGS: '450 kbps (360p24)', AUDIO_ONLY: '64 kbps (Opus)' };
+      showSystemChatNotice(`📶 Capa ABR conmutada: ${layer} • ${bitrates[layer] || ''}.`);
+    }
+
+    function toggleLowBandwidthModeUI() {
+      lowBandwidthModeEnabled = !lowBandwidthModeEnabled;
+      const btn = document.getElementById('btn-low-bandwidth-toggle');
+      if (btn) {
+        if (lowBandwidthModeEnabled) {
+          btn.className = 'px-3 py-1.5 rounded-xl bg-amber-500/30 text-amber-200 font-bold text-xs border border-amber-400 shadow-md transition flex items-center gap-1.5';
+          btn.innerHTML = '<span>📶</span> MODO CONEXIÓN LENTA: ACTIVADO (360p)';
+          selectSimulcastLayerUI('SAVINGS');
+          showSystemChatNotice('⚡ Modo Conexión Lenta activado: Bitrate forzado a 360p24 (450 kbps) para evitar cortes en redes móviles.');
+        } else {
+          btn.className = 'px-3 py-1.5 rounded-xl bg-[#211A35] hover:bg-[#342752] text-amber-300 font-bold text-xs border border-amber-500/40 transition flex items-center gap-1.5';
+          btn.innerHTML = '<span>📶</span> MODO CONEXIÓN LENTA: DESACTIVADO';
+          selectSimulcastLayerUI('HIGH');
+          showSystemChatNotice('✨ Calidad restaurada a Automática / 1080p60 Full HD.');
+        }
+      }
+    }
+
+    function simulateStreamReconnectionUI() {
+      const box = document.getElementById('reconnection-status-box');
+      if (!box) return;
+
+      box.innerHTML = `
+        <p class="text-rose-400 font-bold text-[11px] animate-pulse">⚠️ Pérdida de paquetes detectada (Timeout 2.0s)</p>
+        <p class="text-zinc-400 text-[10px]">Reintentando con backoff exponencial: intento 1/5 (espera 1.05s con jitter)...</p>
+      `;
+      showSystemChatNotice('⚠️ Simulación iniciada: Interrupción de conexión WebRTC.');
+
+      setTimeout(() => {
+        box.innerHTML = `
+          <p class="text-amber-400 font-bold text-[11px] animate-pulse">🔄 Negociando nuevo SDP Offer con WHIP Gateway...</p>
+          <p class="text-zinc-400 text-[10px]">Sesión e ID de sala preservados sin pérdida de tokens.</p>
+        `;
+      }, 1200);
+
+      setTimeout(() => {
+        box.innerHTML = `
+          <p class="text-emerald-400 font-bold text-[11px]">✓ Reconexión Exitosa en 1.85s (Latencia SFU: 175ms)</p>
+          <p class="text-zinc-500 text-[10px]">Reintentos utilizados: 1 / 5 permitidos • Bitrate: 4,500 kbps</p>
+        `;
+        showSystemChatNotice('✓ Smart Reconnection completada: Flujo reestablecido de forma transparente.');
+      }, 2600);
+    }
+
+    function runAiStreamDiagnosticsUI() {
+      const box = document.getElementById('ai-diagnostics-box');
+      if (!box) return;
+
+      box.innerHTML = `
+        <div class="space-y-1.5 animate-fade-in">
+          <p class="text-cyan-300 font-bold text-[11px]">🔍 Analizando telemetría WebRTC, FPS y hardware...</p>
+          <p class="text-zinc-400 text-[10px]">Verificando tasa de pérdida, jitter de red y códec óptimo...</p>
+        </div>
+      `;
+
+      setTimeout(() => {
+        box.innerHTML = `
+          <p class="text-emerald-400 font-bold text-[11px]">✓ Diagnóstico IA: Conexión Óptima (Score 98/100)</p>
+          <ul class="text-[10px] text-zinc-300 space-y-0.5 list-disc pl-4 mt-1">
+            <li><strong>Codificador:</strong> H.264 (NVENC Acelerado por GPU) • 59.94 FPS constantes</li>
+            <li><strong>Red:</strong> RTT 18ms, Jitter 3.1ms, Pérdida de paquetes 0.02%</li>
+            <li><strong>Recomendación IA:</strong> Margen de subida superior a 15 Mbps. Calidad 1080p60 perfecta para propinas y Cam2Cam.</li>
+          </ul>
+        `;
+        showSystemChatNotice('🤖 Diagnóstico IA finalizado: Transmisión en estado óptimo sin cuellos de botella.');
+      }, 900);
+    }
+
+    function generateLaboratoryPatternUI() {
+      labPatternIndex = (labPatternIndex + 1) % labPatterns.length;
+      const pattern = labPatterns[labPatternIndex];
+      const statusEl = document.getElementById('video-lab-status');
+      if (statusEl) {
+        statusEl.innerHTML = `
+          <span class="text-zinc-300">Fuente Sintética Activa: <strong class="text-cyan-300">${pattern.name}</strong></span>
+          <span class="text-emerald-400 font-mono font-bold">${pattern.desc}</span>
+        `;
+      }
+      showSystemChatNotice(`🧪 Patrón sintético de laboratorio cargado: ${pattern.name}.`);
     }
 
     // Inicializar checklist de modelo en carga inicial

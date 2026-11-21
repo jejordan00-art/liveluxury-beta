@@ -70,6 +70,7 @@ import { ProductionReadinessEngine } from './readiness/production-readiness-engi
 import { CommercialLaunchEngine } from './launch/commercial-launch-engine.ts';
 import { BusinessOperationsEngine } from './business-intelligence/business-operations-engine.ts';
 import { InnovationLabEngine } from './innovation-lab/innovation-lab-engine.ts';
+import { SmartStreamingEngineV4 } from './streaming/smart-streaming-engine-v4.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -161,6 +162,7 @@ export async function bootstrap(customPort?: number) {
   const commercialLaunchEngine = new CommercialLaunchEngine();
   const businessOperationsEngine = new BusinessOperationsEngine();
   const innovationLabEngine = new InnovationLabEngine(process.env.APP_SECRET);
+  const smartStreamingEngineV4 = new SmartStreamingEngineV4(process.env.APP_SECRET);
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
@@ -2849,6 +2851,117 @@ export async function bootstrap(customPort?: number) {
       if (pathname === '/api/v1/innovation-lab/smart-discovery/collections' && req.method === 'GET') {
         const collections = innovationLabEngine.getSmartDiscoveryCollections();
         sendJson(200, { status: 'ok', data: collections });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 36. SMART STREAMING ENGINE 4.0 (FASE 21)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/smart-streaming/kpis' && req.method === 'GET') {
+        const kpis = smartStreamingEngineV4.getControlCenterKPIs();
+        sendJson(200, { status: 'ok', data: kpis });
+        return;
+      }
+
+      if (pathname === '/api/v1/smart-streaming/broadcast/start' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const session = smartStreamingEngineV4.startBroadcasterSession(
+          body.creatorUserId,
+          body.roomId,
+          body.protocol,
+          body.orientation
+        );
+        sendJson(201, { status: 'ok', data: session });
+        return;
+      }
+
+      if (pathname === '/api/v1/smart-streaming/broadcast/dual-format' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const dual = smartStreamingEngineV4.configureDualFormat(body.sessionId, body.config);
+          sendJson(200, { status: 'ok', data: dual });
+        } catch (err: any) {
+          sendJson(404, { status: 'error', code: 'SESSION_NOT_FOUND', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/smart-streaming/routing' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const route = smartStreamingEngineV4.determineDistributionRouting(
+          body.sessionId,
+          body.viewerCount,
+          body.isPrivateShow
+        );
+        sendJson(200, { status: 'ok', data: route });
+        return;
+      }
+
+      if (pathname === '/api/v1/smart-streaming/abr/evaluate' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const abr = smartStreamingEngineV4.evaluateAdaptiveBitrate(body.currentTelemetry, body.lowBandwidthMode);
+        sendJson(200, { status: 'ok', data: abr });
+        return;
+      }
+
+      if (pathname === '/api/v1/smart-streaming/codecs/select' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const codec = smartStreamingEngineV4.selectOptimalCodec(body.clientCapabilities);
+        sendJson(200, { status: 'ok', data: codec });
+        return;
+      }
+
+      if (pathname === '/api/v1/smart-streaming/reconnect' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const res = smartStreamingEngineV4.attemptReconnection(body.sessionId, body.currentAttempt);
+          sendJson(200, { status: 'ok', data: res });
+        } catch (err: any) {
+          sendJson(404, { status: 'error', code: 'SESSION_NOT_FOUND', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/smart-streaming/telemetry' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const result = smartStreamingEngineV4.updateTelemetryAndQoE(body.sessionId, body.telemetry);
+          sendJson(200, { status: 'ok', data: result });
+        } catch (err: any) {
+          sendJson(404, { status: 'error', code: 'SESSION_NOT_FOUND', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/smart-streaming/low-bandwidth' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const success = smartStreamingEngineV4.toggleLowBandwidthMode(body.sessionId, body.enabled);
+        sendJson(success ? 200 : 404, { status: success ? 'ok' : 'error', data: { success } });
+        return;
+      }
+
+      if (pathname === '/api/v1/smart-streaming/laboratory/synthetic' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const synth = smartStreamingEngineV4.generateSyntheticStream(body.orientation, body.resolution);
+        sendJson(201, { status: 'ok', data: synth });
+        return;
+      }
+
+      if (pathname === '/api/v1/smart-streaming/diagnostics/ai' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        try {
+          const diag = smartStreamingEngineV4.diagnoseStreamWithAI(body.sessionId);
+          sendJson(200, { status: 'ok', data: diag });
+        } catch (err: any) {
+          sendJson(404, { status: 'error', code: 'SESSION_NOT_FOUND', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/smart-streaming/security/revoke' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const revoked = smartStreamingEngineV4.revokeStreamKey(body.sessionId, body.reason);
+        sendJson(revoked ? 200 : 404, { status: revoked ? 'ok' : 'error', data: { revoked } });
         return;
       }
 
