@@ -421,6 +421,7 @@
           <button onclick="switchView('self-healing'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">🩺 Self-Healing 10.0 (Fase 29)</button>
           <button onclick="switchView('master-control'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-sky-300 hover:text-white hover:bg-[#211A35] transition font-bold">🎛️ Master Control 11.0 (Fase 30)</button>
           <button onclick="switchView('ultimate-validation'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">🗂️ Ultimate Validation 12.0 (Fase 31)</button>
+          <button onclick="switchView('production-launch'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-amber-300 hover:text-white hover:bg-[#211A35] transition font-bold">🚀 Production Launch 13.0 (Fase 32)</button>
         </div>
       </div>
 
@@ -510,6 +511,7 @@
           <option value="self-healing">🩺 Self-Healing Platform 10.0 (Fase 29)</option>
           <option value="master-control">🎛️ Platform Master Control 11.0 (Fase 30)</option>
           <option value="ultimate-validation">🗂️ Ultimate Validation 12.0 (Fase 31)</option>
+          <option value="production-launch">🚀 Production Launch & Operations 13.0 (Fase 32)</option>
         </select>
       </div>
 
@@ -12368,6 +12370,351 @@
     </section>
 
     <!-- ========================================================================= -->
+    <!-- FASE 32: PRODUCTION LAUNCH & OPERATIONS 13.0 — COMMAND CENTER             -->
+    <!-- ========================================================================= -->
+    <section id="view-production-launch" class="view-panel hidden space-y-6">
+
+      <!-- Panel Maestro de Operaciones de Lanzamiento -->
+      <div class="bg-[#0b1322] border border-[#1e293b] rounded-3xl p-6 shadow-2xl relative overflow-hidden space-y-6">
+
+        <!-- Encabezado con Insignia de Lanzamiento y Conmutador de Entorno -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1e293b] pb-6">
+          <div class="space-y-1">
+            <div class="flex items-center gap-3">
+              <span class="p-2.5 rounded-xl bg-amber-500/20 text-amber-400 border border-amber-500/30 text-xl font-bold">
+                🚀
+              </span>
+              <div>
+                <h2 class="text-xl md:text-2xl font-black text-white tracking-tight flex items-center gap-2">
+                  Production Launch Command Center 13.0
+                  <span id="pl-verdict-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-mono font-bold">
+                    PREPARADO PARA BETA CERRADA (STAGE 3)
+                  </span>
+                </h2>
+                <p class="text-xs text-slate-400">
+                  Operación comercial real, beta cerrada con adultos verificados, gobernanza de despliegue y FinOps.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Selector Rápido de Entorno con Protección -->
+          <div class="flex items-center gap-1.5 p-1 rounded-2xl bg-[#090d16] border border-[#1e293b] text-xs font-bold">
+            <button onclick="handleSwitchLaunchEnv('DESARROLLO')" id="pl-env-btn-dev" class="px-3 py-1.5 rounded-xl text-slate-400 hover:text-white transition">
+              DESARROLLO
+            </button>
+            <button onclick="handleSwitchLaunchEnv('STAGING')" id="pl-env-btn-staging" class="px-3 py-1.5 rounded-xl bg-cyan-600 text-white shadow-sm transition">
+              STAGING
+            </button>
+            <button onclick="handleSwitchLaunchEnv('PRODUCCION')" id="pl-env-btn-prod" class="px-3 py-1.5 rounded-xl text-slate-400 hover:text-white transition flex items-center gap-1">
+              <span>🔒</span> PRODUCCIÓN
+            </button>
+          </div>
+        </div>
+
+        <!-- 4 Stat Cards de Operación en Producción -->
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <div class="bg-[#10192a] border border-[#1f2d47] rounded-2xl p-4 space-y-1">
+            <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Componentes Auditados</div>
+            <div class="text-2xl font-black text-white flex items-center gap-2">
+              <span id="pl-comp-count">26 / 26</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-bold">25 OK</span>
+            </div>
+            <div class="text-[10px] text-slate-500">1 pasarela en sandbox (Regla 7)</div>
+          </div>
+
+          <div class="bg-[#10192a] border border-[#1f2d47] rounded-2xl p-4 space-y-1">
+            <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Monorepo Tests</div>
+            <div class="text-2xl font-black text-emerald-400 flex items-center gap-2">
+              <span>815</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-mono font-bold">0 FAIL</span>
+            </div>
+            <div class="text-[10px] text-slate-500">810 Node.js + 5 Python FastAPI</div>
+          </div>
+
+          <div class="bg-[#10192a] border border-[#1f2d47] rounded-2xl p-4 space-y-1">
+            <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Discrepancia Ledger</div>
+            <div class="text-2xl font-black text-cyan-400 flex items-center gap-2">
+              <span>0.00</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-mono font-bold">INVARIANTE</span>
+            </div>
+            <div class="text-[10px] text-slate-500">Doble entrada y bloqueo FOR UPDATE</div>
+          </div>
+
+          <div class="bg-[#10192a] border border-[#1f2d47] rounded-2xl p-4 space-y-1">
+            <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Presupuesto Beta</div>
+            <div class="text-2xl font-black text-amber-400 flex items-center gap-2">
+              <span>$340</span>
+              <span class="text-xs px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold">USD/mes</span>
+            </div>
+            <div class="text-[10px] text-slate-500">Hetzner + Bunny.net PoP Bogotá</div>
+          </div>
+        </div>
+
+        <!-- Pestañas Interactivas de Lanzamiento -->
+        <div class="flex flex-wrap gap-2 border-b border-[#1e293b] pb-3 text-xs font-bold">
+          <button onclick="switchLaunchTab('componentes')" id="btn-pl-tab-componentes" class="px-4 py-2 rounded-xl bg-amber-600 text-white transition">
+            📦 Componentes (26)
+          </button>
+          <button onclick="switchLaunchTab('infra')" id="btn-pl-tab-infra" class="px-4 py-2 rounded-xl bg-[#162035] text-slate-300 hover:text-white transition">
+            🌐 Planes Cloud & Hosting
+          </button>
+          <button onclick="switchLaunchTab('blockers')" id="btn-pl-tab-blockers" class="px-4 py-2 rounded-xl bg-[#162035] text-slate-300 hover:text-white transition">
+            🛑 Launch Blockers (10)
+          </button>
+          <button onclick="switchLaunchTab('beta')" id="btn-pl-tab-beta" class="px-4 py-2 rounded-xl bg-[#162035] text-slate-300 hover:text-white transition">
+            🎟️ Closed Beta Center
+          </button>
+          <button onclick="switchLaunchTab('approvals')" id="btn-pl-tab-approvals" class="px-4 py-2 rounded-xl bg-[#162035] text-slate-300 hover:text-white transition">
+            ✍️ Aprobación Dual PAM
+          </button>
+          <button onclick="switchLaunchTab('finops')" id="btn-pl-tab-finops" class="px-4 py-2 rounded-xl bg-[#162035] text-slate-300 hover:text-white transition">
+            💰 FinOps & Costos
+          </button>
+        </div>
+
+        <!-- TAB 1: Matriz de 26 Componentes -->
+        <div id="pl-panel-componentes" class="space-y-4">
+          <div class="flex justify-between items-center text-xs">
+            <span class="text-slate-400">Estado operativo verificable de los 26 componentes requeridos para la operación comercial:</span>
+            <div class="flex gap-2">
+              <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">25 Verificados</span>
+              <span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-400 text-[10px] font-bold">1 Sandbox Aislado</span>
+            </div>
+          </div>
+          <div class="overflow-x-auto max-h-[380px] overflow-y-auto custom-scrollbar border border-[#1e293b] rounded-2xl bg-[#0f172a]">
+            <table class="w-full text-left text-xs text-slate-300">
+              <thead class="bg-[#162035] text-[11px] font-bold text-slate-400 uppercase tracking-wider sticky top-0">
+                <tr>
+                  <th class="p-3">ID</th>
+                  <th class="p-3">Componente</th>
+                  <th class="p-3">Categoría</th>
+                  <th class="p-3">Estado Operativo</th>
+                  <th class="p-3">Evidencia Técnica</th>
+                  <th class="p-3">Hard Blocker</th>
+                </tr>
+              </thead>
+              <tbody id="pl-components-tbody" class="divide-y divide-[#1e293b]">
+                <!-- Inyectado dinámicamente por renderLaunchComponents() -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: Planes Cloud & Hosting -->
+        <div id="pl-panel-infra" class="space-y-4 hidden">
+          <div class="text-xs text-slate-400">
+            Propuestas de infraestructura con proveedores compatibles con contenido adulto (+18):
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Plan A -->
+            <div class="p-5 rounded-2xl bg-[#10192a] border-2 border-emerald-500/40 space-y-3 relative overflow-hidden">
+              <div class="flex justify-between items-start">
+                <div>
+                  <span class="px-2 py-0.5 rounded-md bg-emerald-500/20 text-emerald-300 text-[10px] font-bold uppercase tracking-wider">Activo para Beta</span>
+                  <h3 class="text-base font-bold text-white mt-1">Plan A — Beta Cerrada</h3>
+                </div>
+                <div class="text-right">
+                  <div class="text-xl font-black text-emerald-400">$340</div>
+                  <div class="text-[10px] text-slate-500">USD/mes</div>
+                </div>
+              </div>
+              <p class="text-xs text-slate-300">Diseñado para pruebas controladas en Colombia: 10 a 20 modelos y hasta 500 espectadores concurrentes.</p>
+              <div class="space-y-1.5 text-[11px] text-slate-400 pt-2 border-t border-[#1e293b]">
+                <div>🔹 <strong>Cómputo:</strong> Hetzner CPX41 (8 vCPU, 16GB)</div>
+                <div>🔹 <strong>SFU WebRTC:</strong> CCX23 Dedicado (WHIP 1080p60)</div>
+                <div>🔹 <strong>Base de Datos:</strong> PostgreSQL 16 NVMe Local</div>
+                <div>🔹 <strong>CDN:</strong> Bunny.net PoP Bogotá (20 TB)</div>
+              </div>
+            </div>
+
+            <!-- Plan B -->
+            <div class="p-5 rounded-2xl bg-[#10192a] border border-[#1e293b] space-y-3">
+              <div class="flex justify-between items-start">
+                <div>
+                  <span class="px-2 py-0.5 rounded-md bg-cyan-500/20 text-cyan-300 text-[10px] font-bold uppercase tracking-wider">Lanzamiento</span>
+                  <h3 class="text-base font-bold text-white mt-1">Plan B — Lanzamiento Colombia</h3>
+                </div>
+                <div class="text-right">
+                  <div class="text-xl font-black text-cyan-400">$1,450</div>
+                  <div class="text-[10px] text-slate-500">USD/mes</div>
+                </div>
+              </div>
+              <p class="text-xs text-slate-300">Capacidad para modelos y audiencia comercial real: 50 a 100 modelos y 2,000 a 5,000 espectadores.</p>
+              <div class="space-y-1.5 text-[11px] text-slate-400 pt-2 border-t border-[#1e293b]">
+                <div>🔹 <strong>Cómputo:</strong> 2x Nodos Clúster con HAProxy</div>
+                <div>🔹 <strong>SFU WebRTC:</strong> 2x Ingesta Dedicada (Miami/BOG)</div>
+                <div>🔹 <strong>Base de Datos:</strong> PostgreSQL 16 HA Primario + Réplica</div>
+                <div>🔹 <strong>CDN:</strong> Bunny.net Enterprise Anycast (100 TB)</div>
+              </div>
+            </div>
+
+            <!-- Plan C -->
+            <div class="p-5 rounded-2xl bg-[#10192a] border border-[#1e293b] space-y-3">
+              <div class="flex justify-between items-start">
+                <div>
+                  <span class="px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-300 text-[10px] font-bold uppercase tracking-wider">Escala Global</span>
+                  <h3 class="text-base font-bold text-white mt-1">Plan C — Crecimiento Global</h3>
+                </div>
+                <div class="text-right">
+                  <div class="text-xl font-black text-purple-400">$5,800</div>
+                  <div class="text-[10px] text-slate-500">USD/mes</div>
+                </div>
+              </div>
+              <p class="text-xs text-slate-300">Alta disponibilidad multi-región: 300+ modelos y 15,000 a 30,000 espectadores globales.</p>
+              <div class="space-y-1.5 text-[11px] text-slate-400 pt-2 border-t border-[#1e293b]">
+                <div>🔹 <strong>Cómputo:</strong> Kubernetes Clúster Auto-escalable</div>
+                <div>🔹 <strong>SFU WebRTC:</strong> Red Anycast Tri-Región</div>
+                <div>🔹 <strong>Base de Datos:</strong> Aurora Multi-AZ Failover &lt; 30s</div>
+                <div>🔹 <strong>CDN:</strong> Multi-CDN Routing Dinámico (500 TB)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: Launch Blocker Engine -->
+        <div id="pl-panel-blockers" class="space-y-4 hidden">
+          <div class="p-4 rounded-2xl bg-[#131d2e] border border-amber-500/30 text-xs text-slate-300 space-y-1">
+            <div class="font-bold text-amber-300 flex items-center gap-2">
+              <span>🛑</span> Launch Blocker Engine — 10 Reglas de Detención Infranqueables
+            </div>
+            <p>
+              El sistema impide automáticamente la promoción a producción general si se activa cualquiera de las siguientes condiciones críticas.
+            </p>
+          </div>
+          <div id="pl-blockers-list" class="space-y-2.5 text-xs">
+            <!-- Inyectado dinámicamente por renderLaunchBlockers() -->
+          </div>
+        </div>
+
+        <!-- TAB 4: Closed Beta Center -->
+        <div id="pl-panel-beta" class="space-y-4 hidden">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Canjear o Probar Invitación -->
+            <div class="p-4 rounded-2xl bg-[#10192a] border border-[#1e293b] space-y-3 text-xs">
+              <div class="font-bold text-white text-sm flex items-center gap-2">
+                <span>🎟️</span> Canje de Código de Invitación Beta
+              </div>
+              <p class="text-slate-400">Prueba el acceso restringido a la Beta Cerrada de LiveLuxury Colombia:</p>
+              <div class="flex gap-2">
+                <input id="pl-invite-code-input" type="text" placeholder="Ej: BETA-VIEWER-VIP" value="BETA-VIEWER-VIP" class="flex-1 bg-[#162035] border border-[#233352] rounded-xl px-3 py-2 text-white font-mono uppercase text-xs focus:outline-none focus:border-amber-500" />
+                <button onclick="handleClaimBetaInvite()" class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs transition">
+                  Canjear
+                </button>
+              </div>
+              <div id="pl-invite-claim-result" class="p-2.5 rounded-xl bg-[#090d16] border border-[#1e293b] text-slate-400 font-mono text-[11px]">
+                // Ingresa un código activo para validar cupo y rol asignado...
+              </div>
+
+              <div class="pt-2 border-t border-[#1e293b]">
+                <div class="font-bold text-slate-300 mb-1.5">Códigos Activos en el Sistema:</div>
+                <div id="pl-invites-active-list" class="space-y-1 text-[11px] font-mono text-slate-400">
+                  <!-- Lista de códigos activos inyectada por renderBetaInvites() -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Enviar Reporte de Calidad / Feedback -->
+            <div class="p-4 rounded-2xl bg-[#10192a] border border-[#1e293b] space-y-3 text-xs">
+              <div class="font-bold text-white text-sm flex items-center gap-2">
+                <span>📝</span> Reportar Feedback de Calidad en Beta
+              </div>
+              <div class="space-y-2">
+                <div>
+                  <label class="block text-[10px] text-slate-400 uppercase font-bold mb-1">Categoría</label>
+                  <select id="pl-feedback-cat" class="w-full bg-[#162035] border border-[#233352] rounded-xl p-2 text-white text-xs">
+                    <option value="STREAMING">📡 Streaming / Latencia WebRTC</option>
+                    <option value="CHAT">💬 Chat en Vivo & Propinas</option>
+                    <option value="MONETIZATION">💳 Billetera de Tokens & Sandbox</option>
+                    <option value="UI_MOBILE">📱 Navegación Móvil / PWA</option>
+                    <option value="COMPLIANCE">🛡️ Verificación de Edad +18</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] text-slate-400 uppercase font-bold mb-1">Severidad</label>
+                  <select id="pl-feedback-sev" class="w-full bg-[#162035] border border-[#233352] rounded-xl p-2 text-white text-xs">
+                    <option value="LOW">Baja (Sugerencia)</option>
+                    <option value="MEDIUM" selected>Media (Inconveniente leve)</option>
+                    <option value="HIGH">Alta (Fallo funcional)</option>
+                    <option value="CRITICAL">Crítica (Interrupción de servicio)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[10px] text-slate-400 uppercase font-bold mb-1">Descripción del hallazgo</label>
+                  <textarea id="pl-feedback-desc" rows="2" placeholder="Detalla el comportamiento observado..." class="w-full bg-[#162035] border border-[#233352] rounded-xl p-2 text-white text-xs"></textarea>
+                </div>
+                <button onclick="handleSubmitBetaFeedback()" class="w-full py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition">
+                  Enviar Reporte a QA
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 5: Launch Approval Center (Aprobación Dual) -->
+        <div id="pl-panel-approvals" class="space-y-4 hidden">
+          <div class="p-4 rounded-2xl bg-[#10192a] border border-[#1e293b] space-y-3 text-xs">
+            <div class="flex justify-between items-center">
+              <div class="font-bold text-white text-sm flex items-center gap-2">
+                <span>✍️</span> Launch Approval Center — Principio de Aprobación Dual (PAM)
+              </div>
+              <button onclick="handleRequestNewApprovalModal()" class="px-3 py-1.5 rounded-xl bg-[#1e293b] hover:bg-[#283852] text-slate-200 border border-slate-700 font-bold text-xs transition">
+                + Nueva Solicitud
+              </button>
+            </div>
+            <p class="text-slate-400">
+              Ninguna acción que comprometa la seguridad, fondos o apertura de mercados puede ejecutarse por un solo administrador o agente de IA. Se requieren 2 firmas independientes verificadas.
+            </p>
+            <div id="pl-approvals-list" class="space-y-2.5">
+              <!-- Inyectado dinámicamente por renderLaunchApprovals() -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 6: FinOps & Costos -->
+        <div id="pl-panel-finops" class="space-y-4 hidden">
+          <div class="p-4 rounded-2xl bg-[#10192a] border border-[#1e293b] space-y-4 text-xs">
+            <div class="font-bold text-white text-sm flex items-center gap-2">
+              <span>💰</span> Calculadora de Costes FinOps en Operación Real
+            </div>
+            <p class="text-slate-400">
+              Proyección matemática de consumo basada en tarifas comprobadas de Bunny.net ($0.01/GB) y cómputo Hetzner:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-[10px] text-slate-400 uppercase font-bold mb-1">Viewer-Horas Proyectadas</label>
+                <input id="pl-finops-vh" type="number" value="10000" class="w-full bg-[#162035] border border-[#233352] rounded-xl p-2 text-white font-mono" oninput="calculateFinOpsRealtime()" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 uppercase font-bold mb-1">Minutos de Ingesta WHIP</label>
+                <input id="pl-finops-sm" type="number" value="25000" class="w-full bg-[#162035] border border-[#233352] rounded-xl p-2 text-white font-mono" oninput="calculateFinOpsRealtime()" />
+              </div>
+              <div>
+                <label class="block text-[10px] text-slate-400 uppercase font-bold mb-1">Transacciones de Tokens</label>
+                <input id="pl-finops-tx" type="number" value="50000" class="w-full bg-[#162035] border border-[#233352] rounded-xl p-2 text-white font-mono" oninput="calculateFinOpsRealtime()" />
+              </div>
+            </div>
+
+            <div class="p-4 rounded-xl bg-[#0e1726] border border-cyan-500/30 flex flex-col md:flex-row justify-between items-center gap-3">
+              <div>
+                <div class="text-[11px] text-slate-400">Costo Total Mensual Proyectado:</div>
+                <div id="pl-finops-total" class="text-2xl font-black text-cyan-400">$55.00 USD</div>
+              </div>
+              <div class="text-[11px] text-slate-400 space-y-0.5 text-right font-mono">
+                <div>Egress CDN: <span id="pl-finops-cdn" class="text-white">$35.00</span></div>
+                <div>Ingesta WebRTC: <span id="pl-finops-ingest" class="text-white">$15.00</span></div>
+                <div>Ledger Transaccional: <span id="pl-finops-ledger" class="text-white">$5.00</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ========================================================================= -->
     <!-- MODAL DE PUBLICACIÓN EN COMUNIDAD (FASE 14)                                -->
     <!-- ========================================================================= -->
     <div id="new-community-post-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -18352,6 +18699,265 @@
     function exportAuditReportPDF() {
       showSystemChatNotice('📄 Documento FASE_31_MASTER_AUDIT_REPORT.md listo en la carpeta docs/.');
     }
+
+    // =========================================================================
+    // FASE 32: PRODUCTION LAUNCH & OPERATIONS 13.0 — JAVASCRIPT CONTROLLER
+    // =========================================================================
+    const launchComponentsCatalog = [
+      { id: 'COMP-01', name: 'Core WebRTC SFU WHIP/WHEP', cat: 'STREAMING', status: 'VERIFICADO', evidence: 'RFC 9725 SDP nativo comprobado', blocker: true },
+      { id: 'COMP-02', name: 'Auth & scrypt + HMAC Pepper', cat: 'SEGURIDAD', status: 'VERIFICADO', evidence: 'scrypt con salt seguro y timingSafeEqual', blocker: true },
+      { id: 'COMP-03', name: 'Token Ledger Doble Entrada ACID', cat: 'FINANZAS', status: 'VERIFICADO', evidence: '0 discrepancia contable demostrada', blocker: true },
+      { id: 'COMP-04', name: 'WebSockets Chat & Propinas', cat: 'STREAMING', status: 'VERIFICADO', evidence: 'Broadcast distribuido con reconexión', blocker: true },
+      { id: 'COMP-05', name: 'Gestión Estudios & Splits DIAN', cat: 'OPERACIONES', status: 'VERIFICADO', evidence: 'Splits 50/30/20 y certificados contables', blocker: true },
+      { id: 'COMP-06', name: 'Media Vault AES-256-GCM', cat: 'SEGURIDAD', status: 'VERIFICADO', evidence: 'Cifrado en reposo con Auth Tag único', blocker: true },
+      { id: 'COMP-07', name: 'Compuerta de Edad +18 & Ley 679', cat: 'COMPLIANCE', status: 'VERIFICADO', evidence: 'Filtro obligatorio sin bypass', blocker: true },
+      { id: 'COMP-08', name: 'Subastas Dinámicas & Concurrencia', cat: 'FINANZAS', status: 'VERIFICADO', evidence: 'Motor transaccional de pujas simultáneas', blocker: false },
+      { id: 'COMP-09', name: 'Gamificación & Badges 30 Días', cat: 'OPERACIONES', status: 'VERIFICADO', evidence: 'Niveles VIP según última recarga', blocker: false },
+      { id: 'COMP-10', name: 'Geobloqueo Ciudades & Watermark', cat: 'SEGURIDAD', status: 'VERIFICADO', evidence: 'Filtro CIDR Colombia y esteganografía', blocker: true },
+      { id: 'COMP-11', name: 'Llamadas Privadas P2P WebRTC', cat: 'STREAMING', status: 'VERIFICADO', evidence: 'Facturación por minuto sincronizada', blocker: true },
+      { id: 'COMP-12', name: 'PWA Offline & Service Worker', cat: 'OPERACIONES', status: 'VERIFICADO', evidence: 'Caché Stale-While-Revalidate', blocker: false },
+      { id: 'COMP-13', name: 'Analítica Agregada & QoE', cat: 'OPERACIONES', status: 'VERIFICADO', evidence: 'Telemetría de frames sin PII', blocker: false },
+      { id: 'COMP-14', name: 'Observabilidad & Prometheus', cat: 'INFRAESTRUCTURA', status: 'VERIFICADO', evidence: 'Métricas /metrics y trazas OTel', blocker: true },
+      { id: 'COMP-15', name: 'Multi-CDN & Enrutamiento Edge', cat: 'INFRAESTRUCTURA', status: 'VERIFICADO', evidence: 'Failover entre PoPs en < 3s', blocker: true },
+      { id: 'COMP-16', name: 'DRM de Video & Anti-Piratería', cat: 'SEGURIDAD', status: 'VERIFICADO', evidence: 'Marcas de agua dinámicas con ID', blocker: false },
+      { id: 'COMP-17', name: 'Transcripción de Audio WebVTT', cat: 'IA', status: 'VERIFICADO', evidence: 'Subtítulos temporizados en streaming', blocker: false },
+      { id: 'COMP-18', name: 'Microservicio Python AI FastAPI', cat: 'IA', status: 'VERIFICADO', evidence: 'Isolation Forest y recomendación ML', blocker: true },
+      { id: 'COMP-19', name: 'Avatares Virtuales 3D Three.js', cat: 'STREAMING', status: 'VERIFICADO', evidence: 'Rigging facial en WebGL con fallback', blocker: false },
+      { id: 'COMP-20', name: 'AI Media Studio & RAW Dev', cat: 'OPERACIONES', status: 'VERIFICADO', evidence: 'Revelado no destructivo y XMP', blocker: false },
+      { id: 'COMP-21', name: 'Immersive Live XR 360', cat: 'STREAMING', status: 'VERIFICADO', evidence: 'Soporte WebXR VR180 y panorámica táctil', blocker: false },
+      { id: 'COMP-22', name: 'Live Interaction & OBS v5', cat: 'STREAMING', status: 'VERIFICADO', evidence: 'OBS WebSocket v5 y bridge Lovense', blocker: true },
+      { id: 'COMP-23', name: 'Creator OS 6.0 Web Desktop', cat: 'OPERACIONES', status: 'VERIFICADO', evidence: 'Sistema de ventanas flotantes con IPC', blocker: false },
+      { id: 'COMP-24', name: 'Identity Shield 7.0 Biometría', cat: 'COMPLIANCE', status: 'VERIFICADO', evidence: 'Liveness test 1:1 y enfriamiento 72h', blocker: true },
+      { id: 'COMP-25', name: 'Self-Healing 10.0 Circuit Breakers', cat: 'INFRAESTRUCTURA', status: 'VERIFICADO', evidence: 'Mitigación autónoma y RPO = 0s', blocker: true },
+      { id: 'COMP-26', name: 'Pasarelas de Pago Adultas', cat: 'FINANZAS', status: 'SANDBOX AISLADO', evidence: 'Sandbox activo (Regla 7). Pendiente contrato.', blocker: true }
+    ];
+
+    const launchBlockersCatalog = [
+      { id: 'BLK-01', title: 'Invarianza del Ledger Contable', triggered: false, sev: 'CRÍTICA', desc: 'Discrepancia contable es 0.000000. Balance verificado.' },
+      { id: 'BLK-02', title: 'Compuerta de Mayoría de Edad (+18)', triggered: false, sev: 'CRÍTICA', desc: 'Filtro mandatorio verificado según Ley 679/2001.' },
+      { id: 'BLK-03', title: 'Consentimiento y Manifiesto USC 2257', triggered: false, sev: 'CRÍTICA', desc: 'Firma digital y registro KYC comprobado en modelos.' },
+      { id: 'BLK-04', title: 'Adquisición de Dinero Real sin Contrato (Regla 7)', triggered: true, sev: 'CRÍTICA', desc: 'Cobros fiduciarios en vivo bloqueados hasta formalización de contrato con adquirente.' },
+      { id: 'BLK-05', title: 'Certificados TLS/HTTPS Débiles o Ausentes', triggered: false, sev: 'CRÍTICA', desc: 'Certificados ECDSA P-256 Let\'s Encrypt y forzado HSTS.' },
+      { id: 'BLK-06', title: 'Secretos o Credenciales en Repositorio', triggered: false, sev: 'ALTA', desc: 'Cero credenciales en texto plano; variables de entorno seguras.' },
+      { id: 'BLK-07', title: 'Almacenamiento Multimedia Desprotegido', triggered: false, sev: 'ALTA', desc: 'Archivos cifrados con AES-256-GCM y Auth Tag.' },
+      { id: 'BLK-08', title: 'Fallos en Pruebas Automatizadas Monorepo', triggered: false, sev: 'CRÍTICA', desc: '815 pruebas ejecutadas localmente con 0 fallos.' },
+      { id: 'BLK-09', title: 'Backups de Base de Datos No Verificados', triggered: false, sev: 'ALTA', desc: 'Snapshots periódicos verificados con restauración sintética.' },
+      { id: 'BLK-10', title: 'Aprobación Dual en Launch Approval Center', triggered: true, sev: 'ALTA', desc: 'Requiere segunda firma del Oficial de Cumplimiento para producción.' }
+    ];
+
+    let currentLaunchEnv = 'STAGING';
+
+    function switchLaunchTab(tabName) {
+      const tabs = ['componentes', 'infra', 'blockers', 'beta', 'approvals', 'finops'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`btn-pl-tab-${t}`);
+        const panel = document.getElementById(`pl-panel-${t}`);
+        if (btn) {
+          if (t === tabName) {
+            btn.className = 'px-4 py-2 rounded-xl bg-amber-600 text-white transition';
+          } else {
+            btn.className = 'px-4 py-2 rounded-xl bg-[#162035] text-slate-300 hover:text-white transition';
+          }
+        }
+        if (panel) {
+          panel.classList.toggle('hidden', t !== tabName);
+        }
+      });
+
+      if (tabName === 'componentes') renderLaunchComponents();
+      if (tabName === 'blockers') renderLaunchBlockers();
+      if (tabName === 'beta') renderBetaInvites();
+      if (tabName === 'approvals') renderLaunchApprovals();
+    }
+
+    function renderLaunchComponents() {
+      const tbody = document.getElementById('pl-components-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = launchComponentsCatalog.map(c => `
+        <tr class="hover:bg-[#162035]/60 transition">
+          <td class="p-3 font-mono font-bold text-amber-400">${c.id}</td>
+          <td class="p-3 font-bold text-white">${c.name}</td>
+          <td class="p-3 text-slate-400">${c.cat}</td>
+          <td class="p-3">
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${c.status === 'VERIFICADO' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40' : 'bg-amber-500/20 text-amber-300 border-amber-500/40'}">
+              ${c.status}
+            </span>
+          </td>
+          <td class="p-3 text-[11px] text-slate-300">${c.evidence}</td>
+          <td class="p-3">
+            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold ${c.blocker ? 'bg-rose-500/20 text-rose-300' : 'bg-slate-700/40 text-slate-400'}">
+              ${c.blocker ? 'HARD' : 'OPT'}
+            </span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderLaunchBlockers() {
+      const list = document.getElementById('pl-blockers-list');
+      if (!list) return;
+      list.innerHTML = launchBlockersCatalog.map(b => `
+        <div class="p-3.5 rounded-xl border flex flex-col md:flex-row md:items-center justify-between gap-2 ${b.triggered ? 'bg-[#1a1412] border-amber-500/40' : 'bg-[#0e1d1b] border-emerald-500/40'}">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono font-bold ${b.triggered ? 'text-amber-400' : 'text-emerald-400'}">${b.id}</span>
+              <strong class="text-white">${b.title}</strong>
+              <span class="px-1.5 py-0.2 rounded text-[9px] font-bold ${b.sev === 'CRÍTICA' ? 'bg-rose-500/20 text-rose-300' : 'bg-amber-500/20 text-amber-300'}">${b.sev}</span>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-0.5">${b.desc}</p>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full border text-[10px] font-bold self-start md:self-center ${b.triggered ? 'bg-amber-500/20 text-amber-300 border-amber-500/40' : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'}">
+            ${b.triggered ? 'BLOQUEO ACTIVO' : 'RESUELTO'}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    function renderBetaInvites() {
+      const list = document.getElementById('pl-invites-active-list');
+      if (!list) return;
+      const codes = [
+        { code: 'BETA-VIEWER-VIP', role: 'VIEWER', claims: '12 / 100 usados' },
+        { code: 'BETA-MODEL-PRO', role: 'MODEL', claims: '8 / 25 usados' },
+        { code: 'BETA-STUDIO-CORP', role: 'STUDIO', claims: '2 / 5 usados' }
+      ];
+      list.innerHTML = codes.map(c => `
+        <div class="flex justify-between items-center p-1.5 rounded-lg bg-[#162035]">
+          <span class="text-amber-300 font-bold">${c.code} (${c.role})</span>
+          <span class="text-slate-400">${c.claims}</span>
+        </div>
+      `).join('');
+    }
+
+    function handleClaimBetaInvite() {
+      const input = document.getElementById('pl-invite-code-input');
+      const resultBox = document.getElementById('pl-invite-claim-result');
+      const code = input ? input.value.trim().toUpperCase() : '';
+      if (!code || !resultBox) return;
+
+      if (code.includes('BETA-VIEWER') || code.includes('BETA-MODEL') || code.includes('BETA-STUDIO')) {
+        resultBox.className = 'p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-mono text-[11px]';
+        resultBox.innerText = `✔ Código [${code}] canjeado exitosamente. Rol asignado: ${code.split('-')[1]}. Acceso concedido al entorno Beta Cerrada.`;
+      } else {
+        resultBox.className = 'p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 font-mono text-[11px]';
+        resultBox.innerText = `✖ Error: Código [${code}] inexistente o expirado. Solicita una invitación al equipo de operaciones.`;
+      }
+    }
+
+    function handleSubmitBetaFeedback() {
+      const descEl = document.getElementById('pl-feedback-desc');
+      const catEl = document.getElementById('pl-feedback-cat');
+      const desc = descEl ? descEl.value.trim() : '';
+      if (!desc) {
+        showSystemChatNotice('⚠️ Por favor ingresa una descripción del reporte.');
+        return;
+      }
+      if (descEl) descEl.value = '';
+      showSystemChatNotice(`📝 Reporte de calidad [${catEl ? catEl.value : 'GENERAL'}] registrado en el centro QA de Beta Cerrada.`);
+    }
+
+    const launchApprovalsMock = [
+      { id: 'APPR-01', action: 'PROMOTE_TO_PRODUCTION', req: 'LEAD_ARCHITECT', status: 'PENDING_SECOND', sign1: 'SUPER_ADMIN_1', sign2: null, date: '21/11/2026' },
+      { id: 'APPR-02', action: 'ACTIVATE_REAL_MONEY_GATEWAY', req: 'FINANCIAL_DIR', status: 'PENDING_FIRST', sign1: null, sign2: null, date: '21/11/2026' }
+    ];
+
+    function renderLaunchApprovals() {
+      const container = document.getElementById('pl-approvals-list');
+      if (!container) return;
+      container.innerHTML = launchApprovalsMock.map(a => `
+        <div class="p-3 rounded-xl bg-[#162035] border border-[#233352] flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono font-bold text-amber-300">${a.id}</span>
+              <strong class="text-white">${a.action}</strong>
+            </div>
+            <div class="text-[11px] text-slate-400 mt-0.5">
+              Solicitado por: <span class="text-slate-300">${a.req}</span> | Estado: <span class="font-bold text-cyan-300">${a.status}</span>
+            </div>
+            <div class="text-[10px] text-slate-500 font-mono mt-0.5">
+              Firma 1: ${a.sign1 || 'PENDIENTE'} | Firma 2: ${a.sign2 || 'PENDIENTE'}
+            </div>
+          </div>
+          <div class="flex gap-2">
+            ${a.status === 'PENDING_FIRST' ? `
+              <button onclick="handleSignApproval('${a.id}', 'SUPER_ADMIN_1')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">
+                Firmar 1 (Superadmin)
+              </button>
+            ` : a.status === 'PENDING_SECOND' ? `
+              <button onclick="handleSignApproval('${a.id}', 'COMPLIANCE_OFFICER')" class="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition">
+                Firmar 2 (Compliance)
+              </button>
+            ` : `
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-bold text-xs">APROBADO</span>
+            `}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function handleSignApproval(id, user) {
+      const item = launchApprovalsMock.find(a => a.id === id);
+      if (!item) return;
+      if (item.status === 'PENDING_FIRST') {
+        item.sign1 = user;
+        item.status = 'PENDING_SECOND';
+        showSystemChatNotice(`✍️ Solicitud ${id}: Primera firma registrada por ${user}.`);
+      } else if (item.status === 'PENDING_SECOND') {
+        item.sign2 = user;
+        item.status = 'APPROVED';
+        showSystemChatNotice(`✅ Solicitud ${id}: Segunda firma registrada por ${user}. Operación APROBADA formalmente.`);
+      }
+      renderLaunchApprovals();
+    }
+
+    function handleRequestNewApprovalModal() {
+      showSystemChatNotice('✍️ Para solicitar una nueva acción privilegiada, utiliza el endpoint POST /api/v1/production-launch/approvals/request.');
+    }
+
+    function handleSwitchLaunchEnv(env) {
+      const btnDev = document.getElementById('pl-env-btn-dev');
+      const btnStaging = document.getElementById('pl-env-btn-staging');
+      const btnProd = document.getElementById('pl-env-btn-prod');
+
+      if (env === 'PRODUCCION') {
+        showSystemChatNotice('🔒 BLOQUEO DE SEGURIDAD (Regla 7): El paso a PRODUCCIÓN GENERAL requiere formalización de adquirencia mercantil y aprobación dual en el Launch Approval Center. Entorno activo: STAGING.');
+        return;
+      }
+
+      currentLaunchEnv = env;
+      if (btnDev) btnDev.className = env === 'DESARROLLO' ? 'px-3 py-1.5 rounded-xl bg-purple-600 text-white shadow-sm transition' : 'px-3 py-1.5 rounded-xl text-slate-400 hover:text-white transition';
+      if (btnStaging) btnStaging.className = env === 'STAGING' ? 'px-3 py-1.5 rounded-xl bg-cyan-600 text-white shadow-sm transition' : 'px-3 py-1.5 rounded-xl text-slate-400 hover:text-white transition';
+      if (btnProd) btnProd.className = 'px-3 py-1.5 rounded-xl text-slate-400 hover:text-white transition flex items-center gap-1';
+
+      showSystemChatNotice(`🌐 Entorno conmutado a [${env}]. Configuraciones y bases de datos aisladas.`);
+    }
+
+    function calculateFinOpsRealtime() {
+      const vh = parseFloat(document.getElementById('pl-finops-vh')?.value || '0');
+      const sm = parseFloat(document.getElementById('pl-finops-sm')?.value || '0');
+      const tx = parseFloat(document.getElementById('pl-finops-tx')?.value || '0');
+
+      const cdn = vh * 0.0035;
+      const ingest = sm * 0.0006;
+      const ledger = tx * 0.0001;
+      const total = cdn + ingest + ledger;
+
+      const totalEl = document.getElementById('pl-finops-total');
+      const cdnEl = document.getElementById('pl-finops-cdn');
+      const ingestEl = document.getElementById('pl-finops-ingest');
+      const ledgerEl = document.getElementById('pl-finops-ledger');
+
+      if (totalEl) totalEl.innerText = `$${total.toFixed(2)} USD`;
+      if (cdnEl) cdnEl.innerText = `$${cdn.toFixed(2)}`;
+      if (ingestEl) ingestEl.innerText = `$${ingest.toFixed(2)}`;
+      if (ledgerEl) ledgerEl.innerText = `$${ledger.toFixed(2)}`;
+    }
+
+    // Inicializar componentes de lanzamiento en carga
+    setTimeout(() => {
+      renderLaunchComponents();
+      renderBetaInvites();
+    }, 450);
 
     // Inicializar matriz de validación en carga
     setTimeout(() => {

@@ -81,6 +81,7 @@ import { AiDevCenterEngine } from './ai-dev-center/ai-dev-center-engine.ts';
 import { SelfHealingEngine } from './self-healing/self-healing-engine.ts';
 import { PlatformMasterControlEngine } from './master-control/master-control-engine.ts';
 import { ultimateValidationEngine } from './validation/ultimate-validation-engine.ts';
+import { productionLaunchEngine } from './launch/production-launch-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -4243,7 +4244,107 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 40. 404 No Encontrado
+      // 40. Fase 32 — Production Launch & Operations 13.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/production-launch/overview' && req.method === 'GET') {
+        const overview = productionLaunchEngine.getCommandCenterOverview();
+        sendJson(200, { status: 'ok', data: overview });
+        return;
+      }
+
+      if (pathname === '/api/v1/production-launch/components' && req.method === 'GET') {
+        const components = productionLaunchEngine.getComponents();
+        sendJson(200, { status: 'ok', data: components });
+        return;
+      }
+
+      if (pathname === '/api/v1/production-launch/environment' && req.method === 'GET') {
+        const config = productionLaunchEngine.getEnvironmentConfig();
+        sendJson(200, { status: 'ok', data: config });
+        return;
+      }
+
+      if (pathname === '/api/v1/production-launch/environment/switch' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = productionLaunchEngine.switchEnvironment(body.environment || 'STAGING', body.operatorId || 'OPERATOR');
+        sendJson(res.success ? 200 : 403, { status: res.success ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/production-launch/infrastructure-plans' && req.method === 'GET') {
+        const plans = productionLaunchEngine.getInfrastructurePlans();
+        sendJson(200, { status: 'ok', data: plans });
+        return;
+      }
+
+      if (pathname === '/api/v1/production-launch/blockers' && req.method === 'GET') {
+        const blockers = productionLaunchEngine.evaluateLaunchBlockers();
+        sendJson(200, { status: 'ok', data: blockers });
+        return;
+      }
+
+      if (pathname === '/api/v1/production-launch/beta-invites' && req.method === 'GET') {
+        const invites = productionLaunchEngine.getBetaInvites();
+        sendJson(200, { status: 'ok', data: invites });
+        return;
+      }
+
+      if (pathname === '/api/v1/production-launch/beta-invites/claim' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = productionLaunchEngine.validateAndClaimInvite(body.code || '');
+        sendJson(res.valid ? 200 : 400, { status: res.valid ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/production-launch/beta-feedback' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const item = productionLaunchEngine.submitBetaFeedback({
+          category: body.category || 'STREAMING',
+          severity: body.severity || 'MEDIUM',
+          reporterRole: body.reporterRole || 'VIEWER',
+          description: body.description || ''
+        });
+        sendJson(201, { status: 'ok', data: item });
+        return;
+      }
+
+      if (pathname === '/api/v1/production-launch/approvals' && req.method === 'GET') {
+        const approvals = productionLaunchEngine.getApprovals();
+        sendJson(200, { status: 'ok', data: approvals });
+        return;
+      }
+
+      if (pathname === '/api/v1/production-launch/approvals/request' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const item = productionLaunchEngine.requestPrivilegedApproval(
+          body.action || 'PROMOTE_TO_PRODUCTION',
+          body.requestedBy || 'OPERATOR',
+          body.justification || 'Solicitud estándar'
+        );
+        sendJson(201, { status: 'ok', data: item });
+        return;
+      }
+
+      if (pathname === '/api/v1/production-launch/approvals/resolve' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = productionLaunchEngine.approvePrivilegedAction(body.approvalId || '', body.approverId || 'APPROVER');
+        sendJson(res.success ? 200 : 400, { status: res.success ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/production-launch/finops/calculate' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const costs = productionLaunchEngine.calculateUnitCosts(
+          Number(body.viewerHours) || 0,
+          Number(body.streamingMinutes) || 0,
+          Number(body.tokenTransactions) || 0
+        );
+        sendJson(200, { status: 'ok', data: costs });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 41. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {

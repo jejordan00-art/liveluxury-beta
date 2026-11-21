@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Fase actual: **31 (FINALIZADA)**. Subtarea completada: **31 (Ultimate Platform Validation 12.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 31 - 800 tests pasando)**.
+Fase actual: **32 (FINALIZADA)**. Subtarea completada: **32 (Production Launch & Operations 13.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 32 - 815 tests pasando)**.
 
 Alcance: Colombia mercado principal (internacional bloqueado por defecto), público y privado por minuto, frontend premium independiente (espectador, modelo, admin).
 
@@ -423,13 +423,23 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (7) Montaje de 6 endpoints REST en `apps/api/src/main.ts` (`/api/v1/ultimate-validation/*`);
   (8) Interfaz gráfica interactiva (#view-ultimate-validation) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con 6 paneles: Matriz 31 Fases, Scorecard 19 Áreas, Detección Mocks vs Real, Simulador E2E por Rol (Espectador, Modelo, Estudio, Admin), Verificador Matemático de Invarianza Contable (0 discrepancia) y Bloqueadores Comerciales de Lanzamiento;
   (9) Total plataforma: **800 pruebas automatizadas aprobadas (795 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D165` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Production Launch & Operations 13.0: Lanzamiento Definitivo, Beta Cerrada, Operación Comercial, Pasarelas Seguras y FinOps (Fase 32 - D166):
+  (1) Especificación maestra de 38 módulos en [docs/FASE_32_PRODUCTION_LAUNCH_OPERATIONS.md](file:///d:/proyectos/webcams/docs/FASE_32_PRODUCTION_LAUNCH_OPERATIONS.md);
+  (2) Planes de infraestructura cloud y entornos (DEV, STAGING, PROD) en [docs/FASE_32_ENVIRONMENT_INFRASTRUCTURE_PLANS.md](file:///d:/proyectos/webcams/docs/FASE_32_ENVIRONMENT_INFRASTRUCTURE_PLANS.md) con dimensionamiento real de proveedores compatibles (LeaseWeb, Hetzner, Bunny.net) en 3 planes: Plan A ($340 USD/m), Plan B ($1,450 USD/m) y Plan C ($5,800 USD/m);
+  (3) Manual de operaciones y SOPs en [docs/FASE_32_LAUNCH_OPERATIONS_PLAYBOOK.md](file:///d:/proyectos/webcams/docs/FASE_32_LAUNCH_OPERATIONS_PLAYBOOK.md) con jerarquía SEV-1 a SEV-4, onboarding de modelos y estudios, y 10 reglas del Launch Blocker Engine;
+  (4) Master Launch Report en [docs/FASE_32_MASTER_LAUNCH_REPORT.md](file:///d:/proyectos/webcams/docs/FASE_32_MASTER_LAUNCH_REPORT.md) certificando la plataforma como PREPARADA PARA BETA CERRADA (STAGE 3);
+  (5) Implementación de `ProductionLaunchEngine` en [apps/api/src/launch/production-launch-engine.ts](file:///d:/proyectos/webcams/apps/api/src/launch/production-launch-engine.ts);
+  (6) Suite de 15 pruebas unitarias rigurosas aprobadas en [apps/api/src/launch/production-launch-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/launch/production-launch-engine.test.ts);
+  (7) Montaje de 13 endpoints REST en `apps/api/src/main.ts` (`/api/v1/production-launch/*`);
+  (8) Interfaz gráfica interactiva Production Launch Command Center 13.0 (#view-production-launch) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con 6 paneles: Matriz 26 Componentes, Planes Cloud, Launch Blockers, Closed Beta Center, Aprobación Dual PAM y Calculadora FinOps;
+  (9) Total plataforma: **815 pruebas automatizadas aprobadas (810 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D166` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (795 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (810 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **800 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **815 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
