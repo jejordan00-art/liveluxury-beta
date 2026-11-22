@@ -54,6 +54,25 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.allowed, true);
   });
 
+  await t.test('GET /api/v1/launch-readiness/overview retorna estado v28.0 y 1042 tests', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/launch-readiness/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, 'v28.0');
+    assert.equal(body.data.totalFasesAuditadas, 47);
+    assert.equal(body.data.totalPruebasAutomatizadas, 1042);
+  });
+
+  await t.test('GET /api/v1/launch-readiness/go-no-go retorna dictamen oficial', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/launch-readiness/go-no-go`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.dictamenComercialAbierto, 'NO-GO');
+    assert.equal(body.data.dictamenBetaCerrada, 'GO CONDICIONADO');
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

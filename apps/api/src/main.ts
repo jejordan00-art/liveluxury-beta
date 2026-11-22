@@ -96,6 +96,7 @@ import { dataGovernanceEngine } from './data-governance/data-governance-engine.t
 import { financialRiskEngine } from './financial-risk/financial-risk-engine.ts';
 import { globalPaymentsEngine } from './global-payments/global-payments-engine.ts';
 import { mobileExperienceEngine } from './mobile/mobile-experience-engine.ts';
+import { enterpriseLaunchReadinessEngine } from './launch-readiness/enterprise-launch-readiness-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -6108,7 +6109,68 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 52. 404 No Encontrado
+      // 53. FASE 47: ENTERPRISE LAUNCH READINESS & REAL-WORLD VALIDATION 28.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/launch-readiness/overview' && req.method === 'GET') {
+        const overview = enterpriseLaunchReadinessEngine.getLaunchReadinessOverview();
+        sendJson(200, { status: 'ok', data: overview });
+        return;
+      }
+
+      if (pathname === '/api/v1/launch-readiness/phases-audit' && req.method === 'GET') {
+        const phases = enterpriseLaunchReadinessEngine.getPhasesAuditMatrix();
+        sendJson(200, { status: 'ok', data: phases });
+        return;
+      }
+
+      if (pathname === '/api/v1/launch-readiness/mocks-detector' && req.method === 'GET') {
+        const mocks = enterpriseLaunchReadinessEngine.detectMocksAndSimulations();
+        sendJson(200, { status: 'ok', data: mocks });
+        return;
+      }
+
+      if (pathname === '/api/v1/launch-readiness/e2e-verification' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        const flowId = body?.flowId || 'viewer_onboarding';
+        const result = enterpriseLaunchReadinessEngine.verifyE2EFlow(flowId);
+        sendJson(200, { status: 'ok', data: result });
+        return;
+      }
+
+      if (pathname === '/api/v1/launch-readiness/streaming-capacity' && req.method === 'GET') {
+        const scenario = (urlObj.searchParams.get('scenario') as any) || 'plan_b';
+        const capacity = enterpriseLaunchReadinessEngine.evaluateStreamingCapacity(scenario);
+        sendJson(200, { status: 'ok', data: capacity });
+        return;
+      }
+
+      if (pathname === '/api/v1/launch-readiness/gateways' && req.method === 'GET') {
+        const gateways = enterpriseLaunchReadinessEngine.getGatewaysReadiness();
+        sendJson(200, { status: 'ok', data: gateways });
+        return;
+      }
+
+      if (pathname === '/api/v1/launch-readiness/blockers' && req.method === 'GET') {
+        const severity = urlObj.searchParams.get('severity') as any;
+        const blockers = enterpriseLaunchReadinessEngine.getLaunchBlockers(severity || undefined);
+        sendJson(200, { status: 'ok', data: blockers });
+        return;
+      }
+
+      if (pathname === '/api/v1/launch-readiness/go-no-go' && req.method === 'GET') {
+        const decision = enterpriseLaunchReadinessEngine.evaluateGoNoGoDecision();
+        sendJson(200, { status: 'ok', data: decision });
+        return;
+      }
+
+      if (pathname === '/api/v1/launch-readiness/mvp-scope' && req.method === 'GET') {
+        const mvp = enterpriseLaunchReadinessEngine.getMinimumViableScope();
+        sendJson(200, { status: 'ok', data: mvp });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 54. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {
