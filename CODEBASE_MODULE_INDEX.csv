@@ -1,0 +1,17 @@
+Module_ID,File_Path,Primary_Class,Domain,Criticality,Exported_Count
+auth,apps/api/src/auth/auth-engine.ts,AuthEngine,Identity & Auth,CRITICAL_SECURITY,4
+compliance,apps/api/src/compliance/compliance-engine.ts,ComplianceEngine,Compliance,CRITICAL_SECURITY,3
+ledger,apps/api/src/ledger/ledger-engine.ts,LedgerEngine,Monetization,CRITICAL_FINANCIAL,4
+monetization,apps/api/src/monetization/monetization-engine.ts,MonetizationEngine,Monetization,STANDARD,4
+streaming,apps/api/src/streaming/streaming-engine.ts,StreamingEngine,Live Streaming,STREAMING,4
+obs,apps/api/src/obs/obs-engine.ts,ObsEngine,Live Streaming,STREAMING,3
+chat,apps/api/src/chat/chat-engine.ts,ChatEngine,Communication,STANDARD,3
+creators,apps/api/src/creators/creators-engine.ts,CreatorsEngine,Creator Operations,STANDARD,3
+studios,apps/api/src/studios/studios-engine.ts,StudiosEngine,Creator & Studio,STANDARD,3
+agency-talent,apps/api/src/agency-talent/agency-talent-engine.ts,AgencyTalentEngine,Creator & Studio,STANDARD,3
+global-payments,apps/api/src/global-payments/global-payments-engine.ts,GlobalPaymentsEngine,Monetization & Payouts,CRITICAL_FINANCIAL,4
+financial-risk,apps/api/src/financial-risk/financial-risk-engine.ts,FinancialRiskEngine,Security & Safety,CRITICAL_FINANCIAL,3
+ai-enterprise,apps/api/src/ai-enterprise/ai-enterprise-engine.ts,AIEnterpriseEngine,AI & Automation,STANDARD,3
+production-ops,apps/api/src/production-ops/production-ops-engine.ts,ProductionOpsEngine,Operations,CRITICAL_SECURITY,3
+master-consolidation,apps/api/src/master-consolidation/master-consolidation-engine.ts,MasterPlatformConsolidationEngine,Consolidation,STANDARD,3
+codebase-intel,apps/api/src/codebase-intel/codebase-intel-engine.ts,AICodebaseIntelligenceEngine,Autonomous Maintenance,CRITICAL_SECURITY,5

@@ -203,6 +203,73 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.invariantsAudit.realMoneyPaymentsHardLocked, true);
   });
 
+  await t.test('GET /api/v1/codebase-intel/overview retorna salud 100 y 0% deriva arquitectónica', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/codebase-intel/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.healthScore, 100);
+    assert.equal(body.data.architectureDriftScore, 0);
+    assert.equal(body.data.status, 'HEALTHY_AND_MONITORED');
+  });
+
+  await t.test('POST /api/v1/codebase-intel/search localiza semánticamente componentes de streaming y edad', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/codebase-intel/search`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query: '¿Dónde se valida la edad y consentimiento 18+?' })
+    });
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.ok(body.total >= 1);
+    assert.ok(body.data.some((r: any) => r.filePath.includes('compliance-engine.ts')));
+  });
+
+  await t.test('POST /api/v1/codebase-intel/agent-tiers/evaluate evalúa sandbox de agentes y exige HITL para tier 5', async () => {
+    const resNoHuman = await fetch(`${baseUrl}/api/v1/codebase-intel/agent-tiers/evaluate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ capability: 'modifyFinancialLedger', tierLevel: 5 })
+    });
+    assert.equal(resNoHuman.status, 200);
+    const bodyNoHuman = await resNoHuman.json();
+    assert.equal(bodyNoHuman.data.authorized, false);
+
+    const resWithHuman = await fetch(`${baseUrl}/api/v1/codebase-intel/agent-tiers/evaluate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ capability: 'modifyFinancialLedger', tierLevel: 5, humanApprover: 'secops-officer' })
+    });
+    assert.equal(resWithHuman.status, 200);
+    const bodyWithHuman = await resWithHuman.json();
+    assert.equal(bodyWithHuman.data.authorized, true);
+  });
+
+  await t.test('POST /api/v1/codebase-intel/maintenance/run-cycle y sign-off ejecutan ciclo completo con firma', async () => {
+    const resCycle = await fetch(`${baseUrl}/api/v1/codebase-intel/maintenance/run-cycle`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ bugId: 'BUG-INTEL-001' })
+    });
+    assert.equal(resCycle.status, 200);
+    const bodyCycle = await resCycle.json();
+    assert.equal(bodyCycle.status, 'ok');
+    assert.ok(bodyCycle.data.prNumber >= 101);
+    assert.equal(bodyCycle.data.securityApprovalStatus, 'PENDING_HUMAN_REVIEW');
+
+    const prNumber = bodyCycle.data.prNumber;
+    const resSignOff = await fetch(`${baseUrl}/api/v1/codebase-intel/pull-requests/sign-off`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prNumber, reviewer: 'tech-lead' })
+    });
+    assert.equal(resSignOff.status, 200);
+    const bodySignOff = await resSignOff.json();
+    assert.equal(bodySignOff.status, 'ok');
+    assert.equal(bodySignOff.data.status, 'APPROVED_HITL');
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

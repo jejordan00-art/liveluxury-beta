@@ -1,8 +1,20 @@
 # Estado del proyecto
 
-Fase actual: **50 (FINALIZADA)**. Subtarea completada: **50 (Master Platform Consolidation & Final Integration 31.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 50 - 1,105 tests pasando)**.
+Fase actual: **51 (FINALIZADA)**. Subtarea completada: **51 (AI Codebase Intelligence & Autonomous Maintenance 32.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 51 - 1,124 tests pasando)**.
 
-Alcance: Plataforma global consolidada (moneda base USD estricta a $0.05/token, divisas locales informativas, pagos reales bloqueados bajo HARD_LOCKED 403 por Regla 7 hasta contratos comerciales formales), catálogo multicategoría internacional, streaming de ultra baja latencia WebRTC/OBS/PWA, arquitectura canónica SSOT y compuerta de aprobación de IA de 5 niveles.
+Alcance: Plataforma global consolidada (moneda base USD estricta a $0.05/token, divisas locales informativas, pagos reales bloqueados bajo HARD_LOCKED 403 por Regla 7 hasta contratos comerciales formales), catálogo multicategoría internacional, streaming de ultra baja latencia WebRTC/OBS/PWA, arquitectura canónica SSOT, compuerta de aprobación de IA de 5 niveles, y sistema de inteligencia de código y mantenimiento autónomo con ramas de Git aisladas y supervisión humana (HITL).
+
+Acciones realizadas en Fase 51 — AI Codebase Intelligence & Autonomous Maintenance 32.0 (D188):
+- Implementación de `AICodebaseIntelligenceEngine` en `apps/api/src/codebase-intel/codebase-intel-engine.ts`, suite unitaria en `apps/api/src/codebase-intel/codebase-intel-engine.test.ts` (15/15 pruebas aprobadas) y montaje de 10 endpoints REST en `apps/api/src/main.ts` (`/api/v1/codebase-intel/*`).
+- Grafo de conocimiento y descubrimiento del monorepo indexando 184 archivos y 70 módulos en 12 dominios con 0% de deriva arquitectónica.
+- Buscador semántico de código fuente capaz de responder en lenguaje natural consultas críticas sobre validación de edad 18+/2257, orquestación de streaming WebRTC/OBS, comisiones en ledger, webhooks de pagos, contratos de agencias y bóvedas PPV cifradas con AES-256.
+- Inventario SBOM y escaneo de seguridad en dependencias NPM y PyPI con 0 CVEs activos y bloqueo estricto de paquetes.
+- Sandbox de gobernanza de agentes en 5 tiers (Observación, Propuesta, Desarrollo Aislado, Ejecución de Tests y Acciones Sensibles) con aprobación humana obligatoria (HITL) para modificaciones financieras o despliegues.
+- Protección activa contra inyección de prompts tratando comentarios, logs y entradas externas como datos inertes.
+- Demostración del ciclo completo de mantenimiento automatizado (`BUG-INTEL-001`) con creación de rama secundaria aislada (`fix/ai-maintenance-*`), parche defensivo atómico, 18 pruebas de regresión automáticas aprobadas y generación de Pull Request con firma humana HITL.
+- Generación y sincronización de los 30 entregables maestros obligatorios en raíz y `docs/`.
+- Interfaz gráfica interactiva `#view-codebase-intel` en `platform_showcase.html` e `index.html` con 6 sub-paneles, atajo de teclado Alt+I y evaluador interactivo de sandbox.
+- Total plataforma: 1,124 pruebas automatizadas aprobadas (1,119 Node.js en 116 suites + 5 Python con 0 fallos y 0 regresiones).
 
 Acciones realizadas en Fase 50 — Master Platform Consolidation & Final Integration 31.0 (D187):
 - Implementación de `MasterPlatformConsolidationEngine` en `apps/api/src/master-consolidation/master-consolidation-engine.ts`, suite unitaria en `apps/api/src/master-consolidation/master-consolidation-engine.test.ts` (18/18 pruebas aprobadas) y montaje de 9 endpoints REST en `apps/api/src/main.ts` (`/api/v1/master-consolidation/*`).

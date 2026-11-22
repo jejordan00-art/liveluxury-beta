@@ -100,6 +100,7 @@ import { enterpriseLaunchReadinessEngine } from './launch-readiness/enterprise-l
 import { controlledBetaLaunchEngine } from './controlled-beta/controlled-beta-engine.ts';
 import { productionOperationsEngine } from './production-ops/production-ops-engine.ts';
 import { masterPlatformConsolidationEngine } from './master-consolidation/master-consolidation-engine.ts';
+import { aiCodebaseIntelligenceEngine } from './codebase-intel/codebase-intel-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -6481,7 +6482,74 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 57. 404 No Encontrado
+      // 57. AI Codebase Intelligence & Autonomous Maintenance 32.0 (Fase 51)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/codebase-intel/overview' && req.method === 'GET') {
+        const overview = aiCodebaseIntelligenceEngine.getCodebaseOverview();
+        sendJson(200, { status: 'ok', data: overview });
+        return;
+      }
+
+      if (pathname === '/api/v1/codebase-intel/knowledge-graph' && req.method === 'GET') {
+        const graph = aiCodebaseIntelligenceEngine.getKnowledgeGraph();
+        sendJson(200, { status: 'ok', data: graph });
+        return;
+      }
+
+      if (pathname === '/api/v1/codebase-intel/search' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const results = aiCodebaseIntelligenceEngine.searchCodeSemantic(body.query || '');
+        sendJson(200, { status: 'ok', data: results, total: results.length });
+        return;
+      }
+
+      if (pathname === '/api/v1/codebase-intel/dependencies' && req.method === 'GET') {
+        const deps = aiCodebaseIntelligenceEngine.getDependenciesInventory();
+        sendJson(200, { status: 'ok', data: deps, total: deps.length });
+        return;
+      }
+
+      if (pathname === '/api/v1/codebase-intel/bugs' && req.method === 'GET') {
+        const bugs = aiCodebaseIntelligenceEngine.getBugsCatalog();
+        sendJson(200, { status: 'ok', data: bugs, total: bugs.length });
+        return;
+      }
+
+      if (pathname === '/api/v1/codebase-intel/agent-tiers' && req.method === 'GET') {
+        const tiers = aiCodebaseIntelligenceEngine.getAgentPermissionTiers();
+        sendJson(200, { status: 'ok', data: tiers });
+        return;
+      }
+
+      if (pathname === '/api/v1/codebase-intel/agent-tiers/evaluate' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = aiCodebaseIntelligenceEngine.evaluateAgentCapability(body.capability, body.tierLevel, body.humanApprover);
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/codebase-intel/maintenance/run-cycle' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const pr = aiCodebaseIntelligenceEngine.runMaintenanceCycle(body.bugId);
+        sendJson(200, { status: 'ok', data: pr });
+        return;
+      }
+
+      if (pathname === '/api/v1/codebase-intel/pull-requests' && req.method === 'GET') {
+        const prs = aiCodebaseIntelligenceEngine.getPullRequests();
+        sendJson(200, { status: 'ok', data: prs, total: prs.length });
+        return;
+      }
+
+      if (pathname === '/api/v1/codebase-intel/pull-requests/sign-off' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = aiCodebaseIntelligenceEngine.signOffPullRequest(body.prNumber, body.reviewer);
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 58. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {

@@ -1,0 +1,6 @@
+Package,Installed_Version,Latest_Version,Ecosystem,License,Vulnerability_Status
+@types/node,^20.11.0,20.17.1,NPM,MIT,SECURE
+typescript,^5.3.3,5.4.5,NPM,Apache-2.0,SECURE
+fastapi,0.110.0,0.111.0,PYPI,MIT,SECURE
+starlette,0.36.3,0.37.2,PYPI,BSD-3-Clause,SECURE
+uvicorn,0.28.0,0.29.0,PYPI,BSD-3-Clause,SECURE
