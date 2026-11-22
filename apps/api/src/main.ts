@@ -99,6 +99,7 @@ import { mobileExperienceEngine } from './mobile/mobile-experience-engine.ts';
 import { enterpriseLaunchReadinessEngine } from './launch-readiness/enterprise-launch-readiness-engine.ts';
 import { controlledBetaLaunchEngine } from './controlled-beta/controlled-beta-engine.ts';
 import { productionOperationsEngine } from './production-ops/production-ops-engine.ts';
+import { masterPlatformConsolidationEngine } from './master-consolidation/master-consolidation-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -6346,7 +6347,7 @@ export async function bootstrap(customPort?: number) {
       }
 
       if (pathname === '/api/v1/production-ops/capacity/check' && req.method === 'POST') {
-        const body = JSON.parse(await readBody());
+        const body = await readJsonBody();
         const admission = productionOperationsEngine.checkCapacityAdmission(
           parseInt(body.viewers || '0', 10),
           parseInt(body.rooms || '0', 10)
@@ -6362,14 +6363,14 @@ export async function bootstrap(customPort?: number) {
       }
 
       if (pathname === '/api/v1/production-ops/releases' && req.method === 'POST') {
-        const body = JSON.parse(await readBody());
+        const body = await readJsonBody();
         const rel = productionOperationsEngine.registerRelease(body);
         sendJson(201, { status: 'ok', data: rel });
         return;
       }
 
       if (pathname === '/api/v1/production-ops/releases/rollback' && req.method === 'POST') {
-        const body = JSON.parse(await readBody());
+        const body = await readJsonBody();
         const res = productionOperationsEngine.triggerEmergencyRollback(body.version, body.reason);
         sendJson(200, { status: 'ok', data: res });
         return;
@@ -6394,14 +6395,14 @@ export async function bootstrap(customPort?: number) {
       }
 
       if (pathname === '/api/v1/production-ops/incidents' && req.method === 'POST') {
-        const body = JSON.parse(await readBody());
+        const body = await readJsonBody();
         const inc = productionOperationsEngine.createIncident(body);
         sendJson(201, { status: 'ok', data: inc });
         return;
       }
 
       if (pathname === '/api/v1/production-ops/incidents/resolve' && req.method === 'POST') {
-        const body = JSON.parse(await readBody());
+        const body = await readJsonBody();
         const inc = productionOperationsEngine.resolveIncident(body.id, body.notes);
         sendJson(200, { status: 'ok', data: inc });
         return;
@@ -6414,14 +6415,73 @@ export async function bootstrap(customPort?: number) {
       }
 
       if (pathname === '/api/v1/production-ops/launch-gate/sign-off' && req.method === 'POST') {
-        const body = JSON.parse(await readBody());
+        const body = await readJsonBody();
         const res = productionOperationsEngine.signOffLaunchGate(body.officerName, body.role);
         sendJson(200, { status: 'ok', data: res });
         return;
       }
 
       // -------------------------------------------------------------
-      // 55. 404 No Encontrado
+      // 56. Master Platform Consolidation & Final Integration 31.0 (Fase 50)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/master-consolidation/overview' && req.method === 'GET') {
+        const overview = masterPlatformConsolidationEngine.getMasterConsolidationOverview();
+        sendJson(200, { status: 'ok', data: overview });
+        return;
+      }
+
+      if (pathname === '/api/v1/master-consolidation/phases-matrix' && req.method === 'GET') {
+        const matrix = masterPlatformConsolidationEngine.getPhasesMatrix();
+        sendJson(200, { status: 'ok', data: matrix, total: matrix.length });
+        return;
+      }
+
+      if (pathname === '/api/v1/master-consolidation/canonical-services' && req.method === 'GET') {
+        const services = masterPlatformConsolidationEngine.getCanonicalServices();
+        sendJson(200, { status: 'ok', data: services, total: services.length });
+        return;
+      }
+
+      if (pathname === '/api/v1/master-consolidation/duplicates' && req.method === 'GET') {
+        const dups = masterPlatformConsolidationEngine.getDuplicateDetections();
+        sendJson(200, { status: 'ok', data: dups, total: dups.length });
+        return;
+      }
+
+      if (pathname === '/api/v1/master-consolidation/dependency-graph' && req.method === 'GET') {
+        const graph = masterPlatformConsolidationEngine.getDependencyGraph();
+        sendJson(200, { status: 'ok', data: graph });
+        return;
+      }
+
+      if (pathname === '/api/v1/master-consolidation/ai-gates' && req.method === 'GET') {
+        const gates = masterPlatformConsolidationEngine.getAIApprovalGates();
+        sendJson(200, { status: 'ok', data: gates });
+        return;
+      }
+
+      if (pathname === '/api/v1/master-consolidation/ai-gates/evaluate' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = masterPlatformConsolidationEngine.evaluateAIAction(body.action, body.level, body.humanApprover);
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/master-consolidation/workflows/execute' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = masterPlatformConsolidationEngine.executeMasterWorkflow(body.workflowId);
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/master-consolidation/quality-gate' && req.method === 'GET') {
+        const qg = masterPlatformConsolidationEngine.evaluateQualityGate();
+        sendJson(200, { status: 'ok', data: qg });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 57. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {

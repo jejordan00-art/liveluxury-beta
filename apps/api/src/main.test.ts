@@ -139,6 +139,70 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.status, 'GO_CONDICIONADO_MVP');
   });
 
+  await t.test('GET /api/v1/master-consolidation/overview retorna estado maestro y 49 fases consolidadas', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/master-consolidation/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.totalPhases, 49);
+    assert.equal(body.data.canonicalServices, 7);
+    assert.equal(body.data.qualityGate.score, 100);
+    assert.equal(body.data.qualityGate.overallReadiness, 'CONSOLIDADO_Y_VERIFICADO');
+  });
+
+  await t.test('GET /api/v1/master-consolidation/canonical-services lista servicios SSOT', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/master-consolidation/canonical-services`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.ok(body.total >= 7);
+    assert.ok(body.data.some((s: any) => s.id === 'svc-financial-core'));
+  });
+
+  await t.test('POST /api/v1/master-consolidation/ai-gates/evaluate valida compuertas de gobernanza IA', async () => {
+    const resNoHuman = await fetch(`${baseUrl}/api/v1/master-consolidation/ai-gates/evaluate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'updateRoomRules', level: 4 })
+    });
+    assert.equal(resNoHuman.status, 200);
+    const bodyNoHuman = await resNoHuman.json();
+    assert.equal(bodyNoHuman.data.approved, false);
+
+    const resWithHuman = await fetch(`${baseUrl}/api/v1/master-consolidation/ai-gates/evaluate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'updateRoomRules', level: 4, humanApprover: 'admin-lead' })
+    });
+    assert.equal(resWithHuman.status, 200);
+    const bodyWithHuman = await resWithHuman.json();
+    assert.equal(bodyWithHuman.data.approved, true);
+  });
+
+  await t.test('POST /api/v1/master-consolidation/workflows/execute ejecuta Flujo Maestro 1 (Espectador)', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/master-consolidation/workflows/execute`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ workflowId: 'workflow-viewer' })
+    });
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.overallStatus, 'SUCCESS_VERIFIED');
+    assert.equal(body.data.steps.length, 5);
+  });
+
+  await t.test('GET /api/v1/master-consolidation/quality-gate evalúa 100/100 y cero regresiones', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/master-consolidation/quality-gate`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.overallReadiness, 'CONSOLIDADO_Y_VERIFICADO');
+    assert.equal(body.data.score, 100);
+    assert.equal(body.data.regressionsDetected, 0);
+    assert.equal(body.data.invariantsAudit.realMoneyPaymentsHardLocked, true);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

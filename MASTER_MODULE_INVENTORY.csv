@@ -1,0 +1,18 @@
+Module_ID,Domain,Directory,Primary_Language,Status,Critical_Invariant
+auth,Identity & Access,apps/api/src/auth,TypeScript,OPERATIONAL,RBAC estricto y token JWT
+identity-shield,Compliance & Privacy,apps/api/src/identity-shield,TypeScript,OPERATIONAL,Geobloqueo regional por IP
+ledger,Financial Core,apps/api/src/ledger,TypeScript,OPERATIONAL,Doble partida matemáticamente balanceada
+monetization,Monetization,apps/api/src/monetization,TypeScript,OPERATIONAL,Tip menu y metas de sala
+streaming,Live Streaming,apps/api/src/streaming,TypeScript,OPERATIONAL,WebRTC P2P y simulcast
+chat,Communication,apps/api/src/chat,TypeScript,OPERATIONAL,Filtro de moderación en tiempo real
+creators,Creator Operations,apps/api/src/creators,TypeScript,OPERATIONAL,KYC 18+ verificado
+studios,Creator & Studio,apps/api/src/studios,TypeScript,OPERATIONAL,División de ingresos contractual
+agency-talent,Creator & Studio,apps/api/src/agency-talent,TypeScript,OPERATIONAL,Contratos con revocación voluntaria
+creator-os,Creator Operations,apps/api/src/creator-os,TypeScript,OPERATIONAL,Panel integral de gestión
+obs,Streaming,apps/api/src/obs,TypeScript,OPERATIONAL,Soporte de overlays y cámara virtual
+mobile,Mobile & PWA,apps/api/src/mobile,TypeScript,OPERATIONAL,PWA táctil instalable
+global-payments,Monetization & Payouts,apps/api/src/global-payments,TypeScript,OPERATIONAL,Pagos reales HARD_LOCKED: 403
+financial-risk,Security & Safety,apps/api/src/financial-risk,TypeScript,OPERATIONAL,Defensa ante contracargos
+ai-enterprise,AI & Automation,apps/api/src/ai-enterprise,TypeScript,OPERATIONAL,5 Niveles de aprobación de IA
+production-ops,Operations & SRE,apps/api/src/production-ops,TypeScript,OPERATIONAL,Monitoreo 24/7 y gestión de incidentes
+master-consolidation,Consolidation,apps/api/src/master-consolidation,TypeScript,OPERATIONAL,Quality Gate 100/100
