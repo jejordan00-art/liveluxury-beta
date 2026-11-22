@@ -436,6 +436,7 @@
           <button onclick="switchView('product-intelligence'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-fuchsia-300 hover:text-white hover:bg-[#211A35] transition font-bold">🧠 Product Intelligence 23.0 (Fase 42)</button>
           <button onclick="switchView('data-governance'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">🔒 Data Governance 24.0 (Fase 43)</button>
           <button onclick="switchView('financial-risk'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-rose-300 hover:text-white hover:bg-[#211A35] transition font-bold">🛡️ Anti-Fraud & Risk 25.0 (Fase 44)</button>
+          <button onclick="switchView('global-payments'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">💳 Global Payments & Payouts 26.0 (Fase 45)</button>
         </div>
       </div>
 
@@ -538,6 +539,7 @@
           <option value="product-intelligence">🧠 AI Product Intelligence 23.0 (Fase 42)</option>
           <option value="data-governance">🔒 Enterprise Data Governance & Privacy 24.0 (Fase 43)</option>
           <option value="financial-risk">🛡️ AI Anti-Fraud & Financial Risk 25.0 (Fase 44)</option>
+          <option value="global-payments">💳 Global Payments & Creator Payout 26.0 (Fase 45)</option>
         </select>
       </div>
 
@@ -17900,6 +17902,446 @@
     </section>
 
 
+    <!-- ========================================================================= -->
+    <!-- FASE 45: GLOBAL PAYMENTS & CREATOR PAYOUT INFRASTRUCTURE 26.0             -->
+    <!-- ========================================================================= -->
+    <section id="view-global-payments" class="view-panel hidden space-y-6">
+      <!-- HEADER CON ESTILO MIDNIGHT VIOLET & CUMPLIMIENTO PCI SAQ-A -->
+      <div class="p-6 rounded-2xl bg-gradient-to-r from-[#0d1f1c] via-[#0b1424] to-[#16122c] border border-emerald-500/30 shadow-2xl relative overflow-hidden">
+        <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider border border-emerald-500/30">
+                💳 FASE 45 — GLOBAL PAYMENTS & PAYOUT 26.0
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 text-[10px] font-bold border border-purple-500/30">
+                Aprobación 4-Ojos
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 text-[10px] font-bold border border-sky-500/30">
+                Pasarelas Especializadas Adultos
+              </span>
+            </div>
+            <h2 class="text-xl md:text-2xl font-black text-white tracking-tight flex items-center gap-2.5">
+              <span>Global Payments & Creator Payout Command Center</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-emerald-900/60 text-emerald-200 border border-emerald-500/40 font-mono">v26.0</span>
+            </h2>
+            <p class="text-xs text-slate-300 max-w-2xl leading-relaxed">
+              Infraestructura financiera empresarial: orquestación de pasarelas internacionales (CCBill, Segpay, Paxum), checkout tokenizado SAQ-A, billeteras de creadoras, retiros con regla de 4 ojos, conciliación automatizada del Ledger y multimoneda sin float leaks.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="switchGpSubPanel('checkout')" class="px-4 py-2 rounded-xl bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-200 border border-emerald-500/40 text-xs font-bold transition flex items-center gap-2">
+              <span>🛒</span> Checkout Sandbox
+            </button>
+            <button onclick="switchGpSubPanel('payouts')" class="px-3.5 py-2 rounded-xl bg-[#131f2d] hover:bg-[#1a2b3d] text-slate-300 border border-[#23374d] text-xs font-semibold transition flex items-center gap-1.5">
+              <span>🏦</span> Retiros 4-Ojos
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI FINANCIAL METRICS -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="p-3.5 rounded-xl bg-[#0f111e] border border-[#212438] flex flex-col justify-between">
+          <span class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Volumen Confirmado</span>
+          <div class="flex items-baseline gap-1 mt-1">
+            <span class="text-lg font-black text-white font-mono" id="gp-stat-volume">$38,450</span>
+            <span class="text-[10px] text-emerald-400 font-semibold">USD</span>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#0f111e] border border-emerald-500/30 flex flex-col justify-between">
+          <span class="text-[10px] text-emerald-300 font-semibold uppercase tracking-wider">Sandboxes Activos</span>
+          <div class="flex items-baseline gap-1 mt-1">
+            <span class="text-lg font-black text-emerald-400 font-mono" id="gp-stat-sandboxes">3</span>
+            <span class="text-[10px] text-slate-400 font-semibold">CCBill/Segpay/Paxum</span>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#0f111e] border border-sky-500/30 flex flex-col justify-between">
+          <span class="text-[10px] text-sky-300 font-semibold uppercase tracking-wider">Retiros Pendientes</span>
+          <div class="flex items-baseline gap-1 mt-1">
+            <span class="text-lg font-black text-sky-400 font-mono" id="gp-stat-payouts">$2,700</span>
+            <span class="text-[10px] text-slate-400 font-semibold">4-Eyes Review</span>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#0f111e] border border-purple-500/30 flex flex-col justify-between">
+          <span class="text-[10px] text-purple-300 font-semibold uppercase tracking-wider">Conciliación Ledger</span>
+          <div class="flex items-baseline gap-1 mt-1">
+            <span class="text-lg font-black text-purple-400 font-mono">100%</span>
+            <span class="text-[10px] text-slate-400 font-semibold">0 Discrepancias</span>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#0f111e] border border-amber-500/30 flex flex-col justify-between">
+          <span class="text-[10px] text-amber-300 font-semibold uppercase tracking-wider">Tasa TRM Colombia</span>
+          <div class="flex items-baseline gap-1 mt-1">
+            <span class="text-lg font-black text-amber-400 font-mono">$4,100</span>
+            <span class="text-[10px] text-slate-400 font-semibold">COP/USD</span>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#0f111e] border border-rose-500/30 flex flex-col justify-between">
+          <span class="text-[10px] text-rose-300 font-semibold uppercase tracking-wider">Alcance PCI</span>
+          <div class="flex items-baseline gap-1 mt-1">
+            <span class="text-lg font-black text-rose-400 font-mono">SAQ-A</span>
+            <span class="text-[10px] text-slate-400 font-semibold">0 PAN en DB</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- NAVEGACIÓN DE SUB-PESTAÑAS -->
+      <div class="flex flex-wrap gap-2 border-b border-[#212438] pb-3 text-xs">
+        <button id="gp-tab-providers" onclick="switchGpSubPanel('providers')" class="px-4 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition">
+          🏢 Pasarelas & Compatibilidad
+        </button>
+        <button id="gp-tab-checkout" onclick="switchGpSubPanel('checkout')" class="px-4 py-2 rounded-xl bg-[#0f111e] hover:bg-[#161a2e] text-slate-300 border border-[#212438] transition">
+          🛒 Checkout & Intents Sandbox
+        </button>
+        <button id="gp-tab-wallet" onclick="switchGpSubPanel('wallet')" class="px-4 py-2 rounded-xl bg-[#0f111e] hover:bg-[#161a2e] text-slate-300 border border-[#212438] transition">
+          👛 Billetera & Ganancias Creadora
+        </button>
+        <button id="gp-tab-payouts" onclick="switchGpSubPanel('payouts')" class="px-4 py-2 rounded-xl bg-[#0f111e] hover:bg-[#161a2e] text-slate-300 border border-[#212438] transition">
+          🏦 Retiros & Aprobación 4-Ojos
+        </button>
+        <button id="gp-tab-reconciliation" onclick="switchGpSubPanel('reconciliation')" class="px-4 py-2 rounded-xl bg-[#0f111e] hover:bg-[#161a2e] text-slate-300 border border-[#212438] transition">
+          📊 Conciliación Automatizada
+        </button>
+        <button id="gp-tab-fx" onclick="switchGpSubPanel('fx')" class="px-4 py-2 rounded-xl bg-[#0f111e] hover:bg-[#161a2e] text-slate-300 border border-[#212438] transition">
+          💱 Conversor Multimoneda FX
+        </button>
+        <button id="gp-tab-copilot" onclick="switchGpSubPanel('copilot')" class="px-4 py-2 rounded-xl bg-[#0f111e] hover:bg-[#161a2e] text-slate-300 border border-[#212438] transition">
+          🤖 AI Financial Copilot (Asesor)
+        </button>
+      </div>
+
+      <!-- CONTENEDORES DE SUB-PANELES -->
+      <div id="gp-subpanels-container" class="bg-[#0c0d17] border border-[#1f2235] rounded-2xl p-5">
+
+        <!-- 1. SUBPANEL: PROVEEDORES Y COMPATIBILIDAD -->
+        <div id="gp-subpanel-providers" class="space-y-4">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+            <div>
+              <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <span>🏢</span> Registro de Proveedores Financieros & Compatibilidad con Adultos
+              </h3>
+              <p class="text-xs text-slate-400">Evaluación rigurosa de pasarelas. Se prohíbe el uso de procesadores estándar que veten la actividad comercial.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="gp-provider-filter" onchange="renderGpProvidersUI(this.value)" class="bg-[#141627] border border-[#252842] text-xs text-slate-200 rounded-xl px-3 py-1.5 focus:outline-none focus:border-emerald-500">
+                <option value="ALL">Todos los Proveedores</option>
+                <option value="PAYMENT_GATEWAY">Pasarelas de Cobro (4)</option>
+                <option value="PAYOUT_DISBURSER">Dispersión de Retiros (2)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="gp-providers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+            <!-- Render dinámico de tarjetas de proveedores -->
+          </div>
+        </div>
+
+        <!-- 2. SUBPANEL: CHECKOUT & INTENTS SANDBOX -->
+        <div id="gp-subpanel-checkout" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>🛒</span> Simulador de Checkout Tokenizado & Payment Intents (Sandbox SAQ-A)
+            </h3>
+            <span class="text-xs text-emerald-300 bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/20">Entorno de Pruebas Seguro</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="p-4 rounded-xl bg-[#111322] border border-[#20233b] space-y-3 text-xs">
+              <h4 class="font-bold text-slate-200">Selección de Paquete de Tokens</h4>
+              <div>
+                <label class="block text-slate-400 mb-1">Paquete de Fichas</label>
+                <select id="gp-token-pack" onchange="updateGpCheckoutTotalUI()" class="w-full bg-[#181a30] border border-[#2b2f52] rounded-lg px-3 py-1.5 text-white">
+                  <option value="10|100">100 Tokens — $10.00 USD (Básico)</option>
+                  <option value="25|275">275 Tokens — $25.00 USD (+10% Bonus)</option>
+                  <option value="50|600" selected>600 Tokens — $50.00 USD (+20% VIP)</option>
+                  <option value="100|1300">1,300 Tokens — $100.00 USD (+30% Oro)</option>
+                </select>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-slate-400 mb-1">Moneda de Pago</label>
+                  <select id="gp-checkout-currency" onchange="updateGpCheckoutTotalUI()" class="w-full bg-[#181a30] border border-[#2b2f52] rounded-lg px-3 py-1.5 text-white">
+                    <option value="USD">USD ($ Dólar)</option>
+                    <option value="COP">COP ($ Peso Col)</option>
+                    <option value="EUR">EUR (€ Euro)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-slate-400 mb-1">Pasarela Asignada</label>
+                  <input type="text" id="gp-assigned-provider" value="CCBill (FlexForms)" readonly class="w-full bg-[#141525] border border-[#242742] rounded-lg px-3 py-1.5 text-slate-400 font-semibold" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">Clave de Idempotencia</label>
+                <input type="text" id="gp-checkout-idempotency" value="idem_checkout_live_9918" class="w-full bg-[#181a30] border border-[#2b2f52] rounded-lg px-3 py-1.5 text-slate-300 font-mono text-[11px]" />
+              </div>
+              <button onclick="simulateGpCheckoutUI()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-90 text-white font-bold transition">
+                Procesar Pago Simulado en Sandbox
+              </button>
+            </div>
+
+            <!-- Resumen de Orden y Resultado -->
+            <div id="gp-checkout-result-box" class="p-4 rounded-xl bg-[#111322] border border-[#20233b] flex flex-col justify-between space-y-3 text-xs">
+              <div class="space-y-2">
+                <span class="text-slate-400 font-bold">Resumen de la Intención de Pago:</span>
+                <div class="p-3 rounded-lg bg-[#0b0c16] border border-[#1e2138] space-y-1.5">
+                  <div class="flex justify-between">
+                    <span class="text-slate-400">Tokens a Acreditar:</span>
+                    <strong class="text-white" id="gp-summary-tokens">600 Tokens</strong>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-slate-400">Total a Pagar:</span>
+                    <strong class="text-emerald-400 text-sm font-mono" id="gp-summary-total">$50.00 USD</strong>
+                  </div>
+                  <div class="flex justify-between text-[11px]">
+                    <span class="text-slate-500">Equivalente Estimado:</span>
+                    <span class="text-amber-300 font-mono" id="gp-summary-cop">~$205,000 COP</span>
+                  </div>
+                </div>
+
+                <div id="gp-intent-status-badge" class="p-3 rounded-lg bg-slate-800/40 border border-slate-700 text-slate-300 text-xs">
+                  Esperando inicio de transacción...
+                </div>
+              </div>
+
+              <div class="text-[10px] text-slate-500 border-t border-[#1e2138] pt-2 flex items-center justify-between">
+                <span>🔒 Tokenización SAQ-A Activa</span>
+                <span class="text-emerald-400 font-semibold">Cero Datos de Tarjeta en Servidor</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. SUBPANEL: BILLETERA DE CREADORA & GANANCIAS -->
+        <div id="gp-subpanel-wallet" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>👛</span> Billetera Financiera & Estado Contable de la Modelo (Valentina)
+            </h3>
+            <span class="text-xs text-purple-300">Desglose de Ganancias Contractuales</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div class="p-3.5 rounded-xl bg-[#111322] border border-[#20233b]">
+              <span class="text-[10px] text-slate-400 font-semibold uppercase">Ingresos Brutos Devengados</span>
+              <div class="text-lg font-black text-white font-mono mt-1">$4,500.00 USD</div>
+              <span class="text-[10px] text-slate-500">Propinas, Privados y PPV</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#111322] border border-[#20233b]">
+              <span class="text-[10px] text-rose-300 font-semibold uppercase">Comisión Plataforma (20%)</span>
+              <div class="text-lg font-black text-rose-400 font-mono mt-1">-$900.00 USD</div>
+              <span class="text-[10px] text-slate-500">Tarifa Contractual 80/20</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#111322] border border-[#20233b]">
+              <span class="text-[10px] text-amber-300 font-semibold uppercase">Retiros Ya Pagados</span>
+              <div class="text-lg font-black text-amber-400 font-mono mt-1">$1,200.00 USD</div>
+              <span class="text-[10px] text-slate-500">Historial de Dispersión</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#111322] border border-emerald-500/40">
+              <span class="text-[10px] text-emerald-300 font-semibold uppercase">Saldo Neto Disponible</span>
+              <div class="text-lg font-black text-emerald-400 font-mono mt-1" id="gp-wallet-available">$2,100.00 USD</div>
+              <span class="text-[10px] text-emerald-300 font-semibold">Elegible para Retiro Inmediato</span>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#0b0c16] border border-[#1e2138] space-y-2 text-xs">
+            <div class="flex items-center justify-between">
+              <strong class="text-slate-200">Requisitos de Elegibilidad para Retiro:</strong>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300">TODO VERIFICADO</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-2 text-slate-400 text-[11px] pt-1">
+              <div>✓ <strong>KYC Biométrico:</strong> Aprobado (Liveness 0.94)</div>
+              <div>✓ <strong>Enfriamiento:</strong> Cumplido (Sin cambios en 30 días)</div>
+              <div>✓ <strong>Mínimo de Retiro:</strong> Superado (Mínimo $50 USD)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. SUBPANEL: RETIROS & REGLA DE 4 OJOS -->
+        <div id="gp-subpanel-payouts" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>🏦</span> Solicitud y Aprobación Colegiada de Retiros (4-Eyes Principle)
+            </h3>
+            <span class="text-xs text-amber-300 bg-amber-500/10 px-2.5 py-1 rounded-lg border border-amber-500/20">Doble Visto Bueno Humano (&gt;= $1,000 USD)</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Formulario de Retiro -->
+            <div class="p-4 rounded-xl bg-[#111322] border border-[#20233b] space-y-3 text-xs">
+              <h4 class="font-bold text-slate-200">Solicitar Retiro de Fondos</h4>
+              <div>
+                <label class="block text-slate-400 mb-1">Modelo Solicitante</label>
+                <input type="text" value="usr_model_valentina" readonly class="w-full bg-[#141525] border border-[#242742] rounded-lg px-3 py-1.5 text-slate-400" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-slate-400 mb-1">Monto a Retirar (USD)</label>
+                  <input id="gp-payout-amount" type="number" value="1200" class="w-full bg-[#181a30] border border-[#2b2f52] rounded-lg px-3 py-1.5 text-white font-bold" />
+                </div>
+                <div>
+                  <label class="block text-slate-400 mb-1">Método de Dispersión</label>
+                  <select id="gp-payout-method" class="w-full bg-[#181a30] border border-[#2b2f52] rounded-lg px-2.5 py-1.5 text-white">
+                    <option value="BANCOLOMBIA_ACH">🇨🇴 Bancolombia ACH (COP)</option>
+                    <option value="DAVIVIENDA_ACH">🇨🇴 Davivienda ACH (COP)</option>
+                    <option value="PAXUM_WALLET">🌐 Paxum Wallet (USD)</option>
+                    <option value="COSMOPAYMENT">🌐 Cosmopayment (USD)</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">Cuenta de Destino (Enmascarada)</label>
+                <input type="text" id="gp-payout-account" value="Bancolombia Ahorros ****4589" readonly class="w-full bg-[#141525] border border-[#242742] rounded-lg px-3 py-1.5 text-slate-400 font-mono" />
+              </div>
+              <button onclick="simulateGpPayoutRequestUI()" class="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold transition">
+                Radicar Solicitud de Retiro
+              </button>
+            </div>
+
+            <!-- Bandeja de Autorizaciones 4-Ojos -->
+            <div class="p-4 rounded-xl bg-[#111322] border border-[#20233b] space-y-3 text-xs flex flex-col justify-between">
+              <div>
+                <h4 class="font-bold text-slate-200 mb-2">Bandeja de Aprobación de Retiros</h4>
+                <div id="gp-payout-approval-card" class="p-3.5 rounded-xl bg-[#0b0c16] border border-[#1e2138] space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono font-bold text-white" id="gp-card-payoutid">po_active_sample_12</span>
+                    <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-amber-500/20 text-amber-300" id="gp-card-status">PENDIENTE_APROBACION_HUMANA</span>
+                  </div>
+                  <div class="text-slate-300">
+                    <div><strong>Monto:</strong> <span id="gp-card-amount">$1,200.00 USD</span> (~$4,920,000 COP)</div>
+                    <div><strong>Beneficiario:</strong> usr_model_valentina (Bancolombia ****4589)</div>
+                    <div class="text-rose-300 text-[11px] mt-1">⚠️ Monto &gt;= $1,000 USD: Aplica regla mandatoria de 4-Ojos (2 funcionarios independientes).</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-2 pt-2 border-t border-[#1e2138]">
+                <div class="text-[11px] text-slate-400">Flujo de Autorización Humana:</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="approveGpPayoutUI('OPERATOR')" class="py-2 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-bold text-xs transition">
+                    1º Visto Bueno (Operador)
+                  </button>
+                  <button onclick="approveGpPayoutUI('SUPERVISOR')" class="py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition">
+                    2º Visto Bueno (Supervisor)
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. SUBPANEL: CONCILIACIÓN AUTOMATIZADA -->
+        <div id="gp-subpanel-reconciliation" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>📊</span> Conciliación Automatizada: Ledger Interno vs Extractos de Pasarela
+            </h3>
+            <span class="text-xs text-slate-400">Tolerancia Cero Discrepancias</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#111322] border border-[#20233b] space-y-3 text-xs">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+              <div>
+                <span class="text-slate-300 font-bold">Fecha de Corte Contable: </span>
+                <span class="font-mono text-emerald-300">2026-11-22 (Cierre Diario)</span>
+              </div>
+              <button onclick="runGpReconciliationUI()" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">
+                Ejecutar Conciliación en Tiempo Real
+              </button>
+            </div>
+
+            <div id="gp-reconciliation-results" class="p-4 rounded-xl bg-[#0b0c16] border border-[#1e2138] space-y-2 font-mono text-[11px] text-slate-300">
+              <div class="text-emerald-400 font-bold">✓ REPORTE DE CONCILIACIÓN GENERADO (ID: rec_20261122)</div>
+              <div>• Total Débitos/Créditos en Ledger Interno: $38,450.00 USD</div>
+              <div>• Total Asentado en Extractos de Procesadores: $38,450.00 USD</div>
+              <div>• Variación Neta Detectada: <strong>$0.00 USD (0.00%)</strong></div>
+              <div>• Transacciones Cruzadas con Éxito: 142 de 142 operaciones</div>
+              <div class="text-emerald-300">Estado Oficial: RECONCILED (Sin discrepancias pendientes)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. SUBPANEL: CONVERSOR MULTIMONEDA FX -->
+        <div id="gp-subpanel-fx" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>💱</span> Conversor Financiero Multimoneda FX (Alta Precisión)
+            </h3>
+            <span class="text-xs text-amber-300 font-mono">1 USD = 4,100 COP | 1 EUR = 1.08 USD</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#111322] border border-[#20233b] space-y-3 text-xs">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div>
+                <label class="block text-slate-400 mb-1">Monto Origen</label>
+                <input id="gp-fx-amount" type="number" value="100" class="w-full bg-[#181a30] border border-[#2b2f52] rounded-lg px-3 py-1.5 text-white font-bold" />
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">De Moneda</label>
+                <select id="gp-fx-from" class="w-full bg-[#181a30] border border-[#2b2f52] rounded-lg px-2.5 py-1.5 text-white">
+                  <option value="USD" selected>USD (Dólar estadounidense)</option>
+                  <option value="COP">COP (Peso colombiano)</option>
+                  <option value="EUR">EUR (Euro)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">A Moneda</label>
+                <select id="gp-fx-to" class="w-full bg-[#181a30] border border-[#2b2f52] rounded-lg px-2.5 py-1.5 text-white">
+                  <option value="COP" selected>COP (Peso colombiano)</option>
+                  <option value="USD">USD (Dólar estadounidense)</option>
+                  <option value="EUR">EUR (Euro)</option>
+                </select>
+              </div>
+            </div>
+            <button onclick="convertGpCurrencyUI()" class="w-full py-2 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-bold transition">
+              Calcular Conversión Exacta
+            </button>
+            <div id="gp-fx-result" class="p-3 rounded-lg bg-[#0b0c16] border border-[#1e2138] text-center text-sm font-mono text-emerald-400 font-bold">
+              100 USD = 410,000 COP
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. SUBPANEL: AI FINANCIAL COPILOT -->
+        <div id="gp-subpanel-copilot" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>🤖</span> AI Financial Operations Copilot (Asesor Analítico)
+            </h3>
+            <span class="text-xs text-emerald-300 bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/20">Solo Carácter Orientativo</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#111322] border border-[#20233b] space-y-3 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-300">Consulta Operativa Rápida:</span>
+              <button onclick="consultGpAiCopilotUI()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">
+                Consultar Diagnóstico IA
+              </button>
+            </div>
+
+            <div id="gp-ai-copilot-output" class="p-4 rounded-xl bg-[#0b0c16] border border-[#1e2138] space-y-3 text-xs">
+              <div class="text-emerald-300 font-bold flex items-center gap-2">
+                <span>🤖</span> Diagnóstico Financiero del Copiloto IA:
+              </div>
+              <div class="text-slate-300 leading-relaxed">
+                "La infraestructura de pagos opera en estado óptimo. No se detectan transacciones desfasadas entre el Ledger y las pasarelas sandbox. Las dispersiones de retiros a modelos en Colombia respetan los topes de retención del 20% y las solicitudes mayores a $1,000 USD tienen activado el protocolo de 4 ojos."
+              </div>
+              <div class="p-3 rounded-lg bg-sky-500/10 border border-sky-500/30 text-sky-200">
+                <strong>Recomendación Operativa:</strong> Verificar la renovación quincenal de tokens en Segpay y mantener la segregación de cuentas bancarias para dispersiones en Bancolombia.
+              </div>
+              <div class="text-[10px] text-slate-500 italic">
+                Aviso Legal: El AI Copilot no tiene permisos para emitir pagos, cambiar cuentas beneficiarias ni alterar saldos contables.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
     <div id="new-community-post-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
       <div class="bg-[#191328] border border-[#342752] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
         <div class="flex justify-between items-center border-b border-[#2b2146] pb-3">
@@ -26223,7 +26665,8 @@
       { id: 'cmd-master-control', label: 'Master Control & Auditoría 13.0', role: 'ADMIN', category: 'Administración', shortcut: 'Alt+K', action: "switchTab('master-control')" },
       { id: 'cmd-product-intelligence', label: 'AI Product Intelligence & Mejora Continua 23.0', role: 'ADMIN', category: 'Sistemas', shortcut: 'Alt+I', action: "switchTab('product-intelligence')" },
       { id: 'cmd-data-governance', label: 'Enterprise Data Governance & Privacy 24.0', role: 'ADMIN', category: 'Seguridad', shortcut: 'Alt+G', action: "switchTab('data-governance')" },
-      { id: 'cmd-financial-risk', label: 'AI Anti-Fraud & Risk Intelligence 25.0', role: 'ADMIN', category: 'Finanzas', shortcut: 'Alt+F', action: "switchTab('financial-risk')" }
+      { id: 'cmd-financial-risk', label: 'AI Anti-Fraud & Risk Intelligence 25.0', role: 'ADMIN', category: 'Finanzas', shortcut: 'Alt+F', action: "switchTab('financial-risk')" },
+      { id: 'cmd-global-payments', label: 'Global Payments & Payout Infrastructure 26.0', role: 'ADMIN', category: 'Finanzas', shortcut: 'Alt+Y', action: "switchTab('global-payments')" }
     ];
 
     function switchUxSubPanel(panelKey) {
@@ -27377,6 +27820,193 @@
     setTimeout(() => {
       renderFrCasesUI();
     }, 800);
+
+  
+    // =========================================================================
+    // CONTROLADORES DE INTERFAZ: FASE 45 (GLOBAL PAYMENTS & PAYOUT 26.0)
+    // =========================================================================
+
+    function switchGpSubPanel(panelKey) {
+      const panels = ['providers', 'checkout', 'wallet', 'payouts', 'reconciliation', 'fx', 'copilot'];
+      panels.forEach(k => {
+        const p = document.getElementById('gp-subpanel-' + k);
+        const tab = document.getElementById('gp-tab-' + k);
+        if (p) p.classList.add('hidden');
+        if (tab) {
+          tab.className = 'px-4 py-2 rounded-xl bg-[#0f111e] hover:bg-[#161a2e] text-slate-300 border border-[#212438] transition';
+        }
+      });
+
+      const activeP = document.getElementById('gp-subpanel-' + panelKey);
+      const activeTab = document.getElementById('gp-tab-' + panelKey);
+      if (activeP) activeP.classList.remove('hidden');
+      if (activeTab) {
+        activeTab.className = 'px-4 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition font-bold';
+      }
+    }
+
+    const gpSeedProviders = [
+      { id: 'prov_ccbill', name: 'CCBill', type: 'PAYMENT_GATEWAY', adult: true, status: 'SANDBOX_DISPONIBLE', fee: '5.5% + $0.30', countries: 'US, EU, LatAm', pci: 'SAQ-A' },
+      { id: 'prov_segpay', name: 'Segpay', type: 'PAYMENT_GATEWAY', adult: true, status: 'SANDBOX_DISPONIBLE', fee: '4.9% + $0.25', countries: 'Global, US, EU', pci: 'SAQ-A-EP' },
+      { id: 'prov_epoch', name: 'Epoch', type: 'PAYMENT_GATEWAY', adult: true, status: 'EN_EVALUACION', fee: '5.9% + $0.35', countries: 'Global', pci: 'SAQ-A' },
+      { id: 'prov_wompi', name: 'Wompi (Bancolombia)', type: 'PAYMENT_GATEWAY', adult: false, status: 'REQUIERE_CONTACTO_COMERCIAL', fee: '2.65% + $700 COP', countries: 'Colombia (PSE)', pci: 'SAQ-A' },
+      { id: 'prov_paxum', name: 'Paxum Disbursals', type: 'PAYOUT_DISBURSER', adult: true, status: 'SANDBOX_DISPONIBLE', fee: '0.5% + $1.00', countries: 'Global (180+ países)', pci: 'SAQ-A' },
+      { id: 'prov_stripe', name: 'Stripe Standard', type: 'PAYMENT_GATEWAY', adult: false, status: 'NO_COMPATIBLE', fee: '2.9% + $0.30', countries: 'Global', pci: 'SAQ-A' }
+    ];
+
+    function renderGpProvidersUI(typeFilter) {
+      const grid = document.getElementById('gp-providers-grid');
+      if (!grid) return;
+
+      const filtered = typeFilter && typeFilter !== 'ALL'
+        ? gpSeedProviders.filter(p => p.type === typeFilter)
+        : gpSeedProviders;
+
+      grid.innerHTML = filtered.map(p => {
+        let badgeColor = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
+        if (p.status === 'NO_COMPATIBLE') badgeColor = 'bg-rose-500/20 text-rose-300 border-rose-500/30';
+        if (p.status === 'EN_EVALUACION' || p.status === 'REQUIERE_CONTACTO_COMERCIAL') badgeColor = 'bg-amber-500/20 text-amber-300 border-amber-500/30';
+
+        return `
+          <div class="p-4 rounded-xl bg-[#111322] border border-[#20233b] space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-white text-xs">${p.name}</span>
+              <span class="px-2 py-0.5 rounded text-[9px] font-bold border ${badgeColor}">${p.status}</span>
+            </div>
+            <div class="text-[11px] text-slate-300 space-y-1 bg-[#0b0c16] p-2.5 rounded-lg border border-[#1b1e33]">
+              <div>• <strong>Tipo:</strong> ${p.type === 'PAYMENT_GATEWAY' ? 'Pasarela de Cobro' : 'Dispersión de Retiro'}</div>
+              <div>• <strong>Adult Friendly:</strong> ${p.adult ? '✅ Sí (Especialista)' : '❌ No compatible'}</div>
+              <div>• <strong>Tarifas:</strong> ${p.fee}</div>
+              <div>• <strong>Países:</strong> ${p.countries}</div>
+              <div>• <strong>Alcance PCI:</strong> ${p.pci}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateGpCheckoutTotalUI() {
+      const select = document.getElementById('gp-token-pack');
+      const currency = document.getElementById('gp-checkout-currency').value;
+      const [usdStr, tokensStr] = select.value.split('|');
+      const usdVal = parseFloat(usdStr);
+
+      document.getElementById('gp-summary-tokens').innerText = tokensStr + ' Tokens';
+      
+      let totalText = '$' + usdVal.toFixed(2) + ' USD';
+      let copText = '~$' + (usdVal * 4100).toLocaleString() + ' COP';
+
+      if (currency === 'COP') {
+        const copVal = Math.round(usdVal * 4100);
+        totalText = '$' + copVal.toLocaleString() + ' COP';
+        copText = 'Equivalente a $' + usdVal.toFixed(2) + ' USD';
+      } else if (currency === 'EUR') {
+        const eurVal = Math.round(usdVal / 1.08 * 100) / 100;
+        totalText = '€' + eurVal.toFixed(2) + ' EUR';
+      }
+
+      document.getElementById('gp-summary-total').innerText = totalText;
+      document.getElementById('gp-summary-cop').innerText = copText;
+    }
+
+    function simulateGpCheckoutUI() {
+      const badge = document.getElementById('gp-intent-status-badge');
+      badge.className = 'p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold';
+      badge.innerHTML = '✅ <strong>Pago Confirmado (Sandbox):</strong> Transacción ccbill_sandbox_8819 aprobada. Tokens acreditados en Ledger. Recibo digital emitido.';
+      showSystemChatNotice('💳 Checkout: Compra de tokens procesada e idempotenciada.');
+    }
+
+    let currentGpPayout = {
+      id: 'po_active_sample_12',
+      amount: 1200,
+      status: 'PENDIENTE_APROBACION_HUMANA',
+      operatorApproved: false,
+      supervisorApproved: false
+    };
+
+    function simulateGpPayoutRequestUI() {
+      const amount = parseFloat(document.getElementById('gp-payout-amount').value || '0');
+      if (amount < 50) {
+        alert('El monto mínimo de retiro es de $50 USD.');
+        return;
+      }
+      if (amount > 2100) {
+        alert('Fondos insuficientes: el saldo disponible es de $2,100.00 USD.');
+        return;
+      }
+
+      currentGpPayout = {
+        id: 'po_' + Date.now().toString().slice(-6),
+        amount,
+        status: 'PENDIENTE_APROBACION_HUMANA',
+        operatorApproved: false,
+        supervisorApproved: false
+      };
+
+      document.getElementById('gp-card-payoutid').innerText = currentGpPayout.id;
+      document.getElementById('gp-card-amount').innerText = '$' + amount.toFixed(2) + ' USD';
+      document.getElementById('gp-card-status').innerText = currentGpPayout.status;
+      document.getElementById('gp-card-status').className = 'px-2 py-0.5 rounded text-[9px] font-bold bg-amber-500/20 text-amber-300';
+
+      alert(`Solicitud de retiro ${currentGpPayout.id} por $${amount} USD radicada exitosamente.`);
+      showSystemChatNotice('🏦 Retiro radicado. En espera de visto bueno humano.');
+    }
+
+    function approveGpPayoutUI(role) {
+      if (role === 'OPERATOR') {
+        currentGpPayout.operatorApproved = true;
+        currentGpPayout.status = currentGpPayout.amount >= 1000 ? 'APROBADO_OPERADOR (Falta 2º Visto Bueno)' : 'ENVIADO_A_PROVEEDOR';
+        document.getElementById('gp-card-status').innerText = currentGpPayout.status;
+        alert('1º Visto Bueno otorgado por el Operador Financiero.');
+        showSystemChatNotice('✓ 1º Visto Bueno de retiro registrado.');
+      } else if (role === 'SUPERVISOR') {
+        if (!currentGpPayout.operatorApproved) {
+          alert('Debe registrarse primero el visto bueno del operador.');
+          return;
+        }
+        currentGpPayout.supervisorApproved = true;
+        currentGpPayout.status = 'APROBADO_4EYES_Y_ENVIADO';
+        document.getElementById('gp-card-status').innerText = currentGpPayout.status;
+        document.getElementById('gp-card-status').className = 'px-2 py-0.5 rounded text-[9px] font-bold bg-emerald-500/20 text-emerald-300';
+        alert('2º Visto Bueno otorgado por Supervisor Independiente. Regla de 4 ojos completada. Retiro enviado a dispersión bancaria.');
+        showSystemChatNotice('✓ Retiro aprobado por 4-Ojos y enviado.');
+      }
+    }
+
+    function runGpReconciliationUI() {
+      alert('Conciliación automática ejecutada: 142 de 142 transacciones emparejadas. Variación $0.00 USD.');
+      showSystemChatNotice('📊 Conciliación completada con 0 discrepancias.');
+    }
+
+    function convertGpCurrencyUI() {
+      const amount = parseFloat(document.getElementById('gp-fx-amount').value || '0');
+      const from = document.getElementById('gp-fx-from').value;
+      const to = document.getElementById('gp-fx-to').value;
+
+      let res = amount;
+      if (from === 'USD' && to === 'COP') res = amount * 4100;
+      else if (from === 'COP' && to === 'USD') res = Math.round(amount / 4100 * 100) / 100;
+      else if (from === 'USD' && to === 'EUR') res = Math.round(amount / 1.08 * 100) / 100;
+      else if (from === 'EUR' && to === 'USD') res = Math.round(amount * 1.08 * 100) / 100;
+      else if (from === 'EUR' && to === 'COP') res = Math.round(amount * 1.08 * 4100);
+      else if (from === 'COP' && to === 'EUR') res = Math.round(amount / (1.08 * 4100) * 100) / 100;
+
+      const formatted = to === 'COP' ? res.toLocaleString() + ' COP' : res.toFixed(2) + ' ' + to;
+      document.getElementById('gp-fx-result').innerText = `${amount} ${from} = ${formatted}`;
+      showSystemChatNotice(`💱 Conversión FX calculada: ${formatted}.`);
+    }
+
+    function consultGpAiCopilotUI() {
+      alert('AI Financial Copilot: Diagnóstico financiero actualizado. Conciliación al 100% y protocolos de 4 ojos activos.');
+      showSystemChatNotice('🤖 AI Financial Copilot: Resumen generado.');
+    }
+
+    // Inicialización al cargar el DOM
+    setTimeout(() => {
+      renderGpProvidersUI();
+      updateGpCheckoutTotalUI();
+    }, 850);
+
 
   </script>
 

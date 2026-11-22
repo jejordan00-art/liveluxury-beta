@@ -94,6 +94,7 @@ import { universalUxEngine } from './ux/universal-ux-engine.ts';
 import { productIntelligenceEngine } from './product-intelligence/product-intelligence-engine.ts';
 import { dataGovernanceEngine } from './data-governance/data-governance-engine.ts';
 import { financialRiskEngine } from './financial-risk/financial-risk-engine.ts';
+import { globalPaymentsEngine } from './global-payments/global-payments-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -5857,6 +5858,143 @@ export async function bootstrap(customPort?: number) {
         } catch (e: any) {
           sendJson(404, { status: 'error', code: 'ANALYSIS_ERROR', message: e.message });
         }
+        return;
+      }
+
+      // =============================================================
+      // 53. GLOBAL PAYMENTS & CREATOR PAYOUT INFRASTRUCTURE 26.0 (Fase 45)
+      // =============================================================
+
+      if (pathname === '/api/v1/global-payments/report' && req.method === 'GET') {
+        const report = globalPaymentsEngine.generateFinancialCommandReport();
+        sendJson(200, { status: 'ok', data: report });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-payments/providers' && req.method === 'GET') {
+        const typeFilter = query.type as any;
+        const list = globalPaymentsEngine.listPaymentProviders(typeFilter);
+        sendJson(200, { status: 'ok', data: list });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-payments/intents' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.userId || body.amount === undefined || !body.tokensToCredit || !body.idempotencyKey) {
+          sendJson(400, { status: 'error', code: 'INVALID_INTENT_PAYLOAD', message: 'userId, amount, tokensToCredit e idempotencyKey son requeridos.' });
+          return;
+        }
+        try {
+          const intent = globalPaymentsEngine.createPaymentIntent(body);
+          sendJson(201, { status: 'ok', data: intent });
+        } catch (e: any) {
+          sendJson(400, { status: 'error', code: 'PAYMENT_INTENT_ERROR', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/global-payments/intents/confirm' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.intentId || !body.providerRef || body.verifiedAmount === undefined) {
+          sendJson(400, { status: 'error', code: 'INVALID_CONFIRM_PAYLOAD', message: 'intentId, providerRef y verifiedAmount son requeridos.' });
+          return;
+        }
+        try {
+          const result = globalPaymentsEngine.confirmPaymentIntent(body);
+          sendJson(200, { status: 'ok', data: result });
+        } catch (e: any) {
+          sendJson(400, { status: 'error', code: 'CONFIRMATION_ERROR', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/global-payments/webhooks' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.providerId || !body.rawPayload || !body.signatureHeader || !body.timestampHeader || !body.webhookSecret) {
+          sendJson(400, { status: 'error', code: 'INVALID_WEBHOOK_PAYLOAD', message: 'providerId, rawPayload, signatureHeader, timestampHeader y webhookSecret son obligatorios.' });
+          return;
+        }
+        const res = globalPaymentsEngine.processWebhook(body);
+        sendJson(res.success ? 200 : 403, { status: res.success ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-payments/creator-wallet' && req.method === 'GET') {
+        const modelId = (query.modelId as string) || 'usr_model_valentina';
+        const summary = globalPaymentsEngine.getCreatorWalletSummary(modelId);
+        sendJson(200, { status: 'ok', data: summary });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-payments/payouts' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.modelId || !body.requestedAmount || !body.destinationMethod || !body.destinationAccountMasked) {
+          sendJson(400, { status: 'error', code: 'INVALID_PAYOUT_REQUEST', message: 'modelId, requestedAmount, destinationMethod y destinationAccountMasked son requeridos.' });
+          return;
+        }
+        try {
+          const payout = globalPaymentsEngine.requestCreatorPayout(body);
+          sendJson(201, { status: 'ok', data: payout });
+        } catch (e: any) {
+          sendJson(400, { status: 'error', code: 'PAYOUT_REQUEST_ERROR', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/global-payments/payouts/approve' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.payoutId || !body.operatorRole || !body.operatorId) {
+          sendJson(400, { status: 'error', code: 'INVALID_APPROVAL_PAYLOAD', message: 'payoutId, operatorRole y operatorId son requeridos.' });
+          return;
+        }
+        try {
+          const approved = globalPaymentsEngine.approvePayout(body);
+          sendJson(200, { status: 'ok', data: approved });
+        } catch (e: any) {
+          sendJson(403, { status: 'error', code: 'PAYOUT_APPROVAL_ERROR', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/global-payments/payouts/simulate-disburse' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.payoutId || !body.outcome) {
+          sendJson(400, { status: 'error', code: 'INVALID_DISBURSE_PAYLOAD', message: 'payoutId y outcome (SUCCESS|REJECTED) son requeridos.' });
+          return;
+        }
+        try {
+          const disbursed = globalPaymentsEngine.simulateDisbursement(body.payoutId, body.outcome);
+          sendJson(200, { status: 'ok', data: disbursed });
+        } catch (e: any) {
+          sendJson(400, { status: 'error', code: 'DISBURSEMENT_ERROR', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/global-payments/fx/convert' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || body.amount === undefined || !body.from || !body.to) {
+          sendJson(400, { status: 'error', code: 'INVALID_FX_PAYLOAD', message: 'amount, from y to son obligatorios.' });
+          return;
+        }
+        const converted = globalPaymentsEngine.convertCurrency(body.amount, body.from, body.to);
+        sendJson(200, { status: 'ok', data: { amount: body.amount, from: body.from, to: body.to, convertedAmount: converted } });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-payments/reconciliation' && req.method === 'GET') {
+        const dateStr = (query.date as string) || new Date().toISOString().split('T')[0];
+        const report = globalPaymentsEngine.runAutomatedReconciliation(dateStr);
+        sendJson(200, { status: 'ok', data: report });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-payments/ai-copilot' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        const queryText = body?.query || 'Estado financiero general';
+        const role = body?.role || 'FINANCIAL_ADMIN';
+        const copilot = globalPaymentsEngine.runAiFinancialCopilot({ query: queryText, role });
+        sendJson(200, { status: 'ok', data: copilot });
         return;
       }
 

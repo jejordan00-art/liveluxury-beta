@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Fase actual: **44 (FINALIZADA)**. Subtarea completada: **44 (AI Anti-Fraud & Financial Risk Intelligence 25.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 44 - 995 tests pasando)**.
+Fase actual: **45 (FINALIZADA)**. Subtarea completada: **45 (Global Payments & Creator Payout Infrastructure 26.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 45 - 1010 tests pasando)**.
 
 Alcance: Colombia mercado principal (internacional bloqueado por defecto), público y privado por minuto, frontend premium independiente (espectador, modelo, admin).
 
@@ -541,13 +541,22 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (6) Montaje de 13 endpoints REST en [apps/api/src/main.ts](file:///d:/proyectos/webcams/apps/api/src/main.ts) (`/api/v1/financial-risk/*`);
   (7) Interfaz gráfica interactiva AI Anti-Fraud & Risk Intelligence Center 25.0 (#view-financial-risk) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con 7 sub-paneles operativos;
   (8) Total plataforma: **995 pruebas automatizadas aprobadas (990 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D178` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Global Payments & Creator Payout Infrastructure 26.0: Pasarelas Especializadas, Checkout Tokenizado SAQ-A, Billeteras de Creadoras, Retiros 4-Ojos y Conciliación Automatizada (Fase 45 - D179):
+  (1) Especificación maestra de arquitectura de pagos globales, registro de pasarelas especializadas (CCBill, Segpay, Epoch, Paxum, Cosmopayment, Wompi) y modelo Merchant of Record (MoR) en [docs/FASE_45_GLOBAL_PAYMENTS_ARCHITECTURE.md](file:///d:/proyectos/webcams/docs/FASE_45_GLOBAL_PAYMENTS_ARCHITECTURE.md);
+  (2) Orquestación de pasarelas, ciclo de vida de intenciones de pago, checkout tokenizado, gateway de webhooks criptográficos HMAC-SHA256 con anti-replay (< 300s) y conciliación contable automatizada en [docs/FASE_45_PAYMENT_ORCHESTRATION_AND_CHECKOUT.md](file:///d:/proyectos/webcams/docs/FASE_45_PAYMENT_ORCHESTRATION_AND_CHECKOUT.md);
+  (3) Infraestructura de dispersión a creadoras, billeteras con desglose 80/20, regla de 4 ojos (doble aprobación humana independiente para montos >= $1,000 USD), retiros ACH para Colombia y monederos Paxum internacionales en [docs/FASE_45_CREATOR_PAYOUTS_AND_COMPLIANCE.md](file:///d:/proyectos/webcams/docs/FASE_45_CREATOR_PAYOUTS_AND_COMPLIANCE.md);
+  (4) Implementación del motor `GlobalPaymentsEngine` en [apps/api/src/global-payments/global-payments-engine.ts](file:///d:/proyectos/webcams/apps/api/src/global-payments/global-payments-engine.ts);
+  (5) Suite de 15 pruebas unitarias exhaustivas aprobadas en [apps/api/src/global-payments/global-payments-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/global-payments/global-payments-engine.test.ts);
+  (6) Montaje de 11 endpoints REST en [apps/api/src/main.ts](file:///d:/proyectos/webcams/apps/api/src/main.ts) (`/api/v1/global-payments/*`);
+  (7) Interfaz gráfica interactiva Global Payments & Creator Payout Command Center 26.0 (#view-global-payments) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con 7 sub-paneles operativos;
+  (8) Total plataforma: **1010 pruebas automatizadas aprobadas (1005 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D179` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (990 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (1005 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **995 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **1010 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
