@@ -424,6 +424,7 @@
           <button onclick="switchView('production-launch'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-amber-300 hover:text-white hover:bg-[#211A35] transition font-bold">🚀 Production Launch 13.0 (Fase 32)</button>
           <button onclick="switchView('growth-acquisition'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-rose-300 hover:text-white hover:bg-[#211A35] transition font-bold">📈 AI Growth & Acquisition 14.0 (Fase 33)</button>
           <button onclick="switchView('creator-academy'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-indigo-300 hover:text-white hover:bg-[#211A35] transition font-bold">🎓 Creator Academy 15.0 (Fase 34)</button>
+          <button onclick="switchView('creator-business'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">💼 Creator Business Suite 16.0 (Fase 35)</button>
         </div>
       </div>
 
@@ -516,6 +517,7 @@
           <option value="production-launch">🚀 Production Launch & Operations 13.0 (Fase 32)</option>
           <option value="growth-acquisition">📈 AI Growth & Creator Acquisition 14.0 (Fase 33)</option>
           <option value="creator-academy">🎓 Creator Academy & Studio Certification 15.0 (Fase 34)</option>
+          <option value="creator-business">💼 AI Creator Business Suite 16.0 (Fase 35)</option>
         </select>
       </div>
 
@@ -13685,6 +13687,351 @@
     </section>
 
     <!-- ========================================================================= -->
+    <!-- FASE 35: AI CREATOR BUSINESS SUITE 16.0 — ERP & CONTABILIDAD INTELIGENTE  -->
+    <!-- ========================================================================= -->
+    <section id="view-creator-business" class="view-panel hidden space-y-6">
+
+      <!-- Panel Maestro de Gestión Empresarial -->
+      <div class="bg-[#0b1322] border border-[#1e293b] rounded-3xl p-6 shadow-2xl relative overflow-hidden space-y-6">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Encabezado -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 border-b border-[#162032] pb-5 relative z-10">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                Fase 35 — Business Suite 16.0
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                📑 Contabilidad Conciliada
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                ⚖️ Ledger Inmutable (Sin duplicar)
+              </span>
+            </div>
+            <h2 class="text-xl md:text-2xl font-black text-white tracking-tight flex items-center gap-2">
+              <span>💼</span> AI Creator Business Suite 16.0
+            </h2>
+            <p class="text-xs text-slate-400 mt-0.5">
+              Gestión empresarial, contabilidad inteligente, presupuestos, contratos con firma digital, flujo de caja y AI Business Copilot.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="refreshBusinessSuiteUI()" class="px-3 py-1.5 rounded-xl bg-[#162035] hover:bg-[#1f2d4a] text-slate-300 hover:text-white text-xs font-bold transition flex items-center gap-1.5 border border-[#233352]">
+              🔄 Sincronizar ERP
+            </button>
+            <button onclick="openNewExpenseModalUI()" class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:opacity-90 text-white text-xs font-bold transition shadow-lg flex items-center gap-1.5">
+              ➕ Registrar Gasto (OCR)
+            </button>
+          </div>
+        </div>
+
+        <!-- Tarjetas de Métricas Macro Empresariales -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-3.5 space-y-1">
+            <p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Ingresos Netos</p>
+            <p class="text-xl font-black text-emerald-400" id="bs-net-rev-val">$1,220.00</p>
+            <p class="text-[10px] text-slate-400">Confirmado en Ledger</p>
+          </div>
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-3.5 space-y-1">
+            <p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Gastos Operativos</p>
+            <p class="text-xl font-black text-rose-400" id="bs-expenses-val">$165.00</p>
+            <p class="text-[10px] text-slate-400">Con comprobante</p>
+          </div>
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-3.5 space-y-1">
+            <p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Margen Operativo</p>
+            <p class="text-xl font-black text-purple-400" id="bs-margin-val">86.5%</p>
+            <p class="text-[10px] text-slate-400">Excelente rentabilidad</p>
+          </div>
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-3.5 space-y-1">
+            <p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Flujo de Caja Neto</p>
+            <p class="text-xl font-black text-sky-400" id="bs-cashflow-val">+$1,055.00</p>
+            <p class="text-[10px] text-slate-400">Disponible proyectado</p>
+          </div>
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-3.5 space-y-1">
+            <p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Contratos Activos</p>
+            <p class="text-xl font-black text-amber-400" id="bs-contracts-val">1</p>
+            <p class="text-[10px] text-slate-400">Firma SHA-256</p>
+          </div>
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-3.5 space-y-1">
+            <p class="text-[10px] uppercase font-bold text-slate-400 tracking-wider">Activos Técnicos</p>
+            <p class="text-xl font-black text-indigo-400" id="bs-assets-val">1</p>
+            <p class="text-[10px] text-slate-400">Cámaras y Luces</p>
+          </div>
+        </div>
+
+        <!-- Pestañas de Navegación de Business Suite -->
+        <div class="flex flex-wrap gap-2 border-b border-[#162032] pb-3 text-xs">
+          <button onclick="switchBusinessSubTab('overview')" id="bs-tab-overview" class="px-3.5 py-1.5 rounded-xl font-bold bg-emerald-600 text-white shadow-sm transition">
+            📊 Panorama & Flujo de Caja
+          </button>
+          <button onclick="switchBusinessSubTab('incomes')" id="bs-tab-incomes" class="px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white hover:bg-[#162035] transition">
+            💰 Ingresos (Ledger Bridge)
+          </button>
+          <button onclick="switchBusinessSubTab('expenses')" id="bs-tab-expenses" class="px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white hover:bg-[#162035] transition">
+            🧾 Gastos & Clasificador IA
+          </button>
+          <button onclick="switchBusinessSubTab('budgets')" id="bs-tab-budgets" class="px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white hover:bg-[#162035] transition">
+            🎯 Presupuestos & Desviación
+          </button>
+          <button onclick="switchBusinessSubTab('contracts')" id="bs-tab-contracts" class="px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white hover:bg-[#162035] transition">
+            📜 Contratos & Firmas Digitales
+          </button>
+          <button onclick="switchBusinessSubTab('assets')" id="bs-tab-assets" class="px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white hover:bg-[#162035] transition">
+            🎥 Inventario de Activos
+          </button>
+          <button onclick="switchBusinessSubTab('copilot')" id="bs-tab-copilot" class="px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white hover:bg-[#162035] transition">
+            🤖 AI Business Copilot
+          </button>
+        </div>
+
+        <!-- 1. SUB-PANEL: OVERVIEW & FLUJO DE CAJA -->
+        <div id="bs-panel-overview" class="space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <!-- Resumen de Flujo de Caja -->
+            <div class="lg:col-span-2 bg-[#10192a] border border-[#1c2a42] rounded-2xl p-5 space-y-4">
+              <div class="flex justify-between items-center border-b border-[#162032] pb-3">
+                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                  <span>📈</span> Estado de Flujo de Caja y Proyección (Noviembre 2026)
+                </h3>
+                <span class="text-xs font-mono text-emerald-400">Saldo Operativo Positivo</span>
+              </div>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+                <div class="bg-[#0b1322] p-3 rounded-xl border border-[#162032] space-y-1">
+                  <span class="text-slate-400 block text-[10px]">Ingresos Cobrados:</span>
+                  <strong class="text-emerald-400 text-sm">$1,220.00 USD</strong>
+                </div>
+                <div class="bg-[#0b1322] p-3 rounded-xl border border-[#162032] space-y-1">
+                  <span class="text-slate-400 block text-[10px]">Ingresos Pendientes:</span>
+                  <strong class="text-amber-300 text-sm">$0.00 USD</strong>
+                </div>
+                <div class="bg-[#0b1322] p-3 rounded-xl border border-[#162032] space-y-1">
+                  <span class="text-slate-400 block text-[10px]">Gastos Pagados:</span>
+                  <strong class="text-rose-400 text-sm">$165.00 USD</strong>
+                </div>
+                <div class="bg-[#0b1322] p-3 rounded-xl border border-[#162032] space-y-1">
+                  <span class="text-slate-400 block text-[10px]">Pronóstico 30 Días:</span>
+                  <strong class="text-sky-400 text-sm">+$1,055.00 USD</strong>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-[#0b1322] border border-[#162032] text-xs text-slate-300 space-y-1">
+                <span class="font-bold text-indigo-300 block">Diagnóstico de Liquidez y Solvencia:</span>
+                <p class="text-[11px] text-slate-400 leading-relaxed">
+                  Tu negocio presenta un ratio de cobertura de gastos de 7.4x. Los ingresos netos cubren ampliamente los costos de conectividad e iluminación sin comprometer la capacidad operativa.
+                </p>
+              </div>
+            </div>
+
+            <!-- Alertas y Recomendaciones -->
+            <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-4 space-y-3">
+              <h4 class="text-xs uppercase font-bold text-amber-300 tracking-wider flex items-center gap-2">
+                <span>🔔</span> Alertas Administrativas
+              </h4>
+              <div class="space-y-2 text-xs">
+                <div class="p-3 rounded-xl bg-[#0b1322] border border-[#162032] space-y-1">
+                  <p class="font-bold text-white">Libro Mayor Inmutable Conciliado</p>
+                  <p class="text-[11px] text-slate-400">Todas las transacciones coinciden con los saldos del Ledger Engine (0 discrepancia).</p>
+                </div>
+                <div class="p-3 rounded-xl bg-[#0b1322] border border-[#162032] space-y-1">
+                  <p class="font-bold text-emerald-400">Presupuesto en Rango Óptimo</p>
+                  <p class="text-[11px] text-slate-400">Gastos un 15% por debajo del límite mensual planificado.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. SUB-PANEL: INGRESOS (LEDGER BRIDGE) -->
+        <div id="bs-panel-incomes" class="hidden space-y-4">
+          <div class="flex justify-between items-center bg-[#10192a] p-3.5 rounded-2xl border border-[#1c2a42]">
+            <div>
+              <h3 class="text-sm font-bold text-white">Ingresos Verificados en Libro Mayor</h3>
+              <p class="text-xs text-slate-400">Enlace directo a hashes inmutables de transacción sin duplicar movimientos de dinero.</p>
+            </div>
+            <button onclick="recordExternalIncomeUI()" class="px-3.5 py-1.5 rounded-xl bg-[#162035] hover:bg-[#1f2d4a] text-slate-200 text-xs font-bold border border-[#233352] transition">
+              + Declarar Ingreso Externo
+            </button>
+          </div>
+
+          <div id="bs-incomes-list" class="space-y-2.5">
+            <!-- Render dinámico de ingresos -->
+          </div>
+        </div>
+
+        <!-- 3. SUB-PANEL: GASTOS & CLASIFICADOR IA -->
+        <div id="bs-panel-expenses" class="hidden space-y-4">
+          <div class="flex justify-between items-center bg-[#10192a] p-3.5 rounded-2xl border border-[#1c2a42]">
+            <div>
+              <h3 class="text-sm font-bold text-white">Registro de Gastos y Comprobantes</h3>
+              <p class="text-xs text-slate-400">Clasificación asistida por IA y detección automática de facturas duplicadas.</p>
+            </div>
+            <button onclick="openNewExpenseModalUI()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition shadow-md">
+              ➕ Nuevo Gasto con OCR
+            </button>
+          </div>
+
+          <div id="bs-expenses-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- Render dinámico de gastos -->
+          </div>
+        </div>
+
+        <!-- 4. SUB-PANEL: PRESUPUESTOS & DESVIACIÓN -->
+        <div id="bs-panel-budgets" class="hidden space-y-4">
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-5 space-y-4">
+            <div class="flex justify-between items-center border-b border-[#162032] pb-3">
+              <h3 class="text-sm font-bold text-white">Planificación de Presupuestos (Noviembre 2026)</h3>
+              <span class="text-xs text-slate-400">Límites vs Ejecución Real</span>
+            </div>
+
+            <div id="bs-budgets-list" class="space-y-3">
+              <!-- Render dinámico de presupuestos -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. SUB-PANEL: CONTRATOS & FIRMAS DIGITALES -->
+        <div id="bs-panel-contracts" class="hidden space-y-4">
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-5 space-y-4">
+            <div class="flex justify-between items-center border-b border-[#162032] pb-3">
+              <div>
+                <h3 class="text-sm font-bold text-white">Contratos Formales y Acuerdos de Participación</h3>
+                <p class="text-xs text-slate-400">Firma electrónica con sello criptográfico HMAC-SHA256 inmutable.</p>
+              </div>
+              <span class="text-xs font-mono text-emerald-400">Validez Contractual B2B</span>
+            </div>
+
+            <div id="bs-contracts-list" class="space-y-3">
+              <!-- Render dinámico de contratos -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. SUB-PANEL: INVENTARIO DE ACTIVOS -->
+        <div id="bs-panel-assets" class="hidden space-y-4">
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-5 space-y-4">
+            <div class="flex justify-between items-center border-b border-[#162032] pb-3">
+              <div>
+                <h3 class="text-sm font-bold text-white">Inventario de Equipamiento Técnico y Garantías</h3>
+                <p class="text-xs text-slate-400">Cámaras, luces, computadores y micrófonos asignados a sedes o estudios.</p>
+              </div>
+              <button onclick="registerNewAssetUI()" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs transition">
+                + Agregar Activo
+              </button>
+            </div>
+
+            <div id="bs-assets-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <!-- Render dinámico de activos -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. SUB-PANEL: AI BUSINESS COPILOT -->
+        <div id="bs-panel-copilot" class="hidden space-y-4">
+          <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-5 space-y-4">
+            <div class="flex justify-between items-center border-b border-[#162032] pb-3">
+              <div>
+                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                  <span>🤖</span> AI Business Copilot — Inteligencia Financiera y Contable
+                </h3>
+                <p class="text-xs text-slate-400">Análisis financiero basado en datos reales del ledger sin alucinaciones.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                Ledger Grounded
+              </span>
+            </div>
+
+            <!-- Chat del Copilot -->
+            <div id="bs-copilot-messages" class="p-4 rounded-xl bg-[#0b1322] border border-[#1e293b] space-y-3 max-h-72 overflow-y-auto text-xs">
+              <div class="p-3 rounded-xl bg-[#162035] text-slate-200 border border-[#233352]">
+                <strong class="text-emerald-300 block mb-1">AI Business Copilot:</strong>
+                ¡Hola! Soy tu asistente financiero de Creator Business Suite. Puedo desglosar tus ingresos por transmisiones, auditar tus gastos con comprobantes, verificar el estado de tus contratos de estudio o estimar tu margen operativo. ¿En qué te ayudo hoy?
+              </div>
+            </div>
+
+            <!-- Preguntas Rápidas Frecuentes -->
+            <div class="flex flex-wrap gap-1.5 text-[11px]">
+              <button onclick="askBusinessCopilotQuickUI('¿Cuánto he ganado en ingresos netos?')" class="px-3 py-1.5 rounded-xl bg-[#162035] hover:bg-[#1f2d4a] text-emerald-300 border border-[#233352]">
+                💰 Ingresos Netos Confirmados
+              </button>
+              <button onclick="askBusinessCopilotQuickUI('Muéstrame mis gastos operativos del mes')" class="px-3 py-1.5 rounded-xl bg-[#162035] hover:bg-[#1f2d4a] text-rose-300 border border-[#233352]">
+                🧾 Gastos Operativos
+              </button>
+              <button onclick="askBusinessCopilotQuickUI('¿Qué contratos de estudio tengo activos?')" class="px-3 py-1.5 rounded-xl bg-[#162035] hover:bg-[#1f2d4a] text-amber-300 border border-[#233352]">
+                📜 Contratos y Acuerdos Split
+              </button>
+              <button onclick="askBusinessCopilotQuickUI('¿Cómo va mi presupuesto mensual?')" class="px-3 py-1.5 rounded-xl bg-[#162035] hover:bg-[#1f2d4a] text-sky-300 border border-[#233352]">
+                🎯 Presupuesto y Desviación
+              </button>
+            </div>
+
+            <div class="flex gap-2">
+              <input id="bs-copilot-input" type="text" placeholder="Formula una consulta empresarial o contable..." class="flex-1 bg-[#162035] border border-[#233352] rounded-xl px-4 py-2 text-white text-xs focus:outline-none focus:border-emerald-500" onkeydown="if(event.key==='Enter') sendBusinessCopilotUI()" />
+              <button onclick="sendBusinessCopilotUI()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition shadow-md">
+                Consultar Copilot
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Modal Registro de Gasto con OCR -->
+    <div id="modal-new-expense" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+      <div class="bg-[#0b1322] border border-[#1e293b] rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+        <div class="flex justify-between items-center border-b border-[#162032] pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">🧾</span>
+            <h3 class="font-bold text-sm text-white">Registrar Gasto con Escáner OCR</h3>
+          </div>
+          <button onclick="closeNewExpenseModalUI()" class="text-slate-400 hover:text-white p-1">✕</button>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="text-[10px] text-slate-400 block mb-1">Concepto o Descripción:</label>
+            <input id="modal-exp-concept" type="text" placeholder="Ej: Cámara Sony ZV-E10 o Internet Fibra" class="w-full bg-[#162035] border border-[#233352] rounded-xl px-3 py-2 text-white" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Monto en Dólares (USD):</label>
+              <input id="modal-exp-amount" type="number" step="0.01" placeholder="45.00" class="w-full bg-[#162035] border border-[#233352] rounded-xl px-3 py-2 text-white" />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Categoría Sugerida IA:</label>
+              <select id="modal-exp-category" class="w-full bg-[#162035] border border-[#233352] rounded-xl px-3 py-2 text-white">
+                <option value="CONECTIVIDAD_INTERNET">Conectividad / Internet</option>
+                <option value="EQUIPAMIENTO_VIDEO">Equipamiento de Video</option>
+                <option value="ILUMINACION_ESTUDIO">Iluminación de Estudio</option>
+                <option value="EQUIPAMIENTO_AUDIO">Equipamiento de Audio</option>
+                <option value="SOFTWARE_LICENSES">Licencias de Software</option>
+                <option value="STUDIO_RENT">Alquiler de Sede / Espacio</option>
+              </select>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-[#10192a] border border-[#1c2a42] space-y-1">
+            <span class="text-[11px] font-bold text-emerald-400 block">Comprobante Digital / Factura:</span>
+            <p class="text-[10px] text-slate-400">Adjunta un archivo PDF/JPG o utiliza el OCR simulado de verificación.</p>
+            <input type="text" id="modal-exp-receipt" value="https://cdn.liveluxury.co/receipts/factura-simulada.pdf" class="w-full bg-[#162035] border border-[#233352] rounded-lg px-2.5 py-1 text-slate-300 font-mono text-[10px]" />
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-2 border-t border-[#162032]">
+          <button onclick="closeNewExpenseModalUI()" class="flex-1 py-2 rounded-xl bg-[#162035] hover:bg-[#1e2c47] text-slate-300 font-bold text-xs transition">
+            Cancelar
+          </button>
+          <button onclick="submitNewExpenseUI()" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md transition">
+            Guardar Gasto y Conciliar
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
     <!-- MODAL DE PUBLICACIÓN EN COMUNIDAD (FASE 14)                                -->
     <!-- ========================================================================= -->
     <div id="new-community-post-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -20780,6 +21127,347 @@
       renderAcademyCatalog();
       showSystemChatNotice('🔄 Datos académicos, progreso y certificados actualizados en tiempo real.');
     }
+
+    // =========================================================================
+    // FASE 35: CONTROLADORES INTERACTIVOS AI CREATOR BUSINESS SUITE 16.0
+    // =========================================================================
+    let businessActiveSubTab = 'overview';
+
+    const businessIncomesData = [
+      {
+        id: 'INC-2026-001',
+        source: 'STREAMING_TIPS',
+        sourceLabel: 'Propinas en Stream Público',
+        grossTokens: 18500,
+        netUsd: 740.0,
+        ledgerTxRef: 'TX-LEDGER-A938F1',
+        date: '2026-11-15',
+        status: 'Confirmado en Ledger',
+        statusClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+      },
+      {
+        id: 'INC-2026-002',
+        source: 'PRIVATE_SHOWS',
+        sourceLabel: 'Shows Privados 1-a-1',
+        grossTokens: 12000,
+        netUsd: 480.0,
+        ledgerTxRef: 'TX-LEDGER-B441C2',
+        date: '2026-11-20',
+        status: 'Confirmado en Ledger',
+        statusClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30',
+      },
+    ];
+
+    const businessExpensesData = [
+      {
+        id: 'EXP-2026-001',
+        category: 'CONECTIVIDAD_INTERNET',
+        categoryLabel: 'Conectividad / Internet',
+        concept: 'Fibra Óptica Dedicada 500 Mbps Simétrico (Noviembre)',
+        amountUsd: 45.0,
+        date: '2026-11-05',
+        receipt: 'rec-net-nov26.pdf',
+        status: 'Pagado',
+      },
+      {
+        id: 'EXP-2026-002',
+        category: 'ILUMINACION_ESTUDIO',
+        categoryLabel: 'Iluminación de Estudio',
+        concept: 'Kit Softbox Neewer 5600K con Trípodes y Anular',
+        amountUsd: 120.0,
+        date: '2026-11-10',
+        receipt: 'rec-neewer-lights.pdf',
+        status: 'Pagado',
+      },
+    ];
+
+    const businessBudgetsData = [
+      {
+        category: 'CONECTIVIDAD_INTERNET',
+        label: 'Internet & Telecomunicaciones',
+        budgeted: 50.0,
+        actual: 45.0,
+        variance: '-10.0%',
+        status: 'ON_TRACK',
+        pct: 90,
+      },
+      {
+        category: 'ILUMINACION_ESTUDIO',
+        label: 'Iluminación & Softbox',
+        budgeted: 150.0,
+        actual: 120.0,
+        variance: '-20.0%',
+        status: 'ON_TRACK',
+        pct: 80,
+      },
+    ];
+
+    const businessContractsData = [
+      {
+        id: 'CTR-2026-001',
+        title: 'Acuerdo de Participación en Sede El Poblado (Split 75/25)',
+        partyA: 'ValenRose (75%)',
+        partyB: 'Estudios El Poblado S.A.S. (25%)',
+        status: 'Activo / Firmado',
+        hash: 'hash-sha256-poblado-001',
+        duration: '12 Meses',
+      },
+    ];
+
+    const businessAssetsData = [
+      {
+        id: 'AST-CAM-01',
+        name: 'Cámara Sony ZV-E10 con Lente 16-50mm',
+        category: 'Cámara 4K / 1080p',
+        price: '$699.00 USD',
+        status: 'Operativa',
+        serial: 'SN-SONY-99812A',
+        room: 'Habitación 02 (Poblado)',
+      },
+    ];
+
+    function switchBusinessSubTab(tabId) {
+      businessActiveSubTab = tabId;
+      const tabs = ['overview', 'incomes', 'expenses', 'budgets', 'contracts', 'assets', 'copilot'];
+      tabs.forEach(t => {
+        const btn = document.getElementById(`bs-tab-${t}`);
+        const panel = document.getElementById(`bs-panel-${t}`);
+        if (btn) {
+          btn.className = t === tabId
+            ? 'px-3.5 py-1.5 rounded-xl font-bold bg-emerald-600 text-white shadow-sm transition'
+            : 'px-3.5 py-1.5 rounded-xl font-bold text-slate-400 hover:text-white hover:bg-[#162035] transition';
+        }
+        if (panel) {
+          panel.classList.toggle('hidden', t !== tabId);
+        }
+      });
+
+      if (tabId === 'incomes') renderBusinessIncomes();
+      if (tabId === 'expenses') renderBusinessExpenses();
+      if (tabId === 'budgets') renderBusinessBudgets();
+      if (tabId === 'contracts') renderBusinessContracts();
+      if (tabId === 'assets') renderBusinessAssets();
+    }
+
+    function renderBusinessIncomes() {
+      const container = document.getElementById('bs-incomes-list');
+      if (!container) return;
+
+      container.innerHTML = businessIncomesData.map(i => `
+        <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="text-xs font-bold text-white">${i.sourceLabel}</span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${i.statusClass}">${i.status}</span>
+            </div>
+            <p class="text-[11px] font-mono text-slate-400">Ref. Ledger: <strong class="text-emerald-400">${i.ledgerTxRef}</strong> • Fecha: ${i.date}</p>
+          </div>
+          <div class="text-right">
+            <span class="text-sm font-black text-emerald-400">+$${i.netUsd.toFixed(2)} USD</span>
+            <p class="text-[10px] text-slate-400">${i.grossTokens.toLocaleString()} tokens brutos</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderBusinessExpenses() {
+      const container = document.getElementById('bs-expenses-list');
+      if (!container) return;
+
+      container.innerHTML = businessExpensesData.map(e => `
+        <div class="bg-[#10192a] border border-[#1c2a42] rounded-2xl p-4 space-y-3">
+          <div class="flex justify-between items-start">
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-rose-400">${e.categoryLabel}</span>
+              <h4 class="text-xs font-bold text-white">${e.concept}</h4>
+            </div>
+            <span class="text-sm font-black text-rose-400">-$${e.amountUsd.toFixed(2)} USD</span>
+          </div>
+          <div class="flex items-center justify-between text-[10px] text-slate-400 border-t border-[#162032] pt-2">
+            <span>Fecha: <strong class="text-slate-300">${e.date}</strong></span>
+            <span class="font-mono text-indigo-300 underline cursor-pointer" onclick="showSystemChatNotice('Comprobante [${e.receipt}] verificado en almacenamiento seguro.')">Ver Comprobante PDF</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderBusinessBudgets() {
+      const container = document.getElementById('bs-budgets-list');
+      if (!container) return;
+
+      container.innerHTML = businessBudgetsData.map(b => `
+        <div class="bg-[#0b1322] border border-[#162032] rounded-xl p-3.5 space-y-2">
+          <div class="flex justify-between items-center text-xs">
+            <span class="font-bold text-white">${b.label}</span>
+            <span class="font-bold text-emerald-400">${b.actual} / $${b.budgeted} USD (${b.variance})</span>
+          </div>
+          <div class="w-full bg-[#162035] rounded-full h-2 overflow-hidden">
+            <div class="bg-gradient-to-r from-emerald-500 to-teal-500 h-full rounded-full" style="width: ${b.pct}%"></div>
+          </div>
+          <p class="text-[10px] text-slate-400">Estado: <strong class="text-emerald-400">ON_TRACK (Dentro del margen planificado)</strong></p>
+        </div>
+      `).join('');
+    }
+
+    function renderBusinessContracts() {
+      const container = document.getElementById('bs-contracts-list');
+      if (!container) return;
+
+      container.innerHTML = businessContractsData.map(c => `
+        <div class="bg-[#0b1322] border border-[#162032] rounded-xl p-4 space-y-2">
+          <div class="flex justify-between items-start">
+            <div>
+              <h4 class="text-xs font-bold text-white">${c.title}</h4>
+              <p class="text-[11px] text-slate-300">${c.partyA} • ${c.partyB}</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              ${c.status}
+            </span>
+          </div>
+          <div class="text-[10px] font-mono text-slate-400 flex justify-between border-t border-[#162032] pt-2">
+            <span>Firma Digital: ${c.hash}</span>
+            <span>Vigencia: ${c.duration}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderBusinessAssets() {
+      const container = document.getElementById('bs-assets-list');
+      if (!container) return;
+
+      container.innerHTML = businessAssetsData.map(a => `
+        <div class="bg-[#0b1322] border border-[#162032] rounded-xl p-4 space-y-2">
+          <div class="flex justify-between items-start">
+            <div>
+              <h4 class="text-xs font-bold text-white">${a.name}</h4>
+              <p class="text-[11px] text-slate-400">${a.category} • ${a.room}</p>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+              ${a.status}
+            </span>
+          </div>
+          <div class="flex justify-between text-[10px] text-slate-400 border-t border-[#162032] pt-2">
+            <span>Serial: <strong class="text-white font-mono">${a.serial}</strong></span>
+            <span>Valor: <strong class="text-emerald-400">${a.price}</strong></span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openNewExpenseModalUI() {
+      const modal = document.getElementById('modal-new-expense');
+      if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeNewExpenseModalUI() {
+      const modal = document.getElementById('modal-new-expense');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function submitNewExpenseUI() {
+      const concept = document.getElementById('modal-exp-concept').value.trim();
+      const amount = parseFloat(document.getElementById('modal-exp-amount').value || '0');
+      const cat = document.getElementById('modal-exp-category').value;
+
+      if (!concept || amount <= 0) {
+        showSystemChatNotice('⚠️ Debe ingresar un concepto y monto válido mayor a cero.');
+        return;
+      }
+
+      businessExpensesData.unshift({
+        id: `EXP-2026-00${businessExpensesData.length + 1}`,
+        category: cat,
+        categoryLabel: cat.replace('_', ' '),
+        concept: concept,
+        amountUsd: amount,
+        date: new Date().toISOString().split('T')[0],
+        receipt: 'rec-ocr-upload.pdf',
+        status: 'Pagado',
+      });
+
+      closeNewExpenseModalUI();
+      renderBusinessExpenses();
+      showSystemChatNotice(`🧾 Gasto [${concept}] por $${amount.toFixed(2)} USD registrado y clasificado exitosamente.`);
+    }
+
+    function recordExternalIncomeUI() {
+      showSystemChatNotice('💰 Declaración de ingreso externo registrada como información informativa del creador.');
+    }
+
+    function registerNewAssetUI() {
+      showSystemChatNotice('🎥 Formulario de activo técnico: Nuevo periférico registrado con garantía de 12 meses.');
+    }
+
+    function askBusinessCopilotQuickUI(question) {
+      const input = document.getElementById('bs-copilot-input');
+      if (input) input.value = question;
+      sendBusinessCopilotUI();
+    }
+
+    function sendBusinessCopilotUI() {
+      const input = document.getElementById('bs-copilot-input');
+      const query = input ? input.value.trim() : '';
+      if (!query) return;
+
+      const container = document.getElementById('bs-copilot-messages');
+      if (!container) return;
+
+      container.innerHTML += `
+        <div class="p-3 rounded-xl bg-[#10192a] text-white border border-[#1c2a42] text-right">
+          <strong class="text-emerald-300 block mb-0.5">ValenRose:</strong>
+          ${query}
+        </div>
+      `;
+
+      let answer = 'Tus ingresos netos confirmados en la plataforma suman $1,220.00 USD con un margen operativo del 86.5% y flujo de caja positivo.';
+      let source = 'Libro Mayor Inmutable (Ledger Engine) - Noviembre 2026';
+
+      if (query.toLowerCase().includes('gasto') || query.toLowerCase().includes('costo')) {
+        answer = 'Has registrado $165.00 USD en gastos operativos durante el mes: $45 USD en fibra óptica dedicada y $120 USD en kit de softbox Neewer.';
+        source = 'Registro de Comprobantes y Facturas AI Business Suite';
+      } else if (query.toLowerCase().includes('contrato') || query.toLowerCase().includes('split')) {
+        answer = 'Tienes 1 contrato activo: Acuerdo 75/25 con Estudios El Poblado S.A.S., firmado electrónicamente con sello SHA-256 e inmutable hasta noviembre de 2027.';
+        source = 'Archivo Contractual Cifrado - Acuerdos de Participación';
+      } else if (query.toLowerCase().includes('presupuesto')) {
+        answer = 'Tus gastos reales van un 15% por debajo del presupuesto planificado para este mes. Todos los rubros se encuentran en estado ON_TRACK sin riesgo de sobrecostos.';
+        source = 'Smart Budget Planner - Período Noviembre 2026';
+      }
+
+      setTimeout(() => {
+        container.innerHTML += `
+          <div class="p-3 rounded-xl bg-[#162035] text-slate-200 border border-[#233352]">
+            <div class="flex justify-between items-center mb-1">
+              <strong class="text-emerald-300">AI Business Copilot:</strong>
+              <span class="text-[10px] text-slate-400 font-mono">Fuente: ${source}</span>
+            </div>
+            ${answer}
+          </div>
+        `;
+        container.scrollTop = container.scrollHeight;
+      }, 300);
+
+      if (input) input.value = '';
+    }
+
+    function refreshBusinessSuiteUI() {
+      renderBusinessIncomes();
+      renderBusinessExpenses();
+      renderBusinessBudgets();
+      renderBusinessContracts();
+      renderBusinessAssets();
+      showSystemChatNotice('🔄 Datos empresariales, ledger y presupuestos sincronizados en tiempo real.');
+    }
+
+    // Inicializar Fase 35 en carga
+    setTimeout(() => {
+      renderBusinessIncomes();
+      renderBusinessExpenses();
+      renderBusinessBudgets();
+      renderBusinessContracts();
+      renderBusinessAssets();
+    }, 600);
+
 
     // Inicializar Fase 34 en carga
     setTimeout(() => {

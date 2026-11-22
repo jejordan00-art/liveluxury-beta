@@ -84,6 +84,7 @@ import { ultimateValidationEngine } from './validation/ultimate-validation-engin
 import { productionLaunchEngine } from './launch/production-launch-engine.ts';
 import { aiGrowthAcquisitionEngine } from './growth/ai-growth-acquisition-engine.ts';
 import { creatorAcademyEngine } from './academy/creator-academy-engine.ts';
+import { creatorBusinessEngine } from './business-suite/creator-business-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -4556,7 +4557,148 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 43. 404 No Encontrado
+      // 43. FASE 35: AI CREATOR BUSINESS SUITE 16.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/business-suite/overview' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const ownerId = urlObj.searchParams.get('ownerId') || 'USR-MOD-101';
+        const ownerType = (urlObj.searchParams.get('ownerType') || 'MODEL') as 'MODEL' | 'STUDIO';
+        const overview = creatorBusinessEngine.getOverview(ownerId, ownerType);
+        sendJson(200, { status: 'ok', data: overview });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-suite/incomes' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const ownerId = urlObj.searchParams.get('ownerId') || 'USR-MOD-101';
+        const source = urlObj.searchParams.get('source') as any;
+        const isConfirmedParam = urlObj.searchParams.get('isConfirmed');
+        const isConfirmed = isConfirmedParam !== null ? isConfirmedParam === 'true' : undefined;
+        const incomes = creatorBusinessEngine.getIncomes(ownerId, { source, isConfirmed });
+        sendJson(200, { status: 'ok', data: incomes });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-suite/incomes/external' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = creatorBusinessEngine.recordExternalIncome(
+          body.ownerId || 'USR-MOD-101',
+          body.ownerType || 'MODEL',
+          body
+        );
+        sendJson(res.success ? 201 : 400, { status: res.success ? 'ok' : 'error', data: res.income, error: res.error });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-suite/expenses' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const ownerId = urlObj.searchParams.get('ownerId') || 'USR-MOD-101';
+        const category = urlObj.searchParams.get('category') as any;
+        const expenses = creatorBusinessEngine.getExpenses(ownerId, { category });
+        sendJson(200, { status: 'ok', data: expenses });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-suite/expenses' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = creatorBusinessEngine.recordExpense(body.ownerId || 'USR-MOD-101', body);
+        sendJson(res.success ? 201 : 400, { status: res.success ? 'ok' : 'error', data: res.expense, error: res.error });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-suite/expenses/classify-ai' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = creatorBusinessEngine.classifyExpenseAi(
+          body.concept || '',
+          Number(body.amountUsd) || 0,
+          body.ownerId || 'USR-MOD-101'
+        );
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-suite/budgets' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const ownerId = urlObj.searchParams.get('ownerId') || 'USR-MOD-101';
+        const periodMonth = urlObj.searchParams.get('periodMonth') || '2026-11';
+        const budgets = creatorBusinessEngine.getBudgets(ownerId, periodMonth);
+        sendJson(200, { status: 'ok', data: budgets });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-suite/budgets' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const budget = creatorBusinessEngine.setBudget(
+          body.ownerId || 'USR-MOD-101',
+          body.category,
+          Number(body.budgetedAmountUsd) || 0,
+          body.periodMonth || '2026-11'
+        );
+        sendJson(200, { status: 'ok', data: budget });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-suite/cash-flow' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const ownerId = urlObj.searchParams.get('ownerId') || 'USR-MOD-101';
+        const cashFlow = creatorBusinessEngine.getCashFlow(ownerId);
+        sendJson(200, { status: 'ok', data: cashFlow });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-suite/contracts' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const ownerId = urlObj.searchParams.get('ownerId') || 'USR-MOD-101';
+        const contracts = creatorBusinessEngine.getContracts(ownerId);
+        sendJson(200, { status: 'ok', data: contracts });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-suite/contracts' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const contract = creatorBusinessEngine.createContractDraft(body);
+        sendJson(201, { status: 'ok', data: contract });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-suite/contracts/sign' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = creatorBusinessEngine.signContractDigital(
+          body.contractId || '',
+          body.signerId || '',
+          body.signerRole || 'PARTY_A'
+        );
+        sendJson(res.success ? 200 : 400, { status: res.success ? 'ok' : 'error', data: res.contract, error: res.error });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-suite/assets' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const ownerId = urlObj.searchParams.get('ownerId') || 'USR-MOD-101';
+        const assets = creatorBusinessEngine.getAssets(ownerId);
+        sendJson(200, { status: 'ok', data: assets });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-suite/assets' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const asset = creatorBusinessEngine.registerAsset(body.ownerId || 'USR-MOD-101', body);
+        sendJson(201, { status: 'ok', data: asset });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-suite/copilot/ask' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const response = creatorBusinessEngine.askBusinessCopilot(
+          body.ownerId || 'USR-MOD-101',
+          body.query || ''
+        );
+        sendJson(200, { status: 'ok', data: response });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 44. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {
