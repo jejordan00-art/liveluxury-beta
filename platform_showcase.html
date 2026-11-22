@@ -428,6 +428,7 @@
           <button onclick="switchView('services-marketplace'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-amber-300 hover:text-white hover:bg-[#211A35] transition font-bold">🛠️ Services Marketplace 17.0 (Fase 36)</button>
           <button onclick="switchView('agency-talent'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-purple-300 hover:text-white hover:bg-[#211A35] transition font-bold">🏢 Talent & Agency 18.0 (Fase 37)</button>
           <button onclick="switchView('content-hub'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-rose-300 hover:text-white hover:bg-[#211A35] transition font-bold">🎬 Content Hub 19.0 (Fase 38)</button>
+          <button onclick="switchView('audience-vip'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-amber-300 hover:text-white hover:bg-[#211A35] transition font-bold">👑 VIP Experience 20.0 (Fase 39)</button>
         </div>
       </div>
 
@@ -524,6 +525,7 @@
           <option value="services-marketplace">🛠️ Creator Services Marketplace 17.0 (Fase 36)</option>
           <option value="agency-talent">🏢 Creator Talent & Agency Management 18.0 (Fase 37)</option>
           <option value="content-hub">🎬 Creator Content Distribution & Publishing Hub 19.0 (Fase 38)</option>
+          <option value="audience-vip">👑 Creator Audience Relationship & VIP Experience 20.0 (Fase 39)</option>
         </select>
       </div>
 
@@ -15365,6 +15367,545 @@
         </div>
       </div>
     </div>
+
+    <!-- ========================================================================= -->
+    <!-- FASE 39: CREATOR AUDIENCE RELATIONSHIP & VIP EXPERIENCE 20.0             -->
+    <!-- ========================================================================= -->
+    <section id="view-audience-vip" class="view-panel hidden space-y-6">
+
+      <!-- Panel Maestro de Relación con la Audiencia y Experiencias VIP -->
+      <div class="bg-[#0f111e] border border-[#232742] rounded-3xl p-6 shadow-2xl relative overflow-hidden space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1c1f36] pb-5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-purple-600 flex items-center justify-center text-2xl shadow-lg shadow-amber-500/20">
+              👑
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-xl font-bold text-white tracking-tight">Creator Audience Relationship & VIP Experience 20.0</h2>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                  Fidelización Ética
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                  Membresías & Eventos
+                </span>
+              </div>
+              <p class="text-xs text-slate-400">
+                Clubes de fans, niveles de membresía VIP, sistema de derechos (entitlements), eventos exclusivos y analítica de retención con IA.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openCreateVipEventModalUI()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-purple-600 hover:from-amber-600 hover:to-purple-700 text-white font-bold text-xs shadow-lg shadow-amber-500/20 flex items-center gap-1.5 transition">
+              <span>📅</span> Nuevo Evento VIP
+            </button>
+            <button onclick="openNewVipPlanModalUI()" class="px-3 py-2 rounded-xl bg-[#171a2e] hover:bg-[#202542] text-amber-300 text-xs font-semibold border border-[#2b3157] transition">
+              💎 Configurar Plan VIP
+            </button>
+          </div>
+        </div>
+
+        <!-- Métricas Ejecutivas de Audiencia y Fidelización -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="p-3.5 rounded-2xl bg-[#14172a] border border-[#202647]">
+            <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Seguidores Reales</span>
+            <span id="av-kpi-followers" class="text-xl font-extrabold text-white">1,240</span>
+            <span class="text-[10px] text-emerald-400 block mt-0.5">Gratuitos & Activos</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#14172a] border border-[#202647]">
+            <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Miembros VIP Activos</span>
+            <span id="av-kpi-subscribers" class="text-xl font-extrabold text-amber-300">86</span>
+            <span class="text-[10px] text-amber-400 block mt-0.5">Suscripciones pagadas</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#14172a] border border-[#202647]">
+            <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Tasa de Renovación</span>
+            <span id="av-kpi-renewal" class="text-xl font-extrabold text-emerald-400">91.4%</span>
+            <span class="text-[10px] text-emerald-400 block mt-0.5">Retención mensual</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#14172a] border border-[#202647]">
+            <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Ingresos Mensuales</span>
+            <span id="av-kpi-tokens" class="text-xl font-extrabold text-purple-300">21,500</span>
+            <span class="text-[10px] text-purple-400 block mt-0.5">TEST tokens en Ledger</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#14172a] border border-[#202647]">
+            <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Churn Rate</span>
+            <span id="av-kpi-churn" class="text-xl font-extrabold text-slate-300">8.6%</span>
+            <span class="text-[10px] text-slate-400 block mt-0.5">Sin trabas ni laberintos</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#14172a] border border-[#202647]">
+            <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Eventos en Agenda</span>
+            <span id="av-kpi-events" class="text-xl font-extrabold text-white">3</span>
+            <span class="text-[10px] text-emerald-400 block mt-0.5">Transmisiones VIP</span>
+          </div>
+        </div>
+
+        <!-- Sub-navegación por Pestañas -->
+        <div class="flex flex-wrap gap-2 border-b border-[#1c1f36] pb-3 text-xs font-semibold">
+          <button id="av-tab-club" onclick="switchAvSubPanel('club')" class="px-4 py-2 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/40 transition">
+            👑 Mi Club de Fans
+          </button>
+          <button id="av-tab-memberships" onclick="switchAvSubPanel('memberships')" class="px-4 py-2 rounded-xl bg-[#14172a] hover:bg-[#1d223d] text-slate-300 border border-[#22294c] transition">
+            💎 Planes & Tiers VIP
+          </button>
+          <button id="av-tab-entitlements" onclick="switchAvSubPanel('entitlements')" class="px-4 py-2 rounded-xl bg-[#14172a] hover:bg-[#1d223d] text-slate-300 border border-[#22294c] transition">
+            🛡️ Validador de Derechos
+          </button>
+          <button id="av-tab-community" onclick="switchAvSubPanel('community')" class="px-4 py-2 rounded-xl bg-[#14172a] hover:bg-[#1d223d] text-slate-300 border border-[#22294c] transition">
+            💬 Comunidad & Encuestas
+          </button>
+          <button id="av-tab-events" onclick="switchAvSubPanel('events')" class="px-4 py-2 rounded-xl bg-[#14172a] hover:bg-[#1d223d] text-slate-300 border border-[#22294c] transition">
+            📅 Eventos & Reservas VIP
+          </button>
+          <button id="av-tab-subscribers" onclick="switchAvSubPanel('subscribers')" class="px-4 py-2 rounded-xl bg-[#14172a] hover:bg-[#1d223d] text-slate-300 border border-[#22294c] transition">
+            👥 Suscriptores & One-Click Cancel
+          </button>
+          <button id="av-tab-retention" onclick="switchAvSubPanel('retention')" class="px-4 py-2 rounded-xl bg-[#14172a] hover:bg-[#1d223d] text-slate-300 border border-[#22294c] transition">
+            📊 Retención & Asesor IA
+          </button>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SUB-PANEL 1: MI CLUB DE FANS                                              -->
+        <!-- ========================================================================= -->
+        <div id="av-subpanel-club" class="space-y-4">
+          <div class="p-6 rounded-2xl bg-[#14172a] border border-[#202647] space-y-4">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-[#1c1f36] pb-4">
+              <div class="flex items-center gap-4">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-purple-600 to-amber-500 flex items-center justify-center text-3xl shadow-lg shadow-purple-500/20">
+                  💃
+                </div>
+                <div>
+                  <h3 class="text-base font-bold text-white">Club VIP Valeria Morales Oficial</h3>
+                  <p class="text-xs text-slate-400">Comunidad oficial y beneficios exclusivos para espectadores de Colombia y el mundo.</p>
+                  <span class="inline-block mt-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    Club Verificado (USC 2257 / Ley 679)
+                  </span>
+                </div>
+              </div>
+              <button onclick="showSystemChatNotice('⚙️ Configuración del Club actualizada.')" class="px-4 py-2 rounded-xl bg-[#1c2242] hover:bg-[#262e59] text-amber-300 font-bold text-xs border border-[#2b3566]">
+                Editar Perfil del Club
+              </button>
+            </div>
+
+            <!-- Reglas de Convivencia y Políticas del Club -->
+            <div class="p-4 rounded-xl bg-[#0f111e] border border-[#1b2038] space-y-2">
+              <h4 class="text-xs font-bold text-amber-300 uppercase tracking-wider">Reglas de Convivencia y Protección de Límites:</h4>
+              <ul class="text-xs text-slate-300 space-y-1.5 list-disc list-inside">
+                <li>Respeto mutuo y cero tolerancia al acoso, doxxing o lenguaje degradante.</li>
+                <li>Prohibición estricta de grabación, captura o difusión no autorizada de material privado (USC 2257).</li>
+                <li>Las suscripciones otorgan acceso a beneficios exclusivos pero <strong class="text-amber-300">no confieren inmunidad</strong> frente a las normas de convivencia de LiveLuxury.</li>
+                <li>La modelo conserva total autonomía sobre sus transmisiones y límites personales en todo momento.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SUB-PANEL 2: PLANES & TIERS VIP                                           -->
+        <!-- ========================================================================= -->
+        <div id="av-subpanel-memberships" class="hidden space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- Nivel 1: Supporter -->
+            <div class="p-5 rounded-2xl bg-[#14172a] border border-[#202647] space-y-4 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="flex justify-between items-center">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30">TIER 1</span>
+                  <span class="text-xs font-mono text-slate-400">30 Días</span>
+                </div>
+                <h4 class="font-bold text-base text-white">Valeria Supporter</h4>
+                <div class="text-2xl font-extrabold text-sky-300 font-mono">100 <span class="text-xs text-slate-400 font-normal">TEST tokens/mes</span></div>
+                <p class="text-xs text-slate-400">Ideal para seguidores frecuentes que desean destacar en sala y acceder a fotos exclusivas.</p>
+                <div class="pt-2 border-t border-[#1c1f36] space-y-1 text-xs text-slate-300">
+                  <div class="flex items-center gap-1.5"><span>✓</span> Insignia de simpatizante en chat</div>
+                  <div class="flex items-center gap-1.5"><span>✓</span> Feed de fotos tras bambalinas</div>
+                  <div class="flex items-center gap-1.5"><span>✓</span> 10% de descuento en menú de propinas</div>
+                </div>
+              </div>
+              <button onclick="showSystemChatNotice('💎 Suscripción a Supporter simulada en Sandbox.')" class="w-full py-2 rounded-xl bg-sky-600/30 hover:bg-sky-600/50 text-sky-200 font-bold text-xs border border-sky-500/40 transition">
+                Suscribirme (100 Tokens)
+              </button>
+            </div>
+
+            <!-- Nivel 2: VIP Gold -->
+            <div class="p-5 rounded-2xl bg-[#171a2e] border-2 border-amber-500/40 space-y-4 flex flex-col justify-between relative shadow-xl shadow-amber-500/5">
+              <span class="absolute -top-3 right-4 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500 text-black shadow-md">MÁS POPULAR</span>
+              <div class="space-y-2">
+                <div class="flex justify-between items-center">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">TIER 2 VIP</span>
+                  <span class="text-xs font-mono text-slate-400">30 Días</span>
+                </div>
+                <h4 class="font-bold text-base text-white">Valeria VIP Gold</h4>
+                <div class="text-2xl font-extrabold text-amber-300 font-mono">250 <span class="text-xs text-slate-400 font-normal">TEST tokens/mes</span></div>
+                <p class="text-xs text-slate-400">La experiencia completa: shows grupales privados y galerías de alta resolución.</p>
+                <div class="pt-2 border-t border-[#232742] space-y-1 text-xs text-slate-300">
+                  <div class="flex items-center gap-1.5"><span>✓</span> Insignia dorada VIP en sala</div>
+                  <div class="flex items-center gap-1.5"><span>✓</span> Galerías completas en Bóveda Privada</div>
+                  <div class="flex items-center gap-1.5"><span>✓</span> Prioridad de lectura en Whispers</div>
+                  <div class="flex items-center gap-1.5"><span>✓</span> 1 Show Grupal VIP al mes incluido</div>
+                </div>
+              </div>
+              <button onclick="showSystemChatNotice('💎 Suscripción a VIP Gold simulada en Sandbox.')" class="w-full py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-black font-bold text-xs shadow-md transition">
+                Suscribirme a VIP Gold (250 Tokens)
+              </button>
+            </div>
+
+            <!-- Nivel 3: Diamond Crown -->
+            <div class="p-5 rounded-2xl bg-[#14172a] border border-[#202647] space-y-4 flex flex-col justify-between">
+              <div class="space-y-2">
+                <div class="flex justify-between items-center">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">TIER 3 PREMIUM</span>
+                  <span class="text-xs font-mono text-slate-400">30 Días</span>
+                </div>
+                <h4 class="font-bold text-base text-white">Valeria Diamond Crown</h4>
+                <div class="text-2xl font-extrabold text-purple-300 font-mono">500 <span class="text-xs text-slate-400 font-normal">TEST tokens/mes</span></div>
+                <p class="text-xs text-slate-400">Acceso irrestricto a todas las transmisiones especiales, votación en decisiones de show y archivos.</p>
+                <div class="pt-2 border-t border-[#1c1f36] space-y-1 text-xs text-slate-300">
+                  <div class="flex items-center gap-1.5"><span>✓</span> Corona diamante y distinción honorífica</div>
+                  <div class="flex items-center gap-1.5"><span>✓</span> Todos los shows grupales VIP incluidos</div>
+                  <div class="flex items-center gap-1.5"><span>✓</span> Voto en encuestas exclusivas de vestuario</div>
+                  <div class="flex items-center gap-1.5"><span>✓</span> Acceso ilimitado a retransmisiones autorizadas</div>
+                </div>
+              </div>
+              <button onclick="showSystemChatNotice('💎 Suscripción a Diamond Crown simulada en Sandbox.')" class="w-full py-2 rounded-xl bg-purple-600/30 hover:bg-purple-600/50 text-purple-200 font-bold text-xs border border-purple-500/40 transition">
+                Suscribirme a Diamond (500 Tokens)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SUB-PANEL 3: VALIDADOR DE DERECHOS (ENTITLEMENTS)                         -->
+        <!-- ========================================================================= -->
+        <div id="av-subpanel-entitlements" class="hidden space-y-4">
+          <div class="p-6 rounded-2xl bg-[#14172a] border border-[#202647] space-y-4">
+            <div>
+              <h3 class="font-bold text-sm text-white">Simulador de Verificación de Derechos (Backend Entitlement Engine)</h3>
+              <p class="text-xs text-slate-400">Comprueba atómicamente si un espectador tiene autorización real para acceder a un recurso sin depender del frontend.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div>
+                <label class="text-[10px] text-slate-400 block mb-1">Espectador:</label>
+                <select id="ent-viewer-select" class="w-full bg-[#0f111e] border border-[#22294c] rounded-xl px-3 py-2 text-white">
+                  <option value="viewer_seba">viewer_seba (Suscripción VIP Gold Activa)</option>
+                  <option value="viewer_follower">viewer_carlos (Seguidor Gratuito / FOLLOWER)</option>
+                  <option value="viewer_anon">viewer_anonimo (Sin suscripción ni seguimiento)</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] text-slate-400 block mb-1">Recurso a Probar:</label>
+                <select id="ent-resource-select" class="w-full bg-[#0f111e] border border-[#22294c] rounded-xl px-3 py-2 text-white">
+                  <option value="LIVE_VIP_STREAM:VIP">Transmisión Grupal VIP en Vivo (Requiere VIP)</option>
+                  <option value="VAULT_RAW:VIP">Bóveda de Fotos 4K Privadas (Requiere VIP)</option>
+                  <option value="PREMIUM_REPLAYS:PREMIUM">Archivo de Retransmisiones Exclusivas (Requiere PREMIUM)</option>
+                  <option value="PUBLIC_FEED:FOLLOWER">Feed General de Anuncios (Requiere FOLLOWER)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex justify-end">
+              <button onclick="testEntitlementCheckUI()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-black font-bold text-xs shadow-md transition">
+                🛡️ Evaluar Derecho en Backend
+              </button>
+            </div>
+
+            <div id="entitlement-result-card" class="p-4 rounded-xl bg-[#0f111e] border border-[#1c1f36] space-y-2">
+              <div class="flex items-center gap-2">
+                <span id="ent-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">AUTORIZADO</span>
+                <span id="ent-title" class="text-xs font-bold text-white">Acceso concedido bajo nivel VIP</span>
+              </div>
+              <p id="ent-desc" class="text-xs text-slate-300">El usuario posee una suscripción activa válida hasta el 12 de Diciembre de 2026 (vigencia confirmada en Ledger).</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SUB-PANEL 4: COMUNIDAD & ENCUESTAS                                        -->
+        <!-- ========================================================================= -->
+        <div id="av-subpanel-community" class="hidden space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Feed de Publicaciones Exclusivas -->
+            <div class="p-5 rounded-2xl bg-[#14172a] border border-[#202647] space-y-4">
+              <div class="flex justify-between items-center border-b border-[#1c1f36] pb-3">
+                <h3 class="font-bold text-sm text-white">Feed Exclusivo de Creadores</h3>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">Sólo Miembros</span>
+              </div>
+
+              <div class="space-y-3">
+                <div class="p-4 rounded-xl bg-[#0f111e] border border-[#1b2038] space-y-2">
+                  <div class="flex justify-between items-center text-xs">
+                    <span class="font-bold text-amber-300">Valeria Morales</span>
+                    <span class="text-slate-500 text-[10px]">Hace 2 horas</span>
+                  </div>
+                  <p class="text-xs text-slate-200">
+                    ¡Bienvenidos al nuevo ciclo VIP de Noviembre! 💜 Este viernes tendremos la Gala Neon y estrenaremos nueva temática en la sala. ¡No olviden votar en la encuesta de iluminación!
+                  </p>
+                  <div class="flex items-center gap-3 pt-2 text-[11px] text-slate-400 border-t border-[#181c33]">
+                    <span class="text-rose-400">❤️ 38 reacciones</span>
+                    <span>💬 12 comentarios</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Encuestas Interactivas -->
+            <div class="p-5 rounded-2xl bg-[#14172a] border border-[#202647] space-y-4">
+              <div class="flex justify-between items-center border-b border-[#1c1f36] pb-3">
+                <h3 class="font-bold text-sm text-white">Encuesta Activa de la Comunidad</h3>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">Nivel VIP Requerido</span>
+              </div>
+
+              <div class="space-y-3 text-xs">
+                <p class="font-bold text-slate-200">¿Qué temática de iluminación prefieren para el show del viernes?</p>
+
+                <div class="space-y-2">
+                  <button onclick="voteSurveyUI('opt_neon')" class="w-full p-3 rounded-xl bg-[#0f111e] hover:bg-[#1a1e38] border border-[#22294c] flex justify-between items-center text-left transition">
+                    <span class="text-slate-200">🔮 Neon Cyberpunk (Púrpura y Azul)</span>
+                    <span id="vote-count-1" class="font-mono text-amber-400 font-bold">45% (25 votos)</span>
+                  </button>
+                  <button onclick="voteSurveyUI('opt_gold')" class="w-full p-3 rounded-xl bg-[#0f111e] hover:bg-[#1a1e38] border border-[#22294c] flex justify-between items-center text-left transition">
+                    <span class="text-slate-200">✨ Golden Luxury (Dorado cálido)</span>
+                    <span id="vote-count-2" class="font-mono text-slate-400">35% (19 votos)</span>
+                  </button>
+                  <button onclick="voteSurveyUI('opt_velvet')" class="w-full p-3 rounded-xl bg-[#0f111e] hover:bg-[#1a1e38] border border-[#22294c] flex justify-between items-center text-left transition">
+                    <span class="text-slate-200">🌹 Red Velvet (Rojo sensual)</span>
+                    <span id="vote-count-3" class="font-mono text-slate-400">20% (11 votos)</span>
+                  </button>
+                </div>
+
+                <div class="text-[10px] text-slate-400 flex items-center justify-between pt-1">
+                  <span>Total de votos: 55</span>
+                  <span>Finaliza en: 2 días</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SUB-PANEL 5: EVENTOS & RESERVAS VIP                                       -->
+        <!-- ========================================================================= -->
+        <div id="av-subpanel-events" class="hidden space-y-4">
+          <div class="p-6 rounded-2xl bg-[#14172a] border border-[#202647] space-y-4">
+            <div class="flex justify-between items-center border-b border-[#1c1f36] pb-3">
+              <div>
+                <h3 class="font-bold text-sm text-white">Transmisiones y Eventos VIP en Agenda</h3>
+                <p class="text-xs text-slate-400">Salas especiales WebRTC con aforo limitado para suscriptores verificados.</p>
+              </div>
+              <button onclick="openCreateVipEventModalUI()" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-black font-bold text-xs shadow-md">
+                + Crear Evento
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-4 rounded-xl bg-[#0f111e] border border-[#22294c] space-y-3">
+                <div class="flex justify-between items-start">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">TIER VIP REQUERIDO</span>
+                  <span class="text-[10px] text-emerald-400 font-mono">Cupos: 21 / 50</span>
+                </div>
+                <h4 class="font-bold text-sm text-white">Noche de Gala Neon & Q&A Privado VIP</h4>
+                <p class="text-xs text-slate-400">Transmisión exclusiva 1080p60 con charla íntima, dinámicas interactivas y entrega de insignias.</p>
+                <div class="text-[11px] text-slate-300 flex items-center gap-3">
+                  <span>📅 Viernes 20:00 COT</span>
+                  <span>⏱️ 60 minutos</span>
+                </div>
+                <div class="pt-2 border-t border-[#1c1f36]">
+                  <button onclick="showSystemChatNotice('🎟️ Reserva confirmada exitosamente. Se ha generado tu token de acceso único para la sala.')" class="w-full py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-black font-bold text-xs shadow-md transition">
+                    Reservar Mi Cupo VIP (1 Clic)
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-[#0f111e] border border-[#22294c] space-y-3">
+                <div class="flex justify-between items-start">
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">TIER DIAMOND PREMIUM</span>
+                  <span class="text-[10px] text-purple-300 font-mono">Cupos: 8 / 15</span>
+                </div>
+                <h4 class="font-bold text-sm text-white">Taller Exclusivo de Fotografía & Backstage</h4>
+                <p class="text-xs text-slate-400">Detrás de cámaras de la sesión fotográfica profesional con iluminación de estudio.</p>
+                <div class="text-[11px] text-slate-300 flex items-center gap-3">
+                  <span>📅 Próximo Martes 19:30 COT</span>
+                  <span>⏱️ 45 minutos</span>
+                </div>
+                <div class="pt-2 border-t border-[#1c1f36]">
+                  <button onclick="showSystemChatNotice('🎟️ Reserva solicitada bajo nivel Diamond Crown.')" class="w-full py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-md transition">
+                    Reservar Cupo Diamond
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SUB-PANEL 6: SUSCRIPTORES & ONE-CLICK CANCEL                              -->
+        <!-- ========================================================================= -->
+        <div id="av-subpanel-subscribers" class="hidden space-y-4">
+          <div class="p-6 rounded-2xl bg-[#14172a] border border-[#202647] space-y-4">
+            <div class="flex justify-between items-center border-b border-[#1c1f36] pb-3">
+              <div>
+                <h3 class="font-bold text-sm text-white">Gestor de Suscripciones & Transparencia (One-Click Cancel)</h3>
+                <p class="text-xs text-slate-400">Cancelación inmediata en 1 solo clic. Sin laberintos, sin cuestionarios y con acceso garantizado hasta el fin del periodo pagado.</p>
+              </div>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <div class="p-4 rounded-xl bg-[#0f111e] border border-[#22294c] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-2">
+                    <span class="font-bold text-white">Suscripción a Club VIP Valeria Morales</span>
+                    <span id="sub-status-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">ACTIVA</span>
+                  </div>
+                  <p class="text-slate-400">Plan: <strong class="text-amber-300">Valeria VIP Gold</strong> (250 tokens/mes) | Próximo cobro: 12 Dic 2026</p>
+                </div>
+                <button id="btn-cancel-sub" onclick="executeOneClickCancelUI('sub_seba_valeria_vip')" class="px-4 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white font-bold border border-rose-500/40 transition">
+                  Cancelar Renovación Automática
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SUB-PANEL 7: RETENCIÓN & ASESOR IA                                        -->
+        <!-- ========================================================================= -->
+        <div id="av-subpanel-retention" class="hidden space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-[#14172a] border border-[#202647] space-y-4">
+              <h3 class="font-bold text-sm text-white">Métricas de Retención & Cohortes</h3>
+              <div class="space-y-2 text-xs text-slate-300">
+                <div class="flex justify-between p-2.5 rounded-lg bg-[#0f111e]">
+                  <span>Renovación Voluntaria Promedio:</span>
+                  <span class="font-mono text-emerald-400 font-bold">91.4%</span>
+                </div>
+                <div class="flex justify-between p-2.5 rounded-lg bg-[#0f111e]">
+                  <span>Permanencia Media de Suscriptores:</span>
+                  <span class="font-mono text-amber-300 font-bold">4.2 meses</span>
+                </div>
+                <div class="flex justify-between p-2.5 rounded-lg bg-[#0f111e]">
+                  <span>Asistencia a Eventos VIP:</span>
+                  <span class="font-mono text-purple-300 font-bold">78.5%</span>
+                </div>
+                <div class="flex justify-between p-2.5 rounded-lg bg-[#0f111e]">
+                  <span>Causa Principal de Churn Declarada:</span>
+                  <span class="font-mono text-slate-300">Presupuesto temporal (64%)</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-[#14172a] border border-[#202647] space-y-4">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">🤖</span>
+                <h3 class="font-bold text-sm text-white">Recomendaciones de AI Community Manager</h3>
+              </div>
+              <div class="space-y-2 text-xs">
+                <div class="p-3 rounded-xl bg-[#0f111e] border border-amber-500/20 text-slate-300">
+                  💡 <strong class="text-amber-300">Dinámica recomendada:</strong> Programar 1 evento VIP grupal cada quincena eleva la retención de suscriptores un 28%.
+                </div>
+                <div class="p-3 rounded-xl bg-[#0f111e] border border-purple-500/20 text-slate-300">
+                  💡 <strong class="text-purple-300">Interacción anticipada:</strong> Publicar encuestas 24 horas antes del show aumenta la asistencia de los suscriptores en un 35%.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Modal Nuevo Evento VIP -->
+    <div id="modal-create-vip-event" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+      <div class="bg-[#0f111e] border border-[#232742] rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+        <div class="flex justify-between items-center border-b border-[#1c1f36] pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">👑</span>
+            <h3 class="font-bold text-sm text-white">Crear Nuevo Evento VIP Exclusivo</h3>
+          </div>
+          <button onclick="closeCreateVipEventModalUI()" class="text-slate-400 hover:text-white p-1">✕</button>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="text-[10px] text-slate-400 block mb-1">Título del Evento:</label>
+            <input id="modal-evt-title" type="text" placeholder="Ej: Show Acústico & Charla VIP" class="w-full bg-[#14172a] border border-[#202647] rounded-xl px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="text-[10px] text-slate-400 block mb-1">Descripción:</label>
+            <textarea id="modal-evt-desc" rows="2" placeholder="Detalles de la transmisión especial..." class="w-full bg-[#14172a] border border-[#202647] rounded-xl px-3 py-2 text-white"></textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Nivel Mínimo Requerido:</label>
+              <select id="modal-evt-tier" class="w-full bg-[#14172a] border border-[#202647] rounded-xl px-3 py-2 text-white">
+                <option value="SUPPORTER">Supporter (Nivel 1)</option>
+                <option value="VIP" selected>VIP Gold (Nivel 2)</option>
+                <option value="PREMIUM">Diamond Crown (Nivel 3)</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Aforo Máximo de Cupos:</label>
+              <input id="modal-evt-capacity" type="number" value="50" min="5" max="200" class="w-full bg-[#14172a] border border-[#202647] rounded-xl px-3 py-2 text-white" />
+            </div>
+          </div>
+          <div>
+            <label class="text-[10px] text-slate-400 block mb-1">Fecha y Hora (COT):</label>
+            <input id="modal-evt-date" type="datetime-local" class="w-full bg-[#14172a] border border-[#202647] rounded-xl px-3 py-2 text-white" />
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-2 border-t border-[#1c1f36]">
+          <button onclick="closeCreateVipEventModalUI()" class="flex-1 py-2 rounded-xl bg-[#14172a] hover:bg-[#1c2242] text-slate-300 font-bold text-xs transition">
+            Cancelar
+          </button>
+          <button onclick="submitCreateVipEventUI()" class="flex-1 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-black font-bold text-xs shadow-md transition">
+            Publicar Evento VIP
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Configurar Plan de Membresía -->
+    <div id="modal-new-vip-plan" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+      <div class="bg-[#0f111e] border border-[#232742] rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+        <div class="flex justify-between items-center border-b border-[#1c1f36] pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">💎</span>
+            <h3 class="font-bold text-sm text-white">Configurar Nivel de Membresía</h3>
+          </div>
+          <button onclick="closeNewVipPlanModalUI()" class="text-slate-400 hover:text-white p-1">✕</button>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="text-[10px] text-slate-400 block mb-1">Nivel (Tier):</label>
+            <select id="modal-plan-tier" class="w-full bg-[#14172a] border border-[#202647] rounded-xl px-3 py-2 text-white">
+              <option value="SUPPORTER">Supporter (Nivel 1)</option>
+              <option value="VIP" selected>VIP Gold (Nivel 2)</option>
+              <option value="PREMIUM">Diamond Crown (Nivel 3)</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[10px] text-slate-400 block mb-1">Nombre Comercial del Plan:</label>
+            <input id="modal-plan-name" type="text" placeholder="Ej: Miembro VIP Oro" class="w-full bg-[#14172a] border border-[#202647] rounded-xl px-3 py-2 text-white" />
+          </div>
+          <div>
+            <label class="text-[10px] text-slate-400 block mb-1">Tarifa Mensual (TEST Tokens):</label>
+            <input id="modal-plan-fee" type="number" value="250" min="50" max="2000" class="w-full bg-[#14172a] border border-[#202647] rounded-xl px-3 py-2 text-white" />
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-2 border-t border-[#1c1f36]">
+          <button onclick="closeNewVipPlanModalUI()" class="flex-1 py-2 rounded-xl bg-[#14172a] hover:bg-[#1c2242] text-slate-300 font-bold text-xs transition">
+            Cancelar
+          </button>
+          <button onclick="submitNewVipPlanUI()" class="flex-1 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-md transition">
+            Guardar Plan
+          </button>
+        </div>
+      </div>
+    </div>
     <!-- ========================================================================= -->
     <div id="new-community-post-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
       <div class="bg-[#191328] border border-[#342752] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
@@ -23449,6 +23990,132 @@
       showSystemChatNotice(`📅 Tarea de publicación programada exitosamente para "${destText}" en cola con idempotencia SHA-256.`);
       closeSchedulePublishModalUI();
       switchChSubPanel('queue');
+    }
+
+    // =========================================================================
+    // FASE 39: CREATOR AUDIENCE RELATIONSHIP & VIP EXPERIENCE 20.0 — JS
+    // =========================================================================
+    function switchAvSubPanel(panelKey) {
+      const panels = ['club', 'memberships', 'entitlements', 'community', 'events', 'subscribers', 'retention'];
+      panels.forEach(k => {
+        const p = document.getElementById(`av-subpanel-${k}`);
+        const tab = document.getElementById(`av-tab-${k}`);
+        if (p) p.classList.add('hidden');
+        if (tab) {
+          tab.className = 'px-4 py-2 rounded-xl bg-[#14172a] hover:bg-[#1d223d] text-slate-300 border border-[#22294c] transition';
+        }
+      });
+
+      const targetP = document.getElementById(`av-subpanel-${panelKey}`);
+      const targetTab = document.getElementById(`av-tab-${panelKey}`);
+      if (targetP) targetP.classList.remove('hidden');
+      if (targetTab) {
+        targetTab.className = 'px-4 py-2 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/40 transition';
+      }
+    }
+
+    function openCreateVipEventModalUI() {
+      const m = document.getElementById('modal-create-vip-event');
+      if (m) m.classList.remove('hidden');
+    }
+
+    function closeCreateVipEventModalUI() {
+      const m = document.getElementById('modal-create-vip-event');
+      if (m) m.classList.add('hidden');
+    }
+
+    function submitCreateVipEventUI() {
+      const title = document.getElementById('modal-evt-title')?.value;
+      if (!title) {
+        alert('Por favor ingresa un título para el evento VIP.');
+        return;
+      }
+      showSystemChatNotice(`👑 Evento VIP "${title}" programado en agenda con control estricto de aforo y token de sala.`);
+      closeCreateVipEventModalUI();
+      switchAvSubPanel('events');
+    }
+
+    function openNewVipPlanModalUI() {
+      const m = document.getElementById('modal-new-vip-plan');
+      if (m) m.classList.remove('hidden');
+    }
+
+    function closeNewVipPlanModalUI() {
+      const m = document.getElementById('modal-new-vip-plan');
+      if (m) m.classList.add('hidden');
+    }
+
+    function submitNewVipPlanUI() {
+      const name = document.getElementById('modal-plan-name')?.value;
+      const fee = document.getElementById('modal-plan-fee')?.value;
+      showSystemChatNotice(`💎 Nivel de membresía "${name || 'VIP'}" configurado con tarifa mensual de ${fee || 250} TEST tokens.`);
+      closeNewVipPlanModalUI();
+      switchAvSubPanel('memberships');
+    }
+
+    function testEntitlementCheckUI() {
+      const viewer = document.getElementById('ent-viewer-select')?.value;
+      const resVal = document.getElementById('ent-resource-select')?.value;
+      const [resType, reqTier] = resVal.split(':');
+
+      const badge = document.getElementById('ent-badge');
+      const title = document.getElementById('ent-title');
+      const desc = document.getElementById('ent-desc');
+
+      if (viewer === 'viewer_seba') {
+        if (reqTier === 'PREMIUM') {
+          badge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30';
+          badge.innerText = 'DENEGADO (NIVEL INSUFICIENTE)';
+          title.innerText = 'Requiere nivel PREMIUM (membresía actual: VIP Gold)';
+          desc.innerText = 'El recurso exige nivel Diamond Crown. La suscriptora debe realizar un upgrade voluntario.';
+        } else {
+          badge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+          badge.innerText = 'AUTORIZADO';
+          title.innerText = `Acceso concedido bajo nivel VIP Gold a ${resType}`;
+          desc.innerText = 'Suscripción activa válida y confirmada en Ledger hasta Diciembre de 2026.';
+        }
+      } else if (viewer === 'viewer_follower') {
+        if (reqTier === 'FOLLOWER') {
+          badge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+          badge.innerText = 'AUTORIZADO';
+          title.innerText = 'Acceso concedido a seguidor';
+          desc.innerText = 'El recurso es público para la base de seguidores registrados.';
+        } else {
+          badge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
+          badge.innerText = 'REQUIERE MEMBRESÍA';
+          title.innerText = `Acceso restringido: requiere nivel ${reqTier}`;
+          desc.innerText = 'El espectador sigue a la modelo pero no posee una suscripción activa de pago.';
+        }
+      } else {
+        badge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30';
+        badge.innerText = 'BLOQUEADO';
+        title.innerText = 'Usuario anónimo o sin sesión';
+        desc.innerText = 'No se encontraron derechos activos ni seguimiento registrado en la base de datos.';
+      }
+    }
+
+    function voteSurveyUI(optId) {
+      showSystemChatNotice('🗳️ ¡Voto registrado exitosamente! Tu preferencia ha sido contabilizada de forma anónima.');
+      const countEl = document.getElementById('vote-count-1');
+      if (countEl) countEl.innerText = '47% (26 votos)';
+    }
+
+    function executeOneClickCancelUI(subId) {
+      const confirmCancel = confirm('¿Deseas cancelar la renovación automática de esta membresía? Mantendrás todos tus beneficios hasta el fin del periodo pagado sin penalidades.');
+      if (confirmCancel) {
+        const badge = document.getElementById('sub-status-badge');
+        const btn = document.getElementById('btn-cancel-sub');
+        if (badge) {
+          badge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30';
+          badge.innerText = 'CANCELADA (ACTIVA HASTA FIN DE MES)';
+        }
+        if (btn) {
+          btn.disabled = true;
+          btn.className = 'px-4 py-2 rounded-xl bg-slate-800 text-slate-500 font-bold cursor-not-allowed';
+          btn.innerText = 'Renovación Desactivada ✓';
+        }
+        showSystemChatNotice('🚪 Renovación automática cancelada en 1 clic. Conservas tus beneficios VIP hasta el 12 de Diciembre de 2026.');
+      }
     }
 
 

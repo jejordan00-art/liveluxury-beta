@@ -88,6 +88,7 @@ import { creatorBusinessEngine } from './business-suite/creator-business-engine.
 import { creatorServicesEngine } from './services-marketplace/creator-services-engine.ts';
 import { agencyTalentEngine } from './agency-talent/agency-talent-engine.ts';
 import { contentPublishingEngine } from './content-hub/content-publishing-engine.ts';
+import { audienceVipEngine } from './audience-vip/audience-vip-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -5049,7 +5050,159 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 47. 404 No Encontrado
+      // 47. FASE 39: CREATOR AUDIENCE RELATIONSHIP & VIP EXPERIENCE 20.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/audience-vip/fan-club' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const creatorId = urlObj.searchParams.get('creatorId') || 'creator_valeria';
+        const club = audienceVipEngine.getOrCreateFanClub(creatorId);
+        sendJson(200, { status: 'ok', data: club });
+        return;
+      }
+
+      if (pathname === '/api/v1/audience-vip/fan-club' && req.method === 'PUT') {
+        const body = await parseJsonBody();
+        const club = audienceVipEngine.updateFanClub(body.creatorId, body);
+        sendJson(200, { status: 'ok', data: club });
+        return;
+      }
+
+      if (pathname === '/api/v1/audience-vip/plans' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const creatorId = urlObj.searchParams.get('creatorId') || 'creator_valeria';
+        const plans = audienceVipEngine.getMembershipPlans(creatorId);
+        sendJson(200, { status: 'ok', data: plans });
+        return;
+      }
+
+      if (pathname === '/api/v1/audience-vip/plans' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const plan = audienceVipEngine.configureMembershipPlan(body.creatorId, body);
+        sendJson(201, { status: 'ok', data: plan });
+        return;
+      }
+
+      if (pathname === '/api/v1/audience-vip/follow' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const record = audienceVipEngine.followCreator(body.viewerId, body.creatorId, body.isFavorite);
+        sendJson(201, { status: 'ok', data: record });
+        return;
+      }
+
+      if (pathname === '/api/v1/audience-vip/follow' && req.method === 'DELETE') {
+        const body = await parseJsonBody();
+        const success = audienceVipEngine.unfollowCreator(body.viewerId, body.creatorId);
+        sendJson(200, { status: 'ok', data: { success } });
+        return;
+      }
+
+      if (pathname === '/api/v1/audience-vip/followed' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const viewerId = urlObj.searchParams.get('viewerId') || 'viewer_seba';
+        const followed = audienceVipEngine.listFollowedCreators(viewerId);
+        sendJson(200, { status: 'ok', data: followed });
+        return;
+      }
+
+      if (pathname === '/api/v1/audience-vip/subscribe' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = audienceVipEngine.subscribeToTier(body);
+        sendJson(res.success ? 201 : 400, { status: res.success ? 'ok' : 'error', data: res.subscription, error: res.error });
+        return;
+      }
+
+      if (pathname === '/api/v1/audience-vip/cancel' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = audienceVipEngine.cancelSubscription(body.subscriptionId, body.viewerId, body.reason);
+        sendJson(res.success ? 200 : 400, { status: res.success ? 'ok' : 'error', error: res.error });
+        return;
+      }
+
+      if (pathname === '/api/v1/audience-vip/entitlement' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const entitlement = audienceVipEngine.checkEntitlement(body);
+        sendJson(200, { status: 'ok', data: entitlement });
+        return;
+      }
+
+      if (pathname === '/api/v1/audience-vip/subscriptions/viewer' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const viewerId = urlObj.searchParams.get('viewerId') || 'viewer_seba';
+        const subs = audienceVipEngine.getViewerSubscriptions(viewerId);
+        sendJson(200, { status: 'ok', data: subs });
+        return;
+      }
+
+      if (pathname === '/api/v1/audience-vip/events' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const creatorId = urlObj.searchParams.get('creatorId') || undefined;
+        const events = audienceVipEngine.listVipEvents(creatorId);
+        sendJson(200, { status: 'ok', data: events });
+        return;
+      }
+
+      if (pathname === '/api/v1/audience-vip/events' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const event = audienceVipEngine.createVipEvent(body.creatorId, body);
+        sendJson(201, { status: 'ok', data: event });
+        return;
+      }
+
+      if (pathname === '/api/v1/audience-vip/events/book' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = audienceVipEngine.bookVipEvent(body.viewerId, body.eventId);
+        sendJson(res.success ? 200 : 400, { status: res.success ? 'ok' : 'error', data: res.event, error: res.error });
+        return;
+      }
+
+      if (pathname === '/api/v1/audience-vip/posts' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const creatorId = urlObj.searchParams.get('creatorId') || 'creator_valeria';
+        const tier = (urlObj.searchParams.get('tier') || 'FOLLOWER') as any;
+        const posts = audienceVipEngine.listCommunityPosts(creatorId, tier);
+        sendJson(200, { status: 'ok', data: posts });
+        return;
+      }
+
+      if (pathname === '/api/v1/audience-vip/posts' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const post = audienceVipEngine.createCommunityPost(body.creatorId, body);
+        sendJson(201, { status: 'ok', data: post });
+        return;
+      }
+
+      if (pathname === '/api/v1/audience-vip/surveys' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const survey = audienceVipEngine.createSurvey(body.creatorId, body);
+        sendJson(201, { status: 'ok', data: survey });
+        return;
+      }
+
+      if (pathname === '/api/v1/audience-vip/surveys/vote' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = audienceVipEngine.voteSurvey(body.viewerId, body.surveyId, body.optionId);
+        sendJson(res.success ? 200 : 400, { status: res.success ? 'ok' : 'error', data: res.survey, error: res.error });
+        return;
+      }
+
+      if (pathname === '/api/v1/audience-vip/retention' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const creatorId = urlObj.searchParams.get('creatorId') || 'creator_valeria';
+        const metrics = audienceVipEngine.getRetentionMetrics(creatorId);
+        sendJson(200, { status: 'ok', data: metrics });
+        return;
+      }
+
+      if (pathname === '/api/v1/audience-vip/ai-advice' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const creatorId = urlObj.searchParams.get('creatorId') || 'creator_valeria';
+        const advice = audienceVipEngine.getAiCommunityAdvice(creatorId);
+        sendJson(200, { status: 'ok', data: advice });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 48. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {
