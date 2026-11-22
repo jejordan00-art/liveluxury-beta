@@ -571,13 +571,19 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (8) Montaje de 9 endpoints REST en [apps/api/src/main.ts](file:///d:/proyectos/webcams/apps/api/src/main.ts) (`/api/v1/launch-readiness/*`) con tests HTTP de integración en [apps/api/src/main.test.ts](file:///d:/proyectos/webcams/apps/api/src/main.test.ts);
   (9) Interfaz gráfica interactiva Enterprise Launch Readiness Center 28.0 (#view-launch-readiness) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con 7 sub-paneles operativos, acceso en drawer móvil y atajo global Alt+L;
   (10) Total plataforma: **1042 pruebas automatizadas aprobadas (1037 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D183` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Registradas decisiones `D108` a `D184` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Estandarización Universal Monetaria (D182): Ratificación del Dólar Estadounidense (USD) como moneda base universal inmutable en toda la plataforma para tokens (1 TK = $0.05 USD), compra de paquetes, saldo de creadoras, libro mayor (Ledger) y solicitudes de retiro, configurando USD como valor predeterminado del selector global y chip de balance, operando el Peso Colombiano (COP) y divisas locales estrictamente como conversiones referenciales oficiales (TRM).
 - Desacoplamiento de Exclusividad Territorial de Colombia, Selector Multirregión Global y Directorio Footer Estilo Chaturbate (D183):
   (1) Desvinculación de la exclusividad territorial de Colombia en títulos, metadatos OpenGraph, Age Gate 18+ y encabezados, evolucionando la plataforma a escala global ("LiveLuxury");
   (2) Sustitución del selector regional restrictivo `#cb-region-select` por un selector multirregión con continentes globales (Norteamérica, Sudamérica, Europa y Rusia, Asia, Otras regiones) y países destacados con selector reactivo funcional;
   (3) Implementación del directorio footer completo estilo Chaturbate en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html`: 5 columnas de filtrado directo (por edad, por región global, shows privados con tarifas por minuto, cámaras por estado y cámaras gratuitas por género), barra legal y de seguridad de 18 enlaces, selector horizontal de 12 idiomas oficiales, declaración 18 U.S.C. 2257 y copyright RTA;
   (4) Manejadores interactivos `filterFooterCategory()` y `filterByRegion()` conectados sin recargas.
+- Rediseño Premium Original de Navegación y Footer (D184):
+  (1) Desacoplamiento estético de la apariencia plana y anticuada de Chaturbate (eliminados subrayados rosados de 2px, textos planos en mayúsculas, barras `|` y puntos `•`);
+  (2) Barra de navegación superior segmentada glassmorphic con micro-iconos (`✨ Inicio`, `🧭 Descubrir`, `🏷️ Etiquetas`, `🔒 Shows Privados VIP`, `❤️ Siguiendo`), micro-badges y cápsulas interactivas con gradiente violeta/rosa y resplandor sutil;
+  (3) Sub-barra de categorías con cápsulas redondeadas (`✨ Todos`, `💃 Chicas`, `💋 Parejas`, `🕺 Chicos`, `⚧️ Trans`), subfiltros de neón y selector regional en vidrio oscuro con baliza pulsante esmeralda;
+  (4) Footer Luxury Enterprise 2.0 con encabezado de marca y trust badges (USC 2257, E2EE, USD Base), 5 columnas en tarjetas glassmorphic con micro-flechas interactivas y etiquetas de tokens para shows privados, nube de 18 cápsulas para centro legal y de seguridad (con botón destacado para denuncias), barra de 12 idiomas en botones cápsula y tarjeta de cumplimiento regulatorio;
+  (5) Total plataforma: **1042 pruebas automatizadas aprobadas (1037 Node.js + 5 Python con 0 fallos)**.
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
