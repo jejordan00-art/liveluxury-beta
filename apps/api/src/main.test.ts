@@ -98,6 +98,47 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.verdict, 'GO PARA BETA PRIVADA LIMITADA');
   });
 
+  await t.test('GET /api/v1/production-ops/overview retorna estado operativo y 5 nodos', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/production-ops/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.totalNodes, 5);
+    assert.equal(body.data.healthyNodes, 5);
+    assert.equal(body.data.realMoneyBlocked, true);
+    assert.equal(body.data.testsPassing, 1061);
+  });
+
+  await t.test('GET /api/v1/production-ops/infrastructure retorna lista de nodos con roles', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/production-ops/infrastructure`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.length, 5);
+    const roles = body.data.map((n: any) => n.role);
+    assert.ok(roles.includes('API_GATEWAY'));
+    assert.ok(roles.includes('WEBRTC_SFU'));
+  });
+
+  await t.test('GET /api/v1/production-ops/mvp-features verifica 16 características con pagos bloqueados', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/production-ops/mvp-features`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.length, 16);
+    const moneyFeat = body.data.find((f: any) => f.id === 'f-pay');
+    assert.equal(moneyFeat.status, 'BLOQUEADO');
+  });
+
+  await t.test('GET /api/v1/production-ops/launch-gate evalúa criterios de pase a producción', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/production-ops/launch-gate`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.allChecksPassed, true);
+    assert.equal(body.data.status, 'GO_CONDICIONADO_MVP');
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

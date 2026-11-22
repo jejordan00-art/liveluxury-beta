@@ -98,6 +98,7 @@ import { globalPaymentsEngine } from './global-payments/global-payments-engine.t
 import { mobileExperienceEngine } from './mobile/mobile-experience-engine.ts';
 import { enterpriseLaunchReadinessEngine } from './launch-readiness/enterprise-launch-readiness-engine.ts';
 import { controlledBetaLaunchEngine } from './controlled-beta/controlled-beta-engine.ts';
+import { productionOperationsEngine } from './production-ops/production-ops-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -6320,6 +6321,102 @@ export async function bootstrap(customPort?: number) {
       if (pathname === '/api/v1/controlled-beta/exit-decision' && req.method === 'GET') {
         const decision = controlledBetaLaunchEngine.evaluateExitCriteriaAndGoDecision();
         sendJson(200, { status: 'ok', data: decision });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 55. FASE 49: PRODUCTION OPERATIONS & COMMERCIAL LAUNCH 30.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/production-ops/overview' && req.method === 'GET') {
+        const overview = productionOperationsEngine.getProductionOverview();
+        sendJson(200, { status: 'ok', data: overview });
+        return;
+      }
+
+      if (pathname === '/api/v1/production-ops/infrastructure' && req.method === 'GET') {
+        const nodes = productionOperationsEngine.getInfrastructureNodes();
+        sendJson(200, { status: 'ok', data: nodes });
+        return;
+      }
+
+      if (pathname === '/api/v1/production-ops/mvp-features' && req.method === 'GET') {
+        const features = productionOperationsEngine.getCommercialMVPFeatures();
+        sendJson(200, { status: 'ok', data: features });
+        return;
+      }
+
+      if (pathname === '/api/v1/production-ops/capacity/check' && req.method === 'POST') {
+        const body = JSON.parse(await readBody());
+        const admission = productionOperationsEngine.checkCapacityAdmission(
+          parseInt(body.viewers || '0', 10),
+          parseInt(body.rooms || '0', 10)
+        );
+        sendJson(200, { status: 'ok', data: admission });
+        return;
+      }
+
+      if (pathname === '/api/v1/production-ops/releases' && req.method === 'GET') {
+        const releases = productionOperationsEngine.getReleases();
+        sendJson(200, { status: 'ok', data: releases });
+        return;
+      }
+
+      if (pathname === '/api/v1/production-ops/releases' && req.method === 'POST') {
+        const body = JSON.parse(await readBody());
+        const rel = productionOperationsEngine.registerRelease(body);
+        sendJson(201, { status: 'ok', data: rel });
+        return;
+      }
+
+      if (pathname === '/api/v1/production-ops/releases/rollback' && req.method === 'POST') {
+        const body = JSON.parse(await readBody());
+        const res = productionOperationsEngine.triggerEmergencyRollback(body.version, body.reason);
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/production-ops/runbooks' && req.method === 'GET') {
+        const runbooks = productionOperationsEngine.getRunbooks();
+        sendJson(200, { status: 'ok', data: runbooks });
+        return;
+      }
+
+      if (pathname === '/api/v1/production-ops/costs' && req.method === 'GET') {
+        const costs = productionOperationsEngine.getCostCenterSummary();
+        sendJson(200, { status: 'ok', data: costs });
+        return;
+      }
+
+      if (pathname === '/api/v1/production-ops/incidents' && req.method === 'GET') {
+        const incidents = productionOperationsEngine.getIncidents();
+        sendJson(200, { status: 'ok', data: incidents });
+        return;
+      }
+
+      if (pathname === '/api/v1/production-ops/incidents' && req.method === 'POST') {
+        const body = JSON.parse(await readBody());
+        const inc = productionOperationsEngine.createIncident(body);
+        sendJson(201, { status: 'ok', data: inc });
+        return;
+      }
+
+      if (pathname === '/api/v1/production-ops/incidents/resolve' && req.method === 'POST') {
+        const body = JSON.parse(await readBody());
+        const inc = productionOperationsEngine.resolveIncident(body.id, body.notes);
+        sendJson(200, { status: 'ok', data: inc });
+        return;
+      }
+
+      if (pathname === '/api/v1/production-ops/launch-gate' && req.method === 'GET') {
+        const gate = productionOperationsEngine.evaluateLaunchGate();
+        sendJson(200, { status: 'ok', data: gate });
+        return;
+      }
+
+      if (pathname === '/api/v1/production-ops/launch-gate/sign-off' && req.method === 'POST') {
+        const body = JSON.parse(await readBody());
+        const res = productionOperationsEngine.signOffLaunchGate(body.officerName, body.role);
+        sendJson(200, { status: 'ok', data: res });
         return;
       }
 
