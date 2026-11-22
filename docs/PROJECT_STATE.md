@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Fase actual: **35 (FINALIZADA)**. Subtarea completada: **35 (AI Creator Business Suite 16.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 35 - 860 tests pasando)**.
+Fase actual: **36 (FINALIZADA)**. Subtarea completada: **36 (Creator Services Marketplace 17.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 36 - 875 tests pasando)**.
 
 Alcance: Colombia mercado principal (internacional bloqueado por defecto), público y privado por minuto, frontend premium independiente (espectador, modelo, admin).
 
@@ -460,13 +460,22 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (6) Montaje de 15 endpoints REST en [apps/api/src/main.ts](file:///d:/proyectos/webcams/apps/api/src/main.ts) (`/api/v1/business-suite/*`);
   (7) Interfaz gráfica interactiva Creator Business Suite 16.0 (#view-creator-business) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con 7 sub-paneles y modal OCR de gastos;
   (8) Total plataforma: **860 pruebas automatizadas aprobadas (855 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D169` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Creator Services Marketplace 17.0: Mercado Profesional de Servicios, Contratación de Expertos, Portafolios y Hitos (Fase 36 - D170):
+  (1) Especificación maestra de arquitectura del marketplace profesional y licitud estricta en [docs/FASE_36_CREATOR_SERVICES_MARKETPLACE.md](file:///d:/proyectos/webcams/docs/FASE_36_CREATOR_SERVICES_MARKETPLACE.md);
+  (2) Gobernanza contractual, hitos de proyecto, pagos sandbox, arbitraje humano HITL y reseñas verificadas en [docs/FASE_36_MARKETPLACE_CONTRACTS_AND_ESCROW.md](file:///d:/proyectos/webcams/docs/FASE_36_MARKETPLACE_CONTRACTS_AND_ESCROW.md);
+  (3) AI Professional Matching, asistentes de cotizaciones/portafolio y compras corporativas en [docs/FASE_36_AI_MATCHING_AND_PROCURING.md](file:///d:/proyectos/webcams/docs/FASE_36_AI_MATCHING_AND_PROCURING.md);
+  (4) Implementación de `CreatorServicesEngine` en [apps/api/src/services-marketplace/creator-services-engine.ts](file:///d:/proyectos/webcams/apps/api/src/services-marketplace/creator-services-engine.ts) con 24 categorías profesionales lícitas;
+  (5) Suite de 15 pruebas unitarias rigurosas aprobadas en [apps/api/src/services-marketplace/creator-services-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/services-marketplace/creator-services-engine.test.ts);
+  (6) Montaje de 18 endpoints REST en [apps/api/src/main.ts](file:///d:/proyectos/webcams/apps/api/src/main.ts) (`/api/v1/services-marketplace/*`);
+  (7) Interfaz gráfica interactiva Creator Services Marketplace 17.0 (#view-services-marketplace) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con 7 sub-paneles y modal de solicitudes;
+  (8) Total plataforma: **875 pruebas automatizadas aprobadas (870 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D170` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (855 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (870 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **860 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **875 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.

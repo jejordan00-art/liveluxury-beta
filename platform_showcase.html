@@ -425,6 +425,7 @@
           <button onclick="switchView('growth-acquisition'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-rose-300 hover:text-white hover:bg-[#211A35] transition font-bold">📈 AI Growth & Acquisition 14.0 (Fase 33)</button>
           <button onclick="switchView('creator-academy'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-indigo-300 hover:text-white hover:bg-[#211A35] transition font-bold">🎓 Creator Academy 15.0 (Fase 34)</button>
           <button onclick="switchView('creator-business'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">💼 Creator Business Suite 16.0 (Fase 35)</button>
+          <button onclick="switchView('services-marketplace'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-amber-300 hover:text-white hover:bg-[#211A35] transition font-bold">🛠️ Services Marketplace 17.0 (Fase 36)</button>
         </div>
       </div>
 
@@ -518,6 +519,7 @@
           <option value="growth-acquisition">📈 AI Growth & Creator Acquisition 14.0 (Fase 33)</option>
           <option value="creator-academy">🎓 Creator Academy & Studio Certification 15.0 (Fase 34)</option>
           <option value="creator-business">💼 AI Creator Business Suite 16.0 (Fase 35)</option>
+          <option value="services-marketplace">🛠️ Creator Services Marketplace 17.0 (Fase 36)</option>
         </select>
       </div>
 
@@ -14032,6 +14034,372 @@
     </div>
 
     <!-- ========================================================================= -->
+    <!-- FASE 36: CREATOR SERVICES MARKETPLACE 17.0 — MERCADO PROFESIONAL DE SERVICIOS -->
+    <!-- ========================================================================= -->
+    <section id="view-services-marketplace" class="view-panel hidden space-y-6">
+
+      <!-- Panel Maestro de Servicios Profesionales -->
+      <div class="bg-[#0b1322] border border-[#1e293b] rounded-3xl p-6 shadow-2xl relative overflow-hidden space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#162032] pb-5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-600 to-amber-400 flex items-center justify-center text-2xl shadow-lg shadow-amber-500/20">
+              🛠️
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-xl font-bold text-white tracking-tight">Creator Services Marketplace 17.0</h2>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                  Profesionales Verificados 18+
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  Licitud Estricta
+                </span>
+              </div>
+              <p class="text-xs text-slate-400">
+                Ecosistema de contratación técnica, audiovisual y corporativa para modelos y estudios webcam.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openRequestProjectModalUI()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold text-xs shadow-lg shadow-amber-500/20 flex items-center gap-1.5 transition">
+              <span>➕</span> Publicar Solicitud de Proyecto
+            </button>
+            <button onclick="switchSmSubPanel('services')" class="px-3 py-2 rounded-xl bg-[#162035] hover:bg-[#1e2d4a] text-slate-300 text-xs font-semibold border border-[#233352] transition">
+              🔍 Explorar Servicios
+            </button>
+          </div>
+        </div>
+
+        <!-- Métricas Ejecutivas del Marketplace -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="p-3.5 rounded-2xl bg-[#10192a] border border-[#1c2a42]">
+            <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Proveedores Activos</span>
+            <span id="sm-kpi-providers" class="text-xl font-extrabold text-white">42</span>
+            <span class="text-[10px] text-emerald-400 block mt-0.5">100% verificados 18+</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#10192a] border border-[#1c2a42]">
+            <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Servicios Publicados</span>
+            <span id="sm-kpi-services" class="text-xl font-extrabold text-amber-300">89</span>
+            <span class="text-[10px] text-slate-400 block mt-0.5">Paquetes Básico/Pro/VIP</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#10192a] border border-[#1c2a42]">
+            <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Proyectos en Curso</span>
+            <span id="sm-kpi-projects" class="text-xl font-extrabold text-sky-400">18</span>
+            <span class="text-[10px] text-sky-400 block mt-0.5">Hitos monitoreados</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#10192a] border border-[#1c2a42]">
+            <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Contratos Firmados</span>
+            <span id="sm-kpi-contracts" class="text-xl font-extrabold text-indigo-300">134</span>
+            <span class="text-[10px] text-slate-400 block mt-0.5">Firmas SHA-256</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#10192a] border border-[#1c2a42]">
+            <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Tasa de Aprobación</span>
+            <span class="text-xl font-extrabold text-emerald-400">98.4%</span>
+            <span class="text-[10px] text-slate-400 block mt-0.5">Entregables aceptados</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#10192a] border border-[#1c2a42]">
+            <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Categorías Habilitadas</span>
+            <span class="text-xl font-extrabold text-white">24</span>
+            <span class="text-[10px] text-emerald-400 block mt-0.5">Técnicas y Creativas</span>
+          </div>
+        </div>
+
+        <!-- Sub-navegación por Pestañas -->
+        <div class="flex flex-wrap gap-2 border-b border-[#162032] pb-3 text-xs font-semibold">
+          <button id="sm-tab-services" onclick="switchSmSubPanel('services')" class="px-4 py-2 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/40 transition">
+            🔍 Catálogo de Servicios
+          </button>
+          <button id="sm-tab-matching" onclick="switchSmSubPanel('matching')" class="px-4 py-2 rounded-xl bg-[#10192a] hover:bg-[#162035] text-slate-300 border border-[#1e2a40] transition">
+            🤖 AI Matching & Asistente
+          </button>
+          <button id="sm-tab-projects" onclick="switchSmSubPanel('projects')" class="px-4 py-2 rounded-xl bg-[#10192a] hover:bg-[#162035] text-slate-300 border border-[#1e2a40] transition">
+            📁 Mis Proyectos & Hitos
+          </button>
+          <button id="sm-tab-contracts" onclick="switchSmSubPanel('contracts')" class="px-4 py-2 rounded-xl bg-[#10192a] hover:bg-[#162035] text-slate-300 border border-[#1e2a40] transition">
+            📜 Cotizaciones & Contratos
+          </button>
+          <button id="sm-tab-providers" onclick="switchSmSubPanel('providers')" class="px-4 py-2 rounded-xl bg-[#10192a] hover:bg-[#162035] text-slate-300 border border-[#1e2a40] transition">
+            ⭐ Expertos & Portafolios
+          </button>
+          <button id="sm-tab-payments" onclick="switchSmSubPanel('payments')" class="px-4 py-2 rounded-xl bg-[#10192a] hover:bg-[#162035] text-slate-300 border border-[#1e2a40] transition">
+            💳 Pagos Sandbox & Disputas
+          </button>
+          <button id="sm-tab-procurement" onclick="switchSmSubPanel('procurement')" class="px-4 py-2 rounded-xl bg-[#10192a] hover:bg-[#162035] text-slate-300 border border-[#1e2a40] transition">
+            🏢 Studio Procurement
+          </button>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SUB-PANEL 1: CATÁLOGO DE SERVICIOS & BÚSQUEDA INTELIGENTE                 -->
+        <!-- ========================================================================= -->
+        <div id="sm-subpanel-services" class="space-y-4">
+          <!-- Filtros de Búsqueda -->
+          <div class="p-4 rounded-2xl bg-[#10192a] border border-[#1c2a42] space-y-3">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+              <div class="md:col-span-2">
+                <label class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Buscar por servicio o palabra clave:</label>
+                <input id="sm-search-input" type="text" placeholder="Ej: Configuración OBS, Audio RNNoise, Edición 4K..." class="w-full bg-[#162035] border border-[#233352] rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-amber-500" onkeyup="filterServicesMarketplaceUI()" />
+              </div>
+              <div>
+                <label class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Categoría Profesional:</label>
+                <select id="sm-filter-category" class="w-full bg-[#162035] border border-[#233352] rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-amber-500" onchange="filterServicesMarketplaceUI()">
+                  <option value="">Todas las 24 categorías</option>
+                  <option value="Configuración OBS">Configuración OBS</option>
+                  <option value="Fotografía profesional">Fotografía profesional</option>
+                  <option value="Edición de video">Edición de video</option>
+                  <option value="Iluminación profesional">Iluminación profesional</option>
+                  <option value="Traducción">Traducción</option>
+                  <option value="Diseño gráfico">Diseño gráfico</option>
+                  <option value="Mantenimiento de equipos">Mantenimiento de equipos</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Presupuesto Máximo (COP):</label>
+                <select id="sm-filter-price" class="w-full bg-[#162035] border border-[#233352] rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-amber-500" onchange="filterServicesMarketplaceUI()">
+                  <option value="">Cualquier precio</option>
+                  <option value="150000">Hasta $150,000 COP</option>
+                  <option value="300000">Hasta $300,000 COP</option>
+                  <option value="500000">Hasta $500,000 COP</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Listado de Tarjetas de Servicios -->
+          <div id="sm-services-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Renderizado dinámico de servicios -->
+          </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SUB-PANEL 2: AI PROFESSIONAL MATCHING & PROJECT ASSISTANT                -->
+        <!-- ========================================================================= -->
+        <div id="sm-subpanel-matching" class="hidden space-y-4">
+          <div class="p-5 rounded-2xl bg-[#10192a] border border-[#1c2a42] space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">🤖</span>
+              <div>
+                <h3 class="font-bold text-sm text-white">AI Professional Matching & Project Assistant</h3>
+                <p class="text-xs text-slate-400">Describe tu necesidad técnica o creativa en lenguaje natural y la IA recomendará a los mejores expertos verificados.</p>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <textarea id="sm-ai-prompt" rows="3" placeholder="Ej: Necesito un técnico que calibre mi OBS Studio, elimine el eco del micrófono y configure mis perfiles de bitrate sin caídas de cuadros para transmitir a 1080p60..." class="w-full bg-[#162035] border border-[#233352] rounded-xl p-3 text-white text-xs focus:outline-none focus:border-amber-500"></textarea>
+              <div class="flex justify-between items-center">
+                <span class="text-[11px] text-slate-400">Las recomendaciones se basan en experiencia comprobada y portafolio auditado.</span>
+                <button onclick="runAiMatchingUI()" class="px-5 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold text-xs shadow-md transition">
+                  ⚡ Analizar y Emparejar con Expertos
+                </button>
+              </div>
+            </div>
+
+            <div id="sm-ai-results-container" class="p-4 rounded-xl bg-[#0e1626] border border-[#1a283f] hidden space-y-3">
+              <!-- Resultados de AI Matching -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SUB-PANEL 3: ESPACIO DE TRABAJO DE PROYECTOS & HITOS                      -->
+        <!-- ========================================================================= -->
+        <div id="sm-subpanel-projects" class="hidden space-y-4">
+          <div class="p-5 rounded-2xl bg-[#10192a] border border-[#1c2a42] space-y-4">
+            <div class="flex justify-between items-center border-b border-[#162032] pb-3">
+              <div>
+                <h3 class="font-bold text-sm text-white">Proyectos Activos & Gestión de Entregables</h3>
+                <p class="text-xs text-slate-400">Supervisa el avance de cada hito, revisa borradores con marca de agua y aprueba entregables protegidos.</p>
+              </div>
+              <span class="text-xs text-emerald-400 font-mono">Modo Seguro Sandbox</span>
+            </div>
+
+            <div id="sm-projects-list" class="space-y-4">
+              <!-- Renderizado de proyectos e hitos -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SUB-PANEL 4: COTIZACIONES & CONTRATOS DIGITALES                           -->
+        <!-- ========================================================================= -->
+        <div id="sm-subpanel-contracts" class="hidden space-y-4">
+          <div class="p-5 rounded-2xl bg-[#10192a] border border-[#1c2a42] space-y-4">
+            <div class="flex justify-between items-center border-b border-[#162032] pb-3">
+              <div>
+                <h3 class="font-bold text-sm text-white">Propuestas, Cotizaciones & Contratos Formales</h3>
+                <p class="text-xs text-slate-400">Contratos firmados digitalmente mediante algoritmos criptográficos SHA-256 inmutables.</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-lg bg-indigo-500/20 text-indigo-300 text-[10px] font-bold border border-indigo-500/30">
+                Gobernanza Legal
+              </span>
+            </div>
+
+            <div id="sm-contracts-list" class="space-y-3">
+              <!-- Renderizado de contratos -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SUB-PANEL 5: CENTRO DE PROVEEDORES & PORTAFOLIOS                          -->
+        <!-- ========================================================================= -->
+        <div id="sm-subpanel-providers" class="hidden space-y-4">
+          <div class="p-5 rounded-2xl bg-[#10192a] border border-[#1c2a42] space-y-4">
+            <div class="flex justify-between items-center border-b border-[#162032] pb-3">
+              <div>
+                <h3 class="font-bold text-sm text-white">Directorio de Expertos & Portafolios Multimedia</h3>
+                <p class="text-xs text-slate-400">Profesionales certificados con sellos de identidad, acreditación empresarial y Creator Academy.</p>
+              </div>
+              <button onclick="registerAsProviderUI()" class="px-3 py-1.5 rounded-xl bg-[#162035] hover:bg-[#1e2d4a] text-amber-300 text-xs font-bold border border-[#233352]">
+                ✍️ Postularme como Proveedor
+              </button>
+            </div>
+
+            <div id="sm-providers-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <!-- Renderizado de perfiles de proveedores -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SUB-PANEL 6: PAGOS SANDBOX & DISPUTAS CON ARBITRAJE                      -->
+        <!-- ========================================================================= -->
+        <div id="sm-subpanel-payments" class="hidden space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-[#10192a] border border-[#1c2a42] space-y-3">
+              <h3 class="font-bold text-sm text-white">Orquestación de Pagos por Hitos (Sandbox)</h3>
+              <p class="text-xs text-slate-400">Simulación transparente de cobros y liberaciones conforme al cumplimiento de los hitos acordados.</p>
+              <div class="space-y-2 text-xs">
+                <div class="p-3 rounded-xl bg-[#162035] border border-[#233352] flex justify-between items-center">
+                  <div>
+                    <span class="font-bold text-white block">Fondos en Custodia Simula (Sandbox):</span>
+                    <span class="text-[10px] text-slate-400">Retenidos hasta aprobación de entregable</span>
+                  </div>
+                  <span class="font-mono font-bold text-amber-400">$260,000 COP</span>
+                </div>
+                <div class="p-3 rounded-xl bg-[#162035] border border-[#233352] flex justify-between items-center">
+                  <div>
+                    <span class="font-bold text-white block">Fondos Liberados a Proveedores:</span>
+                    <span class="text-[10px] text-slate-400">Total liquidado tras aceptación</span>
+                  </div>
+                  <span class="font-mono font-bold text-emerald-400">$4,850,000 COP</span>
+                </div>
+                <div class="p-3 rounded-xl bg-[#162035] border border-[#233352] flex justify-between items-center">
+                  <div>
+                    <span class="font-bold text-white block">Comisión de Plataforma (10%):</span>
+                    <span class="text-[10px] text-slate-400">Desglosada previo a la contratación</span>
+                  </div>
+                  <span class="font-mono font-bold text-indigo-400">$485,000 COP</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-[#10192a] border border-[#1c2a42] space-y-3">
+              <div class="flex justify-between items-center">
+                <h3 class="font-bold text-sm text-white">Centro de Disputas & Arbitraje Humano</h3>
+                <span class="text-[10px] font-bold text-rose-300 bg-rose-500/20 px-2 py-0.5 rounded-full border border-rose-500/30">HITL Mediación</span>
+              </div>
+              <p class="text-xs text-slate-400">Casos en desacuerdo elevados a árbitros del equipo de Trust & Safety con auditoría de evidencias inmutables.</p>
+              <div id="sm-disputes-list" class="space-y-2 text-xs">
+                <!-- Casos de disputa -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SUB-PANEL 7: STUDIO PROCUREMENT CENTER                                    -->
+        <!-- ========================================================================= -->
+        <div id="sm-subpanel-procurement" class="hidden space-y-4">
+          <div class="p-5 rounded-2xl bg-[#10192a] border border-[#1c2a42] space-y-4">
+            <div class="flex justify-between items-center border-b border-[#162032] pb-3">
+              <div>
+                <h3 class="font-bold text-sm text-white">Studio Procurement & Compras Corporativas</h3>
+                <p class="text-xs text-slate-400">Gestión de adquisiciones y mantenimiento de cabinas para estudios webcam con control de presupuestos.</p>
+              </div>
+              <button onclick="createProcurementOrderUI()" class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-sky-500 to-sky-600 text-white font-bold text-xs shadow-md">
+                ➕ Nueva Orden de Compra / Mantenimiento
+              </button>
+            </div>
+
+            <div id="sm-procurement-orders" class="space-y-3 text-xs">
+              <!-- Órdenes de compra del estudio -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Modal Publicar Solicitud de Proyecto -->
+    <div id="modal-request-project" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+      <div class="bg-[#0b1322] border border-[#1e293b] rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+        <div class="flex justify-between items-center border-b border-[#162032] pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">📋</span>
+            <h3 class="font-bold text-sm text-white">Publicar Solicitud de Proyecto Profesional</h3>
+          </div>
+          <button onclick="closeRequestProjectModalUI()" class="text-slate-400 hover:text-white p-1">✕</button>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="text-[10px] text-slate-400 block mb-1">Título del Proyecto:</label>
+            <input id="modal-req-title" type="text" placeholder="Ej: Calibración de OBS y Cámara 4K para Transmisión" class="w-full bg-[#162035] border border-[#233352] rounded-xl px-3 py-2 text-white" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Categoría:</label>
+              <select id="modal-req-category" class="w-full bg-[#162035] border border-[#233352] rounded-xl px-3 py-2 text-white">
+                <option value="Configuración OBS">Configuración OBS</option>
+                <option value="Fotografía profesional">Fotografía profesional</option>
+                <option value="Edición de video">Edición de video</option>
+                <option value="Iluminación profesional">Iluminación profesional</option>
+                <option value="Traducción">Traducción</option>
+                <option value="Mantenimiento de equipos">Mantenimiento de equipos</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Presupuesto Estimado (COP):</label>
+              <input id="modal-req-budget" type="number" placeholder="250000" class="w-full bg-[#162035] border border-[#233352] rounded-xl px-3 py-2 text-white" />
+            </div>
+          </div>
+          <div>
+            <label class="text-[10px] text-slate-400 block mb-1">Descripción y Entregables Esperados:</label>
+            <textarea id="modal-req-desc" rows="3" placeholder="Describe los requisitos, software o hardware a configurar..." class="w-full bg-[#162035] border border-[#233352] rounded-xl px-3 py-2 text-white"></textarea>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Modalidad:</label>
+              <select id="modal-req-workmode" class="w-full bg-[#162035] border border-[#233352] rounded-xl px-3 py-2 text-white">
+                <option value="REMOTE">100% Remoto</option>
+                <option value="ON_SITE">Presencial en Sede / Estudio</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Visibilidad:</label>
+              <select id="modal-req-vis" class="w-full bg-[#162035] border border-[#233352] rounded-xl px-3 py-2 text-white">
+                <option value="PUBLIC">Pública para Expertos Elegibles</option>
+                <option value="PRIVATE">Privada (Por Invitación)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-2 border-t border-[#162032]">
+          <button onclick="closeRequestProjectModalUI()" class="flex-1 py-2 rounded-xl bg-[#162035] hover:bg-[#1e2c47] text-slate-300 font-bold text-xs transition">
+            Cancelar
+          </button>
+          <button onclick="submitProjectRequestUI()" class="flex-1 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-md transition">
+            Publicar Proyecto
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
     <!-- MODAL DE PUBLICACIÓN EN COMUNIDAD (FASE 14)                                -->
     <!-- ========================================================================= -->
     <div id="new-community-post-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -21467,6 +21835,519 @@
       renderBusinessContracts();
       renderBusinessAssets();
     }, 600);
+
+    // =========================================================================
+    // FASE 36: CREATOR SERVICES MARKETPLACE 17.0 — CONTROLADORES JAVASCRIPT
+    // =========================================================================
+    const initialSmServices = [
+      {
+        id: 'srv_obs_01',
+        title: 'Auditoría y Calibración Completa de OBS Studio & Audio Cristalino',
+        category: 'Configuración OBS',
+        providerName: 'David Streaming Tech & Audio LAB',
+        providerId: 'prov_obs_pro_01',
+        rating: 4.9,
+        reviewsCount: 38,
+        packages: {
+          basic: { name: 'Calibración Rápida OBS', priceCop: 120000, days: 1, revs: 1, feats: ['Bitrate CBR', '1080p60', 'RNNoise'] },
+          pro: { name: 'Setup Integral Stream Pro', priceCop: 250000, days: 2, revs: 3, feats: ['Escenas animadas', 'Cam2Cam y Plugins', 'Audio VST3'] },
+          premium: { name: 'Estudio Broadcast Master', priceCop: 450000, days: 3, revs: 5, feats: ['Iluminación DMX', '2 Cámaras 4K', 'Soporte 30d'] }
+        }
+      },
+      {
+        id: 'srv_photo_01',
+        title: 'Retoque Fotográfico High-End para Galerías PPV & Club de Fans',
+        category: 'Fotografía profesional',
+        providerName: 'Retouch Lab Medellín',
+        providerId: 'prov_retouch_02',
+        rating: 5.0,
+        reviewsCount: 52,
+        packages: {
+          basic: { name: 'Pack 5 Fotos RAW', priceCop: 150000, days: 2, revs: 1, feats: ['Corrección de color', 'Piel natural', 'Exportación 4K'] },
+          pro: { name: 'Colección VIP 15 Fotos', priceCop: 320000, days: 3, revs: 2, feats: ['Dodge & burn avanzado', 'Fondo limpio', 'Miniaturas PPV'] },
+          premium: { name: 'Campaña Mensual Completa', priceCop: 600000, days: 5, revs: 3, feats: ['30 Fotos retocadas', 'Banners para sala', 'Filtro anti-fugas'] }
+        }
+      },
+      {
+        id: 'srv_light_01',
+        title: 'Diseño de Iluminación Escénica & Setup Neewer/Godox para Cabinas',
+        category: 'Iluminación profesional',
+        providerName: 'IluminaStudio Pro',
+        providerId: 'prov_light_03',
+        rating: 4.8,
+        reviewsCount: 24,
+        packages: {
+          basic: { name: 'Asesoría Remota 3 Puntos', priceCop: 90000, days: 1, revs: 1, feats: ['Luz principal, relleno y contra', 'Temperatura 5600K'] },
+          pro: { name: 'Setup Integral de Cabina', priceCop: 220000, days: 2, revs: 2, feats: ['Luces RGB de fondo', 'Eliminación de sombras', 'Preset OBS'] },
+          premium: { name: 'Iluminación Dinámica reactiva', priceCop: 400000, days: 4, revs: 3, feats: ['Automatización con tips', 'Control Elgato StreamDeck'] }
+        }
+      }
+    ];
+
+    let smActiveServices = [...initialSmServices];
+
+    let smActiveProjects = [
+      {
+        id: 'ct_sm_901',
+        title: 'Setup de OBS Studio y Filtro de Audio RNNoise',
+        providerName: 'David Streaming Tech',
+        clientName: 'Sofia Medellín (Modelo)',
+        totalCop: 250000,
+        status: 'IN_REVIEW',
+        milestones: [
+          { id: 'm1', title: 'Calibración de cámara Sony y micrófono', amountCop: 100000, status: 'APPROVED' },
+          { id: 'm2', title: 'Entrega de perfiles OBS y preset RNNoise', amountCop: 150000, status: 'DELIVERED', deliverableUrl: 'https://cdn.liveluxury.co/deliverables/obs_profile.zip' }
+        ]
+      }
+    ];
+
+    let smProcurementOrders = [
+      {
+        id: 'proc_01',
+        studio: 'LiveLuxury Studios Poblado',
+        branch: 'Sede Central (Cabinas 1 a 8)',
+        category: 'Mantenimiento de equipos',
+        description: 'Mantenimiento preventivo de cámaras 4K y fuentes de poder',
+        costCop: 1850000,
+        status: 'APPROVED'
+      },
+      {
+        id: 'proc_02',
+        studio: 'LiveLuxury Studios Laureles',
+        branch: 'Sede Laureles',
+        category: 'Configuración OBS',
+        description: 'Actualización de hardware y tarjetas capturadoras CamLink',
+        costCop: 2400000,
+        status: 'PENDING_APPROVAL'
+      }
+    ];
+
+    function switchSmSubPanel(panelKey) {
+      const panels = ['services', 'matching', 'projects', 'contracts', 'providers', 'payments', 'procurement'];
+      panels.forEach(k => {
+        const p = document.getElementById(`sm-subpanel-${k}`);
+        const tab = document.getElementById(`sm-tab-${k}`);
+        if (p) p.classList.add('hidden');
+        if (tab) {
+          tab.className = 'px-4 py-2 rounded-xl bg-[#10192a] hover:bg-[#162035] text-slate-300 border border-[#1e2a40] transition';
+        }
+      });
+
+      const targetP = document.getElementById(`sm-subpanel-${panelKey}`);
+      const targetTab = document.getElementById(`sm-tab-${panelKey}`);
+      if (targetP) targetP.classList.remove('hidden');
+      if (targetTab) {
+        targetTab.className = 'px-4 py-2 rounded-xl bg-amber-500/20 text-amber-300 border border-amber-500/40 transition';
+      }
+    }
+
+    function renderMarketplaceServicesUI() {
+      const container = document.getElementById('sm-services-container');
+      if (!container) return;
+
+      if (smActiveServices.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full p-8 rounded-2xl bg-[#10192a] border border-[#1c2a42] text-center space-y-2">
+            <span class="text-3xl">🔍</span>
+            <p class="text-sm text-slate-300 font-bold">No se encontraron servicios con los filtros aplicados</p>
+            <p class="text-xs text-slate-500">Intenta con otra categoría o amplía el rango de presupuesto.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = smActiveServices.map(srv => `
+        <div class="p-5 rounded-2xl bg-[#10192a] border border-[#1c2a42] hover:border-amber-500/40 transition space-y-4 shadow-xl flex flex-col justify-between">
+          <div class="space-y-2.5">
+            <div class="flex justify-between items-start gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                ${srv.category}
+              </span>
+              <div class="flex items-center gap-1 text-xs text-amber-400 font-bold">
+                ⭐ ${srv.rating} <span class="text-slate-500 text-[10px]">(${srv.reviewsCount})</span>
+              </div>
+            </div>
+
+            <h3 class="font-bold text-sm text-white leading-snug">${srv.title}</h3>
+            <p class="text-[11px] text-slate-400 flex items-center gap-1.5">
+              <span>👤</span> Por <span class="text-slate-200 font-semibold">${srv.providerName}</span>
+              <span class="text-emerald-400 text-[10px]" title="Identidad Verificada">✓</span>
+            </p>
+
+            <!-- Previsualización de Paquetes -->
+            <div class="p-3 rounded-xl bg-[#0c1322] border border-[#172236] space-y-2 text-xs">
+              <div class="flex justify-between items-center text-[11px]">
+                <span class="text-slate-400 font-medium">Básico:</span>
+                <span class="font-bold text-amber-300 font-mono">$${srv.packages.basic.priceCop.toLocaleString()} COP</span>
+              </div>
+              <div class="flex justify-between items-center text-[11px]">
+                <span class="text-slate-400 font-medium">Pro Recomendado:</span>
+                <span class="font-bold text-emerald-400 font-mono">$${srv.packages.pro.priceCop.toLocaleString()} COP</span>
+              </div>
+              <div class="flex justify-between items-center text-[11px]">
+                <span class="text-slate-400 font-medium">Premium VIP:</span>
+                <span class="font-bold text-indigo-300 font-mono">$${srv.packages.premium.priceCop.toLocaleString()} COP</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex gap-2 pt-2 border-t border-[#162032]">
+            <button onclick="hireServiceQuickUI('${srv.id}', 'basic')" class="flex-1 py-2 rounded-xl bg-[#162035] hover:bg-[#1f2d4a] text-slate-300 font-bold text-xs border border-[#233352] transition">
+              Ver Detalles
+            </button>
+            <button onclick="hireServiceQuickUI('${srv.id}', 'pro')" class="flex-1 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold text-xs shadow-md transition">
+              Contratar Pro
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterServicesMarketplaceUI() {
+      const q = (document.getElementById('sm-search-input')?.value || '').toLowerCase();
+      const cat = document.getElementById('sm-filter-category')?.value || '';
+      const priceMax = Number(document.getElementById('sm-filter-price')?.value) || 0;
+
+      smActiveServices = initialSmServices.filter(s => {
+        if (cat && s.category !== cat) return false;
+        if (priceMax && s.packages.basic.priceCop > priceMax) return false;
+        if (q) {
+          const matchTitle = s.title.toLowerCase().includes(q);
+          const matchProv = s.providerName.toLowerCase().includes(q);
+          const matchCat = s.category.toLowerCase().includes(q);
+          if (!matchTitle && !matchProv && !matchCat) return false;
+        }
+        return true;
+      });
+
+      renderMarketplaceServicesUI();
+    }
+
+    function runAiMatchingUI() {
+      const promptInput = document.getElementById('sm-ai-prompt');
+      const text = promptInput ? promptInput.value.trim() : '';
+      if (!text) {
+        showSystemChatNotice('⚠️ Escribe una descripción de lo que necesitas para ejecutar AI Matching.');
+        return;
+      }
+
+      const resultsContainer = document.getElementById('sm-ai-results-container');
+      if (!resultsContainer) return;
+
+      resultsContainer.classList.remove('hidden');
+      resultsContainer.innerHTML = `
+        <div class="flex items-center gap-2 text-xs text-amber-300 py-3">
+          <span class="animate-spin">⚙️</span> Analizando requisitos técnicos, credenciales y disponibilidad...
+        </div>
+      `;
+
+      setTimeout(() => {
+        let matchedCat = 'Configuración OBS';
+        let matchScore = 96;
+        let provName = 'David Streaming Tech & Audio LAB';
+
+        if (text.toLowerCase().includes('foto') || text.toLowerCase().includes('imagen')) {
+          matchedCat = 'Fotografía profesional';
+          provName = 'Retouch Lab Medellín';
+          matchScore = 98;
+        } else if (text.toLowerCase().includes('luz') || text.toLowerCase().includes('iluminac')) {
+          matchedCat = 'Iluminación profesional';
+          provName = 'IluminaStudio Pro';
+          matchScore = 94;
+        }
+
+        resultsContainer.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex justify-between items-center border-b border-[#1b2b45] pb-2">
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-bold text-white">Recomendación de AI Matching:</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/40">${matchedCat}</span>
+              </div>
+              <span class="text-xs font-bold text-emerald-400 font-mono">${matchScore}% Coincidencia</span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-[#142033] border border-[#213454] space-y-2">
+              <div class="flex justify-between items-start">
+                <div>
+                  <h4 class="font-bold text-xs text-white">${provName}</h4>
+                  <p class="text-[11px] text-slate-300 mt-0.5">Especialista verificado con más de 5 años de experiencia en transmisiones y estudios.</p>
+                </div>
+                <span class="text-xs text-amber-400 font-bold">⭐ 4.9 (48 reseñas)</span>
+              </div>
+              <div class="flex flex-wrap gap-1.5 text-[10px]">
+                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">✓ Identidad Verificada</span>
+                <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30">✓ Certificado Creator Academy</span>
+                <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">✓ Portafolio Auditado</span>
+              </div>
+              <p class="text-[11px] text-slate-400 italic">"Coincidencia exacta con tu requerimiento de audio y codificación de video sin saltos de cuadros."</p>
+            </div>
+
+            <div class="flex gap-2 justify-end">
+              <button onclick="switchSmSubPanel('services')" class="px-4 py-1.5 rounded-xl bg-[#162035] hover:bg-[#1e2d4a] text-slate-300 text-xs font-bold border border-[#233352]">
+                Explorar Catálogo
+              </button>
+              <button onclick="hireServiceQuickUI('srv_obs_01', 'pro')" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white text-xs font-bold shadow-md">
+                Solicitar Cotización Directa
+              </button>
+            </div>
+          </div>
+        `;
+      }, 400);
+    }
+
+    function renderMarketplaceProjectsUI() {
+      const container = document.getElementById('sm-projects-list');
+      if (!container) return;
+
+      container.innerHTML = smActiveProjects.map(proj => `
+        <div class="p-5 rounded-2xl bg-[#0e1626] border border-[#1b2b45] space-y-4 shadow-xl">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#18263d] pb-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <h4 class="font-bold text-sm text-white">${proj.title}</h4>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${proj.status === 'COMPLETED' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30' : 'bg-sky-500/20 text-sky-300 border border-sky-500/30'}">
+                  ${proj.status === 'COMPLETED' ? 'COMPLETADO' : 'EN REVISIÓN'}
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-400 mt-0.5">
+                Cliente: <span class="text-slate-200">${proj.clientName}</span> | Proveedor: <span class="text-amber-300 font-semibold">${proj.providerName}</span>
+              </p>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] text-slate-400 block">Total del Contrato:</span>
+              <span class="font-mono font-bold text-sm text-emerald-400">$${proj.totalCop.toLocaleString()} COP</span>
+            </div>
+          </div>
+
+          <!-- Lista de Hitos -->
+          <div class="space-y-2">
+            <span class="text-[10px] font-bold uppercase text-slate-400 tracking-wider">Hitos del Proyecto:</span>
+            <div class="space-y-2">
+              ${proj.milestones.map(m => `
+                <div class="p-3 rounded-xl bg-[#142033] border border-[#213454] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                  <div class="space-y-1">
+                    <div class="flex items-center gap-2">
+                      <span class="font-semibold text-white">${m.title}</span>
+                      <span class="px-2 py-0.2 rounded text-[10px] font-bold ${m.status === 'APPROVED' ? 'text-emerald-400 bg-emerald-500/10' : 'text-amber-300 bg-amber-500/10'}">
+                        ${m.status === 'APPROVED' ? '✓ APROBADO' : '⏳ ENTREGADO'}
+                      </span>
+                    </div>
+                    ${m.deliverableUrl ? `
+                      <div class="flex items-center gap-2 text-[11px] text-sky-400">
+                        <span>📦 Entregable con Marca de Agua:</span>
+                        <a href="${m.deliverableUrl}" target="_blank" class="underline font-mono">obs_profile.zip</a>
+                      </div>
+                    ` : ''}
+                  </div>
+
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono font-bold text-slate-300 mr-2">$${m.amountCop.toLocaleString()} COP</span>
+                    ${m.status === 'DELIVERED' ? `
+                      <button onclick="requestRevisionUI('${m.id}')" class="px-3 py-1.5 rounded-xl bg-[#162035] hover:bg-[#1f2d4a] text-slate-300 font-bold text-xs border border-[#233352]">
+                        Solicitar Revisión
+                      </button>
+                      <button onclick="approveDeliverableUI('${proj.id}', '${m.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-md">
+                        Aprobar y Liberar
+                      </button>
+                    ` : `
+                      <span class="text-[11px] text-emerald-400 font-semibold">Fondos Liberados</span>
+                    `}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function approveDeliverableUI(projectId, milestoneId) {
+      const proj = smActiveProjects.find(p => p.id === projectId);
+      if (proj) {
+        const m = proj.milestones.find(mil => mil.id === milestoneId);
+        if (m) m.status = 'APPROVED';
+        const allDone = proj.milestones.every(mil => mil.status === 'APPROVED');
+        if (allDone) proj.status = 'COMPLETED';
+      }
+      renderMarketplaceProjectsUI();
+      showSystemChatNotice('✅ Entregable aprobado y fondos liberados en Sandbox al proveedor.');
+    }
+
+    function requestRevisionUI(milestoneId) {
+      const notes = prompt('Ingresa los comentarios u observaciones para la revisión del entregable:');
+      if (notes) {
+        showSystemChatNotice(`📝 Solicitud de revisión enviada al proveedor: "${notes}"`);
+      }
+    }
+
+    function renderMarketplaceContractsUI() {
+      const container = document.getElementById('sm-contracts-list');
+      if (!container) return;
+
+      container.innerHTML = `
+        <div class="p-4 rounded-xl bg-[#10192a] border border-[#1c2a42] space-y-3">
+          <div class="flex justify-between items-center text-xs">
+            <div>
+              <span class="font-bold text-white block">Contrato #CT-2026-OBS-001</span>
+              <span class="text-[10px] text-slate-400">Partes: Sofia Medellín (Modelo) & David Streaming Tech</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Vigente</span>
+          </div>
+          <div class="p-3 rounded-lg bg-[#0c1322] font-mono text-[10px] text-slate-300 space-y-1">
+            <p><span class="text-slate-500">Hash SHA-256:</span> e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</p>
+            <p><span class="text-slate-500">Monto Bruto:</span> $250,000 COP | <span class="text-slate-500">Comisión Plataforma (10%):</span> $25,000 COP | <span class="text-slate-500">Neto Proveedor:</span> $225,000 COP</p>
+            <p><span class="text-slate-500">Jurisdicción:</span> Colombia (Ley 527/1999 de Comercio Electrónico y Firmas Digitales)</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMarketplaceProvidersUI() {
+      const container = document.getElementById('sm-providers-grid');
+      if (!container) return;
+
+      container.innerHTML = `
+        <div class="p-5 rounded-2xl bg-[#10192a] border border-[#1c2a42] space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center text-xl">
+              🎧
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-white">David Streaming Tech & Audio LAB</h4>
+              <p class="text-xs text-slate-400">Ingeniero de streaming y OBS Studio | 6 años de exp.</p>
+              <div class="flex items-center gap-2 mt-1 text-[10px]">
+                <span class="text-amber-400 font-bold">⭐ 4.9</span>
+                <span class="text-emerald-400">✓ Identidad y Estudio Verificados</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-[#0c1322] border border-[#162035] space-y-1.5 text-xs">
+            <span class="text-[10px] font-bold uppercase text-slate-400 block">Portafolio Destacado:</span>
+            <p class="text-slate-300 text-[11px]">• Setup Dual-PC 1080p60 CBR con filtros RNNoise en vivo.</p>
+            <p class="text-slate-300 text-[11px]">• Calibración de 14 cabinas para LiveLuxury Studios Poblado.</p>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#10192a] border border-[#1c2a42] space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-sky-500/20 border border-sky-500/30 flex items-center justify-center text-xl">
+              📸
+            </div>
+            <div>
+              <h4 class="font-bold text-sm text-white">Retouch Lab Medellín</h4>
+              <p class="text-xs text-slate-400">Retoque digital y revelado RAW | 8 años de exp.</p>
+              <div class="flex items-center gap-2 mt-1 text-[10px]">
+                <span class="text-amber-400 font-bold">⭐ 5.0</span>
+                <span class="text-emerald-400">✓ Empresa Verificada (NIT/RUT)</span>
+              </div>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl bg-[#0c1322] border border-[#162035] space-y-1.5 text-xs">
+            <span class="text-[10px] font-bold uppercase text-slate-400 block">Portafolio Destacado:</span>
+            <p class="text-slate-300 text-[11px]">• Retoque editorial de piel con separación de frecuencias.</p>
+            <p class="text-slate-300 text-[11px]">• Galerías PPV protegidas contra capturas no autorizadas.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMarketplaceDisputesUI() {
+      const container = document.getElementById('sm-disputes-list');
+      if (!container) return;
+
+      container.innerHTML = `
+        <div class="p-3.5 rounded-xl bg-[#162035] border border-[#233352] space-y-2">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-white">Disputa #DSP-2026-004</span>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Resuelto HITL</span>
+          </div>
+          <p class="text-slate-300 text-[11px]">Motivo: Entrega tardía no acordada en sesión de fotos de estudio.</p>
+          <p class="text-[10px] text-slate-400 font-mono">Dictamen: Reembolso parcial de $50,000 COP y extensión de entrega acordada.</p>
+        </div>
+      `;
+    }
+
+    function renderMarketplaceProcurementUI() {
+      const container = document.getElementById('sm-procurement-orders');
+      if (!container) return;
+
+      container.innerHTML = smProcurementOrders.map(ord => `
+        <div class="p-4 rounded-xl bg-[#10192a] border border-[#1c2a42] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-white text-xs">${ord.description}</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold ${ord.status === 'APPROVED' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">
+                ${ord.status === 'APPROVED' ? '✓ APROBADO' : '⏳ PENDIENTE AUTORIZACIÓN (> $2M)'}
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400">${ord.studio} - ${ord.branch} | Categoría: ${ord.category}</p>
+          </div>
+          <div class="text-right">
+            <span class="font-mono font-bold text-sm text-sky-400">$${ord.costCop.toLocaleString()} COP</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function hireServiceQuickUI(serviceId, tier) {
+      showSystemChatNotice(`💼 Servicio ${serviceId} seleccionado (Paquete ${tier.toUpperCase()}). Se ha iniciado el borrador de contratación formal.`);
+      switchSmSubPanel('projects');
+    }
+
+    function openRequestProjectModalUI() {
+      const m = document.getElementById('modal-request-project');
+      if (m) m.classList.remove('hidden');
+    }
+
+    function closeRequestProjectModalUI() {
+      const m = document.getElementById('modal-request-project');
+      if (m) m.classList.add('hidden');
+    }
+
+    function submitProjectRequestUI() {
+      const title = document.getElementById('modal-req-title')?.value;
+      const budget = document.getElementById('modal-req-budget')?.value;
+      if (!title || !budget) {
+        alert('Por favor completa el título y presupuesto del proyecto.');
+        return;
+      }
+
+      showSystemChatNotice(`📋 Proyecto "${title}" publicado en el Marketplace con presupuesto de $${Number(budget).toLocaleString()} COP.`);
+      closeRequestProjectModalUI();
+      switchSmSubPanel('services');
+    }
+
+    function registerAsProviderUI() {
+      showSystemChatNotice('📝 Formulario de postulación de proveedor 18+ iniciado. Requerirá validación documental de Identity Shield 7.0.');
+    }
+
+    function createProcurementOrderUI() {
+      const desc = prompt('Descripción del requerimiento de compras / mantenimiento para el estudio:');
+      if (desc) {
+        smProcurementOrders.unshift({
+          id: `proc_${Date.now()}`,
+          studio: 'LiveLuxury Studios Colombia',
+          branch: 'Sede Principal',
+          category: 'Mantenimiento de equipos',
+          description: desc,
+          costCop: 950000,
+          status: 'APPROVED'
+        });
+        renderMarketplaceProcurementUI();
+        showSystemChatNotice('🏢 Nueva orden de procurement registrada y aprobada bajo presupuesto.');
+      }
+    }
+
+    // Inicializar Fase 36 en carga
+    setTimeout(() => {
+      renderMarketplaceServicesUI();
+      renderMarketplaceProjectsUI();
+      renderMarketplaceContractsUI();
+      renderMarketplaceProvidersUI();
+      renderMarketplaceDisputesUI();
+      renderMarketplaceProcurementUI();
+    }, 650);
+
 
 
     // Inicializar Fase 34 en carga

@@ -85,6 +85,7 @@ import { productionLaunchEngine } from './launch/production-launch-engine.ts';
 import { aiGrowthAcquisitionEngine } from './growth/ai-growth-acquisition-engine.ts';
 import { creatorAcademyEngine } from './academy/creator-academy-engine.ts';
 import { creatorBusinessEngine } from './business-suite/creator-business-engine.ts';
+import { creatorServicesEngine } from './services-marketplace/creator-services-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -4698,7 +4699,140 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 44. 404 No Encontrado
+      // 44. FASE 36: CREATOR SERVICES MARKETPLACE 17.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/services-marketplace/overview' && req.method === 'GET') {
+        const overview = creatorServicesEngine.getMarketplaceOverview();
+        sendJson(200, { status: 'ok', data: overview });
+        return;
+      }
+
+      if (pathname === '/api/v1/services-marketplace/providers' && req.method === 'GET') {
+        const providers = creatorServicesEngine.getAllProviders();
+        sendJson(200, { status: 'ok', data: providers });
+        return;
+      }
+
+      if (pathname === '/api/v1/services-marketplace/providers/register' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = creatorServicesEngine.registerProvider(body);
+        sendJson(res.success ? 201 : 400, { status: res.success ? 'ok' : 'error', data: res.providerId, error: res.error });
+        return;
+      }
+
+      if (pathname === '/api/v1/services-marketplace/providers/verify' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const provider = creatorServicesEngine.verifyProvider(body.providerId, body);
+        sendJson(200, { status: 'ok', data: provider });
+        return;
+      }
+
+      if (pathname === '/api/v1/services-marketplace/portfolio' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const item = creatorServicesEngine.addPortfolioItem(body.providerId, body);
+        sendJson(201, { status: 'ok', data: item });
+        return;
+      }
+
+      if (pathname === '/api/v1/services-marketplace/services' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const category = urlObj.searchParams.get('category') || undefined;
+        const query = urlObj.searchParams.get('query') || undefined;
+        const maxPriceCopParam = urlObj.searchParams.get('maxPriceCop');
+        const maxPriceCop = maxPriceCopParam ? Number(maxPriceCopParam) : undefined;
+        const verifiedOnly = urlObj.searchParams.get('verifiedOnly') === 'true';
+
+        const services = creatorServicesEngine.searchServices({ category, query, maxPriceCop, verifiedOnly });
+        sendJson(200, { status: 'ok', data: services });
+        return;
+      }
+
+      if (pathname === '/api/v1/services-marketplace/services' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const service = creatorServicesEngine.createServiceListing(body.providerId, body);
+        sendJson(201, { status: 'ok', data: service });
+        return;
+      }
+
+      if (pathname === '/api/v1/services-marketplace/ai/match' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const match = creatorServicesEngine.aiMatchProfessional(body.description || '');
+        sendJson(200, { status: 'ok', data: match });
+        return;
+      }
+
+      if (pathname === '/api/v1/services-marketplace/requests' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const request = creatorServicesEngine.createProjectRequest(body);
+        sendJson(201, { status: 'ok', data: request });
+        return;
+      }
+
+      if (pathname === '/api/v1/services-marketplace/quotations' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const quotation = creatorServicesEngine.submitQuotation(body);
+        sendJson(201, { status: 'ok', data: quotation });
+        return;
+      }
+
+      if (pathname === '/api/v1/services-marketplace/contracts/accept' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const contract = creatorServicesEngine.acceptQuotationAndCreateContract(body.quotationId, body.clientId);
+        sendJson(200, { status: 'ok', data: contract });
+        return;
+      }
+
+      if (pathname === '/api/v1/services-marketplace/deliverables' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const deliverable = creatorServicesEngine.submitDeliverable(body);
+        sendJson(201, { status: 'ok', data: deliverable });
+        return;
+      }
+
+      if (pathname === '/api/v1/services-marketplace/deliverables/approve' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = creatorServicesEngine.approveDeliverableAndReleaseMilestone(body.deliverableId, body.clientId);
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/services-marketplace/deliverables/revision' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = creatorServicesEngine.requestRevision(body.deliverableId, body.clientId, body.notes);
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/services-marketplace/disputes' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const dispute = creatorServicesEngine.openDispute(body);
+        sendJson(201, { status: 'ok', data: dispute });
+        return;
+      }
+
+      if (pathname === '/api/v1/services-marketplace/disputes/resolve' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const dispute = creatorServicesEngine.resolveDispute(body.disputeId, body);
+        sendJson(200, { status: 'ok', data: dispute });
+        return;
+      }
+
+      if (pathname === '/api/v1/services-marketplace/reviews' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const review = creatorServicesEngine.submitVerifiedReview(body);
+        sendJson(201, { status: 'ok', data: review });
+        return;
+      }
+
+      if (pathname === '/api/v1/services-marketplace/procurement' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const order = creatorServicesEngine.createProcurementOrder(body);
+        sendJson(201, { status: 'ok', data: order });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 45. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {
