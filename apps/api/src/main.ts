@@ -102,6 +102,7 @@ import { productionOperationsEngine } from './production-ops/production-ops-engi
 import { masterPlatformConsolidationEngine } from './master-consolidation/master-consolidation-engine.ts';
 import { aiCodebaseIntelligenceEngine } from './codebase-intel/codebase-intel-engine.ts';
 import { enterpriseBusinessIntelligenceEngine } from './business-intelligence/enterprise-bi-engine.ts';
+import { creatorContentProtectionEngine } from './content-protection/creator-content-protection-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -6623,7 +6624,92 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 59. 404 No Encontrado
+      // 59. Creator Content Protection & Digital Rights Shield 34.0 (Fase 53)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/content-protection/overview' && req.method === 'GET') {
+        const overview = creatorContentProtectionEngine.getProtectionOverview();
+        sendJson(200, { status: 'ok', data: overview });
+        return;
+      }
+
+      if (pathname === '/api/v1/content-protection/assets/register' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const asset = creatorContentProtectionEngine.registerOriginalAsset(body);
+        sendJson(201, { status: 'ok', data: asset });
+        return;
+      }
+
+      if (pathname === '/api/v1/content-protection/rights/register' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const rights = creatorContentProtectionEngine.registerCreatorRights(body);
+        sendJson(201, { status: 'ok', data: rights });
+        return;
+      }
+
+      if (pathname === '/api/v1/content-protection/similarity/compare' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = creatorContentProtectionEngine.comparePerceptualSimilarity(body.hashA, body.hashB);
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/content-protection/signed-url/generate' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const signed = creatorContentProtectionEngine.generateSignedExpiringUrl(body);
+        sendJson(200, { status: 'ok', data: signed });
+        return;
+      }
+
+      if (pathname === '/api/v1/content-protection/watermark-config' && req.method === 'GET') {
+        const creatorId = url.searchParams.get('creatorId') || 'creator-uuid-001';
+        const config = creatorContentProtectionEngine.getWatermarkConfig(creatorId);
+        sendJson(200, { status: 'ok', data: config });
+        return;
+      }
+
+      if (pathname === '/api/v1/content-protection/watermark-config' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const config = creatorContentProtectionEngine.setWatermarkConfig(body);
+        sendJson(200, { status: 'ok', data: config });
+        return;
+      }
+
+      if (pathname === '/api/v1/content-protection/incidents/record' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const incident = creatorContentProtectionEngine.recordLeakIncident(body);
+        sendJson(201, { status: 'ok', data: incident });
+        return;
+      }
+
+      if (pathname === '/api/v1/content-protection/takedowns/prepare' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const takedown = creatorContentProtectionEngine.prepareTakedownRequest(body);
+        sendJson(201, { status: 'ok', data: takedown });
+        return;
+      }
+
+      if (pathname === '/api/v1/content-protection/takedowns/sign-off' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const signed = creatorContentProtectionEngine.signOffTakedown(body.takedownId, body.reviewerId);
+        sendJson(200, { status: 'ok', data: signed });
+        return;
+      }
+
+      if (pathname === '/api/v1/content-protection/ai-advice' && req.method === 'GET') {
+        const matchId = url.searchParams.get('matchId') || 'match-001';
+        const advice = creatorContentProtectionEngine.getAIContentMatchAdvice(matchId);
+        sendJson(200, { status: 'ok', data: advice });
+        return;
+      }
+
+      if (pathname === '/api/v1/content-protection/demonstration' && req.method === 'GET') {
+        const demo = creatorContentProtectionEngine.runMandatoryDemonstration();
+        sendJson(200, { status: 'ok', data: demo });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 60. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {

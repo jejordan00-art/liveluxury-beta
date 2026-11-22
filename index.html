@@ -185,7 +185,7 @@
 <body class="antialiased min-h-screen custom-scrollbar pb-10">
 
   <!-- ========================================================================= -->
-  <!-- BARRA SUPERIOR: ESTRUCTURA CHATURBATE + PALETA DARK LUXURY (#101018/#211A35) -->
+  <!-- BARRA SUPERIOR: CABECERA PRINCIPAL LIVELUXURY SUITE (#0b0819/#16102a) -->
   <!-- ========================================================================= -->
   <header class="bg-[#101018] border-b border-[#211A35] sticky top-0 z-50 px-4 py-2.5 shadow-2xl">
     <div class="max-w-[1700px] mx-auto flex items-center justify-between gap-4">
@@ -361,16 +361,16 @@
         <p class="text-[10px] uppercase font-bold text-zinc-500 tracking-wider mb-2">Navegación</p>
         <div class="space-y-1">
           <button onclick="switchMainTab('inicio'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-[#211A35] transition font-semibold flex items-center gap-2">
-            <span>🏠</span> Inicio
+            <span>✨</span> En Vivo
           </button>
           <button onclick="switchMainTab('descubrir'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-[#211A35] transition font-semibold flex items-center gap-2">
-            <span>🔍</span> Descubrir
+            <span>🧭</span> Explorar Salas
           </button>
           <button onclick="switchMainTab('etiquetas'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-[#211A35] transition font-semibold flex items-center gap-2">
-            <span>🏷️</span> Etiquetas
+            <span>🏷️</span> Tendencias & Tags
           </button>
           <button onclick="switchMainTab('privados'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-[#211A35] transition font-semibold flex items-center gap-2">
-            <span>🔒</span> Shows Privados
+            <span>🔒</span> Salas Privadas VIP
           </button>
           <button onclick="switchMainTab('siguiendo'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-[#EC4899] bg-[#211A35] font-bold flex items-center justify-between">
             <span class="flex items-center gap-2"><span>⭐</span> Siguiendo</span>
@@ -474,26 +474,26 @@
   <nav class="bg-[#0c0919]/95 backdrop-blur-md border-b border-[#231a3b] px-4 py-2 sticky top-[53px] z-40 shadow-lg shadow-black/30">
     <div class="max-w-[1700px] mx-auto flex items-center justify-between text-xs overflow-x-auto custom-scrollbar gap-3">
       
-      <!-- Navegación Principal Segmentada Luxury: INICIO, DESCUBRIR, ETIQUETAS, SHOWS PRIVADOS, SIGUIENDO -->
-      <div class="flex items-center space-x-1.5 p-1 rounded-2xl bg-[#140f28]/70 border border-[#261c42]/60 shadow-inner">
-        <button onclick="switchMainTab('inicio')" id="tab-nav-inicio" class="main-nav-tab px-3.5 py-1.5 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 transition-all cursor-pointer flex items-center gap-2 text-xs font-medium" title="Sala de Transmisión Principal en Vivo de Valentina Restrepo (#view-room)">
+      <!-- Navegación Principal LiveLuxury: EN VIVO, EXPLORAR SALAS, TENDENCIAS, SALAS PRIVADAS VIP, SIGUIENDO -->
+      <div class="flex items-center space-x-1.5 p-1 rounded-2xl bg-[#130e26]/80 border border-[#271d47]/70 shadow-inner">
+        <button onclick="switchMainTab('inicio')" id="tab-nav-inicio" class="main-nav-tab px-3.5 py-1.5 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 transition-all cursor-pointer flex items-center gap-2 text-xs font-semibold" title="Transmisión Principal en Vivo (#view-room)">
           <span class="text-sm">✨</span>
-          <span>Inicio</span>
+          <span>En Vivo</span>
         </button>
-        <button onclick="switchMainTab('descubrir')" id="tab-nav-descubrir" class="main-nav-tab px-3.5 py-1.5 rounded-xl text-white font-bold bg-gradient-to-r from-purple-600/35 via-pink-600/30 to-purple-600/35 border border-pink-500/50 shadow-[0_0_14px_rgba(236,72,153,0.3)] transition-all cursor-pointer flex items-center gap-2 text-xs" title="Directorio completo de modelos en vivo con contador de salas activas">
+        <button onclick="switchMainTab('descubrir')" id="tab-nav-descubrir" class="main-nav-tab px-3.5 py-1.5 rounded-xl text-white font-bold bg-gradient-to-r from-purple-600/35 via-pink-600/30 to-purple-600/35 border border-pink-500/50 shadow-[0_0_14px_rgba(236,72,153,0.3)] transition-all cursor-pointer flex items-center gap-2 text-xs" title="Directorio Global de Salas en Vivo">
           <span class="text-sm">🧭</span>
-          <span>Descubrir</span>
+          <span>Explorar Salas</span>
         </button>
-        <button onclick="switchMainTab('etiquetas')" id="tab-nav-etiquetas" class="main-nav-tab px-3.5 py-1.5 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 transition-all cursor-pointer flex items-center gap-2 text-xs font-medium" title="Explorador de Nube de Etiquetas Moderadas">
+        <button onclick="switchMainTab('etiquetas')" id="tab-nav-etiquetas" class="main-nav-tab px-3.5 py-1.5 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 transition-all cursor-pointer flex items-center gap-2 text-xs font-semibold" title="Tendencias & Categorías">
           <span class="text-sm">🏷️</span>
-          <span>Etiquetas</span>
+          <span>Tendencias</span>
         </button>
-        <button onclick="switchMainTab('privados')" id="tab-nav-privados" class="main-nav-tab px-3.5 py-1.5 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 transition-all cursor-pointer flex items-center gap-2 text-xs font-medium" title="Directorio de shows privados con filtros activos">
+        <button onclick="switchMainTab('privados')" id="tab-nav-privados" class="main-nav-tab px-3.5 py-1.5 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 transition-all cursor-pointer flex items-center gap-2 text-xs font-semibold" title="Salas Privadas VIP 1-a-1 y Grupales">
           <span class="text-sm">🔒</span>
-          <span>Shows Privados</span>
-          <span class="text-[9px] px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold">VIP</span>
+          <span>Salas Privadas VIP</span>
+          <span class="text-[9px] px-1.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold uppercase tracking-wider">VIP</span>
         </button>
-        <button onclick="switchMainTab('siguiendo')" id="tab-nav-siguiendo" class="main-nav-tab px-3.5 py-1.5 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 transition-all cursor-pointer flex items-center gap-2 text-xs font-medium" title="Filtra exclusivamente tus modelos seguidas">
+        <button onclick="switchMainTab('siguiendo')" id="tab-nav-siguiendo" class="main-nav-tab px-3.5 py-1.5 rounded-xl text-zinc-400 hover:text-white hover:bg-white/5 transition-all cursor-pointer flex items-center gap-2 text-xs font-semibold" title="Creadores en tu lista de seguimiento">
           <span class="text-sm">❤️</span>
           <span>Siguiendo</span>
           <span class="text-[10px] px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300 border border-pink-500/30 font-bold">1/15</span>
@@ -554,7 +554,7 @@
           <option value="controlled-beta">🧪 Controlled Beta Launch 29.0 (Fase 48)</option>
           <option value="production-ops">🚀 Production Operations 30.0 (Fase 49)</option>
               <option value="master-consolidation">🏛️ Master Platform Consolidation 31.0 (Fase 50)</option>
-              <option value="codebase-intel">🧠 AI Codebase Intelligence 32.0 (Fase 51)</option>\n              <option value="business-intelligence">📈 Enterprise Business Intelligence 33.0 (Fase 52)</option>
+              <option value="codebase-intel">🧠 AI Codebase Intelligence 32.0 (Fase 51)</option>\n              <option value="business-intelligence">📈 Enterprise Business Intelligence 33.0 (Fase 52)</option>\n              <option value="content-protection">🛡️ Creator Content Protection & Anti-Piracy 34.0 (Fase 53)</option>
         </select>
       </div>
 
@@ -567,67 +567,68 @@
   <div class="bg-[#090714]/95 backdrop-blur-md border-b border-[#1f1635] px-4 py-2 sticky top-[101px] z-30 shadow-md">
     <div class="max-w-[1700px] mx-auto flex flex-wrap items-center justify-between text-xs gap-3">
       
-      <!-- Categorías de Género con micro-cápsulas interactivas Luxury -->
+      <!-- Categorías de Creadores con Chips Glassmorphism Luxury -->
       <div class="flex items-center space-x-2 text-xs font-medium overflow-x-auto custom-scrollbar py-0.5">
-        <button onclick="filterGenre('all')" id="genre-all" class="genre-pill px-3 py-1.5 rounded-xl bg-[#140f25] hover:bg-[#1e1738] text-zinc-300 hover:text-white border border-[#2a1e45] text-xs flex items-center gap-1.5 transition-all cursor-pointer font-medium">
+        <button onclick="filterGenre('all')" id="genre-all" class="genre-pill px-3.5 py-1.5 rounded-xl bg-[#130e26] hover:bg-[#1f173c] text-zinc-300 hover:text-white border border-[#2a1d47] text-xs flex items-center gap-2 transition-all cursor-pointer font-medium">
           <span>✨</span> Todos
         </button>
-        <button onclick="filterGenre('chicas')" id="genre-chicas" class="genre-pill px-3 py-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold shadow-md shadow-pink-500/30 border border-pink-400/40 text-xs flex items-center gap-1.5 transition-all cursor-pointer">
-          <span>💃</span> Chicas
+        <button onclick="filterGenre('chicas')" id="genre-chicas" class="genre-pill px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold shadow-md shadow-pink-500/30 border border-pink-400/50 text-xs flex items-center gap-2 transition-all cursor-pointer">
+          <span>💃</span> Creadoras
         </button>
-        <button onclick="filterGenre('parejas')" id="genre-parejas" class="genre-pill px-3 py-1.5 rounded-xl bg-[#140f25] hover:bg-[#1e1738] text-zinc-300 hover:text-white border border-[#2a1e45] text-xs flex items-center gap-1.5 transition-all cursor-pointer font-medium">
+        <button onclick="filterGenre('parejas')" id="genre-parejas" class="genre-pill px-3.5 py-1.5 rounded-xl bg-[#130e26] hover:bg-[#1f173c] text-zinc-300 hover:text-white border border-[#2a1d47] text-xs flex items-center gap-2 transition-all cursor-pointer font-medium">
           <span>💋</span> Parejas
         </button>
-        <button onclick="filterGenre('chicos')" id="genre-chicos" class="genre-pill px-3 py-1.5 rounded-xl bg-[#140f25] hover:bg-[#1e1738] text-zinc-300 hover:text-white border border-[#2a1e45] text-xs flex items-center gap-1.5 transition-all cursor-pointer font-medium">
-          <span>🕺</span> Chicos
+        <button onclick="filterGenre('chicos')" id="genre-chicos" class="genre-pill px-3.5 py-1.5 rounded-xl bg-[#130e26] hover:bg-[#1f173c] text-zinc-300 hover:text-white border border-[#2a1d47] text-xs flex items-center gap-2 transition-all cursor-pointer font-medium">
+          <span>🕺</span> Creadores
         </button>
-        <button onclick="filterGenre('trans')" id="genre-trans" class="genre-pill px-3 py-1.5 rounded-xl bg-[#140f25] hover:bg-[#1e1738] text-zinc-300 hover:text-white border border-[#2a1e45] text-xs flex items-center gap-1.5 transition-all cursor-pointer font-medium">
-          <span>⚧️</span> Trans
+        <button onclick="filterGenre('trans')" id="genre-trans" class="genre-pill px-3.5 py-1.5 rounded-xl bg-[#130e26] hover:bg-[#1f173c] text-zinc-300 hover:text-white border border-[#2a1d47] text-xs flex items-center gap-2 transition-all cursor-pointer font-medium">
+          <span>⚧️</span> Diversidad
         </button>
       </div>
 
-      <!-- Filtros Secundarios y Región -->
-      <div class="flex items-center gap-2.5 text-[11px] overflow-x-auto py-0.5">
+      <!-- Filtros de Calidad y Selector Geográfico Internacional -->
+      <div class="flex items-center gap-3 text-[11px] overflow-x-auto py-0.5">
         <div class="flex items-center space-x-1.5">
-          <button onclick="filterSubTab('all')" id="subfilter-all" class="subfilter-pill px-2.5 py-1 rounded-xl bg-gradient-to-r from-purple-600/30 to-purple-600/20 text-white font-bold border border-purple-500/40 shadow-sm shadow-purple-500/20 transition-all cursor-pointer">
-            ✨ Todas
+          <button onclick="filterSubTab('all')" id="subfilter-all" class="subfilter-pill px-3 py-1.5 rounded-xl bg-gradient-to-r from-purple-600/30 to-purple-600/20 text-white font-bold border border-purple-500/40 shadow-sm shadow-purple-500/20 transition-all cursor-pointer">
+            ✨ Destacadas
           </button>
-          <button onclick="filterSubTab('new')" id="subfilter-new" class="subfilter-pill px-2.5 py-1 rounded-xl bg-[#151027] text-zinc-300 hover:text-white border border-[#2b2146] hover:border-purple-500/30 transition-all cursor-pointer">
-            🆕 Nuevas
+          <button onclick="filterSubTab('new')" id="subfilter-new" class="subfilter-pill px-3 py-1.5 rounded-xl bg-[#140e28] text-zinc-300 hover:text-white border border-[#2a1d48] hover:border-purple-500/40 transition-all cursor-pointer">
+            🆕 Nuevos Talentos
           </button>
-          <button onclick="filterSubTab('hd')" id="subfilter-hd" class="subfilter-pill px-2.5 py-1 rounded-xl bg-[#151027] text-emerald-400 font-bold border border-emerald-500/30 hover:bg-emerald-950/20 transition-all cursor-pointer">
-            🎥 1080p/4K
+          <button onclick="filterSubTab('hd')" id="subfilter-hd" class="subfilter-pill px-3 py-1.5 rounded-xl bg-[#140e28] text-emerald-400 font-bold border border-emerald-500/30 hover:bg-emerald-950/20 transition-all cursor-pointer">
+            🎥 4K Ultra HD
           </button>
-          <button onclick="filterSubTab('lovense')" id="subfilter-lovense" class="subfilter-pill px-2.5 py-1 rounded-xl bg-[#151027] text-pink-400 font-bold border border-pink-500/30 hover:bg-pink-950/20 transition-all cursor-pointer">
-            💗 Lovense
+          <button onclick="filterSubTab('lovense')" id="subfilter-lovense" class="subfilter-pill px-3 py-1.5 rounded-xl bg-[#140e28] text-pink-400 font-bold border border-pink-500/30 hover:bg-pink-950/20 transition-all cursor-pointer">
+            💗 Lovense Interactivo
           </button>
         </div>
 
-        <!-- Selector Geográfico Regional (Global & Países) -->
+        <!-- Selector Geográfico Global Internacional (Limpio, Sin 'co Colombia') -->
         <div class="flex items-center gap-2">
           <div class="relative">
-            <select onchange="filterByRegion(this.value)" id="cb-region-select" class="bg-[#151027] border border-[#2d2248] text-zinc-200 text-[11px] rounded-xl px-2.5 py-1.5 focus:outline-none focus:border-purple-500 shadow-sm cursor-pointer">
+            <select onchange="filterByRegion(this.value)" id="cb-region-select" class="bg-[#140e28] border border-[#2d204d] text-zinc-200 text-xs rounded-xl px-3 py-1.5 focus:outline-none focus:border-pink-500 shadow-sm cursor-pointer hover:border-purple-500/50 transition">
               <option value="all" selected>🌐 Global (Todas las regiones)</option>
-              <option value="norteamerica">🇺🇸 Norteamérica</option>
-              <option value="sudamerica">🌎 Sudamérica</option>
-              <option value="europa">🇪🇺 Europa y Rusia</option>
-              <option value="asia">🌏 Asia</option>
-              <option value="otras">🌍 Otras regiones</option>
-              <optgroup label="Países Disponibles (Filtro Internacional)">
-                <option value="colombia">🇨🇴 co Colombia</option>
-                <option value="estados_unidos">🇺🇸 us Estados Unidos</option>
-                <option value="espana">🇪🇸 es España</option>
-                <option value="mexico">🇲🇽 mx México</option>
-                <option value="brasil">🇧🇷 br Brasil</option>
-                <option value="argentina">🇦🇷 ar Argentina</option>
-                <option value="reino_unido">🇬🇧 gb Reino Unido</option>
-                <option value="francia">🇫🇷 fr Francia</option>
+              <option value="norteamerica">🌎 Norteamérica (USA / Canadá)</option>
+              <option value="sudamerica">🌎 Sudamérica & Latinoamérica</option>
+              <option value="europa">🇪🇺 Europa (UK / España / Francia)</option>
+              <option value="asia">🌏 Asia & Pacífico (Japón / Corea)</option>
+              <option value="otras">🌍 Otras regiones internacionales</option>
+              <optgroup label="Filtrar por País">
+                <option value="estados_unidos">🇺🇸 Estados Unidos</option>
+                <option value="colombia">🇨🇴 Colombia</option>
+                <option value="espana">🇪🇸 España</option>
+                <option value="mexico">🇲🇽 México</option>
+                <option value="brasil">🇧🇷 Brasil</option>
+                <option value="argentina">🇦🇷 Argentina</option>
+                <option value="reino_unido">🇬🇧 Reino Unido</option>
+                <option value="francia">🇫🇷 Francia</option>
+                <option value="japon">🇯🇵 Japón</option>
               </optgroup>
             </select>
           </div>
-          <div class="hidden sm:flex items-center gap-2 px-2.5 py-1 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-[11px]">
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-[11px]">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_#34d399]"></span>
-            <span class="text-zinc-300 font-medium"><strong class="text-white font-bold" id="cb-active-rooms-count">42</strong> salas en vivo</span>
+            <span class="text-zinc-300 font-medium"><strong class="text-white font-bold" id="cb-active-rooms-count">42</strong> salas globales</span>
           </div>
         </div>
       </div>
@@ -672,34 +673,34 @@
     </section>
 
     <!-- ========================================================================= -->
-    <!-- 2.A VISTA CHATURBATE "INICIO" (/): CUADRÍCULA DENSA DE CÁMARAS EN VIVO     -->
+    <!-- 2.A VISTA "EN VIVO" (/live/): CUADRÍCULA DE TRANSMISIONES LIVELUXURY       -->
     <!-- ========================================================================= -->
     <section id="view-discover" class="view-panel hidden space-y-4">
-      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 bg-[#191328] p-3.5 rounded-2xl border border-[#2b2146]">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-[#140e28] p-4 rounded-2xl border border-[#271d47] shadow-lg">
         <div>
-          <h2 id="discover-header-title" class="text-base font-black text-white flex items-center gap-2">
-            🎥 Cámaras en Vivo Gratuitas <span class="text-[11px] px-2.5 py-0.5 rounded-full gradient-luxury text-white">42 SALAS GLOBALES</span>
+          <h2 id="discover-header-title" class="text-base font-black text-white flex items-center gap-2.5">
+            ✨ Transmisiones Globales en Vivo <span class="text-[11px] px-3 py-0.5 rounded-full gradient-luxury text-white font-bold">42 SALAS ACTIVAS</span>
           </h2>
-          <p id="discover-header-desc" class="text-xs text-zinc-400">Haz clic en cualquier miniatura para entrar a la transmisión en vivo de la modelo (Estilo Chaturbate Inicio)</p>
+          <p id="discover-header-desc" class="text-xs text-zinc-400">Emisiones interactivas con ultra baja latencia WebRTC 1080p60, traducción automática y control táctil Lovense</p>
         </div>
-        <!-- Filtros rápidos de región y hardware en esquina derecha de Inicio (Estilo Chaturbate) -->
-        <div class="flex flex-wrap items-center gap-1.5 text-xs">
-          <select onchange="filterByRegion(this.value)" class="bg-[#211A35] border border-[#342752] text-zinc-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold">
+        <!-- Filtros rápidos de calidad y hardware -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <select onchange="filterByRegion(this.value)" class="bg-[#1f173c] border border-[#34255d] text-zinc-200 rounded-xl px-3 py-1.5 text-xs font-semibold focus:outline-none focus:border-pink-500 cursor-pointer">
             <option value="all">🌐 Todas las Regiones</option>
-            <option value="norteamerica">🇺🇸 Norteamérica</option>
+            <option value="norteamerica">🌎 Norteamérica</option>
             <option value="sudamerica">🌎 Sudamérica</option>
-            <option value="europa">🇪🇺 Europa y Rusia</option>
+            <option value="europa">🇪🇺 Europa</option>
             <option value="asia">🌏 Asia</option>
             <option value="otras">🌍 Otras regiones</option>
             <option value="colombia">🇨🇴 Colombia</option>
           </select>
-          <button onclick="filterByTagSlug('lovense')" class="px-2.5 py-1.5 rounded-xl bg-[#211A35] hover:bg-[#342752] border border-pink-500/40 text-pink-300 font-bold">💗 Con Lovense</button>
-          <button onclick="filterByTagSlug('1080p')" class="px-2.5 py-1.5 rounded-xl bg-[#211A35] hover:bg-[#342752] border border-emerald-500/40 text-emerald-300 font-bold">🎥 HD / 4K</button>
-          <button onclick="filterByTagSlug('all')" class="px-2.5 py-1.5 rounded-xl bg-[#211A35] hover:bg-[#342752] border border-[#342752] text-zinc-300">Ver Todas</button>
+          <button onclick="filterByTagSlug('lovense')" class="px-3 py-1.5 rounded-xl bg-[#1f173c] hover:bg-[#2d2254] border border-pink-500/40 text-pink-300 font-bold transition">💗 Lovense Activo</button>
+          <button onclick="filterByTagSlug('1080p')" class="px-3 py-1.5 rounded-xl bg-[#1f173c] hover:bg-[#2d2254] border border-emerald-500/40 text-emerald-300 font-bold transition">🎥 Ultra HD</button>
+          <button onclick="filterByTagSlug('all')" class="px-3 py-1.5 rounded-xl bg-[#1f173c] hover:bg-[#2d2254] border border-[#34255d] text-zinc-300 transition">Ver Todas</button>
         </div>
       </div>
 
-      <!-- Cuadrícula Principal de Miniaturas en Vivo (4 Columnas Densas Estilo Chaturbate) -->
+      <!-- Cuadrícula Principal de Transmisiones en Vivo (Directorio Global LiveLuxury) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <!-- Cam 1: valentina_cams -->
         <article data-followed="true" data-tags="español inglés colombia 1080p 4k lovense baile música conversación medellín" class="model-card-item genre-chicas priv-solo priv-grupal priv-password bg-[#191328] border border-[#2b2146] rounded-xl overflow-hidden hover:border-[#EC4899] transition cursor-pointer shadow-lg group" onclick="openChaturbateRoom('Valentina Restrepo', 'valentina_cams', 'Medellín, Antioquia', true, 842)">
@@ -723,24 +724,24 @@
           </div>
         </article>
 
-        <!-- Cam 2: camila_bogota -->
-        <article data-followed="false" data-tags="español colombia 1080p lovense conversación bogotá" class="model-card-item genre-chicas priv-solo priv-grupal bg-[#191328] border border-[#2b2146] rounded-xl overflow-hidden hover:border-[#EC4899] transition cursor-pointer shadow-lg group" onclick="openChaturbateRoom('Camila Gómez', 'camila_bogota', 'Bogotá D.C.', true, 420)">
+        <!-- Cam 2: jessica_miami -->
+        <article data-followed="false" data-tags="inglés español usa 1080p 4k lovense miami norteamerica" class="model-card-item genre-chicas priv-solo priv-grupal bg-[#191328] border border-[#2b2146] rounded-xl overflow-hidden hover:border-[#EC4899] transition cursor-pointer shadow-lg group" onclick="openChaturbateRoom('Jessica Collins', 'jessica_miami', 'Miami, USA', true, 920)">
           <div class="relative aspect-video bg-[#101018] flex items-center justify-center overflow-hidden">
-            <span class="absolute top-2 left-2 bg-emerald-600 text-white text-[9px] font-black px-2 py-0.5 rounded uppercase z-10">HD 1080p</span>
-            <span class="absolute top-2 right-2 bg-purple-600/90 text-white text-[9px] font-bold px-2 py-0.5 rounded z-10">👥 GRUPAL</span>
-            <div class="text-5xl group-hover:scale-110 transition duration-300">🌺</div>
+            <span class="absolute top-2 left-2 bg-emerald-600 text-white text-[9px] font-black px-2 py-0.5 rounded uppercase z-10">HD 1080p60</span>
+            <span class="absolute top-2 right-2 bg-pink-600/90 text-white text-[9px] font-bold px-2 py-0.5 rounded z-10">💗 LOVENSE</span>
+            <div class="text-5xl group-hover:scale-110 transition duration-300">🌴</div>
             <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-2 flex justify-between items-end text-[10px] text-zinc-200 font-mono">
-              <span>22 ♀ 🇨🇴</span>
-              <span>2.3 hrs • 👥 420</span>
+              <span>23 ♀ 🇺🇸</span>
+              <span>1.2 hrs • 👥 920</span>
             </div>
           </div>
           <div class="p-3 space-y-1">
             <div class="flex justify-between items-center">
-              <strong class="text-sm text-[#EC4899] group-hover:underline font-bold">camila_bogota</strong>
+              <strong class="text-sm text-[#EC4899] group-hover:underline font-bold">jessica_miami</strong>
               <span class="text-[10px] text-emerald-400 font-bold">● EN VIVO</span>
             </div>
             <p class="text-[11px] text-zinc-300 line-clamp-2 leading-snug">
-              Noche de lluvia en Bogotá, ven a calentarme 🔥 <span class="text-purple-300">#español #bogotá #lovense #conversación</span>
+              Miami sunset vibes & special goal tonight ✨ <span class="text-purple-300">#miami #usa #1080p #lovense</span>
             </p>
           </div>
         </article>
@@ -852,23 +853,23 @@
           </div>
         </article>
 
-        <!-- Cam 8: mariana_duarte -->
-        <article data-followed="false" data-tags="español colombia 4k conversación barranquilla chicas" class="model-card-item genre-chicas priv-solo priv-password bg-[#191328] border border-[#2b2146] rounded-xl overflow-hidden hover:border-[#EC4899] transition cursor-pointer shadow-lg group" onclick="openChaturbateRoom('Mariana Duarte', 'mariana_duarte', 'Barranquilla, Atlántico', true, 395)">
+        <!-- Cam 8: elena_london -->
+        <article data-followed="false" data-tags="inglés europa reino_unido london 4k 60fps conversación chicas" class="model-card-item genre-chicas priv-solo priv-password bg-[#191328] border border-[#2b2146] rounded-xl overflow-hidden hover:border-[#EC4899] transition cursor-pointer shadow-lg group" onclick="openChaturbateRoom('Elena Vance', 'elena_london', 'Londres, Reino Unido', true, 650)">
           <div class="relative aspect-video bg-[#101018] flex items-center justify-center overflow-hidden">
             <span class="absolute top-2 left-2 bg-emerald-600 text-white text-[9px] font-black px-2 py-0.5 rounded uppercase z-10">4K 60FPS</span>
-            <div class="text-5xl group-hover:scale-110 transition duration-300">🦋</div>
+            <div class="text-5xl group-hover:scale-110 transition duration-300">🇬🇧</div>
             <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent p-2 flex justify-between items-end text-[10px] text-zinc-200 font-mono">
-              <span>24 ♀ 🇨🇴</span>
-              <span>1.1 hrs • 👥 395</span>
+              <span>24 ♀ 🇬🇧</span>
+              <span>1.5 hrs • 👥 650</span>
             </div>
           </div>
           <div class="p-3 space-y-1">
             <div class="flex justify-between items-center">
-              <strong class="text-sm text-[#EC4899] group-hover:underline font-bold">mariana_duarte</strong>
+              <strong class="text-sm text-[#EC4899] group-hover:underline font-bold">elena_london</strong>
               <span class="text-[10px] text-emerald-400 font-bold">● EN VIVO</span>
             </div>
             <p class="text-[11px] text-zinc-300 line-clamp-2 leading-snug">
-              Tarde costeña en 4K, pide tu canción favorita 🎵 <span class="text-purple-300">#barranquilla #4k #conversación #español</span>
+              Cozy London evening stream in 4K • Acoustic guitar & chat ☕ <span class="text-purple-300">#london #uk #4k #english</span>
             </p>
           </div>
         </article>
@@ -969,12 +970,12 @@
     </section>
 
     <!-- ========================================================================= -->
-    <!-- 2.B VISTA CHATURBATE "DESCUBRIR" (/discover/): CARRUSELES TEMÁTICOS        -->
+    <!-- 2.B VISTA "EXPLORAR" (/discover/): COLECCIONES TEMÁTICAS LIVELUXURY        -->
     <!-- ========================================================================= -->
     <section id="view-cb-discover" class="view-panel hidden space-y-6">
       <div class="bg-[#191328] border border-[#2b2146] rounded-2xl p-4 flex flex-wrap justify-between items-center gap-3">
         <div>
-          <h2 class="text-lg font-black text-white">🔍 Descubrir Cámaras por Colecciones (Chaturbate Discover)</h2>
+          <h2 class="text-lg font-black text-white">🔍 Explorar Creadores por Colecciones Temáticas</h2>
           <p class="text-xs text-zinc-400">Explora carruseles temáticos curados en tiempo real: Juguetes Interactivos, Nuevas Modelos, Juegos de Sala y Regiones</p>
         </div>
         <button onclick="switchMainTab('inicio')" class="px-3.5 py-1.5 rounded-xl bg-[#211A35] border border-[#342752] text-xs font-bold text-purple-300 hover:text-white">
@@ -1055,12 +1056,12 @@
     </section>
 
     <!-- ========================================================================= -->
-    <!-- 2.C VISTA CHATURBATE "ETIQUETAS" (/tags/): DIRECTORIO CON CONTEO DE SALAS  -->
+    <!-- 2.C VISTA "TENDENCIAS & TAGS" (/tags/): DIRECTORIO GLOBAL LIVELUXURY       -->
     <!-- ========================================================================= -->
     <section id="view-cb-tags" class="view-panel hidden space-y-5">
       <div class="bg-[#191328] border border-[#2b2146] rounded-2xl p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
         <div>
-          <h2 class="text-lg font-black text-white">🏷️ Directorio Oficial de Etiquetas en Vivo (Chaturbate /tags/)</h2>
+          <h2 class="text-lg font-black text-white">🏷️ Tendencias & Categorías Populares en Vivo</h2>
           <p class="text-xs text-zinc-400">Haz clic en cualquier etiqueta para abrir las cámaras que están transmitiendo bajo ese hashtag ahora mismo</p>
         </div>
         <div class="flex items-center gap-2 text-xs">
@@ -1133,13 +1134,13 @@
     </section>
 
     <!-- ========================================================================= -->
-    <!-- 2.D VISTA CHATURBATE "SHOWS PRIVADOS" (/spy-on-cams/): ESPIAR PRIVADOS     -->
+    <!-- 2.D VISTA "SALAS PRIVADAS VIP" (/vip-rooms/): SHOWS EXCLUSIVOS LIVELUXURY  -->
     <!-- ========================================================================= -->
     <section id="view-cb-privates" class="view-panel hidden space-y-5">
       <div class="bg-[#191328] border border-amber-500/40 rounded-2xl p-4 flex flex-wrap justify-between items-center gap-3">
         <div>
           <h2 class="text-lg font-black text-white flex items-center gap-2">
-            🕵️ Cámaras en Show Privado Ahora Mismo (Chaturbate Spy on Cams)
+            🔒 Salas Privadas VIP en Transmisión Exclusiva
           </h2>
           <p class="text-xs text-zinc-400">Estas modelos están realizando un Show Privado 1-a-1 o Grupal en este instante y permiten que otros espectadores espíen en vivo</p>
         </div>
@@ -1209,7 +1210,7 @@
     </section>
 
     <!-- ========================================================================= -->
-    <!-- 2.E VISTA CHATURBATE "SIGUIENDO (1/15)" (/followed-cams/): ONLINE & OFFLINE -->
+    <!-- 2.E VISTA "SIGUIENDO": CREADORES FAVORITOS (ONLINE & OFFLINE)             -->
     <!-- ========================================================================= -->
     <section id="view-cb-following" class="view-panel hidden space-y-6">
       <!-- 1. Modelos Seguidas EN VIVO Ahora (1 de 15) -->
@@ -21929,7 +21930,381 @@
         </div>
       </div>
 
+    </section>\n
+    <!-- =============================================================
+         FASE 53: CREATOR CONTENT PROTECTION & DIGITAL RIGHTS SHIELD 34.0
+         ============================================================= -->
+    <section id="view-content-protection" class="view-panel hidden space-y-6">
+      
+      <!-- HEADER CON ESTILO LUXURY CRIMSON OBSIDIAN & RUBY GOLD -->
+      <div class="p-6 rounded-2xl bg-gradient-to-r from-[#1c080e] via-[#260e16] to-[#12081d] border border-rose-500/40 shadow-2xl relative overflow-hidden">
+        <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[10px] font-extrabold uppercase tracking-wider border border-rose-500/40">
+                🛡️ FASE 53 — DIGITAL RIGHTS SHIELD 34.0
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold border border-amber-500/40">
+                USC 2257 / LEY 679 VERIFIED
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 text-[10px] font-bold border border-purple-500/40">
+                HMAC SIGNED URLS (TTL)
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 text-[10px] font-bold border border-cyan-500/40">
+                PHASH SIMILARITY ENGINE
+              </span>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-rose-200 via-pink-300 to-amber-200 tracking-tight">
+              Creator Content Protection, Anti-Piracy & Digital Rights Shield 34.0
+            </h2>
+            <p class="text-xs text-zinc-300 max-w-3xl leading-relaxed">
+              Protección multimedia integral para creadores: huellas digitales SHA-256/pHash, marcas de agua forenses con ID seudónimo, URLs firmadas temporales con expiración TTL, control de acceso privado, gestión de consentimientos USC 2257, registro de incidentes de filtración y centro de reclamaciones DMCA con aprobación humana obligatoria (HITL).
+            </p>
+          </div>
+          
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 self-stretch md:self-auto">
+            <button onclick="runProtectionDemonstrationUI()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 text-white font-extrabold text-xs shadow-lg shadow-rose-500/20 transition cursor-pointer flex items-center justify-center gap-1.5">
+              <span>⚡ Demostración 16 Pasos</span>
+            </button>
+            <button onclick="switchView('discover')" class="px-3.5 py-2 rounded-xl bg-[#230d15] hover:bg-[#34131f] text-zinc-300 hover:text-white border border-[#441a29] text-xs font-semibold transition cursor-pointer">
+              ✕ Cerrar
+            </button>
+          </div>
+        </div>
+        
+        <!-- Indicador de Invariantes y Descargo de Responsabilidad -->
+        <div class="mt-4 pt-3 border-t border-[#341421] flex flex-wrap items-center gap-4 text-[11px] text-zinc-300">
+          <span class="flex items-center gap-1 text-rose-300 font-bold">
+            <span class="w-2 h-2 rounded-full bg-rose-400 animate-pulse"></span> URLs Firmadas Temporales con Expiración TTL
+          </span>
+          <span class="flex items-center gap-1 text-amber-300 font-bold">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span> Marcas Forenses con Cero PII Expuesta
+          </span>
+          <span class="flex items-center gap-1 text-purple-300 font-bold">
+            <span class="w-2 h-2 rounded-full bg-purple-400"></span> Takedowns DMCA: Aprobación Humana (HITL)
+          </span>
+          <span class="text-[10px] text-zinc-400 italic">
+            ⚠️ Ninguna protección web garantiza 100% de bloqueo de capturas externas; combinamos prevención, evidencia y procedimientos legales.
+          </span>
+        </div>
+      </div>
+
+      <!-- SUB-BARRA DE NAVEGACIÓN DE CONTENT PROTECTION -->
+      <div class="flex flex-wrap items-center gap-2 border-b border-[#311320] pb-2 text-xs">
+        <button onclick="switchContentProtectionSubTab('overview')" id="cp-subtab-btn-overview" class="cp-subtab-btn px-4 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 text-white font-extrabold shadow-md shadow-rose-500/20 transition cursor-pointer">
+          📊 Visión General del Escudo
+        </button>
+        <button onclick="switchContentProtectionSubTab('rights')" id="cp-subtab-btn-rights" class="cp-subtab-btn px-4 py-2 rounded-xl bg-[#180a13] hover:bg-[#250f1d] text-zinc-300 hover:text-white border border-[#36152b] transition cursor-pointer font-medium">
+          📜 Derechos & Consentimiento 2257
+        </button>
+        <button onclick="switchContentProtectionSubTab('watermark')" id="cp-subtab-btn-watermark" class="cp-subtab-btn px-4 py-2 rounded-xl bg-[#180a13] hover:bg-[#250f1d] text-zinc-300 hover:text-white border border-[#36152b] transition cursor-pointer font-medium">
+          🎨 Watermark Studio
+        </button>
+        <button onclick="switchContentProtectionSubTab('signed')" id="cp-subtab-btn-signed" class="cp-subtab-btn px-4 py-2 rounded-xl bg-[#180a13] hover:bg-[#250f1d] text-zinc-300 hover:text-white border border-[#36152b] transition cursor-pointer font-medium">
+          🔐 URLs Firmadas & Entrega Segura
+        </button>
+        <button onclick="switchContentProtectionSubTab('incidents')" id="cp-subtab-btn-incidents" class="cp-subtab-btn px-4 py-2 rounded-xl bg-[#180a13] hover:bg-[#250f1d] text-zinc-300 hover:text-white border border-[#36152b] transition cursor-pointer font-medium">
+          🚨 Registro de Filtraciones & Evidencia
+        </button>
+        <button onclick="switchContentProtectionSubTab('takedowns')" id="cp-subtab-btn-takedowns" class="cp-subtab-btn px-4 py-2 rounded-xl bg-[#180a13] hover:bg-[#250f1d] text-zinc-300 hover:text-white border border-[#36152b] transition cursor-pointer font-medium">
+          ⚖️ Takedowns & Plantillas DMCA (HITL)
+        </button>
+      </div>
+
+      <!-- PANEL 1: OVERVIEW & MÉTRICAS CLAVE -->
+      <div id="cp-panel-overview" class="cp-panel-content space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          
+          <div class="p-4 rounded-xl bg-[#190912]/80 border border-rose-500/30 space-y-2">
+            <div class="flex items-center justify-between text-zinc-400 text-xs">
+              <span class="font-bold">Activos Protegidos</span>
+              <span class="text-rose-400 font-mono text-[10px] bg-rose-950/60 px-2 py-0.5 rounded-full border border-rose-500/30">Cifrado AES-256</span>
+            </div>
+            <div class="text-2xl font-black text-white font-mono">142 items</div>
+            <div class="text-[11px] text-zinc-400">Fotos RAW, Videos 1080p60 y Bóvedas PPV</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#190912]/80 border border-amber-500/30 space-y-2">
+            <div class="flex items-center justify-between text-zinc-400 text-xs">
+              <span class="font-bold">Expedientes USC 2257</span>
+              <span class="text-amber-400 font-mono text-[10px] bg-amber-950/60 px-2 py-0.5 rounded-full border border-amber-500/30">100% Verificados</span>
+            </div>
+            <div class="text-2xl font-black text-amber-300 font-mono">142 registros</div>
+            <div class="text-[11px] text-zinc-400">Mayoría de edad y consentimientos firmados</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#150a21]/80 border border-purple-500/30 space-y-2">
+            <div class="flex items-center justify-between text-zinc-400 text-xs">
+              <span class="font-bold">Incidentes Registrados</span>
+              <span class="text-purple-400 font-mono text-[10px] bg-purple-950/60 px-2 py-0.5 rounded-full border border-purple-500/30">Cadena Custodia</span>
+            </div>
+            <div class="text-2xl font-black text-purple-300 font-mono">3 casos</div>
+            <div class="text-[11px] text-zinc-400">Sellados con hash inmutable SHA-256</div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#0a181f]/80 border border-cyan-500/30 space-y-2">
+            <div class="flex items-center justify-between text-zinc-400 text-xs">
+              <span class="font-bold">Takedowns Preparados</span>
+              <span class="text-cyan-400 font-mono text-[10px] bg-cyan-950/60 px-2 py-0.5 rounded-full border border-cyan-500/30">HITL Aprobado</span>
+            </div>
+            <div class="text-2xl font-black text-cyan-300 font-mono">2 aprobados</div>
+            <div class="text-[11px] text-zinc-400">1 caso en investigación técnica previa</div>
+          </div>
+
+        </div>
+
+        <!-- Pipeline de Protección de Contenido -->
+        <div class="p-5 rounded-2xl bg-[#180913]/70 border border-[#341421] space-y-4">
+          <h3 class="text-sm font-black text-rose-300 flex items-center gap-2">
+            <span>🛡️</span> Pipeline Integral de Protección de Contenido 34.0
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-[#220d1a] border border-[#441834] space-y-1">
+              <div class="font-bold text-white flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-rose-500/20 text-rose-300 flex items-center justify-center text-[10px]">1</span>
+                <span>Ingesta & RAW</span>
+              </div>
+              <p class="text-[11px] text-zinc-400">Aislamiento de originales en Media Vault cifrado AES-256. Prohibido acceso directo público.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#220d1a] border border-[#441834] space-y-1">
+              <div class="font-bold text-white flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-300 flex items-center justify-center text-[10px]">2</span>
+                <span>Huella Dual</span>
+              </div>
+              <p class="text-[11px] text-zinc-400">Extracción de SHA-256 (exacto) y perceptual hash pHash 64-bit para similitud visual ante recortes.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#220d1a] border border-[#441834] space-y-1">
+              <div class="font-bold text-white flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-purple-500/20 text-purple-300 flex items-center justify-center text-[10px]">3</span>
+                <span>Marca Forense</span>
+              </div>
+              <p class="text-[11px] text-zinc-400">Marca visible personalizable y marca forense individualizada con ID seudónimo (cero PII expuesta).</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#220d1a] border border-[#441834] space-y-1">
+              <div class="font-bold text-white flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-[10px]">4</span>
+                <span>Entrega HMAC</span>
+              </div>
+              <p class="text-[11px] text-zinc-400">Generación de URLs temporales firmadas con TTL de 15 min. No existen enlaces estáticos públicos.</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#220d1a] border border-[#441834] space-y-1">
+              <div class="font-bold text-white flex items-center gap-1.5">
+                <span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-[10px]">5</span>
+                <span>Respuesta DMCA</span>
+              </div>
+              <p class="text-[11px] text-zinc-400">Detección de filtraciones, preservación de cadena de custodia y emisión de takedowns firmados con HITL.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 2: REGISTRO DE DERECHOS & CONSENTIMIENTO -->
+      <div id="cp-panel-rights" class="cp-panel-content hidden space-y-6">
+        <div class="p-5 rounded-2xl bg-[#180913]/70 border border-[#341421] space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="text-sm font-black text-amber-300 flex items-center gap-2">
+              <span>📜</span> Registro Canónico de Derechos y Expedientes USC 2257
+            </h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold border border-emerald-500/40">
+              CUMPLIMIENTO LEGAL CERTIFICADO
+            </span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse font-mono">
+              <thead>
+                <tr class="border-b border-[#36152b] text-zinc-400 text-[11px]">
+                  <th class="py-2.5 px-3">Activo</th>
+                  <th class="py-2.5 px-3">Titular Declarada</th>
+                  <th class="py-2.5 px-3">Participantes 18+</th>
+                  <th class="py-2.5 px-3">Expediente USC 2257</th>
+                  <th class="py-2.5 px-3">Licencia</th>
+                  <th class="py-2.5 px-3">Estado</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[#2a1022] text-[11px]">
+                <tr>
+                  <td class="py-2.5 px-3 text-white font-sans font-bold">Sesión Estudio Velvet - Foto 1</td>
+                  <td class="py-2.5 px-3 text-rose-300">Valentina Restrepo</td>
+                  <td class="py-2.5 px-3 text-emerald-400">Valentina_Luxury (Verificada 18+)</td>
+                  <td class="py-2.5 px-3 text-purple-300">USC-2257-2026-VAL-001</td>
+                  <td class="py-2.5 px-3 text-amber-300">EXCLUSIVE_CREATOR</td>
+                  <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">ACTIVO</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 text-white font-sans font-bold">Sesión Velvet Gold - Video Clip</td>
+                  <td class="py-2.5 px-3 text-rose-300">Valentina Restrepo</td>
+                  <td class="py-2.5 px-3 text-emerald-400">Valentina_Luxury (Verificada 18+)</td>
+                  <td class="py-2.5 px-3 text-purple-300">USC-2257-2026-VAL-002</td>
+                  <td class="py-2.5 px-3 text-amber-300">EXCLUSIVE_CREATOR</td>
+                  <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">ACTIVO</span></td>
+                </tr>
+                <tr>
+                  <td class="py-2.5 px-3 text-white font-sans font-bold">Colaboración Dúo VIP Bogotá</td>
+                  <td class="py-2.5 px-3 text-rose-300">Valentina & Laura</td>
+                  <td class="py-2.5 px-3 text-emerald-400">Ambas Verificadas 18+</td>
+                  <td class="py-2.5 px-3 text-purple-300">USC-2257-2026-DUO-014</td>
+                  <td class="py-2.5 px-3 text-amber-300">STUDIO_CO_OWNERSHIP</td>
+                  <td class="py-2.5 px-3"><span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">ACTIVO</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 3: WATERMARK CONFIGURATION STUDIO -->
+      <div id="cp-panel-watermark" class="cp-panel-content hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="p-5 rounded-2xl bg-[#180913]/70 border border-[#341421] space-y-4">
+            <h3 class="text-sm font-black text-rose-300 flex items-center gap-2">
+              <span>🎨</span> Configuración de Marca de Agua de Creadora
+            </h3>
+            <div class="space-y-3 text-xs">
+              <div>
+                <label class="text-zinc-300 font-bold block mb-1">Texto de la Marca:</label>
+                <input type="text" id="cp-wm-text-input" value="© Valentina_Luxury • LiveLuxury Verified" oninput="updateWatermarkPreviewUI()" class="w-full bg-[#12050e] border border-[#3b172a] rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-rose-500">
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="text-zinc-300 font-bold block mb-1">Posición en Pantalla:</label>
+                  <select id="cp-wm-pos-select" onchange="updateWatermarkPreviewUI()" class="w-full bg-[#12050e] border border-[#3b172a] rounded-xl px-3 py-2 text-white font-medium focus:outline-none focus:border-rose-500">
+                    <option value="BOTTOM_RIGHT" selected>Esquina Inferior Derecha</option>
+                    <option value="BOTTOM_LEFT">Esquina Inferior Izquierda</option>
+                    <option value="TOP_RIGHT">Esquina Superior Derecha</option>
+                    <option value="TOP_LEFT">Esquina Superior Izquierda</option>
+                    <option value="CENTER">Centro (Anti-Rip Translúcido)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="text-zinc-300 font-bold block mb-1">Opacidad: <span id="cp-wm-opacity-val" class="text-rose-400 font-mono">75%</span></label>
+                  <input type="range" id="cp-wm-opacity-range" min="20" max="100" value="75" oninput="updateWatermarkPreviewUI()" class="w-full accent-rose-500 mt-2">
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-[#230d1a] border border-[#441834] flex items-center justify-between">
+                <div>
+                  <div class="font-bold text-white">Marca Forense Seudónima de Espectador</div>
+                  <div class="text-[10px] text-zinc-400">Incrusta hash único del espectador (cero PII) para identificar fugas</div>
+                </div>
+                <input type="checkbox" id="cp-wm-forensic-check" checked onchange="updateWatermarkPreviewUI()" class="w-4 h-4 accent-rose-500 cursor-pointer">
+              </div>
+            </div>
+          </div>
+
+          <!-- Previsualización en Vivo de la Marca de Agua -->
+          <div class="p-5 rounded-2xl bg-[#180913]/70 border border-[#341421] space-y-3">
+            <h3 class="text-sm font-black text-white flex items-center gap-2">
+              <span>👁️</span> Previsualización en Tiempo Real
+            </h3>
+            <div class="relative w-full h-56 rounded-xl bg-gradient-to-br from-[#100612] via-[#220a1c] to-[#0d0411] border border-[#441834] overflow-hidden flex items-center justify-center shadow-inner">
+              <!-- Elemento Simulado de Video/Foto -->
+              <div class="text-center space-y-1">
+                <span class="text-4xl">📸</span>
+                <div class="text-xs font-bold text-zinc-400">Contenido Multimedia 1080p60 Protegido</div>
+              </div>
+              <!-- Watermark Overlay Reactivo -->
+              <div id="cp-watermark-overlay" class="absolute bottom-3 right-3 text-xs font-mono font-bold text-white bg-black/40 px-2 py-1 rounded backdrop-blur-sm border border-white/20 transition-all pointer-events-none">
+                © Valentina_Luxury • LiveLuxury Verified <span class="text-rose-400 text-[10px]">[vid:f7a1c9e8]</span>
+              </div>
+            </div>
+            <div class="text-[11px] text-zinc-400 text-center">
+              La marca se genera dinámicamente en el reproductor y en transcodificación sin alterar el archivo original RAW.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 4: URLS FIRMADAS & ENTREGA SEGURA -->
+      <div id="cp-panel-signed" class="cp-panel-content hidden space-y-6">
+        <div class="p-5 rounded-2xl bg-[#180913]/70 border border-[#341421] space-y-4">
+          <h3 class="text-sm font-black text-cyan-300 flex items-center gap-2">
+            <span>🔐</span> Generador y Validador de URLs Firmadas HMAC (TTL)
+          </h3>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            Las galerías privadas y transmisiones PPV se distribuyen exclusivamente mediante URLs temporales firmadas con HMAC SHA-256. No existen enlaces permanentes indexables por motores de búsqueda ni bots externos.
+          </p>
+          <div class="space-y-3">
+            <button onclick="generateSignedUrlDemoUI()" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-extrabold text-xs transition cursor-pointer">
+              ⚡ Generar URL Firmada de Demostración (TTL: 900s)
+            </button>
+            <div id="cp-signed-url-result" class="p-3.5 rounded-xl bg-[#0e1621] border border-[#1b3447] text-xs font-mono text-cyan-300 break-all space-y-1.5 hidden">
+              <div class="text-[10px] text-zinc-400 uppercase font-bold">URL Firmada Generada:</div>
+              <div id="cp-signed-url-text" class="text-white text-[11px]"></div>
+              <div class="flex flex-wrap gap-4 pt-1 text-[10px] text-zinc-400">
+                <span>Expiración: <strong class="text-emerald-400 font-mono" id="cp-signed-exp">15 min</strong></span>
+                <span>Firma HMAC: <strong class="text-purple-300 font-mono" id="cp-signed-sig">SHA-256 Verificado</strong></span>
+                <span>Marca Forense: <strong class="text-amber-300 font-mono" id="cp-signed-vid">vid:f7a1c9e8b2d4</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 5: REGISTRO DE FILTRACIONES & EVIDENCIA -->
+      <div id="cp-panel-incidents" class="cp-panel-content hidden space-y-6">
+        <div class="p-5 rounded-2xl bg-[#180913]/70 border border-[#341421] space-y-4">
+          <h3 class="text-sm font-black text-rose-300 flex items-center gap-2">
+            <span>🚨</span> Incidentes de Filtración Documentados con Cadena de Custodia
+          </h3>
+          <div class="space-y-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-[#220d1a] border border-[#441834] space-y-2 font-mono">
+              <div class="flex justify-between items-start">
+                <div>
+                  <span class="text-white font-bold font-sans text-sm">INC-LEAK-2026-001</span>
+                  <div class="text-zinc-400 text-[11px]">Activo: Sesión Estudio Velvet - Foto 1</div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[10px] font-bold border border-rose-500/40">RIESGO CRÍTICO</span>
+              </div>
+              <div class="text-[11px] text-zinc-300">
+                <div>URL Infractora: <a href="javascript:void(0)" class="text-rose-400 underline">https://external-leak-site-synthetic.test/vault/photo-1.jpg</a></div>
+                <div>Hash Cadena Custodia: <span class="text-purple-300">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</span></div>
+                <div>Estado Actual: <strong class="text-amber-400">TAKEDOWN PREPARADO (EN ESPERA HITL)</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL 6: TAKEDOWNS & PLANTILLAS DMCA (HITL) -->
+      <div id="cp-panel-takedowns" class="cp-panel-content hidden space-y-6">
+        <div class="p-5 rounded-2xl bg-[#180913]/70 border border-[#341421] space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="text-sm font-black text-rose-300 flex items-center gap-2">
+              <span>⚖️</span> Centro de Solicitudes de Retirada (Takedown Center)
+            </h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-purple-500/20 text-purple-300 text-[10px] font-bold border border-purple-500/40">
+              REGLA 19: HITL OBLIGATORIO
+            </span>
+          </div>
+          
+          <div class="p-4 rounded-xl bg-[#220d1a] border border-[#441834] space-y-3 text-xs">
+            <div class="flex justify-between items-start font-mono">
+              <div>
+                <span class="text-white font-bold font-sans text-sm">TKD-2026-001 • DMCA 512(c) Notice</span>
+                <div class="text-zinc-400 text-[11px]">Destinatario: Legal / Abuse Agent at ExternalHost.test</div>
+              </div>
+              <span id="cp-tkd-status-badge" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold border border-amber-500/40">
+                PREPARADO (PENDIENTE HITL)
+              </span>
+            </div>
+            <div class="p-3 rounded-lg bg-[#140610] border border-[#321125] text-zinc-300 font-mono text-[11px] leading-relaxed max-h-36 overflow-y-auto">
+              OFFICIAL NOTICE OF COPYRIGHT INFRINGEMENT & TAKEDOWN DEMAND<br>
+              Notice Type: DMCA_512C / Non-Consensual Leak Protection<br>
+              Infringing URL: https://external-leak-site-synthetic.test/vault/photo-1.jpg<br>
+              Authorized Creator: Valentina_Luxury (creator-uuid-001)<br>
+              Declaration: Under penalty of perjury, the undersigned certifies that the reported material is non-consensually distributed and infringes digital rights registered under LiveLuxury Enterprise Rights Shield (USC 2257 / DMCA 512(c)).<br>
+              Action Demanded: Immediate removal or expeditious disabling of access to the infringing material.
+            </div>
+            <div class="flex justify-end pt-1">
+              <button id="cp-tkd-signoff-btn" onclick="signOffTakedownUI('TKD-2026-001')" class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-black font-extrabold text-xs transition cursor-pointer">
+                ✓ Aprobar y Firmar Takedown como Revisor Humano (HITL)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </section>
+
 
 
 
@@ -22165,168 +22540,152 @@
     <!-- FOOTER GLOBAL: DIRECTORIO DE CÁMARAS, ENLACES LEGALES & MULTILINGÜE        -->
     <!-- DISEÑO ORIGINAL LUXURY ENTERPRISE (LIVELUXURY FOOTER 2.0)                 -->
     <!-- ========================================================================= -->
-    <footer class="mt-16 bg-gradient-to-b from-[#0e0a1a] via-[#080612] to-[#04030a] border-t border-purple-500/20 pt-12 pb-12 text-zinc-400 text-xs shadow-[0_-15px_30px_rgba(0,0,0,0.6)]">
-      <div class="max-w-[1700px] mx-auto px-4 md:px-6 space-y-10">
+        <footer class="mt-20 bg-gradient-to-b from-[#0b0819] via-[#06040f] to-[#020106] border-t border-purple-500/20 pt-14 pb-14 text-zinc-400 text-xs shadow-[0_-20px_40px_rgba(0,0,0,0.7)]">
+      <div class="max-w-[1700px] mx-auto px-4 md:px-8 space-y-12">
         
-        <!-- Header de Marca & Indicadores de Confianza -->
-        <div class="flex flex-col md:flex-row items-center justify-between gap-4 pb-8 border-b border-[#1f1738]">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-xl gradient-luxury flex items-center justify-center text-white font-black text-xl shadow-lg glow-fuchsia">
+        <!-- Header de Marca & Indicadores de Confianza Global -->
+        <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-10 border-b border-[#1f153a]">
+          <div class="flex items-center gap-4">
+            <div class="w-12 h-12 rounded-2xl gradient-luxury flex items-center justify-center text-white font-black text-2xl shadow-xl glow-fuchsia">
               L
             </div>
             <div>
-              <span class="text-lg font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-indigo-300">
-                LiveLuxury
-              </span>
-              <p class="text-[11px] text-zinc-400 font-medium">Plataforma Global de Streaming WebRTC de Próxima Generación • 1080p60 Ultra-Low Latency</p>
+              <div class="flex items-center gap-3">
+                <span class="text-xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-400 to-indigo-300">
+                  LiveLuxury
+                </span>
+                <span class="text-[10px] uppercase font-bold tracking-widest px-2.5 py-0.5 rounded-full bg-purple-900/50 text-purple-200 border border-purple-500/40">
+                  Enterprise Suite
+                </span>
+              </div>
+              <p class="text-xs text-zinc-400 font-normal mt-0.5">Plataforma Global de Streaming en Vivo • WebRTC 1080p60 Ultra-Low Latency • Experiencias Interactivas & Bóvedas de Creadores</p>
             </div>
           </div>
-          <div class="flex flex-wrap items-center gap-2.5 text-[11px]">
-            <span class="px-3 py-1 rounded-xl bg-purple-950/40 border border-purple-500/30 text-purple-300 font-medium flex items-center gap-1.5 shadow-sm">
-              <span>🛡️</span> 18 U.S.C. 2257 Verified
+          <div class="flex flex-wrap items-center gap-3 text-xs">
+            <span class="px-3.5 py-1.5 rounded-xl bg-purple-950/50 border border-purple-500/40 text-purple-200 font-medium flex items-center gap-2 shadow-sm">
+              <span>🛡️</span> 18 U.S.C. § 2257 Verified
             </span>
-            <span class="px-3 py-1 rounded-xl bg-indigo-950/40 border border-indigo-500/30 text-indigo-300 font-medium flex items-center gap-1.5 shadow-sm">
+            <span class="px-3.5 py-1.5 rounded-xl bg-indigo-950/50 border border-indigo-500/40 text-indigo-200 font-medium flex items-center gap-2 shadow-sm">
               <span>🔒</span> WebRTC E2EE & TLS 1.3
             </span>
-            <span class="px-3 py-1 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 font-medium flex items-center gap-1.5 shadow-sm">
+            <span class="px-3.5 py-1.5 rounded-xl bg-emerald-950/50 border border-emerald-500/40 text-emerald-200 font-medium flex items-center gap-2 shadow-sm">
               <span>💎</span> Moneda Base USD ($)
+            </span>
+            <span class="px-3.5 py-1.5 rounded-xl bg-pink-950/50 border border-pink-500/40 text-pink-200 font-medium flex items-center gap-2 shadow-sm">
+              <span>🛡️</span> Content Shield 34.0
             </span>
           </div>
         </div>
 
-        <!-- 5 Columnas de Directorio con Tarjetas Glassmorphic -->
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5 text-[12px] leading-relaxed">
+        <!-- 4 Columnas Profesionales de Directorio Corporativo (Diseño Premium Moderno) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-[13px] leading-relaxed">
           
-          <!-- Columna 1: Cámaras gratuitas por edad -->
-          <div class="p-4 rounded-2xl bg-[#120d24]/60 border border-[#231a3d]/70 hover:border-purple-500/30 transition-all space-y-3">
-            <h4 class="font-bold text-white text-xs uppercase tracking-wider flex items-center gap-2 pb-2 border-b border-[#231a3d]">
-              <span>🎂</span> Por Rango de Edad
+          <!-- Columna 1: Explorar & Experiencias -->
+          <div class="space-y-4">
+            <h4 class="font-bold text-white text-xs uppercase tracking-wider flex items-center gap-2.5 pb-2 border-b border-[#241842]">
+              <span class="text-pink-400">🧭</span> Explorar & Experiencias
             </h4>
-            <ul class="space-y-2 text-zinc-400">
-              <li><a href="javascript:void(0)" onclick="filterFooterCategory('age', 'teen')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-1.5"><span>›</span> Jóvenes (+18 años)</a></li>
-              <li><a href="javascript:void(0)" onclick="filterFooterCategory('age', '18-21')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-1.5"><span>›</span> De 18 a 21 años</a></li>
-              <li><a href="javascript:void(0)" onclick="filterFooterCategory('age', '20-30')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-1.5"><span>›</span> De 20 a 30 años</a></li>
-              <li><a href="javascript:void(0)" onclick="filterFooterCategory('age', '30-50')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-1.5"><span>›</span> De 30 a 50 años</a></li>
-              <li><a href="javascript:void(0)" onclick="filterFooterCategory('age', 'mature')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-1.5"><span>›</span> Maduras (+50 años)</a></li>
+            <ul class="space-y-2.5 text-zinc-400 text-xs">
+              <li><a href="javascript:void(0)" onclick="switchMainTab('descubrir')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-2"><span>›</span> Transmisiones Globales en Vivo</a></li>
+              <li><a href="javascript:void(0)" onclick="filterSubTab('hd')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-2"><span>›</span> Emisiones 4K Ultra HD 60FPS</a></li>
+              <li><a href="javascript:void(0)" onclick="filterSubTab('lovense')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-2"><span>›</span> Control Interactivo Lovense</a></li>
+              <li><a href="javascript:void(0)" onclick="switchMainTab('privados')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-2"><span>›</span> Salas Privadas VIP & 1-a-1</a></li>
+              <li><a href="javascript:void(0)" onclick="filterSubTab('new')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-2"><span>›</span> Nuevos Talentos & Tendencias</a></li>
             </ul>
           </div>
 
-          <!-- Columna 2: Cámaras gratuitas por región -->
-          <div class="p-4 rounded-2xl bg-[#120d24]/60 border border-[#231a3d]/70 hover:border-purple-500/30 transition-all space-y-3">
-            <h4 class="font-bold text-white text-xs uppercase tracking-wider flex items-center gap-2 pb-2 border-b border-[#231a3d]">
-              <span>🌍</span> Por Región Global
+          <!-- Columna 2: Ecosistema para Creadores -->
+          <div class="space-y-4">
+            <h4 class="font-bold text-white text-xs uppercase tracking-wider flex items-center gap-2.5 pb-2 border-b border-[#241842]">
+              <span class="text-purple-400">📹</span> Ecosistema de Creadores
             </h4>
-            <ul class="space-y-2 text-zinc-400">
-              <li><a href="javascript:void(0)" onclick="filterByRegion('norteamerica')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-1.5"><span>›</span> Norteamérica</a></li>
-              <li><a href="javascript:void(0)" onclick="filterByRegion('sudamerica')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-1.5"><span>›</span> Sudamérica</a></li>
-              <li><a href="javascript:void(0)" onclick="filterByRegion('europa')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-1.5"><span>›</span> Europa y Rusia</a></li>
-              <li><a href="javascript:void(0)" onclick="filterByRegion('asia')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-1.5"><span>›</span> Asia</a></li>
-              <li><a href="javascript:void(0)" onclick="filterByRegion('otras')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-1.5"><span>›</span> Otras regiones</a></li>
+            <ul class="space-y-2.5 text-zinc-400 text-xs">
+              <li><a href="javascript:void(0)" onclick="switchView('studio')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-2"><span>›</span> Creator Studio OS (Emisión WebRTC/OBS)</a></li>
+              <li><a href="javascript:void(0)" onclick="switchView('agency')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-2"><span>›</span> Gestión de Agencias & Liquidaciones</a></li>
+              <li><a href="javascript:void(0)" onclick="switchView('wallet')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-2"><span>›</span> Billetera Digital, Tokens & Propinas</a></li>
+              <li><a href="javascript:void(0)" onclick="switchView('content-protection')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-2"><span>›</span> Escudo Anti-Piratería & Marcas Forenses</a></li>
+              <li><a href="javascript:void(0)" onclick="switchView('creator-academy')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-2"><span>›</span> Academia de Creadores & Certificaciones</a></li>
             </ul>
           </div>
 
-          <!-- Columna 3: Shows privados disponibles -->
-          <div class="p-4 rounded-2xl bg-[#120d24]/60 border border-[#231a3d]/70 hover:border-purple-500/30 transition-all space-y-3">
-            <h4 class="font-bold text-white text-xs uppercase tracking-wider flex items-center gap-2 pb-2 border-b border-[#231a3d]">
-              <span>💎</span> Tarifas Shows Privados
+          <!-- Columna 3: Confianza, Seguridad & Legal -->
+          <div class="space-y-4">
+            <h4 class="font-bold text-white text-xs uppercase tracking-wider flex items-center gap-2.5 pb-2 border-b border-[#241842]">
+              <span class="text-emerald-400">⚖️</span> Confianza, Seguridad & Legal
             </h4>
-            <ul class="space-y-2 text-zinc-400">
-              <li><a href="javascript:void(0)" onclick="filterFooterCategory('private_rate', '6')" class="hover:text-purple-300 transition-all flex items-center justify-between"><span class="inline-flex items-center gap-1.5"><span>›</span> Tarifa Básica</span> <span class="px-2 py-0.5 rounded-md bg-purple-500/15 border border-purple-500/30 text-purple-300 text-[10px] font-mono font-bold">6 tk/min</span></a></li>
-              <li><a href="javascript:void(0)" onclick="filterFooterCategory('private_rate', '12-18')" class="hover:text-purple-300 transition-all flex items-center justify-between"><span class="inline-flex items-center gap-1.5"><span>›</span> Tarifa Estándar</span> <span class="px-2 py-0.5 rounded-md bg-purple-500/15 border border-purple-500/30 text-purple-300 text-[10px] font-mono font-bold">12-18 tk/min</span></a></li>
-              <li><a href="javascript:void(0)" onclick="filterFooterCategory('private_rate', '30-42')" class="hover:text-purple-300 transition-all flex items-center justify-between"><span class="inline-flex items-center gap-1.5"><span>›</span> Tarifa Premium</span> <span class="px-2 py-0.5 rounded-md bg-purple-500/15 border border-purple-500/30 text-purple-300 text-[10px] font-mono font-bold">30-42 tk/min</span></a></li>
-              <li><a href="javascript:void(0)" onclick="filterFooterCategory('private_rate', '60-72')" class="hover:text-purple-300 transition-all flex items-center justify-between"><span class="inline-flex items-center gap-1.5"><span>›</span> Tarifa VIP Oro</span> <span class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[10px] font-mono font-bold">60-72 tk/min</span></a></li>
-              <li><a href="javascript:void(0)" onclick="filterFooterCategory('private_rate', '90+')" class="hover:text-purple-300 transition-all flex items-center justify-between"><span class="inline-flex items-center gap-1.5"><span>›</span> Élite Exclusivo</span> <span class="px-2 py-0.5 rounded-md bg-pink-500/15 border border-pink-500/30 text-pink-300 text-[10px] font-mono font-bold">+90 tk/min</span></a></li>
+            <ul class="space-y-2.5 text-zinc-400 text-xs">
+              <li><a href="javascript:void(0)" onclick="showSystemChatNotice('🛡️ Declaración de Cumplimiento 18 U.S.C. § 2257: Todos los modelos son mayores de 18 años con registros auditables.')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-2"><span>›</span> Cumplimiento Estricto 18+ USC § 2257</a></li>
+              <li><a href="javascript:void(0)" onclick="switchView('trust-safety')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-2"><span>›</span> Centro de Confianza & Seguridad (Trust & Safety)</a></li>
+              <li><a href="javascript:void(0)" onclick="showSystemChatNotice('⚖️ Portal DMCA: Retiro expedito de contenidos no autorizados bajo 17 U.S.C. 512(c).')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-2"><span>›</span> Derechos de Autor & Portal DMCA</a></li>
+              <li><a href="javascript:void(0)" onclick="showSystemChatNotice('🔒 Privacidad y Gobernanza: Cero almacenamiento de identificaciones en texto plano (Zero Raw Storage).')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-2"><span>›</span> Privacidad de Datos Zero Raw Storage</a></li>
+              <li><a href="javascript:void(0)" onclick="showSystemChatNotice('🚨 Canal Confidencial 24/7 para Denuncias de Abuso o Contenido No Consentido.')" class="text-rose-400 hover:text-rose-300 hover:translate-x-1 transition-all inline-flex items-center gap-2 font-medium"><span>🚨</span> Denuncia de Contenido No Consentido</a></li>
             </ul>
           </div>
 
-          <!-- Columna 4: Cámaras gratuitas por estado -->
-          <div class="p-4 rounded-2xl bg-[#120d24]/60 border border-[#231a3d]/70 hover:border-purple-500/30 transition-all space-y-3">
-            <h4 class="font-bold text-white text-xs uppercase tracking-wider flex items-center gap-2 pb-2 border-b border-[#231a3d]">
-              <span>⚡</span> Estados & Modos
+          <!-- Columna 4: Infraestructura & Soporte -->
+          <div class="space-y-4">
+            <h4 class="font-bold text-white text-xs uppercase tracking-wider flex items-center gap-2.5 pb-2 border-b border-[#241842]">
+              <span class="text-cyan-400">⚡</span> Infraestructura & Soporte
             </h4>
-            <ul class="space-y-2 text-zinc-400">
-              <li><a href="javascript:void(0)" onclick="switchMainTab('espiar')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-1.5"><span>›</span> Shows privados activos</a></li>
-              <li><a href="javascript:void(0)" onclick="filterSubTab('new')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-1.5"><span>›</span> Creadoras nuevas</a></li>
-              <li><a href="javascript:void(0)" onclick="filterFooterCategory('status', 'gaming')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-1.5"><span>›</span> Salas de videojuegos</a></li>
-            </ul>
-          </div>
-
-          <!-- Columna 5: Cámaras gratuitas -->
-          <div class="p-4 rounded-2xl bg-[#120d24]/60 border border-[#231a3d]/70 hover:border-purple-500/30 transition-all space-y-3">
-            <h4 class="font-bold text-white text-xs uppercase tracking-wider flex items-center gap-2 pb-2 border-b border-[#231a3d]">
-              <span>✨</span> Salas Populares
-            </h4>
-            <ul class="space-y-2 text-zinc-400">
-              <li><a href="javascript:void(0)" onclick="switchMainTab('descubrir')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-1.5"><span>›</span> Salas destacadas</a></li>
-              <li><a href="javascript:void(0)" onclick="filterGenre('chicas')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-1.5"><span>›</span> Salas de mujeres</a></li>
-              <li><a href="javascript:void(0)" onclick="filterGenre('hombres')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-1.5"><span>›</span> Salas de hombres</a></li>
-              <li><a href="javascript:void(0)" onclick="filterGenre('parejas')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-1.5"><span>›</span> Salas de parejas</a></li>
-              <li><a href="javascript:void(0)" onclick="filterGenre('trans')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-1.5"><span>›</span> Salas de trans</a></li>
+            <ul class="space-y-2.5 text-zinc-400 text-xs">
+              <li><a href="javascript:void(0)" onclick="switchView('help-center')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-2"><span>›</span> Centro de Ayuda & Asistencia 24/7</a></li>
+              <li><a href="javascript:void(0)" onclick="switchView('noc')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-2"><span>›</span> Monitor de Estado del Sistema (NOC SRE)</a></li>
+              <li><a href="javascript:void(0)" onclick="switchView('global-payments')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-2"><span>›</span> Pagos Globales & Moneda Base USD</a></li>
+              <li><a href="javascript:void(0)" onclick="switchView('mobile-experience')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-2"><span>›</span> Aplicación Móvil PWA (iOS / Android)</a></li>
+              <li><a href="javascript:void(0)" onclick="showSystemChatNotice('📜 Términos Generales y Acuerdo de Uso de LiveLuxury.')" class="hover:text-purple-300 hover:translate-x-1 transition-all inline-flex items-center gap-2"><span>›</span> Términos del Servicio & Gobernanza</a></li>
             </ul>
           </div>
 
         </div>
 
-        <!-- Enlaces Legales, Seguridad e Institucionales (Elegante Nube de Cápsulas, Sin barras primitivas |) -->
-        <div class="pt-6 border-t border-[#1e1738] space-y-3">
-          <div class="flex items-center justify-between text-[11px] text-zinc-400 font-semibold uppercase tracking-wider">
+        <!-- Barra de Acceso Rápido Legal & Denuncias (Chips Modernos, Sin barras primitivas |) -->
+        <div class="pt-8 border-t border-[#1e153b] space-y-4">
+          <div class="flex items-center justify-between text-xs text-zinc-400 font-semibold uppercase tracking-wider">
             <span>🛡️ Centro Legal, Seguridad & Gobernanza</span>
-            <span class="text-zinc-500">Soporte y Protección 24/7</span>
+            <span class="text-zinc-500">Atención y Salvaguarda 24/7</span>
           </div>
-          <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] text-zinc-300">
-            <a href="javascript:void(0)" onclick="showSystemChatNotice('🛡️ Centro de Seguridad y Consentimiento 18+ USC 2257 activo.')" class="px-3 py-1.5 rounded-xl bg-[#140f28] hover:bg-[#20183e] border border-[#261c42] hover:border-purple-500/40 transition-all shadow-sm">Seguridad y consentimiento</a>
-            <a href="javascript:void(0)" onclick="showSystemChatNotice('📜 Términos y Condiciones generales de LiveLuxury.')" class="px-3 py-1.5 rounded-xl bg-[#140f28] hover:bg-[#20183e] border border-[#261c42] hover:border-purple-500/40 transition-all shadow-sm">Términos y condiciones</a>
-            <a href="javascript:void(0)" onclick="showSystemChatNotice('🔒 Política de Privacidad y Protección de Datos Zero Raw Storage.')" class="px-3 py-1.5 rounded-xl bg-[#140f28] hover:bg-[#20183e] border border-[#261c42] hover:border-purple-500/40 transition-all shadow-sm">Política de privacidad</a>
-            <a href="javascript:void(0)" onclick="switchView('help-center')" class="px-3 py-1.5 rounded-xl bg-[#140f28] hover:bg-[#20183e] border border-[#261c42] hover:border-purple-500/40 transition-all shadow-sm">Ayuda</a>
-            <a href="javascript:void(0)" onclick="showSystemChatNotice('📖 Pautas de la Comunidad y Convivencia.')" class="px-3 py-1.5 rounded-xl bg-[#140f28] hover:bg-[#20183e] border border-[#261c42] hover:border-purple-500/40 transition-all shadow-sm">Pautas de la comunidad</a>
-            <a href="javascript:void(0)" onclick="showSystemChatNotice('⚖️ Portal DMCA y Retiro Inmediato de Contenido.')" class="px-3 py-1.5 rounded-xl bg-[#140f28] hover:bg-[#20183e] border border-[#261c42] hover:border-purple-500/40 transition-all shadow-sm">DMCA / Eliminar contenido</a>
-            <a href="javascript:void(0)" onclick="showSystemChatNotice('⭐ Opiniones de la comunidad y creadores.')" class="px-3 py-1.5 rounded-xl bg-[#140f28] hover:bg-[#20183e] border border-[#261c42] hover:border-purple-500/40 transition-all shadow-sm">Opiniones</a>
-            <a href="javascript:void(0)" onclick="switchView('trust-safety')" class="px-3 py-1.5 rounded-xl bg-[#140f28] hover:bg-[#20183e] border border-[#261c42] hover:border-purple-500/40 transition-all shadow-sm">Centro de seguridad</a>
-            <a href="javascript:void(0)" onclick="showSystemChatNotice('👮 Aplicación de la Ley: Cooperación estricta NCMEC / Autoridades Judiciales.')" class="px-3 py-1.5 rounded-xl bg-[#140f28] hover:bg-[#20183e] border border-[#261c42] hover:border-purple-500/40 transition-all shadow-sm">Aplicación de la ley</a>
-            <a href="javascript:void(0)" onclick="showSystemChatNotice('🚨 Canal Confidencial 24/7 para Denuncias de Contenido No Consentido.')" class="px-3 py-1.5 rounded-xl bg-rose-950/40 hover:bg-rose-900/50 border border-rose-500/40 text-rose-300 font-bold transition-all shadow-sm">🚨 Denunciar contenido no consentido</a>
-            <a href="javascript:void(0)" onclick="switchView('global-payments')" class="px-3 py-1.5 rounded-xl bg-[#140f28] hover:bg-[#20183e] border border-[#261c42] hover:border-purple-500/40 transition-all shadow-sm">Facturación</a>
-            <a href="javascript:void(0)" onclick="showSystemChatNotice('⚙️ Opciones de Cuenta: Solicitud de Desactivación.')" class="px-3 py-1.5 rounded-xl bg-[#140f28] hover:bg-[#20183e] border border-[#261c42] hover:border-purple-500/40 transition-all shadow-sm">Desactivar cuenta</a>
-            <a href="javascript:void(0)" onclick="switchView('apps-store')" class="px-3 py-1.5 rounded-xl bg-[#140f28] hover:bg-[#20183e] border border-[#261c42] hover:border-purple-500/40 transition-all shadow-sm">Aplicaciones</a>
-            <a href="javascript:void(0)" onclick="showSystemChatNotice('🏆 Competición y Torneos Mensuales de Creadores.')" class="px-3 py-1.5 rounded-xl bg-[#140f28] hover:bg-[#20183e] border border-[#261c42] hover:border-purple-500/40 transition-all shadow-sm">Competición</a>
-            <a href="javascript:void(0)" onclick="showSystemChatNotice('💼 Programa de Afiliados y Referidos Oficial.')" class="px-3 py-1.5 rounded-xl bg-[#140f28] hover:bg-[#20183e] border border-[#261c42] hover:border-purple-500/40 transition-all shadow-sm">Afiliados</a>
-            <a href="javascript:void(0)" onclick="showSystemChatNotice('🚀 Oportunidades Laborales y Empleos.')" class="px-3 py-1.5 rounded-xl bg-[#140f28] hover:bg-[#20183e] border border-[#261c42] hover:border-purple-500/40 transition-all shadow-sm">Empleos</a>
-            <a href="javascript:void(0)" onclick="showSystemChatNotice('🗺️ Mapa del Sitio y Directorio General.')" class="px-3 py-1.5 rounded-xl bg-[#140f28] hover:bg-[#20183e] border border-[#261c42] hover:border-purple-500/40 transition-all shadow-sm">Mapa del sitio</a>
-            <a href="javascript:void(0)" onclick="showSystemChatNotice('🛍️ LiveLuxury Swag & Merchandising.')" class="px-3 py-1.5 rounded-xl bg-[#140f28] hover:bg-[#20183e] border border-[#261c42] hover:border-purple-500/40 transition-all shadow-sm">Swag</a>
+          <div class="flex flex-wrap items-center justify-center gap-2.5 text-xs text-zinc-300">
+            <a href="javascript:void(0)" onclick="showSystemChatNotice('🛡️ Centro de Seguridad y Consentimiento 18+ USC 2257 activo.')" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] hover:border-purple-500/40 transition-all shadow-sm">Seguridad y Consentimiento</a>
+            <a href="javascript:void(0)" onclick="showSystemChatNotice('📜 Términos y Condiciones generales de LiveLuxury.')" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] hover:border-purple-500/40 transition-all shadow-sm">Términos del Servicio</a>
+            <a href="javascript:void(0)" onclick="showSystemChatNotice('🔒 Política de Privacidad y Protección de Datos Zero Raw Storage.')" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] hover:border-purple-500/40 transition-all shadow-sm">Política de Privacidad</a>
+            <a href="javascript:void(0)" onclick="showSystemChatNotice('⚖️ Portal DMCA y Retiro Inmediato de Contenido bajo revisión humana obligatoria.')" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] hover:border-purple-500/40 transition-all shadow-sm">Portal DMCA</a>
+            <a href="javascript:void(0)" onclick="switchView('trust-safety')" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] hover:border-purple-500/40 transition-all shadow-sm">Trust & Safety</a>
+            <a href="javascript:void(0)" onclick="showSystemChatNotice('🚨 Canal Confidencial 24/7 para Denuncias de Contenido No Consentido.')" class="px-3.5 py-1.5 rounded-xl bg-rose-950/40 hover:bg-rose-900/50 border border-rose-500/40 text-rose-300 font-bold transition-all shadow-sm">🚨 Denunciar Contenido No Consentido</a>
+            <a href="javascript:void(0)" onclick="switchView('wallet')" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] hover:border-purple-500/40 transition-all shadow-sm">Billetera & Facturación</a>
+            <a href="javascript:void(0)" onclick="switchView('help-center')" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] hover:border-purple-500/40 transition-all shadow-sm">Centro de Ayuda</a>
           </div>
         </div>
 
-        <!-- Selector de Idiomas Multilingüe (Cápsulas Modernas, Sin puntos primitivos •) -->
-        <div class="pt-4 border-t border-[#18132e] flex flex-col items-center gap-3">
-          <div class="flex items-center gap-2 text-[11px] text-zinc-500 font-medium">
+        <!-- Selector de Idiomas Multilingüe (Diseño Moderno) -->
+        <div class="pt-6 border-t border-[#181030] flex flex-col items-center gap-3">
+          <div class="flex items-center gap-2 text-xs text-zinc-500 font-medium">
             <span>🌐</span>
             <span>Seleccionar Idioma / Select Language</span>
           </div>
           <div class="flex flex-wrap justify-center items-center gap-2 text-xs">
-            <button onclick="showSystemChatNotice('🌐 Idioma cambiado a: Deutsch')" class="px-3 py-1 rounded-xl bg-[#130f25] hover:bg-[#1f173a] border border-[#251b3e] text-zinc-400 hover:text-white transition cursor-pointer">Deutsch</button>
-            <button onclick="showSystemChatNotice('🌐 Idioma cambiado a: English')" class="px-3 py-1 rounded-xl bg-[#130f25] hover:bg-[#1f173a] border border-[#251b3e] text-zinc-400 hover:text-white transition cursor-pointer">English</button>
-            <button onclick="showSystemChatNotice('🌐 Idioma actual: Español')" class="px-3.5 py-1 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold shadow-md shadow-pink-500/25 border border-pink-400/40 transition cursor-pointer">Español</button>
-            <button onclick="showSystemChatNotice('🌐 Idioma cambiado a: Français')" class="px-3 py-1 rounded-xl bg-[#130f25] hover:bg-[#1f173a] border border-[#251b3e] text-zinc-400 hover:text-white transition cursor-pointer">Français</button>
-            <button onclick="showSystemChatNotice('🌐 Idioma cambiado a: Italiano')" class="px-3 py-1 rounded-xl bg-[#130f25] hover:bg-[#1f173a] border border-[#251b3e] text-zinc-400 hover:text-white transition cursor-pointer">Italiano</button>
-            <button onclick="showSystemChatNotice('🌐 言語が変更されました: 日本語')" class="px-3 py-1 rounded-xl bg-[#130f25] hover:bg-[#1f173a] border border-[#251b3e] text-zinc-400 hover:text-white transition cursor-pointer">日本語</button>
-            <button onclick="showSystemChatNotice('🌐 언어가 변경되었습니다: 한국어')" class="px-3 py-1 rounded-xl bg-[#130f25] hover:bg-[#1f173a] border border-[#251b3e] text-zinc-400 hover:text-white transition cursor-pointer">한국어</button>
-            <button onclick="showSystemChatNotice('🌐 Język zmieniony na: Polski')" class="px-3 py-1 rounded-xl bg-[#130f25] hover:bg-[#1f173a] border border-[#251b3e] text-zinc-400 hover:text-white transition cursor-pointer">Polski</button>
-            <button onclick="showSystemChatNotice('🌐 Idioma alterado para: Português')" class="px-3 py-1 rounded-xl bg-[#130f25] hover:bg-[#1f173a] border border-[#251b3e] text-zinc-400 hover:text-white transition cursor-pointer">Português</button>
-            <button onclick="showSystemChatNotice('🌐 Язык изменен на: Русский')" class="px-3 py-1 rounded-xl bg-[#130f25] hover:bg-[#1f173a] border border-[#251b3e] text-zinc-400 hover:text-white transition cursor-pointer">Русский</button>
-            <button onclick="showSystemChatNotice('🌐 语言已更改: 简体中文')" class="px-3 py-1 rounded-xl bg-[#130f25] hover:bg-[#1f173a] border border-[#251b3e] text-zinc-400 hover:text-white transition cursor-pointer">简体中文</button>
-            <button onclick="showSystemChatNotice('🌐 語言已更改: 繁體中文')" class="px-3 py-1 rounded-xl bg-[#130f25] hover:bg-[#1f173a] border border-[#251b3e] text-zinc-400 hover:text-white transition cursor-pointer">繁體中文</button>
+            <button onclick="showSystemChatNotice('🌐 Idioma actual: Español')" class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold shadow-md shadow-pink-500/25 border border-pink-400/40 transition cursor-pointer">Español</button>
+            <button onclick="showSystemChatNotice('🌐 Language switched to: English')" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] text-zinc-400 hover:text-white transition cursor-pointer">English</button>
+            <button onclick="showSystemChatNotice('🌐 Langue changée en: Français')" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] text-zinc-400 hover:text-white transition cursor-pointer">Français</button>
+            <button onclick="showSystemChatNotice('🌐 Sprache geändert zu: Deutsch')" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] text-zinc-400 hover:text-white transition cursor-pointer">Deutsch</button>
+            <button onclick="showSystemChatNotice('🌐 Lingua cambiata in: Italiano')" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] text-zinc-400 hover:text-white transition cursor-pointer">Italiano</button>
+            <button onclick="showSystemChatNotice('🌐 Idioma alterado para: Português')" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] text-zinc-400 hover:text-white transition cursor-pointer">Português</button>
+            <button onclick="showSystemChatNotice('🌐 言語が変更されました: 日本語')" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] text-zinc-400 hover:text-white transition cursor-pointer">日本語</button>
+            <button onclick="showSystemChatNotice('🌐 언어가 변경되었습니다: 한국어')" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] text-zinc-400 hover:text-white transition cursor-pointer">한국어</button>
           </div>
         </div>
 
         <!-- Tarjeta de Cumplimiento Regulatorio, 18+ y Copyright -->
-        <div class="p-4 rounded-2xl bg-[#0e0a1c]/80 border border-[#20183b] text-center space-y-2">
-          <p class="text-[11px] text-zinc-400 font-medium">© 2026 LiveLuxury. Todos los derechos reservados. Plataforma de transmisiones en vivo certificada bajo estándares internacionales.</p>
-          <p class="text-[10px] text-zinc-500 leading-relaxed max-w-4xl mx-auto">Todos los modelos y creadores que aparecen en este sitio tenían 18 años o más en el momento de la transmisión. Declaración de Cumplimiento de Mantenimiento de Registros según 18 U.S.C. § 2257 y normativa internacional disponible para inspección legal.</p>
-          <div class="pt-2 flex items-center justify-center gap-3 text-[10px] text-zinc-500">
-            <span class="px-2 py-0.5 rounded bg-black/40 border border-[#241a3e]">RTA-5042-1996-1400-1577-RTA</span>
+        <div class="p-5 rounded-2xl bg-[#0d091b]/80 border border-[#20153d] text-center space-y-2.5">
+          <p class="text-xs text-zinc-400 font-medium">© 2026 LiveLuxury Inc. Todos los derechos reservados. Plataforma de transmisiones en vivo certificada bajo estándares internacionales.</p>
+          <p class="text-[11px] text-zinc-500 leading-relaxed max-w-4xl mx-auto">Todos los modelos y creadores que aparecen en este sitio tenían 18 años o más en el momento de la transmisión. Declaración de Cumplimiento de Mantenimiento de Registros según 18 U.S.C. § 2257, Ley 679/2001 y normativas internacionales disponible para inspección legal.</p>
+          <div class="pt-2 flex flex-wrap items-center justify-center gap-4 text-[10px] text-zinc-500">
+            <span class="px-2.5 py-0.5 rounded bg-black/40 border border-[#241a3e]">RTA-5042-1996-1400-1577-RTA</span>
             <span>•</span>
             <span>256-Bit SSL Encriptado</span>
             <span>•</span>
             <span>Zero Raw Identity Storage</span>
+            <span>•</span>
+            <span>Digital Rights Shield 34.0</span>
           </div>
         </div>
 
@@ -22336,7 +22695,7 @@
   </main>
 
   <script>
-    // 1. Manejador de pestañas principales auténticas estilo Chaturbate:
+    // 1. Manejador de pestañas de navegación principal LiveLuxury:
     // DESTACADAS / INICIO (/) = Grid principal de cámaras en vivo (#view-discover)
     // MUJERES (/female-cams/) = Filtra únicamente cámaras de mujeres (#view-discover)
     // HOMBRES (/male-cams/) = Filtra únicamente cámaras de hombres (#view-discover)
@@ -22367,7 +22726,7 @@
       } else if (tab === 'descubrir') {
         switchView('discover');
         cards.forEach(c => c.classList.remove('hidden'));
-        if (titleElem) titleElem.innerHTML = `⭐ Directorio Completo de Salas Globales en Vivo <span class="text-xs px-2.5 py-0.5 rounded-full gradient-luxury text-white">42 SALAS ACTIVAS</span>`;
+        if (titleElem) titleElem.innerHTML = `✨ Transmisiones Globales en Vivo <span class="text-xs px-2.5 py-0.5 rounded-full gradient-luxury text-white font-bold">42 SALAS ACTIVAS</span>`;
       } else if (tab === 'etiquetas') {
         switchView('cb-tags');
       } else if (tab === 'espiar' || tab === 'privados') {
@@ -22379,7 +22738,7 @@
       }
     }
 
-    // Sub-filtros avanzados estilo Chaturbate: Todas, Nuevas, HD, Lovense, Con Apps, Maduras, En Concurso
+    // Sub-filtros avanzados LiveLuxury: Todas, Nuevas, HD, Lovense, Con Apps, Maduras, En Concurso
     function filterSubTab(type) {
       document.querySelectorAll('.subfilter-pill').forEach(btn => {
         btn.className = 'subfilter-pill px-2.5 py-1 rounded-xl bg-[#151027] text-zinc-300 hover:text-white border border-[#2b2146] hover:border-purple-500/30 transition-all cursor-pointer font-medium text-[11px]';
@@ -22515,6 +22874,8 @@
 
     // Abre la sala de una modelo desde cualquier miniatura de Chaturbate (En Vivo u Offline como Valeria_evi)
     function openChaturbateRoom(displayName, handle, city, isLive, viewersCount) {
+      // Alias global para compatibilidad LiveLuxury
+      window.openLiveRoom = openChaturbateRoom;
       switchView('room');
       const handleEl = document.getElementById('active-room-handle-title');
       if (handleEl) handleEl.innerText = handle || 'valentina_cams';
@@ -22539,7 +22900,7 @@
       }
     }
 
-    // Buscador en vivo dentro del directorio /tags/ de Chaturbate
+    // Buscador en vivo dentro del directorio /tags/ de LiveLuxury
     function filterTagDirectoryRows(query) {
       const q = (query || '').trim().toLowerCase().replace(/^#/, '');
       document.querySelectorAll('.cb-tag-row').forEach(row => {
@@ -23481,7 +23842,15 @@
       
       
       
-            // Atajo Alt+E: Abrir Enterprise Business Intelligence Center (Fase 52)
+                  // Atajo Alt+D: Abrir Creator Content Protection & Digital Rights Shield (Fase 53)
+      if (e.altKey && (e.key === 'd' || e.key === 'D')) {
+        e.preventDefault();
+        switchView('content-protection');
+        showSystemChatNotice('🛡️ Centro de Mando: Creator Content Protection 34.0 abierto (Fase 53).');
+        const sel = document.getElementById('platform-tool-select');
+        if (sel) sel.value = 'content-protection';
+      }
+\n      // Atajo Alt+E: Abrir Enterprise Business Intelligence Center (Fase 52)
       if (e.altKey && (e.key === 'e' || e.key === 'E')) {
         e.preventDefault();
         switchView('business-intelligence');
@@ -33122,6 +33491,81 @@
       if (badge) {
         badge.innerText = 'APROBADO POR HUMANO (HITL)';
         badge.className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold border border-emerald-500/40';
+      }
+    }
+\n
+    // -------------------------------------------------------------
+    // FASE 53: CREATOR CONTENT PROTECTION & DIGITAL RIGHTS SHIELD 34.0
+    // -------------------------------------------------------------
+    function switchContentProtectionSubTab(subtab) {
+      document.querySelectorAll('.cp-subtab-btn').forEach(btn => {
+        btn.className = 'cp-subtab-btn px-4 py-2 rounded-xl bg-[#180a13] hover:bg-[#250f1d] text-zinc-300 hover:text-white border border-[#36152b] transition cursor-pointer font-medium text-xs';
+      });
+      const activeBtn = document.getElementById('cp-subtab-btn-' + subtab);
+      if (activeBtn) {
+        activeBtn.className = 'cp-subtab-btn px-4 py-2 rounded-xl bg-gradient-to-r from-rose-500 to-pink-600 text-white font-extrabold shadow-md shadow-rose-500/20 transition cursor-pointer text-xs';
+      }
+      document.querySelectorAll('.cp-panel-content').forEach(p => p.classList.add('hidden'));
+      const activePanel = document.getElementById('cp-panel-' + subtab);
+      if (activePanel) activePanel.classList.remove('hidden');
+    }
+
+    function runProtectionDemonstrationUI() {
+      showSystemChatNotice('🛡️ Demostración de Protección 34.0: 16 pasos ejecutados (Huella SHA-256/pHash, Marca de Agua Forense, URL Firmada y Aprobación DMCA HITL).');
+    }
+
+    function generateSignedUrlDemoUI() {
+      const resEl = document.getElementById('cp-signed-url-result');
+      const textEl = document.getElementById('cp-signed-url-text');
+      const exp = Math.floor(Date.now() / 1000) + 900;
+      const vid = 'f7a1c9e8b2d4';
+      const sig = 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855';
+      const url = `https://stream.liveluxury.co/secure-vault/asset-photo-001?exp=${exp}&vid=${vid}&sig=${sig}`;
+      
+      if (textEl) textEl.innerText = url;
+      if (resEl) resEl.classList.remove('hidden');
+      showSystemChatNotice('🔐 URL temporal firmada con HMAC generada exitosamente (TTL: 15 minutos).');
+    }
+
+    function updateWatermarkPreviewUI() {
+      const textInput = document.getElementById('cp-wm-text-input');
+      const posSelect = document.getElementById('cp-wm-pos-select');
+      const opRange = document.getElementById('cp-wm-opacity-range');
+      const opVal = document.getElementById('cp-wm-opacity-val');
+      const forensicCheck = document.getElementById('cp-wm-forensic-check');
+      const overlay = document.getElementById('cp-watermark-overlay');
+
+      if (!overlay) return;
+
+      const text = textInput ? textInput.value : '© Valentina_Luxury';
+      const op = opRange ? opRange.value : 75;
+      if (opVal) opVal.innerText = op + '%';
+      overlay.style.opacity = op / 100;
+
+      const pos = posSelect ? posSelect.value : 'BOTTOM_RIGHT';
+      overlay.className = 'absolute text-xs font-mono font-bold text-white bg-black/40 px-2 py-1 rounded backdrop-blur-sm border border-white/20 transition-all pointer-events-none ';
+      if (pos === 'BOTTOM_RIGHT') overlay.className += 'bottom-3 right-3';
+      else if (pos === 'BOTTOM_LEFT') overlay.className += 'bottom-3 left-3';
+      else if (pos === 'TOP_RIGHT') overlay.className += 'top-3 right-3';
+      else if (pos === 'TOP_LEFT') overlay.className += 'top-3 left-3';
+      else overlay.className += 'top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-sm';
+
+      const forensicTag = forensicCheck && forensicCheck.checked ? ' <span class="text-rose-400 text-[10px]">[vid:f7a1c9e8]</span>' : '';
+      overlay.innerHTML = `${text}${forensicTag}`;
+    }
+
+    function signOffTakedownUI(takedownId) {
+      showSystemChatNotice(`⚖️ HITL Aprobado: Takedown ${takedownId} firmado por Revisor Humano Acreditado. Notificación lista para transmisión a canal oficial.`);
+      const badge = document.getElementById('cp-tkd-status-badge');
+      const btn = document.getElementById('cp-tkd-signoff-btn');
+      if (badge) {
+        badge.innerText = 'APROBADO POR REVISOR HUMANO (HITL)';
+        badge.className = 'px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold border border-emerald-500/40';
+      }
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = '✓ Takedown Firmado y Registrado (HITL)';
+        btn.className = 'px-4 py-2 rounded-xl bg-[#20101d] text-zinc-500 font-bold text-xs cursor-not-allowed';
       }
     }
 \n</script>

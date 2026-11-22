@@ -331,6 +331,38 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.ok(body.data.step12_materialLimitationsDocumented.length >= 3);
   });
 
+  await t.test('GET /api/v1/content-protection/overview retorna estado del escudo de derechos 34.0', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/content-protection/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.ok(body.data.version.includes('34.0'));
+    assert.equal(body.data.antiPiracyActive, true);
+  });
+
+  await t.test('POST /api/v1/content-protection/signed-url/generate genera URL con expiración y hash seudónimo', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/content-protection/signed-url/generate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ assetId: 'asset-photo-001', viewerId: 'viewer-uuid-888', ttlSeconds: 300 })
+    });
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.ok(body.data.signedUrl.includes('sig='));
+    assert.ok(body.data.viewerPseudonymHash);
+  });
+
+  await t.test('GET /api/v1/content-protection/demonstration ejecuta los 16 pasos de demostración obligatoria', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/content-protection/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.ok(body.data.step1_assetRegistration.assetId);
+    assert.equal(body.data.step13_humanReviewSignOff, true);
+    assert.equal(body.data.step16_securityTestsPassed, true);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);
