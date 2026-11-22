@@ -571,7 +571,8 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (8) Montaje de 9 endpoints REST en [apps/api/src/main.ts](file:///d:/proyectos/webcams/apps/api/src/main.ts) (`/api/v1/launch-readiness/*`) con tests HTTP de integración en [apps/api/src/main.test.ts](file:///d:/proyectos/webcams/apps/api/src/main.test.ts);
   (9) Interfaz gráfica interactiva Enterprise Launch Readiness Center 28.0 (#view-launch-readiness) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con 7 sub-paneles operativos, acceso en drawer móvil y atajo global Alt+L;
   (10) Total plataforma: **1042 pruebas automatizadas aprobadas (1037 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D181` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Registradas decisiones `D108` a `D182` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Estandarización Universal Monetaria (D182): Ratificación del Dólar Estadounidense (USD) como moneda base universal inmutable en toda la plataforma para tokens (1 TK = $0.05 USD), compra de paquetes, saldo de creadoras, libro mayor (Ledger) y solicitudes de retiro, configurando USD como valor predeterminado del selector global y chip de balance, operando el Peso Colombiano (COP) y divisas locales estrictamente como conversiones referenciales oficiales (TRM).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:

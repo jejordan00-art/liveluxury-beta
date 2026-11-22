@@ -234,24 +234,24 @@
           </svg>
         </button>
 
-        <!-- Selector de Moneda Internacional (Fase 6 - Módulo 3) -->
-        <select id="global-currency-selector" onchange="changeGlobalDisplayCurrency(this.value)" class="bg-[#181325] border border-[#2b2146] rounded-xl px-2 py-1 text-[11px] text-emerald-300 font-bold focus:outline-none focus:border-[#8B5CF6]" title="Moneda de visualización internacional">
-          <option value="COP" selected>🇨🇴 COP</option>
-          <option value="USD">🇺🇸 USD</option>
+        <!-- Selector de Moneda Internacional (Moneda Base: USD) -->
+        <select id="global-currency-selector" onchange="changeGlobalDisplayCurrency(this.value)" class="bg-[#181325] border border-[#2b2146] rounded-xl px-2 py-1 text-[11px] text-emerald-300 font-bold focus:outline-none focus:border-[#8B5CF6]" title="Moneda de visualización internacional (Base: USD)">
+          <option value="USD" selected>🇺🇸 USD (Base)</option>
+          <option value="COP">🇨🇴 COP</option>
           <option value="EUR">🇪🇺 EUR</option>
           <option value="MXN">🇲🇽 MXN</option>
           <option value="BRL">🇧🇷 BRL</option>
           <option value="GBP">🇬🇧 GBP</option>
         </select>
 
-        <!-- Indicador de Tokens con Ficha + Equivalente Fiat + Botón '+' Dark Luxury -->
+        <!-- Indicador de Tokens con Ficha + Equivalente Fiat (USD Base) + Botón '+' Dark Luxury -->
         <div class="flex items-center gap-1.5 bg-[#181325] border border-[#2b2146] rounded-full pl-2.5 pr-1 py-0.5 shadow-sm">
           <svg class="w-4 h-4 text-[#8B5CF6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <ellipse cx="12" cy="12" rx="9" ry="6"></ellipse>
             <path d="M3 12v3c0 3.3 4 6 9 6s9-2.7 9-6v-3"></path>
           </svg>
           <span id="global-tokens" class="text-xs font-bold font-mono text-[#F5F5FA]">1,250</span>
-          <span id="global-tokens-fiat" class="text-[10px] font-mono text-emerald-400 font-semibold">(≈ COL$ 271,875)</span>
+          <span id="global-tokens-fiat" class="text-[10px] font-mono text-emerald-400 font-semibold">(≈ $62.50 USD)</span>
           <!-- Botón '+' con gradiente Dark Luxury (Violeta a Fucsia) -->
           <button onclick="quickFaucet(100)" title="Añadir créditos TEST" class="w-5 h-5 rounded-full gradient-luxury hover:opacity-90 text-white text-xs font-black flex items-center justify-center transition shadow-sm glow-fuchsia">
             +
@@ -10482,7 +10482,7 @@
                   <div class="p-3 rounded-xl bg-[#1d1730] border border-amber-500/30">
                     <div class="text-[11px] text-zinc-400">Balance Acumulado:</div>
                     <div class="text-xl font-black text-amber-400">1,250 TEST</div>
-                    <div class="text-[10px] text-zinc-500">≈ COL$ 271,875 (USD 62.50)</div>
+                    <div class="text-[10px] text-emerald-400 font-medium">Equivalente Base: <strong>$62.50 USD</strong> <span class="text-zinc-500">(≈ COL$ 256,250)</span></div>
                   </div>
                   <div class="p-3 rounded-xl bg-[#1d1730] border border-emerald-500/30">
                     <div class="text-[11px] text-zinc-400">Próxima Liquidación:</div>
@@ -11172,7 +11172,7 @@
           <!-- Ficha de Detalles del País -->
           <div id="market-details-card" class="p-3.5 rounded-xl bg-[#0c0d14] border border-[#2b2146] text-xs font-mono space-y-1.5 text-zinc-300">
             <div class="grid grid-cols-2 gap-2 text-[11px]">
-              <div><strong class="text-zinc-400">Moneda:</strong> <span id="md-currency" class="text-cyan-300 font-bold">COP ($)</span></div>
+              <div><strong class="text-zinc-400">Moneda Base:</strong> <span id="md-currency" class="text-cyan-300 font-bold">USD ($) • Dispersión COP</span></div>
               <div><strong class="text-zinc-400">Zona Horaria:</strong> <span id="md-timezone" class="text-white">America/Bogota</span></div>
               <div><strong class="text-zinc-400">Mayoría Edad:</strong> <span id="md-age" class="text-emerald-400 font-bold">18+ Años</span></div>
               <div><strong class="text-zinc-400">Impuesto:</strong> <span id="md-tax" class="text-amber-300">IVA 19%</span></div>
@@ -11215,8 +11215,8 @@
             <div>
               <label class="block text-[11px] font-semibold text-zinc-300 mb-1">Moneda de Destino</label>
               <select id="glob-payout-currency" onchange="convertTokensLiveUI()" class="w-full bg-[#1b172c] border border-[#342752] rounded-xl px-3 py-2 text-xs text-white">
-                <option value="COP">COP — Peso Colombiano</option>
-                <option value="USD">USD — Dólar Estadounidense</option>
+                <option value="USD" selected>USD — Dólar Estadounidense (Moneda Base)</option>
+                <option value="COP">COP — Peso Colombiano (Dispersión ACH)</option>
                 <option value="EUR">EUR — Euro</option>
                 <option value="GBP">GBP — Libra Esterlina</option>
                 <option value="CAD">CAD — Dólar Canadiense</option>
@@ -11237,16 +11237,16 @@
           <!-- Consola de Cotización y Retiro -->
           <div id="payout-calc-box" class="p-3.5 rounded-xl bg-[#0c0d14] border border-[#2b2146] text-xs font-mono space-y-1.5 text-zinc-300">
             <div class="flex justify-between items-center text-[11px] text-zinc-500 border-b border-[#1f1a33] pb-1">
-              <span>DESGLOSE FINANCIERO DE DISPERSIÓN</span>
+              <span>DESGLOSE FINANCIERO DE DISPERSIÓN (BASE USD)</span>
               <span class="text-emerald-400 font-bold" id="payout-calc-status">COTIZADO</span>
             </div>
             <div class="space-y-1 text-[11px]">
-              <div>Tokens: <strong class="text-white">1,000 TEST</strong> &bull; Equivalente Base: <strong class="text-cyan-300">$50.00 USD</strong></div>
-              <div>Tasa Efectiva FX: <strong class="text-white" id="payout-fx-rate">1 USD = 4,087.75 COP</strong> (Spread 1.5%)</div>
-              <div>Monto Bruto: <strong class="text-white" id="payout-gross">204,388 COP</strong></div>
-              <div>Retención Fiscal Estimada (10% de base): <strong class="text-rose-400" id="payout-tax">-3,883 COP</strong></div>
+              <div>Tokens: <strong class="text-white" id="payout-tokens-display">1,000 TEST</strong> &bull; Equivalente Base: <strong class="text-cyan-300" id="payout-usd-base">$50.00 USD</strong></div>
+              <div>Tasa Efectiva FX: <strong class="text-white" id="payout-fx-rate">1 USD = 1.00 USD (Moneda Base)</strong></div>
+              <div>Monto Base (USD): <strong class="text-emerald-400" id="payout-gross">$50.00 USD</strong></div>
+              <div>Retención Fiscal Estimada: <strong class="text-zinc-400" id="payout-tax">$0.00 USD</strong></div>
               <div class="border-t border-[#1f1a33] pt-1">
-                Neto a Dispersar: <strong class="text-emerald-400 text-sm" id="payout-net">200,505 COP</strong>
+                Neto a Dispersar: <strong class="text-emerald-400 text-sm" id="payout-net">$50.00 USD</strong>
               </div>
             </div>
           </div>
@@ -19610,16 +19610,16 @@
       }
     });
 
-    // Manejo de saldo y Ledger
+    // Manejo de saldo y Ledger — Moneda Base Universal: USD ($)
     let currentBalance = 1250;
-    let currentDisplayCurrency = 'COP';
+    let currentDisplayCurrency = 'USD';
     const CURRENCY_RATES = {
-      'COP': { rate: 4350, symbol: 'COL$' },
-      'USD': { rate: 1.0, symbol: '$' },
-      'EUR': { rate: 0.92, symbol: '€' },
-      'MXN': { rate: 18.5, symbol: 'MX$' },
-      'BRL': { rate: 5.4, symbol: 'R$' },
-      'GBP': { rate: 0.79, symbol: '£' },
+      'USD': { rate: 1.0, symbol: '$', code: 'USD' },
+      'COP': { rate: 4100, symbol: 'COL$', code: 'COP' },
+      'EUR': { rate: 0.92, symbol: '€', code: 'EUR' },
+      'MXN': { rate: 18.5, symbol: 'MX$', code: 'MXN' },
+      'BRL': { rate: 5.4, symbol: 'R$', code: 'BRL' },
+      'GBP': { rate: 0.79, symbol: '£', code: 'GBP' },
     };
 
     function updateBalanceDisplay() {
@@ -19627,17 +19627,85 @@
       const fiatEl = document.getElementById('global-tokens-fiat');
       if (tokensEl) tokensEl.innerText = currentBalance.toLocaleString();
       if (fiatEl) {
-        const cur = CURRENCY_RATES[currentDisplayCurrency] || CURRENCY_RATES['COP'];
-        const usdVal = currentBalance * 0.05;
-        const fiatVal = usdVal * cur.rate;
-        fiatEl.innerText = `(≈ ${cur.symbol} ${Math.round(fiatVal).toLocaleString()})`;
+        const usdVal = currentBalance * 0.05; // 1 token = $0.05 USD (estándar de la industria)
+        if (currentDisplayCurrency === 'USD') {
+          fiatEl.innerText = `(≈ $${usdVal.toFixed(2)} USD)`;
+        } else {
+          const cur = CURRENCY_RATES[currentDisplayCurrency] || CURRENCY_RATES['USD'];
+          const fiatVal = usdVal * cur.rate;
+          fiatEl.innerText = `(≈ ${cur.symbol} ${Math.round(fiatVal).toLocaleString()} • $${usdVal.toFixed(2)} USD)`;
+        }
       }
     }
 
     function changeGlobalDisplayCurrency(cur) {
       currentDisplayCurrency = cur;
       updateBalanceDisplay();
-      showSystemChatNotice(`🌐 Moneda de visualización cambiada a: ${cur}. Tasas auditadas y transparentes.`);
+      showSystemChatNotice(`🌐 Moneda de visualización: ${cur}. Moneda base universal de liquidación y tokens: USD ($).`);
+    }
+
+    function convertTokensLiveUI() {
+      const tokensInput = document.getElementById('glob-tokens-input');
+      const tokens = parseInt(tokensInput ? tokensInput.value : '1000', 10) || 1000;
+      const currency = (document.getElementById('glob-payout-currency')?.value || 'USD').toUpperCase();
+      const usdVal = tokens * 0.05;
+
+      const tokensDisplay = document.getElementById('payout-tokens-display');
+      const usdBase = document.getElementById('payout-usd-base');
+      const fxRateEl = document.getElementById('payout-fx-rate');
+      const grossEl = document.getElementById('payout-gross');
+      const taxEl = document.getElementById('payout-tax');
+      const netEl = document.getElementById('payout-net');
+
+      if (tokensDisplay) tokensDisplay.innerText = tokens.toLocaleString() + ' TEST';
+      if (usdBase) usdBase.innerText = `$${usdVal.toFixed(2)} USD`;
+
+      if (currency === 'USD') {
+        if (fxRateEl) fxRateEl.innerText = '1 USD = 1.00 USD (Moneda Base)';
+        if (grossEl) grossEl.innerText = `$${usdVal.toFixed(2)} USD`;
+        if (taxEl) taxEl.innerText = '$0.00 USD (Sin retención de origen)';
+        if (netEl) netEl.innerText = `$${usdVal.toFixed(2)} USD`;
+      } else if (currency === 'COP') {
+        const trm = 4100;
+        const grossCop = Math.round(usdVal * trm);
+        const taxCop = Math.round(grossCop * 0.10);
+        const netCop = grossCop - taxCop;
+        const netUsd = usdVal * 0.90;
+        if (fxRateEl) fxRateEl.innerText = `1 USD = ${trm.toLocaleString()} COP (Tasa TRM Oficial)`;
+        if (grossEl) grossEl.innerText = `$${usdVal.toFixed(2)} USD (≈ $${grossCop.toLocaleString()} COP)`;
+        if (taxEl) taxEl.innerText = `-$${(usdVal * 0.10).toFixed(2)} USD (≈ -$${taxCop.toLocaleString()} COP)`;
+        if (netEl) netEl.innerText = `$${netUsd.toFixed(2)} USD (≈ $${netCop.toLocaleString()} COP)`;
+      } else if (currency === 'EUR') {
+        const eurVal = Math.round(usdVal * 0.92 * 100) / 100;
+        if (fxRateEl) fxRateEl.innerText = '1 USD = 0.92 EUR';
+        if (grossEl) grossEl.innerText = `$${usdVal.toFixed(2)} USD (≈ €${eurVal.toFixed(2)} EUR)`;
+        if (taxEl) taxEl.innerText = '$0.00 USD';
+        if (netEl) netEl.innerText = `$${usdVal.toFixed(2)} USD (≈ €${eurVal.toFixed(2)} EUR)`;
+      } else {
+        if (fxRateEl) fxRateEl.innerText = `1 USD = 1.00 ${currency}`;
+        if (grossEl) grossEl.innerText = `$${usdVal.toFixed(2)} USD`;
+        if (taxEl) taxEl.innerText = '$0.00 USD';
+        if (netEl) netEl.innerText = `$${usdVal.toFixed(2)} USD`;
+      }
+    }
+
+    function requestInternationalPayoutUI() {
+      const tokens = parseInt(document.getElementById('glob-tokens-input')?.value || '1000', 10) || 1000;
+      const currency = document.getElementById('glob-payout-currency')?.value || 'USD';
+      const usdVal = tokens * 0.05;
+      const logEl = document.getElementById('payout-intl-log');
+      if (logEl) {
+        logEl.innerHTML = `<span class="text-emerald-400 font-bold">✓ Solicitud de liquidación radicada:</span> ${tokens} tokens ($${usdVal.toFixed(2)} USD base) enviados a dispersión en ${currency}.`;
+      }
+      showSystemChatNotice(`🏦 Liquidación de $${usdVal.toFixed(2)} USD radicada exitosamente.`);
+    }
+
+    function submitMarketStatusChangeUI() {
+      const logEl = document.getElementById('market-audit-log');
+      if (logEl) {
+        logEl.innerHTML = `<span class="text-cyan-300">✓ Estado de mercado verificado con Moneda Base USD y dispersión ACH Colombia registrada en bitácora.</span>`;
+      }
+      showSystemChatNotice('🔒 Estado de mercado y moneda base actualizados.');
     }
 
     function refreshWatermarkOverlay() {
