@@ -73,6 +73,31 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.dictamenBetaCerrada, 'GO CONDICIONADO');
   });
 
+  await t.test('GET /api/v1/controlled-beta/overview retorna estado STAGE_3_CONTROLLED_BETA_ACTIVE', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/controlled-beta/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.status, 'STAGE_3_CONTROLLED_BETA_ACTIVE');
+    assert.ok(body.data.cohortsCount >= 5);
+  });
+
+  await t.test('GET /api/v1/controlled-beta/cohorts retorna 5 cohortes', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/controlled-beta/cohorts`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.length, 5);
+  });
+
+  await t.test('GET /api/v1/controlled-beta/exit-decision evalúa criterios de salida', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/controlled-beta/exit-decision`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.verdict, 'GO PARA BETA PRIVADA LIMITADA');
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

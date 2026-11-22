@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Fase actual: **47 (FINALIZADA)**. Subtarea completada: **47 (Enterprise Launch Readiness & Real-World Validation 28.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 47 - 1042 tests pasando)**.
+Fase actual: **48 (FINALIZADA)**. Subtarea completada: **48 (Controlled Beta Launch & Real User Validation 29.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 48 - 1061 tests pasando)**.
 
 Alcance: Colombia mercado principal (internacional bloqueado por defecto), público y privado por minuto, frontend premium independiente (espectador, modelo, admin).
 
@@ -585,6 +585,21 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (4) Footer Luxury Enterprise 2.0 con encabezado de marca y trust badges (USC 2257, E2EE, USD Base), 5 columnas en tarjetas glassmorphic con micro-flechas interactivas y etiquetas de tokens para shows privados, nube de 18 cápsulas para centro legal y de seguridad (con botón destacado para denuncias), barra de 12 idiomas en botones cápsula y tarjeta de cumplimiento regulatorio;
   (5) Total plataforma: **1042 pruebas automatizadas aprobadas (1037 Node.js + 5 Python con 0 fallos)**.
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
+
+- Controlled Beta Launch & Real User Validation 29.0: Lanzamiento Privado, Cohortes Piloto, Streaming Real, Telemetría QoE, Feature Flags con Hard Lock Financiero, Incident Command y Criterios de Salida (Fase 48 - D185):
+  (1) Implementación de ControlledBetaEngine en apps/api/src/controlled-beta/controlled-beta-engine.ts gestionando 5 cohortes (A: Interna/Sintética 20 max, B: Creadoras Verificadas 15 max, C: Espectadores Piloto 100 max, D: Estudios Autorizados 5 max, E: Ampliación Controlada 500 max en standby);
+  (2) Gestor de invitaciones privadas con expiración a 7 días, un solo uso por código y validación mandatoria de mayoría de edad (18+);
+  (3) Matriz de feature flags dinámicas en tiempo real con bloqueo duro inviolable (Hard-Locked: 403 Forbidden) para 'real_money_payments' garantizando cero dinero real y 100% tokens sandbox vinculados a .05 USD;
+  (4) Scorecard de telemetría de streaming WebRTC (FPS, Bitrate, Latencia, Dropped Frames %, Jitter) con clasificación automática de QoE (EXCELLENT, GOOD, DEGRADED, CRITICAL) y auto-escalamiento a incidente P1 ante estado crítico;
+  (5) Centro de reporte de bugs y sugerencias de feedback con deduplicación heurística y auto-escalamiento de severidad P0 a Incidente P0;
+  (6) Incident Command Center con playbooks de mitigación, ciclo de vida de incidentes (DETECTADO -> INVESTIGANDO -> MITIGADO -> RESUELTO) y notas post-mortem;
+  (7) Evaluación formal de Criterios de Salida (Exit Criteria) dictaminando 'GO PARA BETA PRIVADA LIMITADA';
+  (8) 15 entregables técnicos completos generados en raíz y sincronizados en docs/ (FASE_48_BETA_READINESS.md, BETA_SCOPE_AND_FEATURE_FLAGS.md, BETA_ENVIRONMENT_CHECKLIST.md, BETA_PARTICIPANT_ONBOARDING.md, BETA_STREAMING_TEST_REPORT.md, BETA_MOBILE_TEST_REPORT.md, BETA_SECURITY_AND_PRIVACY_REPORT.md, BETA_FINANCIAL_SANDBOX_REPORT.md, BETA_INCIDENT_REGISTER.csv, BETA_FEEDBACK_REPORT.md, BETA_PERFORMANCE_REPORT.md, BETA_COST_REPORT.md, BETA_ROLLBACK_PLAN.md, BETA_GO_NO_GO_DECISION.md, BETA_EXPANSION_PLAN.md);
+  (9) Suite de 16 pruebas unitarias rigurosas en apps/api/src/controlled-beta/controlled-beta-engine.test.ts aprobadas al 100%;
+  (10) Montaje de 13 endpoints REST en apps/api/src/main.ts (/api/v1/controlled-beta/*) con tests de integración HTTP en apps/api/src/main.test.ts;
+  (11) Interfaz gráfica interactiva Controlled Beta Launch Center 29.0 (#view-controlled-beta) en platform_showcase.html e index.html con 6 sub-paneles operativos, atajo de teclado Alt+B, catálogo de modelos internacionales diversificado (USA, España, México, Brasil, Colombia) y modal de recarga de tokens en USD ($);
+  (12) Registradas decisiones D108 a D185 en docs/DECISIONS.md;
+  (13) Total plataforma: **1061 pruebas automatizadas aprobadas (1056 Node.js + 5 Python con 0 fallos)**.
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md) y [docs/GO_NO_GO_REPORT.md](file:///d:/proyectos/webcams/docs/GO_NO_GO_REPORT.md)).

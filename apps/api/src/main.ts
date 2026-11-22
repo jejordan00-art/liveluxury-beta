@@ -97,6 +97,7 @@ import { financialRiskEngine } from './financial-risk/financial-risk-engine.ts';
 import { globalPaymentsEngine } from './global-payments/global-payments-engine.ts';
 import { mobileExperienceEngine } from './mobile/mobile-experience-engine.ts';
 import { enterpriseLaunchReadinessEngine } from './launch-readiness/enterprise-launch-readiness-engine.ts';
+import { controlledBetaLaunchEngine } from './controlled-beta/controlled-beta-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -6170,7 +6171,160 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 54. 404 No Encontrado
+      // 54. FASE 48: CONTROLLED BETA LAUNCH & REAL USER VALIDATION 29.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/controlled-beta/overview' && req.method === 'GET') {
+        const overview = controlledBetaLaunchEngine.getBetaOverview();
+        sendJson(200, { status: 'ok', data: overview });
+        return;
+      }
+
+      if (pathname === '/api/v1/controlled-beta/cohorts' && req.method === 'GET') {
+        const cohorts = controlledBetaLaunchEngine.getCohorts();
+        sendJson(200, { status: 'ok', data: cohorts });
+        return;
+      }
+
+      if (pathname === '/api/v1/controlled-beta/invitations' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body?.email || !body?.role || !body?.cohortId) {
+          sendJson(400, { status: 'error', message: 'Campos obligatorios: email, role, cohortId' });
+          return;
+        }
+        try {
+          const inv = controlledBetaLaunchEngine.createInvitation({
+            email: body.email,
+            role: body.role,
+            cohortId: body.cohortId,
+            invitedBy: body.invitedBy || 'admin',
+          });
+          sendJson(201, { status: 'ok', data: inv });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/controlled-beta/invitations' && req.method === 'GET') {
+        const invs = controlledBetaLaunchEngine.getInvitations();
+        sendJson(200, { status: 'ok', data: invs });
+        return;
+      }
+
+      if (pathname === '/api/v1/controlled-beta/invitations/redeem' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body?.code || !body?.userId || typeof body?.userAge !== 'number') {
+          sendJson(400, { status: 'error', message: 'Campos obligatorios: code, userId, userAge, acceptedTerms' });
+          return;
+        }
+        const result = controlledBetaLaunchEngine.validateAndRedeemInvitation({
+          code: body.code,
+          userId: body.userId,
+          userAge: body.userAge,
+          acceptedTerms: Boolean(body.acceptedTerms),
+        });
+        if (!result.success) {
+          sendJson(403, { status: 'error', message: result.message });
+        } else {
+          sendJson(200, { status: 'ok', data: result });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/controlled-beta/participants' && req.method === 'GET') {
+        const participants = controlledBetaLaunchEngine.getParticipants();
+        sendJson(200, { status: 'ok', data: participants });
+        return;
+      }
+
+      if (pathname === '/api/v1/controlled-beta/feature-flags' && req.method === 'GET') {
+        const flags = controlledBetaLaunchEngine.getFeatureFlags();
+        sendJson(200, { status: 'ok', data: flags });
+        return;
+      }
+
+      if (pathname === '/api/v1/controlled-beta/feature-flags/update' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body?.flagId || typeof body?.enabled !== 'boolean') {
+          sendJson(400, { status: 'error', message: 'Campos obligatorios: flagId, enabled' });
+          return;
+        }
+        try {
+          const updated = controlledBetaLaunchEngine.updateFeatureFlag(body.flagId, body.enabled);
+          sendJson(200, { status: 'ok', data: updated });
+        } catch (err: any) {
+          sendJson(403, { status: 'error', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/controlled-beta/streaming-scorecard' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body?.streamId || !body?.broadcasterId) {
+          sendJson(400, { status: 'error', message: 'Campos obligatorios: streamId, broadcasterId' });
+          return;
+        }
+        const card = controlledBetaLaunchEngine.recordStreamingScorecard({
+          streamId: body.streamId,
+          broadcasterId: body.broadcasterId,
+          resolution: body.resolution || '1080p60',
+          fps: body.fps || 60,
+          bitrateKbps: body.bitrateKbps || 4500,
+          latencyMs: body.latencyMs || 220,
+          droppedFramesPct: body.droppedFramesPct || 0.1,
+          jitterMs: body.jitterMs || 15,
+        });
+        sendJson(201, { status: 'ok', data: card });
+        return;
+      }
+
+      if (pathname === '/api/v1/controlled-beta/bug-report' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body?.userId || !body?.category || !body?.module || !body?.description) {
+          sendJson(400, { status: 'error', message: 'Campos obligatorios: userId, category, module, description' });
+          return;
+        }
+        const bug = controlledBetaLaunchEngine.reportBugOrFeedback({
+          userId: body.userId,
+          category: body.category,
+          module: body.module,
+          description: body.description,
+          severity: body.severity || 'P2',
+        });
+        sendJson(201, { status: 'ok', data: bug });
+        return;
+      }
+
+      if (pathname === '/api/v1/controlled-beta/incidents' && req.method === 'GET') {
+        const status = urlObj.searchParams.get('status') as any;
+        const incidents = controlledBetaLaunchEngine.getIncidents(status || undefined);
+        sendJson(200, { status: 'ok', data: incidents });
+        return;
+      }
+
+      if (pathname === '/api/v1/controlled-beta/incidents/update' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body?.id || !body?.status) {
+          sendJson(400, { status: 'error', message: 'Campos obligatorios: id, status' });
+          return;
+        }
+        try {
+          const inc = controlledBetaLaunchEngine.updateIncidentStatus(body.id, body.status, body.notes);
+          sendJson(200, { status: 'ok', data: inc });
+        } catch (err: any) {
+          sendJson(404, { status: 'error', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/controlled-beta/exit-decision' && req.method === 'GET') {
+        const decision = controlledBetaLaunchEngine.evaluateExitCriteriaAndGoDecision();
+        sendJson(200, { status: 'ok', data: decision });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 55. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {
