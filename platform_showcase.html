@@ -426,6 +426,7 @@
           <button onclick="switchView('creator-academy'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-indigo-300 hover:text-white hover:bg-[#211A35] transition font-bold">🎓 Creator Academy 15.0 (Fase 34)</button>
           <button onclick="switchView('creator-business'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">💼 Creator Business Suite 16.0 (Fase 35)</button>
           <button onclick="switchView('services-marketplace'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-amber-300 hover:text-white hover:bg-[#211A35] transition font-bold">🛠️ Services Marketplace 17.0 (Fase 36)</button>
+          <button onclick="switchView('agency-talent'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-purple-300 hover:text-white hover:bg-[#211A35] transition font-bold">🏢 Talent & Agency 18.0 (Fase 37)</button>
         </div>
       </div>
 
@@ -520,6 +521,7 @@
           <option value="creator-academy">🎓 Creator Academy & Studio Certification 15.0 (Fase 34)</option>
           <option value="creator-business">💼 AI Creator Business Suite 16.0 (Fase 35)</option>
           <option value="services-marketplace">🛠️ Creator Services Marketplace 17.0 (Fase 36)</option>
+          <option value="agency-talent">🏢 Creator Talent & Agency Management 18.0 (Fase 37)</option>
         </select>
       </div>
 
@@ -14400,6 +14402,520 @@
     </div>
 
     <!-- ========================================================================= -->
+    <!-- FASE 37: CREATOR TALENT & AGENCY MANAGEMENT 18.0                          -->
+    <!-- ========================================================================= -->
+    <section id="view-agency-talent" class="view-panel hidden space-y-6">
+
+      <!-- Panel Maestro de Gestión de Agencias y Talentos -->
+      <div class="bg-[#0f111e] border border-[#23263b] rounded-3xl p-6 shadow-2xl relative overflow-hidden space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1f2238] pb-5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-500 flex items-center justify-center text-2xl shadow-lg shadow-purple-500/20">
+              🏢
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-xl font-bold text-white tracking-tight">Creator Talent & Agency Management 18.0</h2>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                  Agencias Verificadas
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  Autonomía del Modelo Blindada
+                </span>
+              </div>
+              <p class="text-xs text-slate-400">
+                Representación artística, contratos inteligentes, colaboraciones consentidas y centro anti-coacción.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="openProposeCollabModalUI()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-bold text-xs shadow-lg shadow-purple-500/20 flex items-center gap-1.5 transition">
+              <span>🤝</span> Proponer Colaboración
+            </button>
+            <button onclick="switchAtSubPanel('autonomy')" class="px-3 py-2 rounded-xl bg-[#181a2e] hover:bg-[#232742] text-purple-300 text-xs font-semibold border border-[#2d3254] transition">
+              🛡️ Mi Centro de Autonomía
+            </button>
+          </div>
+        </div>
+
+        <!-- Métricas Ejecutivas de la Red de Agencias -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="p-3.5 rounded-2xl bg-[#141628] border border-[#21243f]">
+            <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Agencias Verificadas</span>
+            <span id="at-kpi-agencies" class="text-xl font-extrabold text-white">18</span>
+            <span class="text-[10px] text-emerald-400 block mt-0.5">NIT & RUT auditados</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#141628] border border-[#21243f]">
+            <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Talentos Vinculados</span>
+            <span id="at-kpi-talents" class="text-xl font-extrabold text-purple-300">142</span>
+            <span class="text-[10px] text-slate-400 block mt-0.5">Consentimiento 100%</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#141628] border border-[#21243f]">
+            <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Contratos Activos</span>
+            <span id="at-kpi-contracts" class="text-xl font-extrabold text-indigo-300">96</span>
+            <span class="text-[10px] text-indigo-400 block mt-0.5">Firmas SHA-256</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#141628] border border-[#21243f]">
+            <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Colaboraciones Dúo</span>
+            <span id="at-kpi-collabs" class="text-xl font-extrabold text-sky-400">27</span>
+            <span class="text-[10px] text-sky-400 block mt-0.5">Doble consentimiento</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#141628] border border-[#21243f]">
+            <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Comisión Promedio</span>
+            <span class="text-xl font-extrabold text-amber-300">15.0%</span>
+            <span class="text-[10px] text-slate-400 block mt-0.5">Transparente sin extras</span>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-[#141628] border border-[#21243f]">
+            <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Protección Coacción</span>
+            <span class="text-xl font-extrabold text-emerald-400">ACTIVA</span>
+            <span class="text-[10px] text-emerald-400 block mt-0.5">Salida libre en 1 clic</span>
+          </div>
+        </div>
+
+        <!-- Sub-navegación por Pestañas -->
+        <div class="flex flex-wrap gap-2 border-b border-[#1f2238] pb-3 text-xs font-semibold">
+          <button id="at-tab-agencies" onclick="switchAtSubPanel('agencies')" class="px-4 py-2 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-500/40 transition">
+            🏢 Directorio de Agencias
+          </button>
+          <button id="at-tab-autonomy" onclick="switchAtSubPanel('autonomy')" class="px-4 py-2 rounded-xl bg-[#141628] hover:bg-[#1a1d35] text-slate-300 border border-[#222642] transition">
+            🛡️ Autonomía & Permisos (Modelo)
+          </button>
+          <button id="at-tab-talents" onclick="switchAtSubPanel('talents')" class="px-4 py-2 rounded-xl bg-[#141628] hover:bg-[#1a1d35] text-slate-300 border border-[#222642] transition">
+            👥 Gestión de Talentos (CRM)
+          </button>
+          <button id="at-tab-contracts" onclick="switchAtSubPanel('contracts')" class="px-4 py-2 rounded-xl bg-[#141628] hover:bg-[#1a1d35] text-slate-300 border border-[#222642] transition">
+            📜 Contratos & Invitaciones
+          </button>
+          <button id="at-tab-collabs" onclick="switchAtSubPanel('collabs')" class="px-4 py-2 rounded-xl bg-[#141628] hover:bg-[#1a1d35] text-slate-300 border border-[#222642] transition">
+            🤝 Colaboraciones & Agenda
+          </button>
+          <button id="at-tab-commissions" onclick="switchAtSubPanel('commissions')" class="px-4 py-2 rounded-xl bg-[#141628] hover:bg-[#1a1d35] text-slate-300 border border-[#222642] transition">
+            💰 Portal de Transparencia
+          </button>
+          <button id="at-tab-safety" onclick="switchAtSubPanel('safety')" class="px-4 py-2 rounded-xl bg-[#141628] hover:bg-[#1a1d35] text-rose-300 border border-[#222642] transition">
+            🚨 Anti-Coacción & Salida
+          </button>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SUB-PANEL 1: DIRECTORIO DE AGENCIAS VERIFICADAS                           -->
+        <!-- ========================================================================= -->
+        <div id="at-subpanel-agencies" class="space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-[#141628] border border-[#21243f] space-y-3">
+              <div class="flex justify-between items-start">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-2xl bg-purple-500/20 border border-purple-500/30 flex items-center justify-center text-xl">
+                    🌟
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm text-white">Elite Creator Talent & Management Colombia</h3>
+                    <p class="text-xs text-slate-400">NIT: 901.458.712-4 | Rep: Laura Gómez</p>
+                    <span class="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                      ✓ Agencia Verificada Identity Shield 7.0
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <p class="text-xs text-slate-300">
+                Especialistas en desarrollo de marca personal, optimización de streams 1080p60 y producción de contenido exclusivo para modelos top en Medellín y Bogotá.
+              </p>
+              <div class="flex flex-wrap gap-1.5 text-[10px]">
+                <span class="px-2 py-0.5 rounded bg-[#1c203b] text-purple-300">Booking Internacional</span>
+                <span class="px-2 py-0.5 rounded bg-[#1c203b] text-purple-300">Producción 4K</span>
+                <span class="px-2 py-0.5 rounded bg-[#1c203b] text-purple-300">Comisión Base: 15%</span>
+              </div>
+              <div class="flex gap-2 pt-2 border-t border-[#1f2238]">
+                <button onclick="showSystemChatNotice('📋 Solicitud de representación enviada a Elite Creator Talent.')" class="flex-1 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-md transition">
+                  Solicitar Representación
+                </button>
+              </div>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-[#141628] border border-[#21243f] space-y-3">
+              <div class="flex justify-between items-start">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-xl">
+                    💎
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm text-white">Andes Media & Talent Group SAS</h3>
+                    <p class="text-xs text-slate-400">NIT: 900.789.213-1 | Rep: Felipe Morales</p>
+                    <span class="inline-block mt-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                      ✓ Agencia Verificada Identity Shield 7.0
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <p class="text-xs text-slate-300">
+                Gestión comercial, alianzas publicitarias y giras de eventos para creadores y modelos en Colombia, México y España.
+              </p>
+              <div class="flex flex-wrap gap-1.5 text-[10px]">
+                <span class="px-2 py-0.5 rounded bg-[#1c203b] text-indigo-300">Relaciones Públicas</span>
+                <span class="px-2 py-0.5 rounded bg-[#1c203b] text-indigo-300">Asesoría Legal</span>
+                <span class="px-2 py-0.5 rounded bg-[#1c203b] text-indigo-300">Comisión Base: 18%</span>
+              </div>
+              <div class="flex gap-2 pt-2 border-t border-[#1f2238]">
+                <button onclick="showSystemChatNotice('📋 Solicitud de representación enviada a Andes Media Group.')" class="flex-1 py-2 rounded-xl bg-[#1c203b] hover:bg-[#252b4f] text-slate-200 font-bold text-xs border border-[#2d345f] transition">
+                  Solicitar Representación
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SUB-PANEL 2: CENTRO DE AUTONOMÍA & CONTROL DE LA MODELO                   -->
+        <!-- ========================================================================= -->
+        <div id="at-subpanel-autonomy" class="hidden space-y-4">
+          <div class="p-5 rounded-2xl bg-[#141628] border border-[#21243f] space-y-4">
+            <div class="flex justify-between items-start border-b border-[#1f2238] pb-3">
+              <div>
+                <h3 class="font-bold text-sm text-white">Panel de Autonomía de la Modelo (Creator Sovereignty)</h3>
+                <p class="text-xs text-slate-400">Tú tienes el control absoluto de tu perfil. Activa o revoca permisos a tu agencia en cualquier momento.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                Tus Credenciales Son Inviolables
+              </span>
+            </div>
+
+            <!-- Toggles de Permisos Granulares -->
+            <div class="space-y-3">
+              <div class="p-3.5 rounded-xl bg-[#181a2e] border border-[#232742] flex items-center justify-between gap-4">
+                <div>
+                  <span class="font-bold text-xs text-white block">Consultar Métricas Agregadas:</span>
+                  <span class="text-[11px] text-slate-400">Permite ver horas transmitidas y audiencia global sin exponer datos personales de espectadores.</span>
+                </div>
+                <input type="checkbox" id="perm-metrics" checked onchange="toggleModelPermissionUI('canViewAggregatedMetrics', this.checked)" class="w-4 h-4 accent-purple-500 cursor-pointer" />
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-[#181a2e] border border-[#232742] flex items-center justify-between gap-4">
+                <div>
+                  <span class="font-bold text-xs text-white block">Proponer Eventos en Calendario:</span>
+                  <span class="text-[11px] text-slate-400">La agencia puede sugerir horarios de streaming o sesiones de fotos (requiere tu confirmación).</span>
+                </div>
+                <input type="checkbox" id="perm-events" checked onchange="toggleModelPermissionUI('canProposeCalendarEvents', this.checked)" class="w-4 h-4 accent-purple-500 cursor-pointer" />
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-[#181a2e] border border-[#232742] flex items-center justify-between gap-4">
+                <div>
+                  <span class="font-bold text-xs text-white block">Tramitar Propuestas de Colaboración:</span>
+                  <span class="text-[11px] text-slate-400">La agencia puede coordinar shows con otras modelos verificadas (no se confirman sin tu consentimiento).</span>
+                </div>
+                <input type="checkbox" id="perm-collabs" checked onchange="toggleModelPermissionUI('canScheduleCollaborations', this.checked)" class="w-4 h-4 accent-purple-500 cursor-pointer" />
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-[#181a2e] border border-[#232742] flex items-center justify-between gap-4">
+                <div>
+                  <span class="font-bold text-xs text-white block">Preparar Borradores de Contenido Promocional:</span>
+                  <span class="text-[11px] text-slate-400">Diseñadores de la agencia pueden subir banners y miniaturas para tu aprobación previa.</span>
+                </div>
+                <input type="checkbox" id="perm-drafts" checked onchange="toggleModelPermissionUI('canPrepareContentDrafts', this.checked)" class="w-4 h-4 accent-purple-500 cursor-pointer" />
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-[#181a2e] border border-[#232742] flex items-center justify-between gap-4">
+                <div>
+                  <span class="font-bold text-xs text-white block">Contratar Proveedores en Marketplace:</span>
+                  <span class="text-[11px] text-slate-400">Permite a la agencia contratar editores o soporte de OBS con cargo a proyectos de la agencia.</span>
+                </div>
+                <input type="checkbox" id="perm-mkt" checked onchange="toggleModelPermissionUI('canManageMarketplaceProjects', this.checked)" class="w-4 h-4 accent-purple-500 cursor-pointer" />
+              </div>
+            </div>
+
+            <!-- Invariantes de Seguridad Infranqueables -->
+            <div class="p-4 rounded-xl bg-[#101222] border border-amber-500/30 space-y-2">
+              <span class="text-[11px] font-bold text-amber-300 flex items-center gap-1.5">
+                <span>⚠️</span> Invariantes de Seguridad Garantizados por la Plataforma:
+              </span>
+              <ul class="text-[11px] text-slate-400 space-y-1 list-disc list-inside">
+                <li>La agencia <strong>jamás</strong> puede ver ni restablecer tu contraseña o claves de transmisión.</li>
+                <li>La agencia <strong>no puede</strong> activar tu cámara, micrófono ni iniciar transmisiones en tu nombre.</li>
+                <li>La agencia <strong>no tiene acceso</strong> a tus mensajes privados con espectadores ni a tus billeteras.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SUB-PANEL 3: GESTIÓN DE TALENTOS & CRM                                    -->
+        <!-- ========================================================================= -->
+        <div id="at-subpanel-talents" class="hidden space-y-4">
+          <div class="p-5 rounded-2xl bg-[#141628] border border-[#21243f] space-y-4">
+            <div class="flex justify-between items-center border-b border-[#1f2238] pb-3">
+              <div>
+                <h3 class="font-bold text-sm text-white">Talentos Representados & CRM de Carrera</h3>
+                <p class="text-xs text-slate-400">Supervisa el avance de carrera y objetivos voluntarios de los creadores vinculados.</p>
+              </div>
+              <span class="text-xs text-purple-300 font-mono">14 Creadores Activos</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+              <div class="p-4 rounded-xl bg-[#181a2e] border border-[#232742] space-y-3">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h4 class="font-bold text-sm text-white">Sofia Medellín</h4>
+                    <p class="text-[11px] text-slate-400">Contrato #CT-REP-01 (15% comisión) | Desde: Ene 2026</p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300">Activa</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-[11px]">
+                  <div class="p-2 rounded-lg bg-[#141628]">
+                    <span class="text-slate-400 block">Horas Semanales:</span>
+                    <span class="font-bold text-white">28 hrs transmitidas</span>
+                  </div>
+                  <div class="p-2 rounded-lg bg-[#141628]">
+                    <span class="text-slate-400 block">Proyectos:</span>
+                    <span class="font-bold text-purple-300">3 completados</span>
+                  </div>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="showSystemChatNotice('📅 Abriendo agenda compartida de Sofia Medellín.')" class="flex-1 py-1.5 rounded-lg bg-[#1f223b] hover:bg-[#282d54] text-slate-300 font-bold transition">
+                    Ver Agenda
+                  </button>
+                  <button onclick="showSystemChatNotice('🤝 Proponiendo colaboración para Sofia Medellín.')" class="flex-1 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-bold transition">
+                    Proponer Collab
+                  </button>
+                </div>
+              </div>
+
+              <div class="p-4 rounded-xl bg-[#181a2e] border border-[#232742] space-y-3">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <h4 class="font-bold text-sm text-white">Laura Bogotá VIP</h4>
+                    <p class="text-[11px] text-slate-400">Contrato #CT-REP-02 (15% comisión) | Desde: Feb 2026</p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300">Activa</span>
+                </div>
+                <div class="grid grid-cols-2 gap-2 text-[11px]">
+                  <div class="p-2 rounded-lg bg-[#141628]">
+                    <span class="text-slate-400 block">Horas Semanales:</span>
+                    <span class="font-bold text-white">32 hrs transmitidas</span>
+                  </div>
+                  <div class="p-2 rounded-lg bg-[#141628]">
+                    <span class="text-slate-400 block">Proyectos:</span>
+                    <span class="font-bold text-purple-300">5 completados</span>
+                  </div>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="showSystemChatNotice('📅 Abriendo agenda compartida de Laura Bogotá.')" class="flex-1 py-1.5 rounded-lg bg-[#1f223b] hover:bg-[#282d54] text-slate-300 font-bold transition">
+                    Ver Agenda
+                  </button>
+                  <button onclick="showSystemChatNotice('🤝 Proponiendo colaboración para Laura Bogotá.')" class="flex-1 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-bold transition">
+                    Proponer Collab
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SUB-PANEL 4: CONTRATOS & INVITACIONES                                     -->
+        <!-- ========================================================================= -->
+        <div id="at-subpanel-contracts" class="hidden space-y-4">
+          <div class="p-5 rounded-2xl bg-[#141628] border border-[#21243f] space-y-4">
+            <div class="flex justify-between items-center border-b border-[#1f2238] pb-3">
+              <div>
+                <h3 class="font-bold text-sm text-white">Contratos Digitales de Representación</h3>
+                <p class="text-xs text-slate-400">Acuerdos firmados digitalmente con hash criptográfico SHA-256 verificable.</p>
+              </div>
+              <span class="text-xs text-emerald-400 font-mono">Partida Doble & Legal</span>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <div class="p-4 rounded-xl bg-[#181a2e] border border-[#232742] space-y-2">
+                <div class="flex justify-between items-center">
+                  <span class="font-bold text-white">Contrato #CT-REP-2026-001</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300">VIGENTE</span>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 font-mono text-[11px] text-slate-300">
+                  <p><span class="text-slate-500">Agencia:</span> Elite Creator Talent</p>
+                  <p><span class="text-slate-500">Talento:</span> Sofia Medellín (18+)</p>
+                  <p><span class="text-slate-500">Comisión:</span> 15.0% fija</p>
+                </div>
+                <div class="p-2.5 rounded bg-[#101222] font-mono text-[10px] text-slate-400 break-all">
+                  Hash SHA-256: 4a2b9187e5c6d3f28190ab7812543ef67890123456789abcdef0123456789abc
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SUB-PANEL 5: COLABORACIONES & CALENDARIO COMPARTIDO                       -->
+        <!-- ========================================================================= -->
+        <div id="at-subpanel-collabs" class="hidden space-y-4">
+          <div class="p-5 rounded-2xl bg-[#141628] border border-[#21243f] space-y-4">
+            <div class="flex justify-between items-center border-b border-[#1f2238] pb-3">
+              <div>
+                <h3 class="font-bold text-sm text-white">Colaboraciones con Doble Consentimiento</h3>
+                <p class="text-xs text-slate-400">Shows conjuntos y dinámicas especiales. Ambos creadores deben dar su consentimiento expreso.</p>
+              </div>
+              <button onclick="openProposeCollabModalUI()" class="px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-md">
+                ➕ Nueva Colaboración
+              </button>
+            </div>
+
+            <div class="space-y-3 text-xs">
+              <div class="p-4 rounded-xl bg-[#181a2e] border border-[#232742] space-y-2">
+                <div class="flex justify-between items-center">
+                  <span class="font-bold text-white text-sm">Dúo Especial Viernes VIP: Sofia Medellín & Laura Bogotá</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                    ✓ Confirmado por Ambas Creadoras
+                  </span>
+                </div>
+                <p class="text-slate-300 text-xs">
+                  Transmisión compartida 1080p60 con ruleta Spin the Wheel y split automático de propinas 50/50.
+                </p>
+                <div class="flex items-center gap-3 text-[11px] text-slate-400 font-mono">
+                  <span>📅 Fecha: 28 Nov 2026, 22:00 COT</span>
+                  <span>📍 Modalidad: Remota WebRTC SFU</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SUB-PANEL 6: PORTAL DE TRANSPARENCIA DE COMISIONES                        -->
+        <!-- ========================================================================= -->
+        <div id="at-subpanel-commissions" class="hidden space-y-4">
+          <div class="p-5 rounded-2xl bg-[#141628] border border-[#21243f] space-y-4">
+            <div class="flex justify-between items-center border-b border-[#1f2238] pb-3">
+              <div>
+                <h3 class="font-bold text-sm text-white">Portal de Transparencia de Comisiones</h3>
+                <p class="text-xs text-slate-400">Desglose exacto y auditable en tiempo real. Cero deducciones sorpresa.</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                Ledger Inmutable
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="p-4 rounded-xl bg-[#181a2e] border border-[#232742]">
+                <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Ingresos Brutos del Período</span>
+                <span class="text-lg font-bold text-white font-mono">$8,500,000 COP</span>
+                <span class="text-[10px] text-slate-400 block mt-0.5">Tokens y shows privados</span>
+              </div>
+              <div class="p-4 rounded-xl bg-[#181a2e] border border-[#232742]">
+                <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Comisión Agencia (15.0%)</span>
+                <span class="text-lg font-bold text-purple-300 font-mono">$1,275,000 COP</span>
+                <span class="text-[10px] text-purple-400 block mt-0.5">Contractualmente acordada</span>
+              </div>
+              <div class="p-4 rounded-xl bg-[#181a2e] border border-[#232742]">
+                <span class="text-[10px] uppercase font-bold text-slate-400 block mb-1">Ingreso Neto a tu Billetera (85%)</span>
+                <span class="text-lg font-bold text-emerald-400 font-mono">$7,225,000 COP</span>
+                <span class="text-[10px] text-emerald-400 block mt-0.5">Disponible sin retención</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ========================================================================= -->
+        <!-- SUB-PANEL 7: CENTRO ANTI-COACCIÓN & DESVINCULACIÓN VOLUNTARIA             -->
+        <!-- ========================================================================= -->
+        <div id="at-subpanel-safety" class="hidden space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <!-- Salida Voluntaria (Offboarding) -->
+            <div class="p-5 rounded-2xl bg-[#141628] border border-rose-500/30 space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">🚪</span>
+                <h3 class="font-bold text-sm text-white">Desvinculación Voluntaria (One-Click Exit)</h3>
+              </div>
+              <p class="text-xs text-slate-300">
+                La plataforma garantiza que ningún contrato puede retenerte contra tu voluntad. Puedes solicitar la terminación y revocar todos los accesos en cualquier instante.
+              </p>
+              <div class="p-3 rounded-xl bg-[#181a2e] border border-[#232742] space-y-1 text-[11px] text-slate-400">
+                <p>• Conservas tu cuenta de creadora, tus seguidores y tu balance íntegro.</p>
+                <p>• La agencia pierde todo acceso a tus proyectos y métricas de forma inmediata.</p>
+              </div>
+              <button onclick="requestExitModelUI()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800 text-white font-bold text-xs shadow-lg shadow-rose-500/20 transition">
+                Solicitar Desvinculación de la Agencia
+              </button>
+            </div>
+
+            <!-- Canal Confidencial Anti-Coacción -->
+            <div class="p-5 rounded-2xl bg-[#141628] border border-[#21243f] space-y-3">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">🛡️</span>
+                <h3 class="font-bold text-sm text-white">Canal Confidencial Anti-Coacción</h3>
+              </div>
+              <p class="text-xs text-slate-300">
+                Reporta de forma anónima y protegida retención indebida de contraseñas, amenazas o presiones económicas.
+              </p>
+              <div class="space-y-2 text-xs">
+                <select id="coercion-category" class="w-full bg-[#181a2e] border border-[#232742] rounded-xl px-3 py-2 text-white">
+                  <option value="CREDENTIAL_WITHHOLDING">Exigencia o retención de contraseña personal</option>
+                  <option value="THREATS">Amenazas o intimidación</option>
+                  <option value="FINANCIAL_COERCION">Presión económica o retención de fondos</option>
+                  <option value="UNAUTHORIZED_CONTENT">Publicación de contenido sin consentimiento</option>
+                </select>
+                <textarea id="coercion-desc" rows="2" placeholder="Describe los hechos para la Defensoría de Modelos y Trust & Safety..." class="w-full bg-[#181a2e] border border-[#232742] rounded-xl p-2.5 text-white"></textarea>
+                <button onclick="submitCoercionReportUI()" class="w-full py-2 rounded-xl bg-[#20243d] hover:bg-[#2c3256] text-rose-300 font-bold border border-rose-500/40 transition">
+                  Enviar Denuncia Confidencial (HITL)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Modal Proponer Colaboración -->
+    <div id="modal-propose-collab" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+      <div class="bg-[#0f111e] border border-[#23263b] rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+        <div class="flex justify-between items-center border-b border-[#1f2238] pb-3">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">🤝</span>
+            <h3 class="font-bold text-sm text-white">Proponer Colaboración Entre Modelos</h3>
+          </div>
+          <button onclick="closeProposeCollabModalUI()" class="text-slate-400 hover:text-white p-1">✕</button>
+        </div>
+
+        <div class="space-y-3 text-xs">
+          <div>
+            <label class="text-[10px] text-slate-400 block mb-1">Título de la Colaboración:</label>
+            <input id="modal-collab-title" type="text" placeholder="Ej: Especial Navideño Dúo en Vivo" class="w-full bg-[#181a2e] border border-[#232742] rounded-xl px-3 py-2 text-white" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Modelo Anfitriona:</label>
+              <input type="text" value="Sofia Medellín (Tú)" disabled class="w-full bg-[#141628] border border-[#1f2238] rounded-xl px-3 py-2 text-slate-400" />
+            </div>
+            <div>
+              <label class="text-[10px] text-slate-400 block mb-1">Modelo Invitada:</label>
+              <select id="modal-collab-invitee" class="w-full bg-[#181a2e] border border-[#232742] rounded-xl px-3 py-2 text-white">
+                <option value="USR-MOD-505">Laura Bogotá VIP</option>
+                <option value="USR-MOD-606">Valentina Cams</option>
+                <option value="USR-MOD-707">Camila Star</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="text-[10px] text-slate-400 block mb-1">Descripción y Dinámica:</label>
+            <textarea id="modal-collab-desc" rows="3" placeholder="Describe los roles, metas conjuntas y duración estimada..." class="w-full bg-[#181a2e] border border-[#232742] rounded-xl px-3 py-2 text-white"></textarea>
+          </div>
+          <div>
+            <label class="text-[10px] text-slate-400 block mb-1">Fecha y Hora Propuesta (COT):</label>
+            <input id="modal-collab-date" type="datetime-local" class="w-full bg-[#181a2e] border border-[#232742] rounded-xl px-3 py-2 text-white" />
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-2 border-t border-[#1f2238]">
+          <button onclick="closeProposeCollabModalUI()" class="flex-1 py-2 rounded-xl bg-[#181a2e] hover:bg-[#232742] text-slate-300 font-bold text-xs transition">
+            Cancelar
+          </button>
+          <button onclick="submitProposeCollabUI()" class="flex-1 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-xs shadow-md transition">
+            Enviar Propuesta con Consentimiento
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================================= -->
     <!-- MODAL DE PUBLICACIÓN EN COMUNIDAD (FASE 14)                                -->
     <!-- ========================================================================= -->
     <div id="new-community-post-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -22347,6 +22863,79 @@
       renderMarketplaceDisputesUI();
       renderMarketplaceProcurementUI();
     }, 650);
+
+    // =========================================================================
+    // FASE 37: CREATOR TALENT & AGENCY MANAGEMENT 18.0 — CONTROLADORES JS
+    // =========================================================================
+    function switchAtSubPanel(panelKey) {
+      const panels = ['agencies', 'autonomy', 'talents', 'contracts', 'collabs', 'commissions', 'safety'];
+      panels.forEach(k => {
+        const p = document.getElementById(`at-subpanel-${k}`);
+        const tab = document.getElementById(`at-tab-${k}`);
+        if (p) p.classList.add('hidden');
+        if (tab) {
+          tab.className = 'px-4 py-2 rounded-xl bg-[#141628] hover:bg-[#1a1d35] text-slate-300 border border-[#222642] transition';
+        }
+      });
+
+      const targetP = document.getElementById(`at-subpanel-${panelKey}`);
+      const targetTab = document.getElementById(`at-tab-${panelKey}`);
+      if (targetP) targetP.classList.remove('hidden');
+      if (targetTab) {
+        targetTab.className = 'px-4 py-2 rounded-xl bg-purple-500/20 text-purple-300 border border-purple-500/40 transition';
+      }
+    }
+
+    function toggleModelPermissionUI(permName, isChecked) {
+      showSystemChatNotice(`🛡️ Permiso "${permName}" actualizado a: ${isChecked ? 'CONCEDIDO' : 'REVOCADO'}. Tu agencia ha sido notificada.`);
+    }
+
+    function requestExitModelUI() {
+      const confirmExit = confirm('¿Confirmas que deseas solicitar la desvinculación formal de tu agencia? Tus permisos compartidos se revocarán inmediatamente y conservarás tu cuenta intacta.');
+      if (confirmExit) {
+        showSystemChatNotice('🚪 Solicitud de desvinculación (Offboarding) ejecutada. Todos los permisos de la agencia han sido revocados.');
+        document.getElementById('perm-metrics').checked = false;
+        document.getElementById('perm-events').checked = false;
+        document.getElementById('perm-collabs').checked = false;
+        document.getElementById('perm-drafts').checked = false;
+        document.getElementById('perm-mkt').checked = false;
+      }
+    }
+
+    function submitCoercionReportUI() {
+      const cat = document.getElementById('coercion-category')?.value;
+      const desc = document.getElementById('coercion-desc')?.value;
+      if (!desc) {
+        alert('Por favor describe los hechos para la Defensoría de Modelos.');
+        return;
+      }
+
+      showSystemChatNotice('🛡️ Denuncia confidencial registrada exitosamente. El equipo de Trust & Safety y Defensoría de Modelos la revisará de forma aislada sin alertar a la agencia.');
+      document.getElementById('coercion-desc').value = '';
+    }
+
+    function openProposeCollabModalUI() {
+      const m = document.getElementById('modal-propose-collab');
+      if (m) m.classList.remove('hidden');
+    }
+
+    function closeProposeCollabModalUI() {
+      const m = document.getElementById('modal-propose-collab');
+      if (m) m.classList.add('hidden');
+    }
+
+    function submitProposeCollabUI() {
+      const title = document.getElementById('modal-collab-title')?.value;
+      if (!title) {
+        alert('Por favor ingresa un título para la colaboración.');
+        return;
+      }
+
+      showSystemChatNotice(`🤝 Propuesta de colaboración "${title}" enviada. Requiere la confirmación voluntaria de la modelo invitada.`);
+      closeProposeCollabModalUI();
+      switchAtSubPanel('collabs');
+    }
+
 
 
 

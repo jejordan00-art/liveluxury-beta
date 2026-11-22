@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Fase actual: **36 (FINALIZADA)**. Subtarea completada: **36 (Creator Services Marketplace 17.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 36 - 875 tests pasando)**.
+Fase actual: **37 (FINALIZADA)**. Subtarea completada: **37 (Creator Talent & Agency Management 18.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 37 - 890 tests pasando)**.
 
 Alcance: Colombia mercado principal (internacional bloqueado por defecto), público y privado por minuto, frontend premium independiente (espectador, modelo, admin).
 
@@ -469,13 +469,22 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (6) Montaje de 18 endpoints REST en [apps/api/src/main.ts](file:///d:/proyectos/webcams/apps/api/src/main.ts) (`/api/v1/services-marketplace/*`);
   (7) Interfaz gráfica interactiva Creator Services Marketplace 17.0 (#view-services-marketplace) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con 7 sub-paneles y modal de solicitudes;
   (8) Total plataforma: **875 pruebas automatizadas aprobadas (870 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D170` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Creator Talent & Agency Management 18.0: Agencias Profesionales, Representación de Talentos y Autonomía (Fase 37 - D171):
+  (1) Especificación maestra de arquitectura de agencias y preservación de autonomía en [docs/FASE_37_CREATOR_TALENT_AGENCY.md](file:///d:/proyectos/webcams/docs/FASE_37_CREATOR_TALENT_AGENCY.md);
+  (2) Gobernanza contractual, permisos granulares, anti-coacción y desvinculación voluntaria (one-click exit) en [docs/FASE_37_REPRESENTATION_GOVERNANCE_AND_AUTONOMY.md](file:///d:/proyectos/webcams/docs/FASE_37_REPRESENTATION_GOVERNANCE_AND_AUTONOMY.md);
+  (3) Comisiones transparentes, colaboraciones con doble consentimiento y asistentes IA en [docs/FASE_37_AGENCY_COMMISSIONS_AND_COLLABORATIONS.md](file:///d:/proyectos/webcams/docs/FASE_37_AGENCY_COMMISSIONS_AND_COLLABORATIONS.md);
+  (4) Implementación de `AgencyTalentEngine` en [apps/api/src/agency-talent/agency-talent-engine.ts](file:///d:/proyectos/webcams/apps/api/src/agency-talent/agency-talent-engine.ts);
+  (5) Suite de 15 pruebas unitarias rigurosas aprobadas en [apps/api/src/agency-talent/agency-talent-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/agency-talent/agency-talent-engine.test.ts);
+  (6) Montaje de 17 endpoints REST en [apps/api/src/main.ts](file:///d:/proyectos/webcams/apps/api/src/main.ts) (`/api/v1/agency-talent/*`);
+  (7) Interfaz gráfica interactiva Creator Talent & Agency Management 18.0 (#view-agency-talent) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con 7 sub-paneles y modal de colaboraciones;
+  (8) Total plataforma: **890 pruebas automatizadas aprobadas (885 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D171` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (870 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (885 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **875 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **890 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.

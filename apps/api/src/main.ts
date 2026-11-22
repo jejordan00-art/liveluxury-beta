@@ -86,6 +86,7 @@ import { aiGrowthAcquisitionEngine } from './growth/ai-growth-acquisition-engine
 import { creatorAcademyEngine } from './academy/creator-academy-engine.ts';
 import { creatorBusinessEngine } from './business-suite/creator-business-engine.ts';
 import { creatorServicesEngine } from './services-marketplace/creator-services-engine.ts';
+import { agencyTalentEngine } from './agency-talent/agency-talent-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -4832,7 +4833,129 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 45. 404 No Encontrado
+      // 45. FASE 37: CREATOR TALENT & AGENCY MANAGEMENT 18.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/agency-talent/overview' && req.method === 'GET') {
+        const overview = agencyTalentEngine.getOverview();
+        sendJson(200, { status: 'ok', data: overview });
+        return;
+      }
+
+      if (pathname === '/api/v1/agency-talent/agencies' && req.method === 'GET') {
+        const agencies = agencyTalentEngine.getAllAgencies();
+        sendJson(200, { status: 'ok', data: agencies });
+        return;
+      }
+
+      if (pathname === '/api/v1/agency-talent/agencies/register' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = agencyTalentEngine.registerAgency(body);
+        sendJson(res.success ? 201 : 400, { status: res.success ? 'ok' : 'error', data: res.agencyId, error: res.error });
+        return;
+      }
+
+      if (pathname === '/api/v1/agency-talent/agencies/verify' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const agency = agencyTalentEngine.verifyAgency(body.agencyId, body.approve);
+        sendJson(200, { status: 'ok', data: agency });
+        return;
+      }
+
+      if (pathname === '/api/v1/agency-talent/invitations' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const inv = agencyTalentEngine.sendTalentInvitation(body);
+        sendJson(201, { status: 'ok', data: inv });
+        return;
+      }
+
+      if (pathname === '/api/v1/agency-talent/invitations/respond' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = agencyTalentEngine.respondTalentInvitation(body.invitationId, body.modelId, body.accept);
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/agency-talent/models/contracts' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const modelId = urlObj.searchParams.get('modelId') || 'USR-MOD-101';
+        const contracts = agencyTalentEngine.getModelContracts(modelId);
+        sendJson(200, { status: 'ok', data: contracts });
+        return;
+      }
+
+      if (pathname === '/api/v1/agency-talent/models/permissions' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const contract = agencyTalentEngine.updateModelPermissions(body.contractId, body.modelId, body.permissions);
+        sendJson(200, { status: 'ok', data: contract });
+        return;
+      }
+
+      if (pathname === '/api/v1/agency-talent/models/offboarding' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const contract = agencyTalentEngine.requestOffboarding(body.contractId, body.modelId);
+        sendJson(200, { status: 'ok', data: contract });
+        return;
+      }
+
+      if (pathname === '/api/v1/agency-talent/collaborations' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const collab = agencyTalentEngine.proposeCollaboration(body);
+        sendJson(201, { status: 'ok', data: collab });
+        return;
+      }
+
+      if (pathname === '/api/v1/agency-talent/collaborations/respond' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const collab = agencyTalentEngine.respondCollaborationConsent(body.collabId, body.modelId, body.consent);
+        sendJson(200, { status: 'ok', data: collab });
+        return;
+      }
+
+      if (pathname === '/api/v1/agency-talent/content-drafts' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const draft = agencyTalentEngine.submitContentDraft(body);
+        sendJson(201, { status: 'ok', data: draft });
+        return;
+      }
+
+      if (pathname === '/api/v1/agency-talent/content-drafts/review' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const draft = agencyTalentEngine.modelReviewContentDraft(body.draftId, body.modelId, body.decision);
+        sendJson(200, { status: 'ok', data: draft });
+        return;
+      }
+
+      if (pathname === '/api/v1/agency-talent/commissions/calculate' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const comm = agencyTalentEngine.calculatePeriodCommissions(body.contractId, body.period, body.grossEarningsCop);
+        sendJson(201, { status: 'ok', data: comm });
+        return;
+      }
+
+      if (pathname === '/api/v1/agency-talent/models/commissions' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const modelId = urlObj.searchParams.get('modelId') || 'USR-MOD-101';
+        const comms = agencyTalentEngine.getModelCommissions(modelId);
+        sendJson(200, { status: 'ok', data: comms });
+        return;
+      }
+
+      if (pathname === '/api/v1/agency-talent/coercion/report' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const report = agencyTalentEngine.reportCoercion(body);
+        sendJson(201, { status: 'ok', data: report });
+        return;
+      }
+
+      if (pathname === '/api/v1/agency-talent/ai/ask' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const ans = agencyTalentEngine.askAiTalentManager(body.query || '', body.modelId || 'USR-MOD-101');
+        sendJson(200, { status: 'ok', data: ans });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 46. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {
