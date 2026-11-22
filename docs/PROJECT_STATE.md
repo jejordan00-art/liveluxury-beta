@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Fase actual: **45 (FINALIZADA)**. Subtarea completada: **45 (Global Payments & Creator Payout Infrastructure 26.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 45 - 1010 tests pasando)**.
+Fase actual: **46 (FINALIZADA)**. Subtarea completada: **46 (Creator Mobile App & Progressive Web Experience 27.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 46 - 1025 tests pasando)**.
 
 Alcance: Colombia mercado principal (internacional bloqueado por defecto), público y privado por minuto, frontend premium independiente (espectador, modelo, admin).
 
@@ -550,13 +550,23 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (6) Montaje de 11 endpoints REST en [apps/api/src/main.ts](file:///d:/proyectos/webcams/apps/api/src/main.ts) (`/api/v1/global-payments/*`);
   (7) Interfaz gráfica interactiva Global Payments & Creator Payout Command Center 26.0 (#view-global-payments) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con 7 sub-paneles operativos;
   (8) Total plataforma: **1010 pruebas automatizadas aprobadas (1005 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D179` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Creator Mobile App & Progressive Web Experience 27.0: PWA Soberana en Infraestructura Propia, Matriz de Políticas de Tiendas, Service Worker Zero Data Leak, Mobile Broadcast Studio, Creator OS Mobile, Web Push Discreto y Control Remoto OBS (Fase 46 - D180):
+  (1) Especificación maestra de arquitectura móvil PWA soberana y matriz de auditoría de políticas de tiendas oficiales en [docs/FASE_46_MOBILE_ARCHITECTURE_AND_PWA.md](file:///d:/proyectos/webcams/docs/FASE_46_MOBILE_ARCHITECTURE_AND_PWA.md);
+  (2) Mobile Broadcast Studio con getUserMedia, conmutación frontal/trasera, audio VU meter, liberación estricta de hardware y control remoto móvil OBS en [docs/FASE_46_MOBILE_STREAMING_AND_CAMERA.md](file:///d:/proyectos/webcams/docs/FASE_46_MOBILE_STREAMING_AND_CAMERA.md);
+  (3) Creator OS Mobile adaptado táctilmente, Service Worker v27.0 Zero Data Leak (Network-Only estricto para APIs y balances) y Web Push discreto VAPID/RFC 8291 para iOS 16.4+ y Android en [docs/FASE_46_CREATOR_OS_MOBILE_AND_NOTIFICATIONS.md](file:///d:/proyectos/webcams/docs/FASE_46_CREATOR_OS_MOBILE_AND_NOTIFICATIONS.md);
+  (4) Implementación del motor `MobileExperienceEngine` en [apps/api/src/mobile/mobile-experience-engine.ts](file:///d:/proyectos/webcams/apps/api/src/mobile/mobile-experience-engine.ts);
+  (5) Suite de 15 pruebas unitarias exhaustivas aprobadas en [apps/api/src/mobile/mobile-experience-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/mobile/mobile-experience-engine.test.ts);
+  (6) Montaje de 10 endpoints REST en [apps/api/src/main.ts](file:///d:/proyectos/webcams/apps/api/src/main.ts) (`/api/v1/mobile/*`);
+  (7) Web App Manifest ([manifest.json](file:///d:/proyectos/webcams/manifest.json)) y Service Worker ([sw.js](file:///d:/proyectos/webcams/sw.js)) configurados para modo standalone;
+  (8) Interfaz gráfica interactiva Creator Mobile Experience 27.0 (#view-mobile-experience) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con 7 sub-paneles, acceso en drawer móvil y atajo global Alt+M;
+  (9) Total plataforma: **1025 pruebas automatizadas aprobadas (1020 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D180` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (1005 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (1020 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **1010 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **1025 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.

@@ -95,6 +95,7 @@ import { productIntelligenceEngine } from './product-intelligence/product-intell
 import { dataGovernanceEngine } from './data-governance/data-governance-engine.ts';
 import { financialRiskEngine } from './financial-risk/financial-risk-engine.ts';
 import { globalPaymentsEngine } from './global-payments/global-payments-engine.ts';
+import { mobileExperienceEngine } from './mobile/mobile-experience-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -5995,6 +5996,114 @@ export async function bootstrap(customPort?: number) {
         const role = body?.role || 'FINANCIAL_ADMIN';
         const copilot = globalPaymentsEngine.runAiFinancialCopilot({ query: queryText, role });
         sendJson(200, { status: 'ok', data: copilot });
+        return;
+      }
+
+      // =============================================================
+      // 54. CREATOR MOBILE APP & PROGRESSIVE WEB EXPERIENCE 27.0 (Fase 46)
+      // =============================================================
+
+      if (pathname === '/api/v1/mobile/overview' && req.method === 'GET') {
+        const overview = mobileExperienceEngine.getMobileExperienceOverview();
+        sendJson(200, { status: 'ok', data: overview });
+        return;
+      }
+
+      if (pathname === '/api/v1/mobile/policy-matrix' && req.method === 'GET') {
+        const matrix = mobileExperienceEngine.getPolicyMatrix();
+        sendJson(200, { status: 'ok', data: matrix });
+        return;
+      }
+
+      if (pathname === '/api/v1/mobile/diagnose' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        const ua = body?.userAgent || (req.headers['user-agent'] as string) || '';
+        const diag = mobileExperienceEngine.diagnoseDevice(ua);
+        sendJson(200, { status: 'ok', data: diag });
+        return;
+      }
+
+      if (pathname === '/api/v1/mobile/broadcast/start' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.modelId) {
+          sendJson(400, { status: 'error', code: 'INVALID_BROADCAST_PAYLOAD', message: 'modelId es requerido.' });
+          return;
+        }
+        try {
+          const session = mobileExperienceEngine.startMobileBroadcast(body);
+          sendJson(201, { status: 'ok', data: session });
+        } catch (e: any) {
+          sendJson(403, { status: 'error', code: 'BROADCAST_START_ERROR', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/mobile/broadcast/switch-camera' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.sessionId) {
+          sendJson(400, { status: 'error', code: 'INVALID_SWITCH_PAYLOAD', message: 'sessionId es requerido.' });
+          return;
+        }
+        try {
+          const updated = mobileExperienceEngine.switchCameraFacingMode(body.sessionId);
+          sendJson(200, { status: 'ok', data: updated });
+        } catch (e: any) {
+          sendJson(400, { status: 'error', code: 'SWITCH_CAMERA_ERROR', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/mobile/broadcast/end' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.sessionId) {
+          sendJson(400, { status: 'error', code: 'INVALID_END_PAYLOAD', message: 'sessionId es requerido.' });
+          return;
+        }
+        try {
+          const ended = mobileExperienceEngine.endMobileBroadcast(body.sessionId);
+          sendJson(200, { status: 'ok', data: ended });
+        } catch (e: any) {
+          sendJson(404, { status: 'error', code: 'END_BROADCAST_ERROR', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/mobile/push/subscribe' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.userId || !body.endpoint || !body.keys) {
+          sendJson(400, { status: 'error', code: 'INVALID_SUBSCRIPTION_PAYLOAD', message: 'userId, endpoint y keys son requeridos.' });
+          return;
+        }
+        try {
+          const sub = mobileExperienceEngine.registerPushSubscription(body);
+          sendJson(201, { status: 'ok', data: sub });
+        } catch (e: any) {
+          sendJson(400, { status: 'error', code: 'PUSH_SUBSCRIBE_ERROR', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/mobile/push/format-discreet' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        const eventType = body?.eventType || 'TIP_RECEIVED';
+        const rawDetails = body?.rawDetails || {};
+        const isDiscreet = body?.isDiscreet ?? true;
+        const push = mobileExperienceEngine.formatDiscreetPush({ eventType, rawDetails, isDiscreet });
+        sendJson(200, { status: 'ok', data: push });
+        return;
+      }
+
+      if (pathname === '/api/v1/mobile/obs-remote' && req.method === 'GET') {
+        const obs = mobileExperienceEngine.getObsRemoteStatus();
+        sendJson(200, { status: 'ok', data: obs });
+        return;
+      }
+
+      if (pathname === '/api/v1/mobile/ai-assistant' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        const queryText = body?.query || 'Consejos para streaming móvil';
+        const res = mobileExperienceEngine.consultMobileAiAssistant(queryText);
+        sendJson(200, { status: 'ok', data: res });
         return;
       }
 
