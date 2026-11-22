@@ -87,6 +87,7 @@ import { creatorAcademyEngine } from './academy/creator-academy-engine.ts';
 import { creatorBusinessEngine } from './business-suite/creator-business-engine.ts';
 import { creatorServicesEngine } from './services-marketplace/creator-services-engine.ts';
 import { agencyTalentEngine } from './agency-talent/agency-talent-engine.ts';
+import { contentPublishingEngine } from './content-hub/content-publishing-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -4955,7 +4956,100 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 46. 404 No Encontrado
+      // 46. FASE 38: CREATOR CONTENT DISTRIBUTION & PUBLISHING HUB 19.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/content-hub/overview' && req.method === 'GET') {
+        const overview = contentPublishingEngine.getPublishingOverview();
+        sendJson(200, { status: 'ok', data: overview });
+        return;
+      }
+
+      if (pathname === '/api/v1/content-hub/media' && req.method === 'GET') {
+        const media = contentPublishingEngine.getAllMedia();
+        sendJson(200, { status: 'ok', data: media });
+        return;
+      }
+
+      if (pathname === '/api/v1/content-hub/media' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = contentPublishingEngine.addMediaItem(body);
+        sendJson(res.success ? 201 : 400, { status: res.success ? 'ok' : 'error', data: res.item, error: res.error });
+        return;
+      }
+
+      if (pathname === '/api/v1/content-hub/media/extract-clip' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const clip = contentPublishingEngine.extractSmartClip(body.originalContentId, body);
+        sendJson(201, { status: 'ok', data: clip });
+        return;
+      }
+
+      if (pathname === '/api/v1/content-hub/destinations' && req.method === 'GET') {
+        const dests = contentPublishingEngine.getAllDestinations();
+        sendJson(200, { status: 'ok', data: dests });
+        return;
+      }
+
+      if (pathname === '/api/v1/content-hub/policy/evaluate' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const evalRes = contentPublishingEngine.evaluateDestinationPolicy(body.contentId, body.destinationId);
+        sendJson(200, { status: 'ok', data: evalRes });
+        return;
+      }
+
+      if (pathname === '/api/v1/content-hub/jobs' && req.method === 'GET') {
+        const jobs = contentPublishingEngine.getAllJobs();
+        sendJson(200, { status: 'ok', data: jobs });
+        return;
+      }
+
+      if (pathname === '/api/v1/content-hub/jobs/schedule' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const res = contentPublishingEngine.schedulePublishingJob(body);
+        sendJson(res.success ? 201 : 400, { status: res.success ? 'ok' : 'error', data: res.job, error: res.error });
+        return;
+      }
+
+      if (pathname === '/api/v1/content-hub/jobs/execute' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const job = contentPublishingEngine.executeJob(body.jobId);
+        sendJson(200, { status: 'ok', data: job });
+        return;
+      }
+
+      if (pathname === '/api/v1/content-hub/subtitles' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const track = contentPublishingEngine.generateSubtitleTrack(body.contentId, body.language, body.cues);
+        sendJson(201, { status: 'ok', data: track });
+        return;
+      }
+
+      if (pathname === '/api/v1/content-hub/subtitles/export' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const trackId = urlObj.searchParams.get('trackId') || '';
+        const format = (urlObj.searchParams.get('format') || 'SRT') as 'SRT' | 'VTT';
+        const fileContent = contentPublishingEngine.exportSubtitleFile(trackId, format);
+        sendJson(200, { status: 'ok', data: fileContent, format });
+        return;
+      }
+
+      if (pathname === '/api/v1/content-hub/export-kit' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const kit = contentPublishingEngine.generateManualExportKit(body.contentId);
+        sendJson(200, { status: 'ok', data: kit });
+        return;
+      }
+
+      if (pathname === '/api/v1/content-hub/metrics' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const jobId = urlObj.searchParams.get('jobId') || '';
+        const metric = contentPublishingEngine.getJobMetrics(jobId);
+        sendJson(200, { status: 'ok', data: metric });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 47. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {
