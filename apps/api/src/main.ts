@@ -6608,6 +6608,20 @@ export async function bootstrap(customPort?: number) {
         return;
       }
 
+      if (pathname === '/api/v1/business-intelligence/export' && req.method === 'GET') {
+        const format = (url.searchParams.get('format') as any) || 'json';
+        const period = (url.searchParams.get('period') as any) || 'current_month';
+        const report = enterpriseBusinessIntelligenceEngine.exportFinancialReport(format, period);
+        sendJson(200, { status: 'ok', data: report });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-intelligence/walkthrough' && req.method === 'GET') {
+        const walkthrough = enterpriseBusinessIntelligenceEngine.runPracticalWalkthrough();
+        sendJson(200, { status: 'ok', data: walkthrough });
+        return;
+      }
+
       // -------------------------------------------------------------
       // 59. 404 No Encontrado
       // -------------------------------------------------------------

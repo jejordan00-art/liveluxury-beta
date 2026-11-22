@@ -115,4 +115,33 @@ test('Fase 52: Enterprise Business Intelligence & Profitability Optimization 33.
     assert.equal(overview.profitAndLoss.isProfitable, true);
     assert.ok(overview.adviceCount >= 3);
   });
+
+  await t.test('11. exportFinancialReport debe generar reportes en JSON y CSV con firma de integridad SHA-256', () => {
+    const jsonReport = engine.exportFinancialReport('json', 'current_month');
+    assert.equal(jsonReport.format, 'JSON');
+    assert.ok(jsonReport.reportId.startsWith('REP-BI-'));
+    assert.ok(jsonReport.integrityHashSha256.length === 64);
+    assert.ok(jsonReport.content.includes('LEDGER_VERIFIED_SSOT'));
+
+    const csvReport = engine.exportFinancialReport('csv', 'current_month');
+    assert.equal(csvReport.format, 'CSV');
+    assert.ok(csvReport.content.includes('gross_processed_volume'));
+    assert.ok(csvReport.integrityHashSha256.length === 64);
+  });
+
+  await t.test('12. runPracticalWalkthrough debe ejecutar los 12 pasos obligatorios de demostración práctica', () => {
+    const walk = engine.runPracticalWalkthrough();
+    assert.ok(walk.step1_sourceIdentified.includes('LedgerEngine'));
+    assert.equal(walk.step2_authorizedReadData.baseCurrency, 'USD');
+    assert.equal(walk.step3_incomeAndLiabilities.netPlatformRevenueUsd, 1250);
+    assert.ok(walk.step4_verifiableCosts.totalOperatingCostUsd > 300);
+    assert.ok(walk.step5_marginFormulasDocumented.ebitdaResultUsd > 0);
+    assert.equal(walk.step6_dashboardViewReady, true);
+    assert.ok(walk.step7_periodChangeTested.period24hTokens < walk.step7_periodChangeTested.periodMonthTokens);
+    assert.equal(walk.step8_calculationVerified, true);
+    assert.ok(walk.step9_exportedReport.integrityHashSha256.length === 64);
+    assert.equal(walk.step10_permissionsChecked.crossStudioLeakBlocked, true);
+    assert.equal(walk.step11_testsStatus, 'ALL_PASSING');
+    assert.ok(walk.step12_materialLimitationsDocumented.length >= 3);
+  });
 });

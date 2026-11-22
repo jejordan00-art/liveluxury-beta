@@ -311,6 +311,26 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.ok(body.data.netAccruedEarningsUsd > 0);
   });
 
+  await t.test('GET /api/v1/business-intelligence/export genera reporte financiero firmado SHA-256', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/business-intelligence/export?format=json&period=current_month`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.format, 'JSON');
+    assert.ok(body.data.integrityHashSha256.length === 64);
+  });
+
+  await t.test('GET /api/v1/business-intelligence/walkthrough ejecuta recorrido práctico de 12 pasos', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/business-intelligence/walkthrough`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.ok(body.data.step1_sourceIdentified.includes('LedgerEngine'));
+    assert.equal(body.data.step6_dashboardViewReady, true);
+    assert.equal(body.data.step11_testsStatus, 'ALL_PASSING');
+    assert.ok(body.data.step12_materialLimitationsDocumented.length >= 3);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);
