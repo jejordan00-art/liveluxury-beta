@@ -101,6 +101,7 @@ import { controlledBetaLaunchEngine } from './controlled-beta/controlled-beta-en
 import { productionOperationsEngine } from './production-ops/production-ops-engine.ts';
 import { masterPlatformConsolidationEngine } from './master-consolidation/master-consolidation-engine.ts';
 import { aiCodebaseIntelligenceEngine } from './codebase-intel/codebase-intel-engine.ts';
+import { enterpriseBusinessIntelligenceEngine } from './business-intelligence/enterprise-bi-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -6549,7 +6550,66 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 58. 404 No Encontrado
+      // 58. Enterprise Business Intelligence & Profitability 33.0 (Fase 52)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/business-intelligence/overview' && req.method === 'GET') {
+        const overview = enterpriseBusinessIntelligenceEngine.getBusinessIntelligenceOverview();
+        sendJson(200, { status: 'ok', data: overview });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-intelligence/financial-summary' && req.method === 'GET') {
+        const period = (url.searchParams.get('period') as any) || 'current_month';
+        const fin = enterpriseBusinessIntelligenceEngine.getFinancialSummary(period);
+        sendJson(200, { status: 'ok', data: fin });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-intelligence/infrastructure-costs' && req.method === 'GET') {
+        const costs = enterpriseBusinessIntelligenceEngine.getInfrastructureCosts();
+        sendJson(200, { status: 'ok', data: costs });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-intelligence/unit-economics' && req.method === 'GET') {
+        const unit = enterpriseBusinessIntelligenceEngine.getStreamingUnitEconomics();
+        sendJson(200, { status: 'ok', data: unit });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-intelligence/pnl' && req.method === 'GET') {
+        const pnl = enterpriseBusinessIntelligenceEngine.getProfitAndLossStatement();
+        sendJson(200, { status: 'ok', data: pnl });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-intelligence/break-even' && req.method === 'GET') {
+        const be = enterpriseBusinessIntelligenceEngine.getBreakEvenAnalysis();
+        sendJson(200, { status: 'ok', data: be });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-intelligence/scenarios' && req.method === 'GET') {
+        const scenarios = enterpriseBusinessIntelligenceEngine.getScenarioSimulations();
+        sendJson(200, { status: 'ok', data: scenarios });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-intelligence/creator-economics' && req.method === 'GET') {
+        const creatorId = url.searchParams.get('creatorId') || 'creator-uuid-001';
+        const priv = enterpriseBusinessIntelligenceEngine.getCreatorPrivateEconomics(creatorId);
+        sendJson(200, { status: 'ok', data: priv });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-intelligence/ai-advice' && req.method === 'GET') {
+        const advice = enterpriseBusinessIntelligenceEngine.getAIProfitabilityAdvice();
+        sendJson(200, { status: 'ok', data: advice, total: advice.length });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 59. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {

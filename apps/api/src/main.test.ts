@@ -270,6 +270,47 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(bodySignOff.data.status, 'APPROVED_HITL');
   });
 
+  await t.test('GET /api/v1/business-intelligence/overview retorna visión unificada de BI 33.0', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/business-intelligence/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.isolationVerified, true);
+    assert.equal(body.data.invariantsCompliant, true);
+    assert.equal(body.data.profitAndLoss.isProfitable, true);
+  });
+
+  await t.test('GET /api/v1/business-intelligence/financial-summary calcula métricas en USD y pasivo diferido', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/business-intelligence/financial-summary?period=7d`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.period, '7d');
+    assert.equal(body.data.baseCurrency, 'USD');
+    assert.equal(body.data.grossVolumeTokens, 42000);
+    assert.ok(body.data.unredeemedTokensLiabilityUsd > 0);
+  });
+
+  await t.test('GET /api/v1/business-intelligence/pnl valida estado de resultados con EBITDA positivo', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/business-intelligence/pnl`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.currency, 'USD');
+    assert.equal(body.data.isProfitable, true);
+    assert.ok(body.data.netOperatingIncomeEbitda > 0);
+  });
+
+  await t.test('GET /api/v1/business-intelligence/creator-economics respeta aislamiento privado de creadora', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/business-intelligence/creator-economics?creatorId=creator-uuid-001`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.creatorId, 'creator-uuid-001');
+    assert.equal(body.data.privacyNotice, 'ACCESO_EXCLUSIVO_TITULAR');
+    assert.ok(body.data.netAccruedEarningsUsd > 0);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);
