@@ -89,6 +89,7 @@ import { creatorServicesEngine } from './services-marketplace/creator-services-e
 import { agencyTalentEngine } from './agency-talent/agency-talent-engine.ts';
 import { contentPublishingEngine } from './content-hub/content-publishing-engine.ts';
 import { audienceVipEngine } from './audience-vip/audience-vip-engine.ts';
+import { performanceOptimizationEngine } from './performance/performance-optimization-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -5202,7 +5203,110 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 48. 404 No Encontrado
+      // 48. FASE 40: AI PLATFORM PERFORMANCE & SCALABILITY OPTIMIZATION 21.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/performance/metrics' && req.method === 'GET') {
+        const metrics = performanceOptimizationEngine.getAllMetrics();
+        sendJson(200, { status: 'ok', data: metrics });
+        return;
+      }
+
+      if (pathname === '/api/v1/performance/metrics' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const metric = performanceOptimizationEngine.recordMetric(body);
+        sendJson(201, { status: 'ok', data: metric });
+        return;
+      }
+
+      if (pathname === '/api/v1/performance/latencies' && req.method === 'GET') {
+        const profiles = performanceOptimizationEngine.getApiLatencyProfiles();
+        sendJson(200, { status: 'ok', data: profiles });
+        return;
+      }
+
+      if (pathname === '/api/v1/performance/latencies/record' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        performanceOptimizationEngine.recordApiLatency(body.endpoint, body.latencyMs, body.isError);
+        sendJson(201, { status: 'ok', message: 'Muestra registrada exitosamente.' });
+        return;
+      }
+
+      if (pathname === '/api/v1/performance/sql' && req.method === 'GET') {
+        const analyses = performanceOptimizationEngine.getSqlAnalyses();
+        sendJson(200, { status: 'ok', data: analyses });
+        return;
+      }
+
+      if (pathname === '/api/v1/performance/sql/analyze' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const analysis = performanceOptimizationEngine.analyzeSqlQuery(body.queryId, body.rawSql, body.baselineMs, body.optimizedMs);
+        sendJson(201, { status: 'ok', data: analysis });
+        return;
+      }
+
+      if (pathname === '/api/v1/performance/cache' && req.method === 'GET') {
+        const metrics = performanceOptimizationEngine.getCacheMetrics();
+        sendJson(200, { status: 'ok', data: metrics });
+        return;
+      }
+
+      if (pathname === '/api/v1/performance/cache/invalidate' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const count = performanceOptimizationEngine.invalidateCache(body.pattern || '');
+        sendJson(200, { status: 'ok', invalidatedKeysCount: count });
+        return;
+      }
+
+      if (pathname === '/api/v1/performance/streaming' && req.method === 'GET') {
+        const overview = performanceOptimizationEngine.getStreamingOverview();
+        sendJson(200, { status: 'ok', data: overview });
+        return;
+      }
+
+      if (pathname === '/api/v1/performance/streaming/telemetry' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const record = performanceOptimizationEngine.recordStreamingTelemetry(body.roomId, body);
+        sendJson(201, { status: 'ok', data: record });
+        return;
+      }
+
+      if (pathname === '/api/v1/performance/load-test' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const result = performanceOptimizationEngine.runControlledLoadTest(
+          body.scenarioName || 'Simulación de Carga',
+          body.concurrentUsers || 500,
+          body.operationsCount || 200
+        );
+        sendJson(200, { status: 'ok', data: result });
+        return;
+      }
+
+      if (pathname === '/api/v1/performance/load-test/history' && req.method === 'GET') {
+        const history = performanceOptimizationEngine.getLoadTestHistory();
+        sendJson(200, { status: 'ok', data: history });
+        return;
+      }
+
+      if (pathname === '/api/v1/performance/diagnostics' && req.method === 'GET') {
+        const diags = performanceOptimizationEngine.getAiDiagnostics();
+        sendJson(200, { status: 'ok', data: diags });
+        return;
+      }
+
+      if (pathname === '/api/v1/performance/budgets' && req.method === 'GET') {
+        const budgets = performanceOptimizationEngine.getPerformanceBudgets();
+        sendJson(200, { status: 'ok', data: budgets });
+        return;
+      }
+
+      if (pathname === '/api/v1/performance/security-invariants' && req.method === 'GET') {
+        const invariants = performanceOptimizationEngine.validateSecurityInvariants();
+        sendJson(200, { status: 'ok', data: invariants });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 49. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {
