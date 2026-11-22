@@ -91,6 +91,7 @@ import { contentPublishingEngine } from './content-hub/content-publishing-engine
 import { audienceVipEngine } from './audience-vip/audience-vip-engine.ts';
 import { performanceOptimizationEngine } from './performance/performance-optimization-engine.ts';
 import { universalUxEngine } from './ux/universal-ux-engine.ts';
+import { productIntelligenceEngine } from './product-intelligence/product-intelligence-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -5393,7 +5394,168 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 50. 404 No Encontrado
+      // 50. AI Product Intelligence & Continuous Improvement 23.0 (Fase 42)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/product-intelligence/modules' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const riskLevel = urlObj.searchParams.get('riskLevel') as any;
+        const status = urlObj.searchParams.get('status') as any;
+        const modules = productIntelligenceEngine.getModuleInventory({ riskLevel, status });
+        sendJson(200, { status: 'ok', data: modules });
+        return;
+      }
+
+      if (pathname === '/api/v1/product-intelligence/data-catalog' && req.method === 'GET') {
+        const catalog = productIntelligenceEngine.getDataCatalog();
+        sendJson(200, { status: 'ok', data: catalog });
+        return;
+      }
+
+      if (pathname === '/api/v1/product-intelligence/events' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.eventName) {
+          sendJson(400, { status: 'error', code: 'INVALID_EVENT', message: 'Se requiere el nombre del evento.' });
+          return;
+        }
+        try {
+          const res = productIntelligenceEngine.trackProductEvent({
+            eventName: body.eventName,
+            userId: body.userId,
+            role: body.role,
+            payload: body.payload || {}
+          });
+          sendJson(201, { status: 'ok', data: res });
+        } catch (e: any) {
+          sendJson(403, { status: 'error', code: 'PRIVACY_VIOLATION', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/product-intelligence/health-scorecard' && req.method === 'GET') {
+        const scorecard = productIntelligenceEngine.getProductHealthScorecard();
+        sendJson(200, { status: 'ok', data: scorecard });
+        return;
+      }
+
+      if (pathname === '/api/v1/product-intelligence/feedback' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const category = urlObj.searchParams.get('category') || undefined;
+        const severity = urlObj.searchParams.get('severity') || undefined;
+        const status = urlObj.searchParams.get('status') || undefined;
+        const feedback = productIntelligenceEngine.listFeedback({ category, severity, status });
+        sendJson(200, { status: 'ok', data: feedback });
+        return;
+      }
+
+      if (pathname === '/api/v1/product-intelligence/feedback' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.comment) {
+          sendJson(400, { status: 'error', code: 'INVALID_FEEDBACK', message: 'El comentario es requerido.' });
+          return;
+        }
+        const record = productIntelligenceEngine.submitUserFeedback({
+          userId: body.userId || 'anonymous',
+          userRole: body.userRole || 'ANONYMOUS',
+          category: body.category || 'GENERAL',
+          comment: body.comment,
+          severity: body.severity
+        });
+        sendJson(201, { status: 'ok', data: record });
+        return;
+      }
+
+      if (pathname === '/api/v1/product-intelligence/backlog' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const state = urlObj.searchParams.get('state') as any;
+        const priority = urlObj.searchParams.get('priority') as any;
+        const moduleId = urlObj.searchParams.get('moduleId') || undefined;
+        const tasks = productIntelligenceEngine.listBacklogTasks({ state, priority, moduleId });
+        sendJson(200, { status: 'ok', data: tasks });
+        return;
+      }
+
+      if (pathname === '/api/v1/product-intelligence/backlog' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.title || !body.moduleId) {
+          sendJson(400, { status: 'error', code: 'INVALID_TASK', message: 'Título y moduleId son obligatorios.' });
+          return;
+        }
+        const task = productIntelligenceEngine.createBacklogTask({
+          title: body.title,
+          description: body.description || '',
+          moduleId: body.moduleId,
+          type: body.type || 'FEATURE_OPTIMIZATION',
+          reach: body.reach || 100,
+          impact: body.impact || 1,
+          confidence: body.confidence || 0.8,
+          effort: body.effort || 2,
+          evidence: body.evidence || [],
+          acceptanceCriteria: body.acceptanceCriteria || [],
+          requiredTests: body.requiredTests || []
+        });
+        sendJson(201, { status: 'ok', data: task });
+        return;
+      }
+
+      if (pathname === '/api/v1/product-intelligence/root-cause' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const issueId = urlObj.searchParams.get('issueId') || 'task-pi-001';
+        const rca = productIntelligenceEngine.analyzeRootCause(issueId);
+        sendJson(200, { status: 'ok', data: rca });
+        return;
+      }
+
+      if (pathname === '/api/v1/product-intelligence/issue-to-pr' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.taskId) {
+          sendJson(400, { status: 'error', code: 'INVALID_REQUEST', message: 'taskId es obligatorio.' });
+          return;
+        }
+        try {
+          const pr = productIntelligenceEngine.generateIssuePullRequest(body.taskId, body.authorAgent || 'AI Development Orchestrator');
+          sendJson(201, { status: 'ok', data: pr });
+        } catch (e: any) {
+          sendJson(404, { status: 'error', code: 'TASK_NOT_FOUND', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/product-intelligence/approvals' && req.method === 'GET') {
+        const approvals = productIntelligenceEngine.listApprovals();
+        sendJson(200, { status: 'ok', data: approvals });
+        return;
+      }
+
+      if (pathname === '/api/v1/product-intelligence/approvals/decide' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.approvalId || !body.decision || !body.approverRole) {
+          sendJson(400, { status: 'error', code: 'INVALID_APPROVAL_DECISION', message: 'approvalId, decision y approverRole son requeridos.' });
+          return;
+        }
+        try {
+          const result = productIntelligenceEngine.decideApproval(
+            body.approvalId,
+            body.decision,
+            body.approverRole,
+            body.justification
+          );
+          sendJson(200, { status: 'ok', data: result });
+        } catch (e: any) {
+          sendJson(403, { status: 'error', code: 'SECURITY_VIOLATION', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/product-intelligence/report' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const period = urlObj.searchParams.get('period') || 'Últimos 30 días';
+        const report = productIntelligenceEngine.generateExecutiveReport(period);
+        sendJson(200, { status: 'ok', data: report });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 51. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {

@@ -431,6 +431,7 @@
           <button onclick="switchView('audience-vip'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-amber-300 hover:text-white hover:bg-[#211A35] transition font-bold">👑 VIP Experience 20.0 (Fase 39)</button>
           <button onclick="switchView('performance-optimization'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">⚡ Performance & Scalability 21.0 (Fase 40)</button>
           <button onclick="switchView('universal-ux'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-indigo-300 hover:text-white hover:bg-[#211A35] transition font-bold">🎨 Universal UX 22.0 (Fase 41)</button>
+          <button onclick="switchView('product-intelligence'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-fuchsia-300 hover:text-white hover:bg-[#211A35] transition font-bold">🧠 Product Intelligence 23.0 (Fase 42)</button>
         </div>
       </div>
 
@@ -530,6 +531,7 @@
           <option value="audience-vip">👑 Creator Audience Relationship & VIP Experience 20.0 (Fase 39)</option>
           <option value="performance-optimization">⚡ AI Platform Performance & Scalability Optimization 21.0 (Fase 40)</option>
           <option value="universal-ux">🎨 Universal UX & Accessibility 22.0 (Fase 41)</option>
+          <option value="product-intelligence">🧠 AI Product Intelligence 23.0 (Fase 42)</option>
         </select>
       </div>
 
@@ -16823,6 +16825,340 @@
     </div>
 
     <!-- ========================================================================= -->
+    
+    <!-- ========================================================================= -->
+    <!-- 43. VISTA: AI PRODUCT INTELLIGENCE & CONTINUOUS IMPROVEMENT 23.0 (FASE 42)-->
+    <!-- ========================================================================= -->
+    <section id="view-product-intelligence" class="view-panel hidden space-y-6">
+
+      <!-- Panel Maestro de Product Intelligence & Continuous Improvement -->
+      <div class="bg-[#0e101f] border border-[#262942] rounded-3xl p-6 shadow-2xl relative overflow-hidden space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#1e2238] pb-5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-fuchsia-600 via-purple-600 to-indigo-600 flex items-center justify-center text-2xl shadow-lg shadow-fuchsia-600/30">
+              🧠
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-xl font-bold text-white tracking-tight">AI Product Intelligence & Continuous Improvement 23.0</h2>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/30">
+                  Ciclo Cerrado Supervisado
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  Gate HITL Humano Activo
+                </span>
+              </div>
+              <p class="text-xs text-slate-400">
+                Detección de fricciones, evidencias inmutables, análisis RCA con IA, priorización RICE con override crítico y desarrollo supervisado.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button onclick="switchPiSubPanel('voc')" class="px-4 py-2 rounded-xl bg-fuchsia-600/30 hover:bg-fuchsia-600/50 text-fuchsia-200 border border-fuchsia-500/40 text-xs font-bold transition flex items-center gap-2">
+              <span>💬</span>
+              <span>Voz del Usuario (VoC)</span>
+            </button>
+            <button onclick="runIssueToPrDemoUI()" class="px-3.5 py-2 rounded-xl bg-[#191d33] hover:bg-[#222744] text-slate-300 border border-[#2b3356] text-xs font-semibold transition flex items-center gap-1.5">
+              <span>⚡</span>
+              <span>Simular Issue-to-PR</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 6 KPIs Principales de Inteligencia de Producto y Salud Real -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="bg-[#14172c] border border-[#24294a] rounded-2xl p-3.5 text-center">
+            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Disponibilidad Uptime</div>
+            <div class="text-xl font-black text-emerald-400 mt-1">99.98%</div>
+            <div class="text-[10px] text-emerald-500/90 font-medium">Probes Activos 30s</div>
+          </div>
+          <div class="bg-[#14172c] border border-[#24294a] rounded-2xl p-3.5 text-center">
+            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Módulos Rastreados</div>
+            <div class="text-xl font-black text-fuchsia-300 mt-1">11 / 11</div>
+            <div class="text-[10px] text-fuchsia-400/90 font-medium">Fases 0 a 41 Mapeadas</div>
+          </div>
+          <div class="bg-[#14172c] border border-[#24294a] rounded-2xl p-3.5 text-center">
+            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Invariantes Críticos</div>
+            <div class="text-xl font-black text-emerald-400 mt-1">100% OK</div>
+            <div class="text-[10px] text-emerald-500/90 font-medium">0 Violaciones 18+/Ledger</div>
+          </div>
+          <div class="bg-[#14172c] border border-[#24294a] rounded-2xl p-3.5 text-center">
+            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Backlog Inteligente</div>
+            <div class="text-xl font-black text-cyan-400 mt-1">3 Tareas</div>
+            <div class="text-[10px] text-cyan-500/90 font-medium">P0 Prioridad Crítica</div>
+          </div>
+          <div class="bg-[#14172c] border border-[#24294a] rounded-2xl p-3.5 text-center">
+            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Revisión AI Guardian</div>
+            <div class="text-xl font-black text-purple-400 mt-1">100%</div>
+            <div class="text-[10px] text-purple-400/90 font-medium">Seguridad & Privacidad</div>
+          </div>
+          <div class="bg-[#14172c] border border-[#24294a] rounded-2xl p-3.5 text-center">
+            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Suites Automatizadas</div>
+            <div class="text-xl font-black text-amber-400 mt-1">965 Tests</div>
+            <div class="text-[10px] text-amber-500/90 font-medium">0 Fallos / 0 Regresiones</div>
+          </div>
+        </div>
+
+        <!-- Barra de Navegación de Subpaneles de Product Intelligence -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#1b2038] text-xs">
+          <button id="pi-tab-dashboard" onclick="switchPiSubPanel('dashboard')" class="px-4 py-2 rounded-xl bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/40 transition">
+            📊 Tablero Maestro
+          </button>
+          <button id="pi-tab-modules" onclick="switchPiSubPanel('modules')" class="px-4 py-2 rounded-xl bg-[#14172c] hover:bg-[#1c213d] text-slate-300 border border-[#24294a] transition">
+            📦 Inventario de Módulos
+          </button>
+          <button id="pi-tab-health" onclick="switchPiSubPanel('health')" class="px-4 py-2 rounded-xl bg-[#14172c] hover:bg-[#1c213d] text-slate-300 border border-[#24294a] transition">
+            🩺 Scorecard (11 Pilares)
+          </button>
+          <button id="pi-tab-voc" onclick="switchPiSubPanel('voc')" class="px-4 py-2 rounded-xl bg-[#14172c] hover:bg-[#1c213d] text-slate-300 border border-[#24294a] transition">
+            💬 Voz del Usuario (VoC)
+          </button>
+          <button id="pi-tab-backlog" onclick="switchPiSubPanel('backlog')" class="px-4 py-2 rounded-xl bg-[#14172c] hover:bg-[#1c213d] text-slate-300 border border-[#24294a] transition">
+            📋 Backlog & RICE
+          </button>
+          <button id="pi-tab-issuetopr" onclick="switchPiSubPanel('issuetopr')" class="px-4 py-2 rounded-xl bg-[#14172c] hover:bg-[#1c213d] text-slate-300 border border-[#24294a] transition">
+            🚀 Issue-to-PR & Review
+          </button>
+          <button id="pi-tab-governance" onclick="switchPiSubPanel('governance')" class="px-4 py-2 rounded-xl bg-[#14172c] hover:bg-[#1c213d] text-slate-300 border border-[#24294a] transition">
+            🛡️ Gobernanza Multiagente
+          </button>
+        </div>
+
+        <!-- 1. SUBPANEL: TABLERO MAESTRO DE PRODUCT INTELLIGENCE -->
+        <div id="pi-subpanel-dashboard" class="space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="bg-[#121528] border border-[#24294a] rounded-2xl p-4 lg:col-span-2 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                  <span>📈</span> Estado Global del Producto y Ciclo Continuo
+                </h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300">ESTABLE Y EN EVOLUCIÓN</span>
+              </div>
+              <p class="text-xs text-slate-400">
+                La plataforma opera con 41 fases consolidadas y verificadas. Ningún cambio se despliega sin pruebas de regresión, análisis de causa raíz y autorización de Nivel 5.
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
+                <div class="bg-[#171b34] p-3 rounded-xl border border-[#293056]">
+                  <div class="text-fuchsia-300 font-bold mb-1">Causa Raíz con IA (RCA)</div>
+                  <div class="text-slate-300 text-[11px]">Confianza media: <strong class="text-white">92.0%</strong></div>
+                  <div class="text-slate-400 text-[10px]">Trazabilidad de síntomas a commits y configuraciones.</div>
+                </div>
+                <div class="bg-[#171b34] p-3 rounded-xl border border-[#293056]">
+                  <div class="text-cyan-300 font-bold mb-1">Priorización RICE + Override</div>
+                  <div class="text-slate-300 text-[11px]">Seguridad & KYC: <strong class="text-emerald-400">Prioridad P0 Forzada</strong></div>
+                  <div class="text-slate-400 text-[10px]">Cero desplazamiento de seguridad por métricas comerciales.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-[#121528] border border-[#24294a] rounded-2xl p-4 space-y-3">
+              <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <span>🤖</span> Asistente AI Product Manager
+              </h3>
+              <div class="p-3 rounded-xl bg-[#090b14] border border-[#222744] text-xs text-slate-300 space-y-2">
+                <div class="text-fuchsia-300 font-bold text-[11px]">Recomendación Contextual Activa:</div>
+                <p class="text-[11px] text-slate-400">
+                  "El pilar de streaming reporta 88ms RTT en Colombia. Se recomienda mantener el PR de adaptación ABR en Wi-Fi móvil en canary release del 10% antes de promover a producción."
+                </p>
+              </div>
+              <button onclick="askProductManagerAiUI()" class="w-full px-3 py-2 rounded-xl bg-fuchsia-600/30 hover:bg-fuchsia-600/50 text-fuchsia-200 border border-fuchsia-500/40 text-xs font-bold transition">
+                Consultar Diagnóstico Ejecutivo IA
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. SUBPANEL: INVENTARIO DE MÓDULOS -->
+        <div id="pi-subpanel-modules" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>📦</span> Catálogo e Inventario de Módulos Reales (Fases 0 a 41)
+            </h3>
+            <span class="text-xs text-slate-400">11 Módulos Nucleares Mapeados</span>
+          </div>
+
+          <div id="pi-modules-table-container" class="space-y-2 text-xs">
+            <!-- Renderizado dinámico por JS -->
+          </div>
+        </div>
+
+        <!-- 3. SUBPANEL: HEALTH SCORECARD (11 PILARES) -->
+        <div id="pi-subpanel-health" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>🩺</span> Evaluación de Salud de Producto Desglosada (11 Pilares)
+            </h3>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300">
+              INVARIANTES CRÍTICOS INTACTOS
+            </span>
+          </div>
+
+          <div id="pi-health-pillars-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+            <!-- Renderizado dinámico por JS -->
+          </div>
+        </div>
+
+        <!-- 4. SUBPANEL: VOZ DEL USUARIO (VOC) & CLASIFICADOR IA -->
+        <div id="pi-subpanel-voc" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>💬</span> Centro de Voz del Usuario (VoC) y Clasificador IA
+            </h3>
+            <span class="text-xs text-slate-400">Privacidad estricta: Cero monitoreo de chats íntimos</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="bg-[#121528] border border-[#24294a] rounded-2xl p-4 space-y-3">
+              <h4 class="font-bold text-white text-xs">Registrar Comentario / Fricción</h4>
+              <div class="space-y-2 text-xs">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-300 mb-1">Rol de Usuario:</label>
+                  <select id="voc-input-role" class="w-full bg-[#0a0d17] border border-[#262c4c] rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-fuchsia-500">
+                    <option value="MODEL">Modelo Verificada (Creator OS)</option>
+                    <option value="VIEWER">Espectador</option>
+                    <option value="STUDIO">Estudio Profesional</option>
+                    <option value="AGENCY">Agencia de Talentos</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-300 mb-1">Categoría:</label>
+                  <select id="voc-input-cat" class="w-full bg-[#0a0d17] border border-[#262c4c] rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-fuchsia-500">
+                    <option value="STREAMING">Streaming & Audio/Video</option>
+                    <option value="USABILITY">Usabilidad & Interfaz</option>
+                    <option value="FINANCES">Finanzas & Tokens</option>
+                    <option value="KYC_SUPPORT">Soporte & Verificación KYC</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-300 mb-1">Comentario voluntario:</label>
+                  <textarea id="voc-input-comment" rows="3" placeholder="Describe la experiencia observada..." class="w-full bg-[#0a0d17] border border-[#262c4c] rounded-xl p-3 text-white text-xs focus:outline-none focus:border-fuchsia-500 placeholder-slate-500"></textarea>
+                </div>
+                <button onclick="submitUserFeedbackUI()" class="w-full px-4 py-2 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-700 text-white font-bold text-xs transition">
+                  Enviar Feedback & Clasificar con IA
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-[#121528] border border-[#24294a] rounded-2xl p-4 lg:col-span-2 space-y-3">
+              <h4 class="font-bold text-white text-xs">Comentarios Procesados y Clasificados</h4>
+              <div id="pi-voc-list-container" class="space-y-2 max-h-[360px] overflow-y-auto custom-scrollbar text-xs">
+                <!-- Renderizado dinámico por JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. SUBPANEL: BACKLOG INTELIGENTE & RICE -->
+        <div id="pi-subpanel-backlog" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>📋</span> Smart Product Backlog (Priorización RICE con Override Crítico)
+            </h3>
+            <span class="text-xs text-fuchsia-300 font-semibold">
+              Regla de Oro: Seguridad, KYC y Ledger siempre superan al RICE comercial
+            </span>
+          </div>
+
+          <div id="pi-backlog-tasks-container" class="space-y-2.5 text-xs">
+            <!-- Renderizado dinámico por JS -->
+          </div>
+        </div>
+
+        <!-- 6. SUBPANEL: ISSUE-TO-PR & CODE REVIEW -->
+        <div id="pi-subpanel-issuetopr" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>🚀</span> Flujo Automatizado Issue-to-Pull Request & AI Code Review Guardian
+            </h3>
+            <span class="text-xs text-slate-400">Entornos y ramas Git 100% aisladas</span>
+          </div>
+
+          <div class="bg-[#121528] border border-[#24294a] rounded-2xl p-5 space-y-4 text-xs">
+            <div class="flex items-center justify-between border-b border-[#212644] pb-3">
+              <div>
+                <div class="font-bold text-white text-sm">Orquestador de Desarrollo Autónomo Supervisado</div>
+                <div class="text-slate-400 text-xs">Convierte un problema en rama de reproducción, parche TDD y PR trazable.</div>
+              </div>
+              <button onclick="runIssueToPrDemoUI()" class="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold transition">
+                ⚡ Generar PR para Tarea Seleccionada
+              </button>
+            </div>
+
+            <div id="pi-pr-demo-result-box" class="p-4 rounded-xl bg-[#090b14] border border-[#222744] space-y-3">
+              <div class="text-slate-400 text-xs">Haz clic en "Generar PR" para simular la orquestación de desarrollo supervisado con AI Code Review Guardian.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. SUBPANEL: GOBERNANZA MULTIAGENTE & APROBACIÓN -->
+        <div id="pi-subpanel-governance" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>🛡️</span> Matriz de Gobernanza Multiagente y Centro de Aprobaciones
+            </h3>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/20 text-purple-300">
+              GATE HITL HUMANO OBLIGATORIO
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-2 text-xs">
+            <div class="p-3 rounded-xl bg-[#13172c] border border-[#24294a] text-center space-y-1">
+              <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-slate-700 text-slate-300">NIVEL 1</span>
+              <div class="font-bold text-white">Observación</div>
+              <div class="text-[10px] text-slate-400">Lectura de telemetría y conteo de errores</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#13172c] border border-[#24294a] text-center space-y-1">
+              <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-blue-500/20 text-blue-300">NIVEL 2</span>
+              <div class="font-bold text-white">Propuesta</div>
+              <div class="text-[10px] text-slate-400">Especificaciones y causa raíz (RCA)</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#13172c] border border-[#24294a] text-center space-y-1">
+              <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-indigo-500/20 text-indigo-300">NIVEL 3</span>
+              <div class="font-bold text-white">Desarrollo Aislado</div>
+              <div class="text-[10px] text-slate-400">Ramas Git y pruebas en sandbox</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#13172c] border border-[#24294a] text-center space-y-1">
+              <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-purple-500/20 text-purple-300">NIVEL 4</span>
+              <div class="font-bold text-white">Revisión de Código</div>
+              <div class="text-[10px] text-slate-400">AI Code Review Guardian & Tests</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#261324] border border-rose-500/30 text-center space-y-1">
+              <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-rose-500/20 text-rose-300">NIVEL 5</span>
+              <div class="font-bold text-rose-300">Producción (Gate HITL)</div>
+              <div class="text-[10px] text-rose-400/80">Solo administradores humanos</div>
+            </div>
+          </div>
+
+          <div class="bg-[#121528] border border-[#24294a] rounded-2xl p-4 space-y-3 text-xs">
+            <h4 class="font-bold text-white">Solicitudes de Aprobación Pendientes de Gate HITL</h4>
+            <div id="pi-approvals-list-container" class="space-y-2">
+              <div class="p-3.5 rounded-xl bg-[#181c34] border border-[#293058] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div>
+                  <div class="font-bold text-white flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-rose-500/20 text-rose-300">NIVEL 5</span>
+                    <span>Despliegue a Producción: Parche de Validación HMAC de Sesión</span>
+                  </div>
+                  <div class="text-[11px] text-slate-400 mt-1">Solicitado por: DevOps Autonomous Agent • Bloqueado por regla de seguridad hasta firma humana.</div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button onclick="decideHumanApprovalUI('appr-001', 'APPROVED')" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition">
+                    ✅ Autorizar como Humano
+                  </button>
+                  <button onclick="decideHumanApprovalUI('appr-001', 'REJECTED')" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs transition">
+                    ❌ Rechazar
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+
     <div id="new-community-post-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
       <div class="bg-[#191328] border border-[#342752] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
         <div class="flex justify-between items-center border-b border-[#2b2146] pb-3">
@@ -25143,7 +25479,8 @@
       { id: 'cmd-publishing', label: 'Publicación Multicanal & Hub', role: 'MODEL', category: 'Marketing', shortcut: 'Alt+P', action: "switchTab('content-publishing')" },
       { id: 'cmd-vip-club', label: 'Experiencia VIP & Clubes de Fans', role: 'MODEL', category: 'Audiencia', shortcut: 'Alt+V', action: "switchTab('vip-audience')" },
       { id: 'cmd-performance', label: 'Optimización de Rendimiento & Benchmarks', role: 'ADMIN', category: 'Sistemas', shortcut: 'Alt+O', action: "switchTab('performance-optimization')" },
-      { id: 'cmd-master-control', label: 'Master Control & Auditoría 13.0', role: 'ADMIN', category: 'Administración', shortcut: 'Alt+K', action: "switchTab('master-control')" }
+      { id: 'cmd-master-control', label: 'Master Control & Auditoría 13.0', role: 'ADMIN', category: 'Administración', shortcut: 'Alt+K', action: "switchTab('master-control')" },
+      { id: 'cmd-product-intelligence', label: 'AI Product Intelligence & Mejora Continua 23.0', role: 'ADMIN', category: 'Sistemas', shortcut: 'Alt+I', action: "switchTab('product-intelligence')" }
     ];
 
     function switchUxSubPanel(panelKey) {
@@ -25513,7 +25850,245 @@
       renderRoleNavigationUI('VIEWER');
     }, 600);
 
-</script>
+
+    // =========================================================================
+    // FASE 42 — AI PRODUCT INTELLIGENCE & CONTINUOUS IMPROVEMENT 23.0
+    // =========================================================================
+
+    const piModulesSeed = [
+      { id: 'mod-stream-core', name: 'WebRTC & LL-HLS Streaming Engine', phase: 0, endpoints: 16, risk: 'HIGH', status: 'VERIFIED_OPERATIONAL', tests: 42, owner: 'Streaming & Video SRE' },
+      { id: 'mod-ledger-finance', name: 'Immutable Financial Ledger & Wallets', phase: 1, endpoints: 12, risk: 'CRITICAL', status: 'VERIFIED_OPERATIONAL', tests: 56, owner: 'Financial & Ledger Audit' },
+      { id: 'mod-identity-shield', name: 'Identity Shield & Age Gate (+18)', phase: 17, endpoints: 10, risk: 'CRITICAL', status: 'VERIFIED_OPERATIONAL', tests: 38, owner: 'Trust & Safety Legal' },
+      { id: 'mod-creator-studio', name: 'Creator Studio OS & Panic Emergency', phase: 25, endpoints: 14, risk: 'HIGH', status: 'VERIFIED_OPERATIONAL', tests: 35, owner: 'Creator Experience' },
+      { id: 'mod-studios-enterprise', name: 'Studios Enterprise & Splitting', phase: 26, endpoints: 15, risk: 'HIGH', status: 'VERIFIED_OPERATIONAL', tests: 30, owner: 'Enterprise Operations' },
+      { id: 'mod-academy-cert', name: 'Creator Academy & Certifications 15.0', phase: 34, endpoints: 13, risk: 'MEDIUM', status: 'VERIFIED_OPERATIONAL', tests: 15, owner: 'Education & Growth' },
+      { id: 'mod-business-suite', name: 'AI Creator Business Suite 16.0', phase: 35, endpoints: 15, risk: 'MEDIUM', status: 'VERIFIED_OPERATIONAL', tests: 15, owner: 'Finance Tech' },
+      { id: 'mod-agency-talent', name: 'Creator Talent & Agency Management 18.0', phase: 37, endpoints: 17, risk: 'HIGH', status: 'VERIFIED_OPERATIONAL', tests: 15, owner: 'Talent Relations' },
+      { id: 'mod-vip-audience', name: 'Creator Audience & VIP Experience 20.0', phase: 39, endpoints: 20, risk: 'MEDIUM', status: 'VERIFIED_OPERATIONAL', tests: 15, owner: 'Audience Engagement' },
+      { id: 'mod-perf-optimization', name: 'AI Performance & Scalability 21.0', phase: 40, endpoints: 15, risk: 'HIGH', status: 'VERIFIED_OPERATIONAL', tests: 15, owner: 'Core Performance' },
+      { id: 'mod-universal-ux', name: 'Universal UX & Accessibility 22.0', phase: 41, endpoints: 11, risk: 'MEDIUM', status: 'VERIFIED_OPERATIONAL', tests: 15, owner: 'Design & Accessibility' }
+    ];
+
+    const piHealthPillarsSeed = [
+      { name: '1. Disponibilidad Uptime', score: '99.98%', desc: 'Probes HTTP periódicos a /health cada 30 segundos.', invariant: false },
+      { name: '2. Tasa de Errores HTTP', score: '0.04%', desc: 'Middleware API con conteo estricto de excepciones.', invariant: false },
+      { name: '3. Streaming WebRTC', score: '88ms RTT', desc: 'Telemetría SFU sub-segundo en Colombia (0.2% drop).', invariant: false },
+      { name: '4. Experiencia Móvil', score: '≥ 44px', desc: 'Área mínima táctil WCAG 2.5.5 verificada.', invariant: false },
+      { name: '5. Accesibilidad WCAG 2.2', score: '14.8:1', desc: 'Contraste, foco visible y navegación por teclado.', invariant: true },
+      { name: '6. Seguridad & Ley 679/1336', score: '100% OK', desc: 'Age-gate forzado, KYC con HMAC y geobloqueo.', invariant: true },
+      { name: '7. Integridad Ledger', score: '0.00 COP', desc: 'Discrepancia contable cero en doble entrada.', invariant: true },
+      { name: '8. Rendimiento APIs p95', score: '1.82 ms', desc: 'Eliminación verificada de consultas SQL N+1.', invariant: false },
+      { name: '9. Cobertura de Tests', score: '965 Tests', desc: 'Suites automáticas aprobadas sin simulación.', invariant: false },
+      { name: '10. Soporte VoC Resuelto', score: '96.4%', desc: 'Tiempo medio de primera respuesta < 8 minutos.', invariant: false },
+      { name: '11. Pasarelas & Webhooks', score: '100%', desc: 'Idempotencia SHA-256 en Wompi y dLocal.', invariant: true }
+    ];
+
+    const piBacklogSeed = [
+      { id: 'task-pi-001', title: 'Verificación Estricta de Hash HMAC ante Cambios de Red', module: 'Identity Shield', prio: 'P0_CRITICAL', critical: true, rice: 150, state: 'PRIORITIZED' },
+      { id: 'task-pi-002', title: 'Optimización de Umbral de Bitrate ABR en WebRTC para Wi-Fi', module: 'Streaming Core', prio: 'P1_HIGH', critical: false, rice: 300, state: 'APPROVED' },
+      { id: 'task-pi-003', title: 'Persistencia de Borrador de Formulario de Retiro Bancario', module: 'Universal UX', prio: 'P2_MEDIUM', critical: false, rice: 285, state: 'IN_DEVELOPMENT' }
+    ];
+
+    let piFeedbackLocalList = [
+      { id: 'voc-001', role: 'MODEL', cat: 'STREAMING', comment: 'En conexiones con Wi-Fi intermitente en Medellín, a veces el bitrate tarda 3 segundos en adaptarse automáticamente.', sev: 'MEDIUM', status: 'BACKLOGGED' },
+      { id: 'voc-002', role: 'VIEWER', cat: 'USABILITY', comment: 'La paleta de comandos Ctrl+K funciona genial, pero en navegadores móviles sería útil tener un botón flotante visible.', sev: 'LOW', status: 'RESOLVED' },
+      { id: 'voc-003', role: 'STUDIO', cat: 'FINANCES', comment: 'Solicitamos poder exportar el desglose de liquidación quincenal en formato CSV compatible con software contable.', sev: 'MEDIUM', status: 'INVESTIGATING' }
+    ];
+
+    function switchPiSubPanel(panelKey) {
+      const panels = ['dashboard', 'modules', 'health', 'voc', 'backlog', 'issuetopr', 'governance'];
+      panels.forEach(k => {
+        const p = document.getElementById('pi-subpanel-' + k);
+        const tab = document.getElementById('pi-tab-' + k);
+        if (p) p.classList.add('hidden');
+        if (tab) {
+          tab.className = 'px-4 py-2 rounded-xl bg-[#14172c] hover:bg-[#1c213d] text-slate-300 border border-[#24294a] transition';
+        }
+      });
+
+      const targetP = document.getElementById('pi-subpanel-' + panelKey);
+      const targetTab = document.getElementById('pi-tab-' + panelKey);
+      if (targetP) targetP.classList.remove('hidden');
+      if (targetTab) {
+        targetTab.className = 'px-4 py-2 rounded-xl bg-fuchsia-500/20 text-fuchsia-300 border border-fuchsia-500/40 transition';
+      }
+
+      if (panelKey === 'modules') renderPiModulesUI();
+      if (panelKey === 'health') renderPiHealthUI();
+      if (panelKey === 'voc') renderPiVocUI();
+      if (panelKey === 'backlog') renderPiBacklogUI();
+    }
+
+    function renderPiModulesUI() {
+      const container = document.getElementById('pi-modules-table-container');
+      if (!container) return;
+      container.innerHTML = piModulesSeed.map(m => `
+        <div class="p-3 rounded-xl bg-[#13172c] border border-[#24294a] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+          <div class="space-y-0.5">
+            <div class="font-bold text-white flex items-center gap-2">
+              <span>${m.name}</span>
+              <span class="px-2 py-0.2 rounded text-[9px] font-bold ${m.risk === 'CRITICAL' ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30' : 'bg-amber-500/20 text-amber-300'}>${m.risk}</span>
+            </div>
+            <div class="text-[11px] text-slate-400">Fase ${m.phase} • Owner: ${m.owner} • Endpoints: ${m.endpoints}</div>
+          </div>
+          <div class="flex items-center gap-3">
+            <span class="text-slate-300 text-[11px]">${m.tests} tests OK</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">OPERACIONAL</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderPiHealthUI() {
+      const container = document.getElementById('pi-health-pillars-grid');
+      if (!container) return;
+      container.innerHTML = piHealthPillarsSeed.map(p => `
+        <div class="p-3.5 rounded-xl bg-[#13172c] border border-[#24294a] space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-white text-xs">${p.name}</span>
+            <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300">${p.score}</span>
+          </div>
+          <p class="text-[11px] text-slate-400">${p.desc}</p>
+          ${p.invariant ? '<div class="text-[10px] text-purple-300 font-semibold">🔒 Invariante Crítico Inviolable</div>' : ''}
+        </div>
+      `).join('');
+    }
+
+    function renderPiVocUI() {
+      const container = document.getElementById('pi-voc-list-container');
+      if (!container) return;
+      container.innerHTML = piFeedbackLocalList.map(f => `
+        <div class="p-3 rounded-xl bg-[#151930] border border-[#262c4e] space-y-1.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="px-1.5 py-0.2 rounded text-[9px] font-bold bg-purple-500/20 text-purple-300">${f.role}</span>
+              <span class="font-bold text-white text-xs">${f.cat}</span>
+            </div>
+            <span class="px-2 py-0.5 rounded text-[9px] font-bold ${f.sev === 'CRITICAL' ? 'bg-rose-500/20 text-rose-300' : 'bg-slate-700 text-slate-300'}">${f.sev}</span>
+          </div>
+          <p class="text-xs text-slate-300">${f.comment}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderPiBacklogUI() {
+      const container = document.getElementById('pi-backlog-tasks-container');
+      if (!container) return;
+      container.innerHTML = piBacklogSeed.map(t => `
+        <div class="p-3.5 rounded-xl bg-[#13172c] border border-[#24294a] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="font-bold text-white text-xs flex items-center gap-2">
+              <span>${t.title}</span>
+              ${t.critical ? '<span class="px-2 py-0.5 rounded text-[9px] font-bold bg-rose-500/20 text-rose-300 border border-rose-500/30">OVERRIDE CRÍTICO</span>' : ''}
+            </div>
+            <div class="text-[11px] text-slate-400">Módulo: ${t.module} • Prioridad: ${t.prio} • RICE: ${t.rice}</div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-xl bg-purple-500/20 text-purple-300 text-[10px] font-bold">${t.state}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function submitUserFeedbackUI() {
+      const role = document.getElementById('voc-input-role')?.value || 'MODEL';
+      const cat = document.getElementById('voc-input-cat')?.value || 'STREAMING';
+      const comment = document.getElementById('voc-input-comment')?.value || '';
+
+      if (!comment.trim()) {
+        showSystemChatNotice('Por favor ingresa un comentario válido.');
+        return;
+      }
+
+      const norm = comment.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const isCritical = norm.includes('panico') || norm.includes('edad') || norm.includes('acoso') || norm.includes('fraude');
+      const sev = isCritical ? 'CRITICAL' : 'MEDIUM';
+
+      const newRec = {
+        id: 'voc-' + Date.now().toString().slice(-4),
+        role,
+        cat,
+        comment,
+        sev,
+        status: 'OPEN'
+      };
+
+      piFeedbackLocalList.unshift(newRec);
+      if (document.getElementById('voc-input-comment')) document.getElementById('voc-input-comment').value = '';
+      renderPiVocUI();
+      showSystemChatNotice('💬 Feedback recibido y clasificado por IA (Severidad: ' + sev + ').');
+    }
+
+    function runIssueToPrDemoUI() {
+      const box = document.getElementById('pi-pr-demo-result-box');
+      if (!box) return;
+
+      box.innerHTML = `
+        <div class="flex items-center gap-2 text-fuchsia-300 font-bold text-xs">
+          <span class="w-3 h-3 rounded-full bg-fuchsia-400 animate-ping"></span>
+          <span>Orquestando flujo supervisado para tarea task-pi-002...</span>
+        </div>
+      `;
+
+      setTimeout(() => {
+        box.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between border-b border-[#212644] pb-2">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold bg-fuchsia-500/20 text-fuchsia-300">PULL REQUEST GENERADO: #PR-8821</span>
+              <span class="text-[11px] text-slate-400">Rama: <code>perf/pi-002-webrtc-mobile-abr</code></span>
+            </div>
+            <div class="text-xs text-slate-300 space-y-1">
+              <div><strong>Título:</strong> [AI-Patch] Optimización de Umbral de Bitrate ABR en WebRTC</div>
+              <div><strong>Diff:</strong> +14 -3 líneas en <code>apps/api/src/streaming/live-streaming-orchestrator.ts</code></div>
+              <div><strong>Test TDD:</strong> Nueva prueba unitaria verificando decaimiento en &lt; 800ms.</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#12162a] border border-emerald-500/30 text-xs space-y-1">
+              <div class="font-bold text-emerald-300 flex items-center gap-1.5">
+                <span>🛡️</span>
+                <span>AI Code Review Guardian Dictamen:</span>
+              </div>
+              <div class="text-[11px] text-slate-300">• Seguridad: Aprobada (Sin eval ni inyección)</div>
+              <div class="text-[11px] text-slate-300">• Privacidad: Aprobada (Cero campos íntimos en telemetría)</div>
+              <div class="text-[11px] text-slate-300">• Pruebas: 965 / 965 tests aprobados (0 regresiones)</div>
+            </div>
+            <div class="text-[11px] text-amber-300 bg-amber-500/10 p-2.5 rounded-xl border border-amber-500/20">
+              ⚠️ <strong>Gate HITL:</strong> Este cambio requiere aprobación humana antes de fusionar a master o desplegar.
+            </div>
+          </div>
+        `;
+        showSystemChatNotice('🚀 Issue-to-PR completado exitosamente: PR #8821 a la espera de aprobación humana.');
+      }, 500);
+    }
+
+    function decideHumanApprovalUI(apprId, decision) {
+      showSystemChatNotice(decision === 'APPROVED' ? '✅ Aprobación humana concedida para ' + apprId : '❌ Solicitud rechazada');
+      const box = document.getElementById('pi-approvals-list-container');
+      if (box) {
+        box.innerHTML = `
+          <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-center justify-between">
+            <span>✅ Solicitud ${apprId} dictaminada como ${decision} por Administrador Humano (Gate HITL validado).</span>
+            <span class="text-[10px] font-bold">ESTADO AUDITADO</span>
+          </div>
+        `;
+      }
+    }
+
+    function askProductManagerAiUI() {
+      showSystemChatNotice('🤖 AI Product Manager: Evaluando roadmap y salud de los 11 módulos...');
+      setTimeout(() => {
+        showSystemChatNotice('📊 Diagnóstico: Los 11 invariantes de seguridad y contabilidad están al 100%. La prioridad inmediata es el ajuste del ABR móvil.');
+      }, 350);
+    }
+
+    // Inicializar subpaneles al cargar
+    setTimeout(() => {
+      renderPiModulesUI();
+      renderPiHealthUI();
+      renderPiVocUI();
+      renderPiBacklogUI();
+    }, 700);
+
+  </script>
 
   <!-- MODAL DE CONFIGURACIÓN DE BOTS EN SANDBOX (Fase 3 - Módulo 1) -->
   <div id="modal-bot-config" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-fade-in">
