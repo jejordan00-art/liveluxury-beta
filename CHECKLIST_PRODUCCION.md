@@ -6,7 +6,7 @@
 
 ### 1. REQUISITOS TÉCNICOS & DE INFRAESTRUCTURA
 
-- [x] **Monorepo y Código Fuente**: 1025 pruebas unitarias e integración pasando con 0 errores (`npm test`).
+- [x] **Monorepo y Código Fuente**: 1042 pruebas unitarias e integración pasando con 0 errores (1037 Node.js + 5 Python).
 - [x] **Arquitectura de Servidor**: Endpoints REST montados para los 64 módulos en `apps/api/src/main.ts`.
 - [x] **Esquema de Base de Datos**: Tablas relacionales con restricciones de clave foránea e índices creados en `packages/database/schema.sql`.
 - [x] **Seguridad de Contraseñas**: Hash scrypt implementado con entropía y `timingSafeEqual`.

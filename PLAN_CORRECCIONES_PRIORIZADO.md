@@ -65,7 +65,7 @@ ETAPA 3: Despliegue en Beta Cerrada (Stage 3) & Pruebas con Usuarios Reales
 - **Impacto**: Riesgo de pérdida de datos en caso de corrupción del disco del host local.
 - **Solución Propuesta**: Configurar PostgreSQL 15 en servidor con almacenamiento NVMe en RAID-1 y script de dump automatizado hacia Wasabi S3.
 - **Riesgos**: Mantenimiento de copias y rotación de claves.
-- **Pruebas de Validación**: Ejecutar una prueba de restauración completa (`pg_restore`) a partir de un respaldo y verificar que 1025 tests sigan pasando.
+- **Pruebas de Validación**: Ejecutar una prueba de restauración completa (`pg_restore`) a partir de un respaldo y verificar que 1042 tests sigan pasando.
 - **Responsable**: Administrador de Base de Datos (DBA).
 - **Estado Actual**: **AUTOMATIZADO EN DOCKER-COMPOSE**.
 
