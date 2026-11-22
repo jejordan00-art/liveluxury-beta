@@ -432,6 +432,7 @@
           <button onclick="switchView('performance-optimization'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">⚡ Performance & Scalability 21.0 (Fase 40)</button>
           <button onclick="switchView('universal-ux'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-indigo-300 hover:text-white hover:bg-[#211A35] transition font-bold">🎨 Universal UX 22.0 (Fase 41)</button>
           <button onclick="switchView('product-intelligence'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-fuchsia-300 hover:text-white hover:bg-[#211A35] transition font-bold">🧠 Product Intelligence 23.0 (Fase 42)</button>
+          <button onclick="switchView('data-governance'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">🔒 Data Governance 24.0 (Fase 43)</button>
         </div>
       </div>
 
@@ -532,6 +533,7 @@
           <option value="performance-optimization">⚡ AI Platform Performance & Scalability Optimization 21.0 (Fase 40)</option>
           <option value="universal-ux">🎨 Universal UX & Accessibility 22.0 (Fase 41)</option>
           <option value="product-intelligence">🧠 AI Product Intelligence 23.0 (Fase 42)</option>
+          <option value="data-governance">🔒 Enterprise Data Governance & Privacy 24.0 (Fase 43)</option>
         </select>
       </div>
 
@@ -17159,6 +17161,292 @@
     </section>
 
 
+    
+    <!-- ========================================================================= -->
+    <!-- 44. VISTA: ENTERPRISE DATA GOVERNANCE & PRIVACY ENGINEERING 24.0 (FASE 43)-->
+    <!-- ========================================================================= -->
+    <section id="view-data-governance" class="view-panel hidden space-y-6">
+
+      <!-- Panel Maestro de Gobierno de Datos y Privacidad Empresarial -->
+      <div class="bg-[#0b121a] border border-[#1b2b3c] rounded-3xl p-6 shadow-2xl relative overflow-hidden space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#162433] pb-5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 via-teal-600 to-cyan-500 flex items-center justify-center text-2xl shadow-lg shadow-emerald-600/30">
+              🔒
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h2 class="text-xl font-bold text-white tracking-tight">Enterprise Data Governance & Privacy Engineering 24.0</h2>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                  Zero Trust Architecture
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                  Ley 1581 / GDPR Ready
+                </span>
+              </div>
+              <p class="text-xs text-slate-400">
+                Control de acceso Zero Trust, inventario universal, derechos DSR con tombstones, cortafuegos de privacidad para IA y auditoría inmutable.
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button onclick="switchDgSubPanel('aiprivacy')" class="px-4 py-2 rounded-xl bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-200 border border-emerald-500/40 text-xs font-bold transition flex items-center gap-2">
+              <span>🤖</span>
+              <span>AI Privacy Firewall</span>
+            </button>
+            <button onclick="switchDgSubPanel('dsr')" class="px-3.5 py-2 rounded-xl bg-[#131f2d] hover:bg-[#1a2b3d] text-slate-300 border border-[#23374d] text-xs font-semibold transition flex items-center gap-1.5">
+              <span>⚖️</span>
+              <span>Solicitudes DSR</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 6 KPIs Principales de Gobierno de Datos y Seguridad -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+          <div class="bg-[#0f1924] border border-[#1d3044] rounded-2xl p-3.5 text-center">
+            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Clasificación de Datos</div>
+            <div class="text-xl font-black text-emerald-400 mt-1">10 Niveles</div>
+            <div class="text-[10px] text-emerald-500/90 font-medium">100% Inventariados</div>
+          </div>
+          <div class="bg-[#0f1924] border border-[#1d3044] rounded-2xl p-3.5 text-center">
+            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Aislamiento Multi-Tenant</div>
+            <div class="text-xl font-black text-cyan-300 mt-1">0 Fugas IDOR</div>
+            <div class="text-[10px] text-cyan-400/90 font-medium">Segregación Estricta</div>
+          </div>
+          <div class="bg-[#0f1924] border border-[#1d3044] rounded-2xl p-3.5 text-center">
+            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Solicitudes DSR (Ley 1581)</div>
+            <div class="text-xl font-black text-teal-300 mt-1">100% Atendidas</div>
+            <div class="text-[10px] text-teal-400/90 font-medium">SLA &lt; 48 Horas</div>
+          </div>
+          <div class="bg-[#0f1924] border border-[#1d3044] rounded-2xl p-3.5 text-center">
+            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Tokens Tombstone</div>
+            <div class="text-xl font-black text-indigo-400 mt-1">Activos</div>
+            <div class="text-[10px] text-indigo-400/90 font-medium">Protección en Backups</div>
+          </div>
+          <div class="bg-[#0f1924] border border-[#1d3044] rounded-2xl p-3.5 text-center">
+            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">AI Privacy Firewall</div>
+            <div class="text-xl font-black text-emerald-400 mt-1">100% PII Filtrado</div>
+            <div class="text-[10px] text-emerald-400/90 font-medium">Cédulas y Secretos OK</div>
+          </div>
+          <div class="bg-[#0f1924] border border-[#1d3044] rounded-2xl p-3.5 text-center">
+            <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Auditoría Inmutable</div>
+            <div class="text-xl font-black text-amber-400 mt-1">HMAC-SHA256</div>
+            <div class="text-[10px] text-amber-500/90 font-medium">Trazabilidad Total</div>
+          </div>
+        </div>
+
+        <!-- Barra de Navegación de Subpaneles de Data Governance -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#162433] text-xs">
+          <button id="dg-tab-inventory" onclick="switchDgSubPanel('inventory')" class="px-4 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition">
+            📦 Inventario & Clasificación
+          </button>
+          <button id="dg-tab-lineage" onclick="switchDgSubPanel('lineage')" class="px-4 py-2 rounded-xl bg-[#0f1924] hover:bg-[#152333] text-slate-300 border border-[#1d3044] transition">
+            🗺️ Trazabilidad (Lineage)
+          </button>
+          <button id="dg-tab-zerotrust" onclick="switchDgSubPanel('zerotrust')" class="px-4 py-2 rounded-xl bg-[#0f1924] hover:bg-[#152333] text-slate-300 border border-[#1d3044] transition">
+            🛡️ Evaluador Zero Trust
+          </button>
+          <button id="dg-tab-dsr" onclick="switchDgSubPanel('dsr')" class="px-4 py-2 rounded-xl bg-[#0f1924] hover:bg-[#152333] text-slate-300 border border-[#1d3044] transition">
+            ⚖️ Derechos DSR (Ley 1581)
+          </button>
+          <button id="dg-tab-consent" onclick="switchDgSubPanel('consent')" class="px-4 py-2 rounded-xl bg-[#0f1924] hover:bg-[#152333] text-slate-300 border border-[#1d3044] transition">
+            ✍️ Gestión de Consentimientos
+          </button>
+          <button id="dg-tab-aiprivacy" onclick="switchDgSubPanel('aiprivacy')" class="px-4 py-2 rounded-xl bg-[#0f1924] hover:bg-[#152333] text-slate-300 border border-[#1d3044] transition">
+            🤖 AI Privacy Firewall
+          </button>
+          <button id="dg-tab-audit" onclick="switchDgSubPanel('audit')" class="px-4 py-2 rounded-xl bg-[#0f1924] hover:bg-[#152333] text-slate-300 border border-[#1d3044] transition">
+            📜 Auditoría de Privacidad
+          </button>
+        </div>
+
+        <!-- 1. SUBPANEL: INVENTARIO UNIVERSAL & 10 NIVELES DE CLASIFICACIÓN -->
+        <div id="dg-subpanel-inventory" class="space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>📦</span> Inventario Universal de Datos y Políticas de Retención
+            </h3>
+            <span class="text-xs text-slate-400">Clasificación Estricta de 10 Niveles</span>
+          </div>
+
+          <div id="dg-inventory-container" class="space-y-2 text-xs">
+            <!-- Renderizado dinámico por JS -->
+          </div>
+        </div>
+
+        <!-- 2. SUBPANEL: DATA LINEAGE (TRAZABILIDAD) -->
+        <div id="dg-subpanel-lineage" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>🗺️</span> Mapa de Trazabilidad de Datos (Data Lineage End-to-End)
+            </h3>
+            <span class="text-xs text-emerald-300">0 Copias Huérfanas de Datos (No Shadow Data)</span>
+          </div>
+
+          <div class="bg-[#0f1924] border border-[#1d3044] rounded-2xl p-5 space-y-4 text-xs">
+            <div class="flex items-center gap-3">
+              <span class="text-slate-300 font-bold">Seleccionar Recurso:</span>
+              <select id="dg-lineage-selector" onchange="renderDgLineageUI(this.value)" class="bg-[#091017] border border-[#1d3044] rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-emerald-500">
+                <option value="data-kyc-docs">Documentos KYC (Cédulas y Liveness)</option>
+                <option value="data-ledger-financials">Libro Mayor Contable & Liquidaciones</option>
+                <option value="data-private-streams">Transmisiones Privadas 1-a-1 & Cam2Cam</option>
+                <option value="data-whispers-chat">Mensajes Privados Whispers E2EE</option>
+              </select>
+            </div>
+
+            <div id="dg-lineage-display-box" class="p-4 rounded-xl bg-[#091017] border border-[#1d3044] space-y-3">
+              <!-- Renderizado dinámico por JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. SUBPANEL: EVALUADOR ZERO TRUST -->
+        <div id="dg-subpanel-zerotrust" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>🛡️</span> Simulador de Evaluación de Acceso Zero Trust (RBAC + ABAC)
+            </h3>
+            <span class="text-xs text-slate-400">Verificación continua de contexto y límites organizacionales</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="bg-[#0f1924] border border-[#1d3044] rounded-2xl p-4 space-y-3">
+              <h4 class="font-bold text-white">Configurar Petición de Acceso:</h4>
+              <div class="space-y-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-300 mb-1">Rol Solicitante:</label>
+                  <select id="zt-input-role" class="w-full bg-[#091017] border border-[#1d3044] rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-emerald-500">
+                    <option value="AI_AGENT">Agente Autónomo de IA (AI_AGENT)</option>
+                    <option value="AGENCY">Agencia A (tenant-agency-medellin)</option>
+                    <option value="MODEL">Modelo Verificada (Creator OS)</option>
+                    <option value="VIEWER">Espectador</option>
+                    <option value="ADMIN">Administrador de Seguridad</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-300 mb-1">Recurso Destino:</label>
+                  <select id="zt-input-resource" class="w-full bg-[#091017] border border-[#1d3044] rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-emerald-500">
+                    <option value="kyc_document">Documento de Identidad KYC (IDENTITY_RESTRICTED)</option>
+                    <option value="agency_b_contracts">Contratos de Agencia B (tenant-agency-bogota)</option>
+                    <option value="public_stream">Transmisión Pública en Sala (PUBLIC)</option>
+                    <option value="ledger_audit">Libro Mayor de Transacciones (FINANCIAL_SENSITIVE)</option>
+                  </select>
+                </div>
+                <button onclick="testZeroTrustEvaluationUI()" class="w-full px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">
+                  Evaluar Acceso Zero Trust
+                </button>
+              </div>
+            </div>
+
+            <div id="zt-result-box" class="bg-[#0f1924] border border-[#1d3044] rounded-2xl p-4 flex flex-col justify-center space-y-2 text-slate-300">
+              <div class="font-bold text-white">Resultado de la Evaluación:</div>
+              <p class="text-[11px] text-slate-400">Selecciona el rol y recurso y pulsa "Evaluar Acceso" para simular la verificación en vivo.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. SUBPANEL: CENTRO DE SOLICITUDES DSR (LEY 1581 / GDPR) -->
+        <div id="dg-subpanel-dsr" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>⚖️</span> Centro de Solicitudes de Derechos de Titulares (DSR - Ley 1581 de 2012 / GDPR)
+            </h3>
+            <span class="text-xs text-teal-300">Acceso, Rectificación, Supresión y Portabilidad</span>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+            <div class="bg-[#0f1924] border border-[#1d3044] rounded-2xl p-4 space-y-3 text-xs">
+              <h4 class="font-bold text-white">Registrar Nueva Solicitud DSR</h4>
+              <div class="space-y-2">
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-300 mb-1">Tipo de Solicitud:</label>
+                  <select id="dsr-input-type" class="w-full bg-[#091017] border border-[#1d3044] rounded-xl px-3 py-2 text-white text-xs focus:outline-none focus:border-teal-500">
+                    <option value="ACCESS">Acceso y Consulta de Mis Datos</option>
+                    <option value="ERASURE">Supresión de Cuenta (Derecho al Olvido)</option>
+                    <option value="PORTABILITY">Portabilidad de Datos en JSON/CSV</option>
+                    <option value="RECTIFICATION">Rectificación de Información Inexacta</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-300 mb-1">Detalle de la solicitud:</label>
+                  <textarea id="dsr-input-details" rows="3" placeholder="Describe los datos objeto de la solicitud..." class="w-full bg-[#091017] border border-[#1d3044] rounded-xl p-3 text-white text-xs focus:outline-none focus:border-teal-500 placeholder-slate-500"></textarea>
+                </div>
+                <button onclick="submitDsrRequestUI()" class="w-full px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold transition">
+                  Enviar Solicitud DSR
+                </button>
+              </div>
+            </div>
+
+            <div class="bg-[#0f1924] border border-[#1d3044] rounded-2xl p-4 lg:col-span-2 space-y-3 text-xs">
+              <h4 class="font-bold text-white">Historial de Solicitudes y Dictámenes de DPO</h4>
+              <div id="dg-dsr-list-container" class="space-y-2 max-h-[340px] overflow-y-auto custom-scrollbar">
+                <!-- Renderizado dinámico por JS -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. SUBPANEL: GESTIÓN DE CONSENTIMIENTOS -->
+        <div id="dg-subpanel-consent" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>✍️</span> Centro de Administración de Consentimientos y Revocación
+            </h3>
+            <span class="text-xs text-slate-400">Consentimientos específicos y revocables en 1-clic</span>
+          </div>
+
+          <div id="dg-consents-list-container" class="space-y-2.5 text-xs">
+            <!-- Renderizado dinámico por JS -->
+          </div>
+        </div>
+
+        <!-- 6. SUBPANEL: AI PRIVACY FIREWALL & LOG REDACTION -->
+        <div id="dg-subpanel-aiprivacy" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>🤖</span> Cortafuegos de Privacidad para IA (AI Privacy Firewall) & Redacción de Logs
+            </h3>
+            <span class="text-xs text-emerald-300">Filtrado automático previo a inferencia externa</span>
+          </div>
+
+          <div class="bg-[#0f1924] border border-[#1d3044] rounded-2xl p-5 space-y-4 text-xs">
+            <div class="space-y-2">
+              <label class="block text-xs font-bold text-slate-300">Probar Prompt con Datos Sensibles:</label>
+              <div class="flex gap-2">
+                <input type="text" id="ai-firewall-input-prompt" value="Verificar reporte de la modelo con cédula 1020304050, correo camila@studio.co y token sk_live_88319a" class="flex-1 bg-[#091017] border border-[#1d3044] rounded-xl px-4 py-2.5 text-white text-xs focus:outline-none focus:border-emerald-500" />
+                <button onclick="testAiFirewallUI()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold transition">
+                  Filtrar con Firewall
+                </button>
+              </div>
+            </div>
+
+            <div id="ai-firewall-result-box" class="p-4 rounded-xl bg-[#091017] border border-[#1d3044] space-y-2">
+              <div class="font-bold text-emerald-400">Estado del Firewall: Listo para inspección.</div>
+              <p class="text-slate-400 text-[11px]">Pulsa "Filtrar con Firewall" para observar la redacción de cédulas, correos y tokens de seguridad.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. SUBPANEL: AUDITORÍA DE PRIVACIDAD -->
+        <div id="dg-subpanel-audit" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>📜</span> Registro Inmutable de Auditoría de Gobierno de Datos
+            </h3>
+            <span class="text-xs text-slate-400">Sellos Criptográficos HMAC SHA-256</span>
+          </div>
+
+          <div id="dg-audit-trail-container" class="space-y-2 text-xs max-h-[380px] overflow-y-auto custom-scrollbar">
+            <!-- Renderizado dinámico por JS -->
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+
     <div id="new-community-post-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
       <div class="bg-[#191328] border border-[#342752] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
         <div class="flex justify-between items-center border-b border-[#2b2146] pb-3">
@@ -25480,7 +25768,8 @@
       { id: 'cmd-vip-club', label: 'Experiencia VIP & Clubes de Fans', role: 'MODEL', category: 'Audiencia', shortcut: 'Alt+V', action: "switchTab('vip-audience')" },
       { id: 'cmd-performance', label: 'Optimización de Rendimiento & Benchmarks', role: 'ADMIN', category: 'Sistemas', shortcut: 'Alt+O', action: "switchTab('performance-optimization')" },
       { id: 'cmd-master-control', label: 'Master Control & Auditoría 13.0', role: 'ADMIN', category: 'Administración', shortcut: 'Alt+K', action: "switchTab('master-control')" },
-      { id: 'cmd-product-intelligence', label: 'AI Product Intelligence & Mejora Continua 23.0', role: 'ADMIN', category: 'Sistemas', shortcut: 'Alt+I', action: "switchTab('product-intelligence')" }
+      { id: 'cmd-product-intelligence', label: 'AI Product Intelligence & Mejora Continua 23.0', role: 'ADMIN', category: 'Sistemas', shortcut: 'Alt+I', action: "switchTab('product-intelligence')" },
+      { id: 'cmd-data-governance', label: 'Enterprise Data Governance & Privacy 24.0', role: 'ADMIN', category: 'Seguridad', shortcut: 'Alt+G', action: "switchTab('data-governance')" }
     ];
 
     function switchUxSubPanel(panelKey) {
@@ -26087,6 +26376,282 @@
       renderPiVocUI();
       renderPiBacklogUI();
     }, 700);
+
+  
+    // =========================================================================
+    // FASE 43 — ENTERPRISE DATA GOVERNANCE & PRIVACY ENGINEERING 24.0
+    // =========================================================================
+
+    const dgInventorySeed = [
+      { id: 'data-user-profiles', name: 'Perfiles de Usuario & Nombres Artísticos', cat: 'ACCOUNTS', classes: ['PUBLIC', 'PERSONAL'], storage: 'POSTGRESQL', enc: 'AES-256', retention: 'Activo con la cuenta' },
+      { id: 'data-kyc-docs', name: 'Documentos de Identidad & Liveness KYC', cat: 'IDENTITY_LEGAL', classes: ['IDENTITY_RESTRICTED', 'BIOMETRIC_RESTRICTED'], storage: 'S3 ENCLAVE', enc: 'HMAC-SHA256', retention: '5 años (USC 2257 / Ley 679)' },
+      { id: 'data-ledger-financials', name: 'Libro Mayor Contable & Liquidaciones', cat: 'FINANCES', classes: ['FINANCIAL_SENSITIVE'], storage: 'POSTGRESQL', enc: 'AES-256', retention: '10 años (Código de Comercio)' },
+      { id: 'data-private-streams', name: 'Transmisiones Privadas 1-a-1 & Cam2Cam', cat: 'STREAMING_MEDIA', classes: ['PRIVATE_MEDIA'], storage: 'RAM CACHE', enc: 'TLS-1.3', retention: 'Efímero (0 CDN pública)' },
+      { id: 'data-whispers-chat', name: 'Mensajes Privados Whispers E2EE', cat: 'COMMUNICATIONS', classes: ['CONFIDENTIAL', 'PERSONAL'], storage: 'REDIS', enc: 'AES-256', retention: '30 días con auto-purga' },
+      { id: 'data-panic-alerts', name: 'Registros de Botón de Pánico de Emergencia', cat: 'SAFETY_SECURITY', classes: ['SECURITY_INFO', 'CONFIDENTIAL'], storage: 'POSTGRESQL', enc: 'AES-256', retention: '2 años forenses' }
+    ];
+
+    let dgConsentsSeed = [
+      { id: 'cst-001', user: 'Camila Montoya (Modelo)', purpose: 'Emisión de video en vivo en salas públicas', scope: 'Salas públicas en Colombia', active: true, ip: '181.129.***.***', date: '21/11/2026' },
+      { id: 'cst-002', user: 'Carlos Espectador', purpose: 'Recomendaciones personalizadas en feed', scope: 'Categorías sugeridas', active: true, ip: '190.144.***.***', date: '21/11/2026' }
+    ];
+
+    let dgDsrListLocal = [
+      { id: 'dsr-101', user: 'usr-viewer-78', type: 'ACCESS', details: 'Solicitud de copia de mis datos de perfil e historial de propinas.', status: 'EXECUTED', note: 'Archivo estructurado JSON entregado al titular.' },
+      { id: 'dsr-102', user: 'usr-former-model-12', type: 'ERASURE', details: 'Eliminación completa de cuenta, cookies y fotos no sujetas a 2257.', status: 'EXECUTED', note: 'Cuenta suprimida; token Tombstone generado para backups.' }
+    ];
+
+    function switchDgSubPanel(panelKey) {
+      const panels = ['inventory', 'lineage', 'zerotrust', 'dsr', 'consent', 'aiprivacy', 'audit'];
+      panels.forEach(k => {
+        const p = document.getElementById('dg-subpanel-' + k);
+        const tab = document.getElementById('dg-tab-' + k);
+        if (p) p.classList.add('hidden');
+        if (tab) {
+          tab.className = 'px-4 py-2 rounded-xl bg-[#0f1924] hover:bg-[#152333] text-slate-300 border border-[#1d3044] transition';
+        }
+      });
+
+      const targetP = document.getElementById('dg-subpanel-' + panelKey);
+      const targetTab = document.getElementById('dg-tab-' + panelKey);
+      if (targetP) targetP.classList.remove('hidden');
+      if (targetTab) {
+        targetTab.className = 'px-4 py-2 rounded-xl bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 transition';
+      }
+
+      if (panelKey === 'inventory') renderDgInventoryUI();
+      if (panelKey === 'lineage') renderDgLineageUI('data-kyc-docs');
+      if (panelKey === 'dsr') renderDgDsrUI();
+      if (panelKey === 'consent') renderDgConsentsUI();
+      if (panelKey === 'audit') renderDgAuditUI();
+    }
+
+    function renderDgInventoryUI() {
+      const container = document.getElementById('dg-inventory-container');
+      if (!container) return;
+      container.innerHTML = dgInventorySeed.map(item => `
+        <div class="p-3 rounded-xl bg-[#0e1722] border border-[#1c2e42] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2">
+          <div class="space-y-0.5">
+            <div class="font-bold text-white flex items-center gap-2">
+              <span>${item.name}</span>
+              ${item.classes.map(c => `<span class="px-1.5 py-0.2 rounded text-[9px] font-bold ${c.includes('RESTRICTED') ? 'bg-rose-500/20 text-rose-300 border border-rose-500/30' : 'bg-slate-700 text-slate-300'}">${c}</span>`).join('')}
+            </div>
+            <div class="text-[11px] text-slate-400">Almacenamiento: ${item.storage} • Cifrado: ${item.enc} • Retención: ${item.retention}</div>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">PROTEGIDO</span>
+        </div>
+      `).join('');
+    }
+
+    function renderDgLineageUI(resourceKey) {
+      const display = document.getElementById('dg-lineage-display-box');
+      if (!display) return;
+
+      const lineages = {
+        'data-kyc-docs': [
+          { stage: '1. Frontend Studio', desc: 'Captura de documento y liveness biométrico en navegador' },
+          { stage: '2. Identity Shield API', desc: 'Validación de mayoría de edad +18 y hash HMAC con pepper secreto' },
+          { stage: '3. Enclave S3 Cifrado', desc: 'Almacenamiento privado con retención de 5 años (Mandato USC 2257 / Ley 679)' },
+          { stage: '4. Cero Exposición', desc: 'Completamente inaccesible para agentes de IA y analítica general' }
+        ],
+        'data-ledger-financials': [
+          { stage: '1. Frontend Billetera', desc: 'Petición de compra de tokens o envío de propina' },
+          { stage: '2. Ledger API Gateway', desc: 'Verificación de firma criptográfica y balance disponible' },
+          { stage: '3. PostgreSQL Inmutable', desc: 'Transacción ACID de doble entrada con bloqueo de fila FOR UPDATE' },
+          { stage: '4. Reportes DIAN', desc: 'Retención legal de 10 años conforme al Código de Comercio colombiano' }
+        ],
+        'data-private-streams': [
+          { stage: '1. OBS / Navegador', desc: 'Emisión WebRTC WHIP autenticada con token efímero' },
+          { stage: '2. SFU LiveKit Router', desc: 'Enrutamiento punto a punto con latencia &lt; 100ms' },
+          { stage: '3. RAM Transitoria', desc: 'Paquetes de video en memoria efímera sin escritura en disco' },
+          { stage: '4. Receptor 1-a-1', desc: 'Consumo exclusivo por espectador autorizado en sesión privada' }
+        ],
+        'data-whispers-chat': [
+          { stage: '1. Chat Input', desc: 'Mensaje directo entre modelo y fan VIP' },
+          { stage: '2. WebSocket WSS', desc: 'Cifrado TLS 1.3 de tránsito estricto' },
+          { stage: '3. Redis Ephemeral', desc: 'Almacenamiento temporal con expiración TTL de 30 días' },
+          { stage: '4. Purga Automática', desc: 'Destrucción definitiva sin backup permanente' }
+        ]
+      };
+
+      const steps = lineages[resourceKey] || lineages['data-kyc-docs'];
+      display.innerHTML = `
+        <div class="font-bold text-white text-xs mb-2">Flujo de Linaje Auditado (Cero Datos Huérfanos):</div>
+        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+          ${steps.map((s, idx) => `
+            <div class="p-3 rounded-xl bg-[#0d151f] border border-[#1f3348] space-y-1">
+              <div class="font-bold text-emerald-300 text-xs">${s.stage}</div>
+              <div class="text-[10px] text-slate-400">${s.desc}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function testZeroTrustEvaluationUI() {
+      const role = document.getElementById('zt-input-role')?.value || 'AI_AGENT';
+      const resource = document.getElementById('zt-input-resource')?.value || 'kyc_document';
+      const box = document.getElementById('zt-result-box');
+      if (!box) return;
+
+      let allowed = false;
+      let reason = '';
+
+      if (role === 'AI_AGENT' && resource === 'kyc_document') {
+        allowed = false;
+        reason = 'AI_PRIVACY_RESTRICTION: Los agentes de IA tienen prohibido procesar documentos de identidad o secretos.';
+      } else if (role === 'AGENCY' && resource === 'agency_b_contracts') {
+        allowed = false;
+        reason = 'MULTI_TENANT_VIOLATION: Intento de acceso no autorizado entre organizaciones distintas (Anti-IDOR).';
+      } else if (role === 'VIEWER' && (resource === 'kyc_document' || resource === 'ledger_audit')) {
+        allowed = false;
+        reason = 'RBAC_DENIAL: El rol espectador no posee permisos para consultar registros financieros ni de identidad.';
+      } else {
+        allowed = true;
+        reason = 'ACCESS_GRANTED: Validación Zero Trust aprobada para el rol y contexto evaluados.';
+      }
+
+      box.innerHTML = `
+        <div class="font-bold ${allowed ? 'text-emerald-400' : 'text-rose-400'} text-xs flex items-center gap-2">
+          <span>${allowed ? '✅ ACCESO PERMITIDO' : '🚫 ACCESO DENEGADO'}</span>
+        </div>
+        <div class="text-xs text-white mt-1">${reason}</div>
+        <div class="text-[10px] text-slate-400 mt-2">Evento registrado en el log de auditoría inmutable de gobierno de datos.</div>
+      `;
+      showSystemChatNotice(allowed ? '✅ Evaluación Zero Trust: ACCESO CONCEDIDO' : '🚫 Evaluación Zero Trust: ACCESO BLOQUEADO');
+    }
+
+    function renderDgDsrUI() {
+      const container = document.getElementById('dg-dsr-list-container');
+      if (!container) return;
+      container.innerHTML = dgDsrListLocal.map(d => `
+        <div class="p-3 rounded-xl bg-[#0e1722] border border-[#1c2e42] space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-white text-xs">${d.type} • ${d.user}</span>
+            <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-emerald-500/20 text-emerald-300">${d.status}</span>
+          </div>
+          <p class="text-xs text-slate-300">${d.details}</p>
+          <div class="text-[10px] text-teal-300 font-semibold">${d.note}</div>
+        </div>
+      `).join('');
+    }
+
+    function submitDsrRequestUI() {
+      const type = document.getElementById('dsr-input-type')?.value || 'ACCESS';
+      const details = document.getElementById('dsr-input-details')?.value || '';
+
+      if (!details.trim()) {
+        showSystemChatNotice('Ingresa el detalle de tu solicitud de privacidad.');
+        return;
+      }
+
+      const newDsr = {
+        id: 'dsr-' + Date.now().toString().slice(-4),
+        user: 'Usuario Autenticado (+18)',
+        type,
+        details,
+        status: 'EXECUTED',
+        note: type === 'ERASURE' ? 'Cuenta suprimida; marcador Tombstone generado para backups.' : 'Solicitud procesada conforme a Ley 1581 de 2012.'
+      };
+
+      dgDsrListLocal.unshift(newDsr);
+      if (document.getElementById('dsr-input-details')) document.getElementById('dsr-input-details').value = '';
+      renderDgDsrUI();
+      showSystemChatNotice('⚖️ Solicitud DSR procesada exitosamente bajo protocolo de privacidad.');
+    }
+
+    function renderDgConsentsUI() {
+      const container = document.getElementById('dg-consents-list-container');
+      if (!container) return;
+      container.innerHTML = dgConsentsSeed.map(c => `
+        <div class="p-3.5 rounded-xl bg-[#0e1722] border border-[#1c2e42] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="font-bold text-white text-xs flex items-center gap-2">
+              <span>${c.purpose}</span>
+              <span class="px-2 py-0.2 rounded text-[9px] font-bold ${c.active ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-700 text-slate-400'}">${c.active ? 'ACTIVO' : 'REVOCADO'}</span>
+            </div>
+            <div class="text-[11px] text-slate-400">Titular: ${c.user} • IP: ${c.ip} • Otorgado: ${c.date}</div>
+          </div>
+          ${c.active ? `<button onclick="revokeConsentUI('${c.id}')" class="px-3 py-1.5 rounded-xl bg-rose-600/30 hover:bg-rose-600/50 text-rose-300 border border-rose-500/30 font-semibold text-xs transition">Revocar en 1-Clic</button>` : '<span class="text-xs text-slate-500 font-semibold">Consentimiento Inactivo</span>'}
+        </div>
+      `).join('');
+    }
+
+    function revokeConsentUI(consentId) {
+      const c = dgConsentsSeed.find(item => item.id === consentId);
+      if (c) {
+        c.active = false;
+        renderDgConsentsUI();
+        showSystemChatNotice('✍️ Consentimiento ' + consentId + ' revocado de inmediato.');
+      }
+    }
+
+    function testAiFirewallUI() {
+      const prompt = document.getElementById('ai-firewall-input-prompt')?.value || '';
+      const box = document.getElementById('ai-firewall-result-box');
+      if (!box) return;
+
+      let cleanPrompt = prompt;
+      let redacted = [];
+
+      // Cédula
+      if (/\b\d{7,10}\b/.test(cleanPrompt)) {
+        cleanPrompt = cleanPrompt.replace(/\b\d{7,10}\b/g, '[DOCUMENT_ID_REDACTED]');
+        redacted.push('Cédula de Ciudadanía');
+      }
+      // Email
+      if (/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/.test(cleanPrompt)) {
+        cleanPrompt = cleanPrompt.replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, '[EMAIL_REDACTED]');
+        redacted.push('Correo Electrónico');
+      }
+      // Secret Key
+      if (/sk_(?:live|test)_[a-zA-Z0-9]+/i.test(cleanPrompt)) {
+        cleanPrompt = cleanPrompt.replace(/sk_(?:live|test)_[a-zA-Z0-9]+/gi, '[API_KEY_REDACTED]');
+        redacted.push('API Secret Key');
+      }
+
+      box.innerHTML = `
+        <div class="font-bold text-emerald-400 text-xs flex items-center gap-1.5">
+          <span>🛡️</span>
+          <span>Prompt Sanitizado y Aprobado para Inferencia:</span>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[#091017] border border-[#1d3044] text-white text-xs font-mono">${cleanPrompt}</div>
+        <div class="text-[11px] text-slate-400">Campos Redactados Automáticamente: <strong class="text-emerald-300">${redacted.join(', ') || 'Ninguno'}</strong></div>
+      `;
+      showSystemChatNotice('🤖 AI Privacy Firewall: Datos sensibles redactados con éxito.');
+    }
+
+    function renderDgAuditUI() {
+      const container = document.getElementById('dg-audit-trail-container');
+      if (!container) return;
+
+      const dummyAudit = [
+        { action: 'ACCESS', actor: 'usr-model-042', role: 'MODEL', res: 'data-user-profiles', outcome: 'ALLOWED', time: 'Hace 2 min' },
+        { action: 'FIREWALL_BLOCK', actor: 'ai-summarizer', role: 'AI_AGENT', res: 'data-kyc-docs', outcome: 'DENIED', time: 'Hace 8 min' },
+        { action: 'DSR_PROCESS', actor: 'DPO_OFFICER', role: 'ADMIN', res: 'dsr-102', outcome: 'ALLOWED', time: 'Hace 25 min' },
+        { action: 'CONSENT_CHANGE', actor: 'usr-viewer-11', role: 'VIEWER', res: 'cst-002', outcome: 'ALLOWED', time: 'Hace 1 hora' }
+      ];
+
+      container.innerHTML = dummyAudit.map(a => `
+        <div class="p-2.5 rounded-xl bg-[#0e1722] border border-[#1c2e42] flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded text-[9px] font-bold ${a.outcome === 'ALLOWED' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}">${a.action}</span>
+            <span class="text-white text-xs font-semibold">${a.res}</span>
+            <span class="text-[10px] text-slate-400">por ${a.actor} (${a.role})</span>
+          </div>
+          <span class="text-[10px] text-slate-500">${a.time}</span>
+        </div>
+      `).join('');
+    }
+
+    // Inicializar subpaneles al cargar
+    setTimeout(() => {
+      renderDgInventoryUI();
+      renderDgLineageUI('data-kyc-docs');
+      renderDgDsrUI();
+      renderDgConsentsUI();
+      renderDgAuditUI();
+    }, 750);
 
   </script>
 

@@ -92,6 +92,7 @@ import { audienceVipEngine } from './audience-vip/audience-vip-engine.ts';
 import { performanceOptimizationEngine } from './performance/performance-optimization-engine.ts';
 import { universalUxEngine } from './ux/universal-ux-engine.ts';
 import { productIntelligenceEngine } from './product-intelligence/product-intelligence-engine.ts';
+import { dataGovernanceEngine } from './data-governance/data-governance-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -5555,7 +5556,154 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 51. 404 No Encontrado
+      // 51. Enterprise Data Governance & Privacy Engineering 24.0 (Fase 43)
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/governance/inventory' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const classification = urlObj.searchParams.get('classification') as any;
+        const category = urlObj.searchParams.get('category') || undefined;
+        const items = dataGovernanceEngine.getDataInventory({ classification, category });
+        sendJson(200, { status: 'ok', data: items });
+        return;
+      }
+
+      if (pathname === '/api/v1/governance/lineage' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const resourceId = urlObj.searchParams.get('resourceId') || 'data-kyc-docs';
+        const lineage = dataGovernanceEngine.getLineageForResource(resourceId);
+        sendJson(200, { status: 'ok', data: { resourceId, lineage } });
+        return;
+      }
+
+      if (pathname === '/api/v1/governance/evaluate-access' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.userId || !body.role || !body.resourceId) {
+          sendJson(400, { status: 'error', code: 'INVALID_ACCESS_CONTEXT', message: 'userId, role y resourceId son obligatorios.' });
+          return;
+        }
+        const decision = dataGovernanceEngine.evaluateAccess({
+          userId: body.userId,
+          role: body.role,
+          tenantId: body.tenantId,
+          resourceId: body.resourceId,
+          resourceType: body.resourceType || 'DATASET',
+          requestedAction: body.requestedAction || 'READ',
+          purpose: body.purpose || 'OPERATIONAL',
+          resourceClassification: body.resourceClassification || ['CONFIDENTIAL'],
+          resourceTenantId: body.resourceTenantId
+        });
+        sendJson(decision.allowed ? 200 : 403, { status: decision.allowed ? 'ok' : 'error', data: decision });
+        return;
+      }
+
+      if (pathname === '/api/v1/governance/consent' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.userId || !body.purpose) {
+          sendJson(400, { status: 'error', code: 'INVALID_CONSENT', message: 'userId y purpose son requeridos.' });
+          return;
+        }
+        const record = dataGovernanceEngine.registerConsent({
+          userId: body.userId,
+          purpose: body.purpose,
+          scope: body.scope || 'Plataforma LiveLuxury',
+          ipAddress: req.socket.remoteAddress || '127.0.0.1',
+          version: body.version
+        });
+        sendJson(201, { status: 'ok', data: record });
+        return;
+      }
+
+      if (pathname === '/api/v1/governance/consent/revoke' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.consentId || !body.revokedBy) {
+          sendJson(400, { status: 'error', code: 'INVALID_REVOCATION', message: 'consentId y revokedBy son requeridos.' });
+          return;
+        }
+        try {
+          const record = dataGovernanceEngine.revokeConsent(body.consentId, body.revokedBy);
+          sendJson(200, { status: 'ok', data: record });
+        } catch (e: any) {
+          sendJson(404, { status: 'error', code: 'CONSENT_NOT_FOUND', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/governance/dsr' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const status = urlObj.searchParams.get('status') as any;
+        const type = urlObj.searchParams.get('type') as any;
+        const list = dataGovernanceEngine.listDsrRequests({ status, type });
+        sendJson(200, { status: 'ok', data: list });
+        return;
+      }
+
+      if (pathname === '/api/v1/governance/dsr' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.userId || !body.requestType) {
+          sendJson(400, { status: 'error', code: 'INVALID_DSR', message: 'userId y requestType son obligatorios.' });
+          return;
+        }
+        const record = dataGovernanceEngine.submitDataSubjectRequest({
+          userId: body.userId,
+          requestType: body.requestType,
+          details: body.details || '',
+          verifiedIdentity: body.verifiedIdentity ?? true
+        });
+        sendJson(201, { status: 'ok', data: record });
+        return;
+      }
+
+      if (pathname === '/api/v1/governance/dsr/process' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.dsrId || !body.action || !body.processorRole) {
+          sendJson(400, { status: 'error', code: 'INVALID_DSR_PROCESS', message: 'dsrId, action y processorRole son obligatorios.' });
+          return;
+        }
+        try {
+          const record = dataGovernanceEngine.processDsrRequest(
+            body.dsrId,
+            body.action,
+            body.processorRole,
+            body.reason
+          );
+          sendJson(200, { status: 'ok', data: record });
+        } catch (e: any) {
+          sendJson(403, { status: 'error', code: 'DSR_PROCESS_ERROR', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/governance/ai-firewall/filter' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.prompt) {
+          sendJson(400, { status: 'error', code: 'INVALID_PROMPT', message: 'El prompt es requerido.' });
+          return;
+        }
+        const filtered = dataGovernanceEngine.filterAiPrompt(body.prompt, body.agentRole || 'AI_AGENT');
+        sendJson(filtered.blocked ? 403 : 200, { status: filtered.blocked ? 'error' : 'ok', data: filtered });
+        return;
+      }
+
+      if (pathname === '/api/v1/governance/processors' && req.method === 'GET') {
+        const list = dataGovernanceEngine.listDataProcessors();
+        sendJson(200, { status: 'ok', data: list });
+        return;
+      }
+
+      if (pathname === '/api/v1/governance/audit' && req.method === 'GET') {
+        const trail = dataGovernanceEngine.getAuditTrail(50);
+        sendJson(200, { status: 'ok', data: trail });
+        return;
+      }
+
+      if (pathname === '/api/v1/governance/report' && req.method === 'GET') {
+        const rep = dataGovernanceEngine.generateGovernanceReport();
+        sendJson(200, { status: 'ok', data: rep });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 52. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {
