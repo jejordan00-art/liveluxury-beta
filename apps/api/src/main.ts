@@ -90,6 +90,7 @@ import { agencyTalentEngine } from './agency-talent/agency-talent-engine.ts';
 import { contentPublishingEngine } from './content-hub/content-publishing-engine.ts';
 import { audienceVipEngine } from './audience-vip/audience-vip-engine.ts';
 import { performanceOptimizationEngine } from './performance/performance-optimization-engine.ts';
+import { universalUxEngine } from './ux/universal-ux-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -5306,7 +5307,93 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
-      // 49. 404 No Encontrado
+      // 49. FASE 41: UNIVERSAL UX & ACCESSIBILITY 22.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/ux/navigation' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const role = (urlObj.searchParams.get('role') || 'VIEWER') as any;
+        const nav = universalUxEngine.getNavigationForRole(role);
+        sendJson(200, { status: 'ok', data: nav });
+        return;
+      }
+
+      if (pathname === '/api/v1/ux/commands' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const query = urlObj.searchParams.get('query') || '';
+        const role = (urlObj.searchParams.get('role') || 'VIEWER') as any;
+        const cmds = universalUxEngine.searchCommands(query, role);
+        sendJson(200, { status: 'ok', data: cmds });
+        return;
+      }
+
+      if (pathname === '/api/v1/ux/tokens' && req.method === 'GET') {
+        const tokens = universalUxEngine.getDesignTokens();
+        sendJson(200, { status: 'ok', data: tokens });
+        return;
+      }
+
+      if (pathname === '/api/v1/ux/tokens' && req.method === 'PUT') {
+        const body = await parseJsonBody();
+        const updated = universalUxEngine.updateDesignToken(body.name, body.value);
+        sendJson(updated ? 200 : 404, { status: updated ? 'ok' : 'error', data: updated });
+        return;
+      }
+
+      if (pathname === '/api/v1/ux/wcag-audit' && req.method === 'GET') {
+        const audit = universalUxEngine.getWcagAuditResults();
+        sendJson(200, { status: 'ok', data: audit });
+        return;
+      }
+
+      if (pathname === '/api/v1/ux/form-drafts' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const draft = universalUxEngine.saveFormDraft(body.formId, body.userId, body.data);
+        sendJson(201, { status: 'ok', data: draft });
+        return;
+      }
+
+      if (pathname === '/api/v1/ux/form-drafts' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const formId = urlObj.searchParams.get('formId') || '';
+        const userId = urlObj.searchParams.get('userId') || '';
+        const draft = universalUxEngine.getFormDraft(formId, userId);
+        sendJson(200, { status: 'ok', data: draft });
+        return;
+      }
+
+      if (pathname === '/api/v1/ux/form-drafts' && req.method === 'DELETE') {
+        const body = await parseJsonBody();
+        const deleted = universalUxEngine.clearFormDraft(body.formId, body.userId);
+        sendJson(200, { status: 'ok', cleared: deleted });
+        return;
+      }
+
+      if (pathname === '/api/v1/ux/issues' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const severity = urlObj.searchParams.get('severity') || 'ALL';
+        const issues = universalUxEngine.getUxIssues(severity);
+        sendJson(200, { status: 'ok', data: issues });
+        return;
+      }
+
+      if (pathname === '/api/v1/ux/issues/resolve' && req.method === 'POST') {
+        const body = await parseJsonBody();
+        const resolved = universalUxEngine.resolveUxIssue(body.id, body.note);
+        sendJson(resolved ? 200 : 404, { status: resolved ? 'ok' : 'error', resolved });
+        return;
+      }
+
+      if (pathname === '/api/v1/ux/ai-guidance' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const screen = urlObj.searchParams.get('screen') || 'discover';
+        const role = (urlObj.searchParams.get('role') || 'VIEWER') as any;
+        const guidance = universalUxEngine.getAiUxGuidance(screen, role);
+        sendJson(200, { status: 'ok', data: guidance });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 50. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
       sendJson(404, {

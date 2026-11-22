@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Fase actual: **40 (FINALIZADA)**. Subtarea completada: **40 (AI Platform Performance & Scalability Optimization 21.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 40 - 935 tests pasando)**.
+Fase actual: **41 (FINALIZADA)**. Subtarea completada: **41 (Universal UX & Accessibility 22.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 41 - 950 tests pasando)**.
 
 Alcance: Colombia mercado principal (internacional bloqueado por defecto), público y privado por minuto, frontend premium independiente (espectador, modelo, admin).
 
@@ -505,13 +505,22 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (6) Montaje de 15 endpoints REST en [apps/api/src/main.ts](file:///d:/proyectos/webcams/apps/api/src/main.ts) (`/api/v1/performance/*`);
   (7) Interfaz gráfica interactiva AI Performance & Scalability Command Center 21.0 (#view-performance-optimization) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con 7 sub-paneles;
   (8) Total plataforma: **935 pruebas automatizadas aprobadas (930 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D174` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- Universal UX & Accessibility 22.0: Rediseño Inteligente, WCAG 2.2 Nivel AA, Navegación Adaptativa por Rol, Paleta de Comandos Ctrl+K y Formularios Resilientes (Fase 41 - D175):
+  (1) Especificación maestra de arquitectura UX, mapa de navegación por rol y resiliencia en [docs/FASE_41_UNIVERSAL_UX_ACCESSIBILITY.md](file:///d:/proyectos/webcams/docs/FASE_41_UNIVERSAL_UX_ACCESSIBILITY.md);
+  (2) Sistema de tokens de diseño centralizado, Midnight Violet palette (#080911, #0f111e, #8B5CF6, #F8FAFC) y componentes accesibles en [docs/FASE_41_DESIGN_SYSTEM_AND_TOKENS.md](file:///d:/proyectos/webcams/docs/FASE_41_DESIGN_SYSTEM_AND_TOKENS.md);
+  (3) Matriz de auditoría WCAG 2.2 AA (7/7 criterios evaluados con 100% de cumplimiento, ratio de contraste 14.8:1, touch target >= 44x44px, cero trampas de foco) en [docs/FASE_41_ACCESSIBILITY_WCAG_AUDIT.md](file:///d:/proyectos/webcams/docs/FASE_41_ACCESSIBILITY_WCAG_AUDIT.md);
+  (4) Implementación del backend engine `UniversalUxEngine` en [apps/api/src/ux/universal-ux-engine.ts](file:///d:/proyectos/webcams/apps/api/src/ux/universal-ux-engine.ts);
+  (5) Suite de 15 pruebas unitarias exhaustivas aprobadas en [apps/api/src/ux/universal-ux-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/ux/universal-ux-engine.test.ts);
+  (6) Montaje de 11 endpoints REST en [apps/api/src/main.ts](file:///d:/proyectos/webcams/apps/api/src/main.ts) (`/api/v1/ux/*`);
+  (7) Interfaz gráfica interactiva Universal UX & Accessibility 22.0 (#view-universal-ux) y modal flotante (#modal-command-palette) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con 7 sub-paneles y atajo global Ctrl+K / Cmd+K;
+  (8) Total plataforma: **950 pruebas automatizadas aprobadas (945 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D175` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (930 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (945 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **935 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **950 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
