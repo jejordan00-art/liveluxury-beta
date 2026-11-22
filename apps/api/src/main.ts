@@ -93,6 +93,7 @@ import { performanceOptimizationEngine } from './performance/performance-optimiz
 import { universalUxEngine } from './ux/universal-ux-engine.ts';
 import { productIntelligenceEngine } from './product-intelligence/product-intelligence-engine.ts';
 import { dataGovernanceEngine } from './data-governance/data-governance-engine.ts';
+import { financialRiskEngine } from './financial-risk/financial-risk-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
@@ -5699,6 +5700,163 @@ export async function bootstrap(customPort?: number) {
       if (pathname === '/api/v1/governance/report' && req.method === 'GET') {
         const rep = dataGovernanceEngine.generateGovernanceReport();
         sendJson(200, { status: 'ok', data: rep });
+        return;
+      }
+
+      // =============================================================
+      // 52. AI ANTI-FRAUD & FINANCIAL RISK INTELLIGENCE 25.0 (Fase 44)
+      // =============================================================
+
+      if (pathname === '/api/v1/financial-risk/report' && req.method === 'GET') {
+        const report = financialRiskEngine.generateRiskIntelligenceReport();
+        sendJson(200, { status: 'ok', data: report });
+        return;
+      }
+
+      if (pathname === '/api/v1/financial-risk/events' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.eventType || !body.userId || body.amount === undefined || !body.idempotencyKey) {
+          sendJson(400, { status: 'error', code: 'INVALID_EVENT_PAYLOAD', message: 'eventType, userId, amount e idempotencyKey son obligatorios.' });
+          return;
+        }
+        try {
+          const record = financialRiskEngine.recordFinancialEvent(body);
+          sendJson(201, { status: 'ok', data: record });
+        } catch (e: any) {
+          sendJson(409, { status: 'error', code: 'EVENT_RECORD_ERROR', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/financial-risk/evaluate' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.userId || body.amount === undefined) {
+          sendJson(400, { status: 'error', code: 'INVALID_EVALUATION_PAYLOAD', message: 'userId y amount son requeridos.' });
+          return;
+        }
+        const result = financialRiskEngine.evaluateTransactionRisk(body);
+        sendJson(200, { status: 'ok', data: result });
+        return;
+      }
+
+      if (pathname === '/api/v1/financial-risk/webhooks/verify' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.rawPayload || !body.signatureHeader || !body.timestampHeader || !body.webhookSecret) {
+          sendJson(400, { status: 'error', code: 'INVALID_WEBHOOK_PAYLOAD', message: 'rawPayload, signatureHeader, timestampHeader y webhookSecret son requeridos.' });
+          return;
+        }
+        const verification = financialRiskEngine.verifyWebhookIntegrity(body);
+        sendJson(verification.valid ? 200 : 403, { status: verification.valid ? 'ok' : 'error', data: verification });
+        return;
+      }
+
+      if (pathname === '/api/v1/financial-risk/payout-guards/request-change' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.modelId || !body.newDestination) {
+          sendJson(400, { status: 'error', code: 'INVALID_PAYOUT_GUARD_REQUEST', message: 'modelId y newDestination son obligatorios.' });
+          return;
+        }
+        try {
+          const guard = financialRiskEngine.requestPayoutDestinationChange({
+            modelId: body.modelId,
+            newDestination: body.newDestination,
+            providedAuthPassword: body.providedAuthPassword || '',
+            correctPasswordValidation: body.correctPasswordValidation ?? true
+          });
+          sendJson(200, { status: 'ok', data: guard });
+        } catch (e: any) {
+          sendJson(400, { status: 'error', code: 'PAYOUT_GUARD_ERROR', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/financial-risk/payout-guards/check' && req.method === 'GET') {
+        const modelId = (query.modelId as string) || 'usr_model_valentina';
+        const amount = parseFloat((query.amount as string) || '100');
+        const check = financialRiskEngine.evaluatePayoutEligibility(modelId, amount);
+        sendJson(200, { status: 'ok', data: check });
+        return;
+      }
+
+      if (pathname === '/api/v1/financial-risk/cases' && req.method === 'GET') {
+        const statusFilter = query.status as any;
+        const list = financialRiskEngine.listFraudCases(statusFilter);
+        sendJson(200, { status: 'ok', data: list });
+        return;
+      }
+
+      if (pathname === '/api/v1/financial-risk/cases' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.userId || !body.suspectedType || body.riskScore === undefined) {
+          sendJson(400, { status: 'error', code: 'INVALID_CASE_PAYLOAD', message: 'userId, suspectedType y riskScore son obligatorios.' });
+          return;
+        }
+        const newCase = financialRiskEngine.createFraudCase(body);
+        sendJson(201, { status: 'ok', data: newCase });
+        return;
+      }
+
+      if (pathname === '/api/v1/financial-risk/cases/decide' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.caseId || !body.decision || !body.investigatorRole || !body.justification) {
+          sendJson(400, { status: 'error', code: 'INVALID_DECISION_PAYLOAD', message: 'caseId, decision, investigatorRole y justification son obligatorios.' });
+          return;
+        }
+        try {
+          const resolved = financialRiskEngine.decideFraudCase(body);
+          sendJson(200, { status: 'ok', data: resolved });
+        } catch (e: any) {
+          sendJson(403, { status: 'error', code: 'CASE_DECISION_ERROR', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/financial-risk/appeals' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.caseId || !body.userId || !body.reason) {
+          sendJson(400, { status: 'error', code: 'INVALID_APPEAL_PAYLOAD', message: 'caseId, userId y reason son requeridos.' });
+          return;
+        }
+        try {
+          const appeal = financialRiskEngine.submitFraudAppeal(body);
+          sendJson(201, { status: 'ok', data: appeal });
+        } catch (e: any) {
+          sendJson(403, { status: 'error', code: 'APPEAL_SUBMISSION_ERROR', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/financial-risk/appeals/resolve' && req.method === 'POST') {
+        const body = await parseJsonBody(req);
+        if (!body || !body.appealId || !body.reviewerRole || !body.outcome || !body.reviewNotes) {
+          sendJson(400, { status: 'error', code: 'INVALID_APPEAL_RESOLUTION', message: 'appealId, reviewerRole, outcome y reviewNotes son obligatorios.' });
+          return;
+        }
+        try {
+          const resAppeal = financialRiskEngine.resolveFraudAppeal(body);
+          sendJson(200, { status: 'ok', data: resAppeal });
+        } catch (e: any) {
+          sendJson(403, { status: 'error', code: 'APPEAL_RESOLUTION_ERROR', message: e.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/financial-risk/chargebacks/dossier' && req.method === 'GET') {
+        const txId = (query.txId as string) || 'tx_dispute_sample_01';
+        const userId = (query.userId as string) || 'usr_viewer_chargeback_01';
+        const dossier = financialRiskEngine.generateChargebackDossier(txId, userId);
+        sendJson(200, { status: 'ok', data: dossier });
+        return;
+      }
+
+      if (pathname === '/api/v1/financial-risk/ai-investigator/analyze' && req.method === 'GET') {
+        const caseId = (query.caseId as string) || 'case_seed_7701';
+        try {
+          const analysis = financialRiskEngine.runAiInvestigatorAnalysis(caseId);
+          sendJson(200, { status: 'ok', data: analysis });
+        } catch (e: any) {
+          sendJson(404, { status: 'error', code: 'ANALYSIS_ERROR', message: e.message });
+        }
         return;
       }
 

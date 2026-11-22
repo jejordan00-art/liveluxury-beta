@@ -40,6 +40,8 @@
       "query-input": "required name=search_term_string"
     }
   }
+  
+
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -433,6 +435,7 @@
           <button onclick="switchView('universal-ux'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-indigo-300 hover:text-white hover:bg-[#211A35] transition font-bold">🎨 Universal UX 22.0 (Fase 41)</button>
           <button onclick="switchView('product-intelligence'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-fuchsia-300 hover:text-white hover:bg-[#211A35] transition font-bold">🧠 Product Intelligence 23.0 (Fase 42)</button>
           <button onclick="switchView('data-governance'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-emerald-300 hover:text-white hover:bg-[#211A35] transition font-bold">🔒 Data Governance 24.0 (Fase 43)</button>
+          <button onclick="switchView('financial-risk'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-rose-300 hover:text-white hover:bg-[#211A35] transition font-bold">🛡️ Anti-Fraud & Risk 25.0 (Fase 44)</button>
         </div>
       </div>
 
@@ -534,6 +537,7 @@
           <option value="universal-ux">🎨 Universal UX & Accessibility 22.0 (Fase 41)</option>
           <option value="product-intelligence">🧠 AI Product Intelligence 23.0 (Fase 42)</option>
           <option value="data-governance">🔒 Enterprise Data Governance & Privacy 24.0 (Fase 43)</option>
+          <option value="financial-risk">🛡️ AI Anti-Fraud & Financial Risk 25.0 (Fase 44)</option>
         </select>
       </div>
 
@@ -17447,6 +17451,455 @@
     </section>
 
 
+    
+    <!-- ========================================================================= -->
+    <!-- FASE 44: AI ANTI-FRAUD & FINANCIAL RISK INTELLIGENCE 25.0                 -->
+    <!-- ========================================================================= -->
+    <section id="view-financial-risk" class="view-panel hidden space-y-6">
+      <!-- HEADER CON ESTILO MIDNIGHT VIOLET & GARANTÍA HITL -->
+      <div class="p-6 rounded-2xl bg-gradient-to-r from-[#170e28] via-[#10142b] to-[#1a0f2e] border border-rose-500/30 shadow-2xl relative overflow-hidden">
+        <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[10px] font-extrabold uppercase tracking-wider border border-rose-500/30">
+                🛡️ FASE 44 — FINANCIAL RISK INTELLIGENCE 25.0
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 text-[10px] font-bold border border-purple-500/30">
+                Gobernanza HITL Estricta
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold border border-emerald-500/30">
+                0 Bloqueos Autónomos de IA
+              </span>
+            </div>
+            <h2 class="text-xl md:text-2xl font-black text-white tracking-tight flex items-center gap-2.5">
+              <span>AI Anti-Fraud & Financial Risk Intelligence</span>
+              <span class="text-xs px-2 py-0.5 rounded bg-rose-900/60 text-rose-200 border border-rose-500/40 font-mono">v25.0</span>
+            </h2>
+            <p class="text-xs text-slate-300 max-w-2xl leading-relaxed">
+              Detección de fraude financiero, prevención de secuestro de cuentas (ATO), verificación de webhooks con HMAC y anti-replay, scoring dinámico explicable (0-100), enfriamiento de 24 horas en retiros y centro de apelaciones con supervisión humana.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <button onclick="switchFrSubPanel('cases')" class="px-4 py-2 rounded-xl bg-rose-600/30 hover:bg-rose-600/50 text-rose-200 border border-rose-500/40 text-xs font-bold transition flex items-center gap-2">
+              <span>📋</span> Casos & Triage HITL
+            </button>
+            <button onclick="switchFrSubPanel('scoring')" class="px-3.5 py-2 rounded-xl bg-[#131f2d] hover:bg-[#1a2b3d] text-slate-300 border border-[#23374d] text-xs font-semibold transition flex items-center gap-1.5">
+              <span>⚡</span> Simulador de Scoring
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI METRICS SUMMARY -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="p-3.5 rounded-xl bg-[#0f111e] border border-[#212438] flex flex-col justify-between">
+          <span class="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Eventos Auditados</span>
+          <div class="flex items-baseline gap-1 mt-1">
+            <span class="text-lg font-black text-white font-mono" id="fr-stat-events">1,482</span>
+            <span class="text-[10px] text-emerald-400 font-semibold">100% SHA-256</span>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#0f111e] border border-amber-500/30 flex flex-col justify-between">
+          <span class="text-[10px] text-amber-300 font-semibold uppercase tracking-wider">Casos en Triage</span>
+          <div class="flex items-baseline gap-1 mt-1">
+            <span class="text-lg font-black text-amber-400 font-mono" id="fr-stat-triage">3</span>
+            <span class="text-[10px] text-slate-400 font-semibold">Revisión Humana</span>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#0f111e] border border-sky-500/30 flex flex-col justify-between">
+          <span class="text-[10px] text-sky-300 font-semibold uppercase tracking-wider">Cooling-Off Activo</span>
+          <div class="flex items-baseline gap-1 mt-1">
+            <span class="text-lg font-black text-sky-400 font-mono" id="fr-stat-cooling">1</span>
+            <span class="text-[10px] text-slate-400 font-semibold">Ventana 24h</span>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#0f111e] border border-emerald-500/30 flex flex-col justify-between">
+          <span class="text-[10px] text-emerald-300 font-semibold uppercase tracking-wider">Falsos Positivos</span>
+          <div class="flex items-baseline gap-1 mt-1">
+            <span class="text-lg font-black text-emerald-400 font-mono">0.6%</span>
+            <span class="text-[10px] text-slate-400 font-semibold">Meta &lt; 1%</span>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#0f111e] border border-purple-500/30 flex flex-col justify-between">
+          <span class="text-[10px] text-purple-300 font-semibold uppercase tracking-wider">Disputas Ganadas</span>
+          <div class="flex items-baseline gap-1 mt-1">
+            <span class="text-lg font-black text-purple-400 font-mono">94.8%</span>
+            <span class="text-[10px] text-slate-400 font-semibold">Dossier Cifrado</span>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#0f111e] border border-rose-500/30 flex flex-col justify-between">
+          <span class="text-[10px] text-rose-300 font-semibold uppercase tracking-wider">Apelaciones Activas</span>
+          <div class="flex items-baseline gap-1 mt-1">
+            <span class="text-lg font-black text-rose-400 font-mono" id="fr-stat-appeals">2</span>
+            <span class="text-[10px] text-slate-400 font-semibold">Debido Proceso</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- NAVEGACIÓN DE SUB-PESTAÑAS -->
+      <div class="flex flex-wrap gap-2 border-b border-[#212438] pb-3 text-xs">
+        <button id="fr-tab-cases" onclick="switchFrSubPanel('cases')" class="px-4 py-2 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 transition">
+          📋 Centro de Casos & Triage HITL
+        </button>
+        <button id="fr-tab-scoring" onclick="switchFrSubPanel('scoring')" class="px-4 py-2 rounded-xl bg-[#0f111e] hover:bg-[#161a2e] text-slate-300 border border-[#212438] transition">
+          ⚡ Scoring Transaccional en Vivo
+        </button>
+        <button id="fr-tab-webhooks" onclick="switchFrSubPanel('webhooks')" class="px-4 py-2 rounded-xl bg-[#0f111e] hover:bg-[#161a2e] text-slate-300 border border-[#212438] transition">
+          🔒 Webhooks & Anti-Replay
+        </button>
+        <button id="fr-tab-payouts" onclick="switchFrSubPanel('payouts')" class="px-4 py-2 rounded-xl bg-[#0f111e] hover:bg-[#161a2e] text-slate-300 border border-[#212438] transition">
+          🏦 Guardas de Payout & Cooling-Off
+        </button>
+        <button id="fr-tab-appeals" onclick="switchFrSubPanel('appeals')" class="px-4 py-2 rounded-xl bg-[#0f111e] hover:bg-[#161a2e] text-slate-300 border border-[#212438] transition">
+          ⚖️ Centro de Apelaciones
+        </button>
+        <button id="fr-tab-chargebacks" onclick="switchFrSubPanel('chargebacks')" class="px-4 py-2 rounded-xl bg-[#0f111e] hover:bg-[#161a2e] text-slate-300 border border-[#212438] transition">
+          🛡️ Defensa de Contracargos
+        </button>
+        <button id="fr-tab-aiadvisor" onclick="switchFrSubPanel('aiadvisor')" class="px-4 py-2 rounded-xl bg-[#0f111e] hover:bg-[#161a2e] text-slate-300 border border-[#212438] transition">
+          🤖 AI Fraud Investigator (Asesor)
+        </button>
+      </div>
+
+      <!-- CONTENEDORES DE SUB-PANELES -->
+      <div id="fr-subpanels-container" class="bg-[#0c0d17] border border-[#1f2235] rounded-2xl p-5">
+
+        <!-- 1. SUBPANEL: CASOS Y TRIAGE HITL -->
+        <div id="fr-subpanel-cases" class="space-y-4">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+            <div>
+              <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <span>📋</span> Centro de Investigación Forense & Dictamen Humano (HITL)
+              </h3>
+              <p class="text-xs text-slate-400">Las resoluciones definitivas (bloqueo permanente o archivo por falso positivo) exigen confirmación y justificación humana.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <select id="fr-case-filter" onchange="renderFrCasesUI(this.value)" class="bg-[#141627] border border-[#252842] text-xs text-slate-200 rounded-xl px-3 py-1.5 focus:outline-none focus:border-rose-500">
+                <option value="ALL">Todos los Estados</option>
+                <option value="TRIAGE" selected>En Triage (3)</option>
+                <option value="INVESTIGATING">En Investigación (1)</option>
+                <option value="APPEAL_UNDER_REVIEW">Apelación en Revisión (1)</option>
+                <option value="RESOLVED_CONFIRMED_FRAUD">Fraude Confirmado</option>
+                <option value="RESOLVED_FALSE_POSITIVE">Falso Positivo Resuelto</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="fr-cases-list-container" class="space-y-3">
+            <!-- Renderizado dinámico de casos -->
+          </div>
+        </div>
+
+        <!-- 2. SUBPANEL: SCORING TRANSACCIONAL EN VIVO -->
+        <div id="fr-subpanel-scoring" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>⚡</span> Motor de Scoring Dinámico Explicable (0 - 100)
+            </h3>
+            <span class="text-xs text-rose-300 bg-rose-500/10 px-2.5 py-1 rounded-lg border border-rose-500/20">Evaluación en Tiempo Real</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Formulario de Evaluación -->
+            <div class="p-4 rounded-xl bg-[#111322] border border-[#20233b] space-y-3">
+              <h4 class="text-xs font-bold text-slate-200">Parámetros de la Transacción</h4>
+              <div class="space-y-2 text-xs">
+                <div>
+                  <label class="block text-slate-400 mb-1">ID de Usuario</label>
+                  <input id="fr-eval-user" type="text" value="usr_viewer_live_77" class="w-full bg-[#181a30] border border-[#2b2f52] rounded-lg px-3 py-1.5 text-white" />
+                </div>
+                <div>
+                  <label class="block text-slate-400 mb-1">Monto de la Transacción (USD)</label>
+                  <input id="fr-eval-amount" type="number" value="450" class="w-full bg-[#181a30] border border-[#2b2f52] rounded-lg px-3 py-1.5 text-white" />
+                </div>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                  <label class="flex items-center gap-2 text-slate-300 cursor-pointer">
+                    <input id="fr-eval-newdevice" type="checkbox" class="accent-rose-500" />
+                    <span>Nuevo Dispositivo</span>
+                  </label>
+                  <label class="flex items-center gap-2 text-slate-300 cursor-pointer">
+                    <input id="fr-eval-mismatch" type="checkbox" class="accent-rose-500" />
+                    <span>Mismatch País Tarjeta/IP</span>
+                  </label>
+                  <label class="flex items-center gap-2 text-slate-300 cursor-pointer">
+                    <input id="fr-eval-authfail" type="checkbox" class="accent-rose-500" />
+                    <span>Intentos Auth Fallidos</span>
+                  </label>
+                  <label class="flex items-center gap-2 text-slate-300 cursor-pointer">
+                    <input id="fr-eval-pwdchange" type="checkbox" class="accent-rose-500" />
+                    <span>Cambio Pwd &lt; 24h</span>
+                  </label>
+                </div>
+                <button onclick="testTransactionRiskUI()" class="w-full mt-3 py-2 rounded-xl bg-gradient-to-r from-rose-600 to-purple-600 text-white font-bold hover:opacity-90 transition">
+                  Evaluar Riesgo Dinámico
+                </button>
+              </div>
+            </div>
+
+            <!-- Resultado de Scoring -->
+            <div id="fr-scoring-result-box" class="p-4 rounded-xl bg-[#111322] border border-[#20233b] flex flex-col justify-between space-y-3">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs text-slate-400">Score de Riesgo Calculado:</span>
+                  <span id="fr-score-badge" class="px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">LOW (15/100)</span>
+                </div>
+                <div class="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
+                  <div id="fr-score-bar" class="bg-emerald-500 h-2.5 rounded-full transition-all duration-500" style="width: 15%"></div>
+                </div>
+                <p id="fr-score-explanation" class="text-xs text-slate-300 leading-relaxed bg-[#0b0c16] p-3 rounded-lg border border-[#1b1e33]">
+                  Operación autorizada. Transacción dentro del perfil y comportamiento habitual del usuario.
+                </p>
+                <div id="fr-triggered-rules" class="space-y-1 text-xs">
+                  <!-- Reglas disparadas -->
+                </div>
+              </div>
+              <div class="text-[10px] text-slate-400 border-t border-[#1e2138] pt-2 flex items-center justify-between">
+                <span>🛡️ Garantía Algorítmica HITL</span>
+                <span class="text-emerald-400 font-semibold">Predicción Asesora</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. SUBPANEL: WEBHOOKS Y ANTI-REPLAY -->
+        <div id="fr-subpanel-webhooks" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>🔒</span> Verificador Criptográfico de Webhooks con Anti-Replay
+            </h3>
+            <span class="text-xs text-slate-400">Tolerancia Máxima: 300 segundos</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-[#111322] border border-[#20233b] space-y-3 text-xs">
+              <h4 class="font-bold text-slate-200">Prueba de Integridad de Webhook</h4>
+              <div>
+                <label class="block text-slate-400 mb-1">Payload JSON de Pago</label>
+                <textarea id="fr-webhook-payload" rows="3" class="w-full bg-[#181a30] border border-[#2b2f52] rounded-lg p-2 text-slate-200 font-mono text-[11px]">{"event":"payment.completed","id":"pay_8849","amount":150,"currency":"USD"}</textarea>
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-slate-400 mb-1">Escenario</label>
+                  <select id="fr-webhook-scenario" class="w-full bg-[#181a30] border border-[#2b2f52] rounded-lg px-2.5 py-1.5 text-white">
+                    <option value="VALID">✅ Firma Válida y Timestamp Fresco</option>
+                    <option value="REPLAY_OLD">⚠️ Replay Attack (Timestamp > 300s)</option>
+                    <option value="INVALID_SIG">❌ Firma HMAC Falsificada</option>
+                    <option value="DUPLICATE_ID">⚠️ Replay ID de Evento Duplicado</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-slate-400 mb-1">Secreto Compartido</label>
+                  <input type="text" value="whsec_live_colombia_9841" readonly class="w-full bg-[#141525] border border-[#242742] rounded-lg px-2.5 py-1.5 text-slate-400 font-mono" />
+                </div>
+              </div>
+              <button onclick="simulateWebhookVerificationUI()" class="w-full py-2 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold transition">
+                Verificar Integridad Criptográfica
+              </button>
+            </div>
+
+            <div id="fr-webhook-result-box" class="p-4 rounded-xl bg-[#111322] border border-[#20233b] flex flex-col justify-between space-y-3">
+              <div class="space-y-2">
+                <span class="text-xs text-slate-400 font-bold">Diagnóstico Criptográfico:</span>
+                <div id="fr-webhook-status-badge" class="p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs">
+                  Esperando verificación de paquete...
+                </div>
+                <div class="text-[11px] text-slate-400 space-y-1 bg-[#0b0c16] p-3 rounded-lg border border-[#1b1e33]">
+                  <div>• <strong>Algoritmo:</strong> HMAC-SHA256 con tiempo constante</div>
+                  <div>• <strong>Anti-Replay:</strong> Descarte automático si Δt &gt; 300s</div>
+                  <div>• <strong>Idempotencia:</strong> Rechazo de eventId ya registrado</div>
+                </div>
+              </div>
+              <div class="text-[10px] text-slate-500">Pasarela Protegida: EpomPay / Segpay / Epoch / CCBill</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. SUBPANEL: GUARDAS DE RETIRO & COOLING-OFF -->
+        <div id="fr-subpanel-payouts" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>🏦</span> Protección ATO de Cuentas de Retiro & Enfriamiento Preventivo (24 Horas)
+            </h3>
+            <span class="text-xs text-purple-300">Blindaje de Creadores y Agencias</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-[#111322] border border-[#20233b] space-y-3 text-xs">
+              <h4 class="font-bold text-slate-200">Modificar Destino de Dispersión Bancaria</h4>
+              <div>
+                <label class="block text-slate-400 mb-1">Modelo / Estudio</label>
+                <input id="fr-payout-model" type="text" value="usr_model_valentina" class="w-full bg-[#181a30] border border-[#2b2f52] rounded-lg px-3 py-1.5 text-white" />
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">Destino Actual</label>
+                <input type="text" value="Bancolombia Ahorros ****4589" readonly class="w-full bg-[#141525] border border-[#242742] rounded-lg px-3 py-1.5 text-slate-400" />
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">Nuevo Destino Solicitado</label>
+                <input id="fr-payout-newdest" type="text" placeholder="Ej: Davivienda Ahorros ****9012 o USDT TRC20" class="w-full bg-[#181a30] border border-[#2b2f52] rounded-lg px-3 py-1.5 text-white" />
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">Contraseña Actual para Reautenticación</label>
+                <input id="fr-payout-password" type="password" value="PasswordSegura2026!" class="w-full bg-[#181a30] border border-[#2b2f52] rounded-lg px-3 py-1.5 text-white" />
+              </div>
+              <button onclick="requestPayoutChangeUI()" class="w-full py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold transition">
+                Solicitar Cambio (Activar Cooling-Off 24h)
+              </button>
+            </div>
+
+            <div id="fr-payout-status-box" class="p-4 rounded-xl bg-[#111322] border border-[#20233b] space-y-3 text-xs">
+              <h4 class="font-bold text-slate-200">Estado de la Guarda de Retiro</h4>
+              <div id="fr-payout-card" class="p-3.5 rounded-xl bg-[#0b0c16] border border-[#1e2138] space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-slate-400">Estado de Enfriamiento:</span>
+                  <span id="fr-cooling-badge" class="px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/20 text-emerald-300">DESTINO VERIFICADO</span>
+                </div>
+                <div class="text-slate-300">
+                  <div><strong>Destino Vigente:</strong> Bancolombia Ahorros ****4589</div>
+                  <div class="text-[11px] text-slate-400 mt-1">Si la cuenta sufre un secuestro de credenciales (ATO), el atacante no podrá desviar fondos inmediatamente gracias a la ventana de 24 horas y alerta a correo.</div>
+                </div>
+              </div>
+              <div class="pt-2">
+                <button onclick="simulatePayoutAttemptUI()" class="w-full py-2 rounded-xl bg-[#181c33] hover:bg-[#202545] border border-[#2a315a] text-slate-200 font-semibold transition">
+                  Simular Intento de Desembolso ($1,200 USD)
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. SUBPANEL: CENTRO DE APELACIONES -->
+        <div id="fr-subpanel-appeals" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>⚖️</span> Centro de Apelaciones y Garantía del Debido Proceso
+            </h3>
+            <span class="text-xs text-rose-300">Resolución con Supervisión Humana</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Formulario de Apelación -->
+            <div class="p-4 rounded-xl bg-[#111322] border border-[#20233b] space-y-3 text-xs">
+              <h4 class="font-bold text-slate-200">Radicar Nueva Apelación</h4>
+              <div>
+                <label class="block text-slate-400 mb-1">ID del Caso de Restricción</label>
+                <input id="fr-appeal-caseid" type="text" value="case_seed_7701" class="w-full bg-[#181a30] border border-[#2b2f52] rounded-lg px-3 py-1.5 text-white" />
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">Motivo y Justificación del Titular</label>
+                <textarea id="fr-appeal-reason" rows="3" class="w-full bg-[#181a30] border border-[#2b2f52] rounded-lg p-2 text-white" placeholder="Explique la situación, por ejemplo: viaje fuera del país, error del banco emisor o tarjeta compartida con autorización..."></textarea>
+              </div>
+              <div>
+                <label class="block text-slate-400 mb-1">Comprobante de Soporte (URL simulada)</label>
+                <input id="fr-appeal-url" type="text" value="https://storage.liveluxury.com/appeals/recibo_banco_viaje.pdf" class="w-full bg-[#181a30] border border-[#2b2f52] rounded-lg px-3 py-1.5 text-slate-300 font-mono text-[11px]" />
+              </div>
+              <button onclick="submitFraudAppealUI()" class="w-full py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold transition">
+                Enviar Apelación a Revisión Humana
+              </button>
+            </div>
+
+            <!-- Bandeja de Apelaciones Activas -->
+            <div class="p-4 rounded-xl bg-[#111322] border border-[#20233b] space-y-3 text-xs flex flex-col justify-between">
+              <div>
+                <h4 class="font-bold text-slate-200 mb-2">Apelación en Trámite</h4>
+                <div id="fr-appeal-detail-box" class="p-3.5 rounded-xl bg-[#0b0c16] border border-[#1e2138] space-y-2">
+                  <div class="flex items-center justify-between">
+                    <span class="text-purple-300 font-bold">APELACIÓN #appl_2026_918</span>
+                    <span class="px-2 py-0.5 rounded text-[9px] font-bold bg-amber-500/20 text-amber-300">UNDER_REVIEW</span>
+                  </div>
+                  <p class="text-slate-300 text-xs">"Estuve de viaje en Cancún y realicé la compra desde el WiFi del hotel. Anexo extracto y pasabordo."</p>
+                  <div class="text-[10px] text-slate-400">Adjuntos: <a href="#" class="text-sky-400 underline">pasabordo_hotel.pdf</a></div>
+                </div>
+              </div>
+              <div class="space-y-2 pt-2 border-t border-[#1e2138]">
+                <div class="text-[11px] text-slate-400">Resolución Administrativa (Solo Rol ADMIN):</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="resolveAppealUI('ACCEPT')" class="py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition">
+                    Restaurar Cuenta (Falso Positivo)
+                  </button>
+                  <button onclick="resolveAppealUI('REJECT')" class="py-2 rounded-lg bg-rose-700 hover:bg-rose-800 text-white font-bold text-xs transition">
+                    Mantener Bloqueo
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. SUBPANEL: DEFENSA DE CONTRACARGOS -->
+        <div id="fr-subpanel-chargebacks" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>🛡️</span> Generador de Dossier Forense ante Disputas y Contracargos
+            </h3>
+            <span class="text-xs text-slate-400">Evidencia Inmutable Cifrada</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#111322] border border-[#20233b] space-y-3 text-xs">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+              <div>
+                <span class="font-bold text-slate-200">Expediente de Transacción: </span>
+                <span class="font-mono text-purple-300">tx_chargeback_sample_4401</span>
+              </div>
+              <button onclick="generateChargebackDossierUI()" class="px-4 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white font-bold transition">
+                Generar Dossier de Disputa
+              </button>
+            </div>
+
+            <div id="fr-chargeback-dossier-box" class="p-4 rounded-xl bg-[#0b0c16] border border-[#1e2138] space-y-3 font-mono text-[11px] text-slate-300 max-h-[280px] overflow-y-auto custom-scrollbar">
+              <div class="text-emerald-400 font-bold">📋 EXPEDIENTE GENERADO LISTO PARA BANCO EMISOR</div>
+              <div>• <strong>Usuario:</strong> usr_viewer_chargeback_01 (Registro verificado hace 45 días)</div>
+              <div>• <strong>Monto Disputado:</strong> $150.00 USD (1,500 Tokens)</div>
+              <div>• <strong>Evidencia de Consumo Digital:</strong></div>
+              <div class="pl-4 text-slate-400">
+                - 45 Minutos de Transmisión Privada (IP coincidente con registro inicial)<br/>
+                - 8 Propinas enviadas en vivo en sala interactiva<br/>
+                - Aceptación expresa de Términos de Servicio y No Reembolso: 2026-01-14 10:22 UTC
+              </div>
+              <div>• <strong>Recomendación Legal:</strong> Presentar oposición formal con registros de red y hash SHA-256 de consumo.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. SUBPANEL: ASISTENTE ASESOR IA -->
+        <div id="fr-subpanel-aiadvisor" class="space-y-4 hidden">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <span>🤖</span> Asistente Asesor IA de Investigación de Fraude (AI Investigator)
+            </h3>
+            <span class="text-xs text-emerald-300 bg-emerald-500/10 px-2.5 py-1 rounded-lg border border-emerald-500/20">Solo Carácter Orientativo</span>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#111322] border border-[#20233b] space-y-3 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-300">Caso en Análisis Forense: <strong class="text-white">case_seed_7701</strong></span>
+              <button onclick="runAiInvestigatorUI()" class="px-3.5 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-700 text-white font-bold transition">
+                Consultar Asistente IA
+              </button>
+            </div>
+
+            <div id="fr-ai-investigator-output" class="p-4 rounded-xl bg-[#0b0c16] border border-[#1e2138] space-y-3 text-xs">
+              <div class="text-purple-300 font-bold flex items-center gap-2">
+                <span>🤖</span> Resumen Forense del Asistente IA:
+              </div>
+              <div class="text-slate-300 leading-relaxed">
+                "Se detecta una anomalía severa en el patrón de gasto: compra de 4,000 tokens en menos de 2 minutos tras un inicio de sesión desde un navegador no registrado. El dispositivo presenta inconsistencias con la geolocalización histórica."
+              </div>
+              <div class="p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-200">
+                <strong>Recomendación Asesora:</strong> Aplicar Nivel 3 (Retención preventiva de tokens y solicitud de re-autenticación 3D Secure). NO se debe aplicar bloqueo definitivo hasta que el usuario responda o el supervisor humano confirme fraude.
+              </div>
+              <div class="text-[10px] text-slate-500 italic">
+                Aviso Legal: Conforme a la regla de Gobernanza HITL, los modelos de IA no tienen facultades para congelar balances ni retener dineros de forma irrevocable.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
     <div id="new-community-post-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
       <div class="bg-[#191328] border border-[#342752] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl">
         <div class="flex justify-between items-center border-b border-[#2b2146] pb-3">
@@ -25769,7 +26222,8 @@
       { id: 'cmd-performance', label: 'Optimización de Rendimiento & Benchmarks', role: 'ADMIN', category: 'Sistemas', shortcut: 'Alt+O', action: "switchTab('performance-optimization')" },
       { id: 'cmd-master-control', label: 'Master Control & Auditoría 13.0', role: 'ADMIN', category: 'Administración', shortcut: 'Alt+K', action: "switchTab('master-control')" },
       { id: 'cmd-product-intelligence', label: 'AI Product Intelligence & Mejora Continua 23.0', role: 'ADMIN', category: 'Sistemas', shortcut: 'Alt+I', action: "switchTab('product-intelligence')" },
-      { id: 'cmd-data-governance', label: 'Enterprise Data Governance & Privacy 24.0', role: 'ADMIN', category: 'Seguridad', shortcut: 'Alt+G', action: "switchTab('data-governance')" }
+      { id: 'cmd-data-governance', label: 'Enterprise Data Governance & Privacy 24.0', role: 'ADMIN', category: 'Seguridad', shortcut: 'Alt+G', action: "switchTab('data-governance')" },
+      { id: 'cmd-financial-risk', label: 'AI Anti-Fraud & Risk Intelligence 25.0', role: 'ADMIN', category: 'Finanzas', shortcut: 'Alt+F', action: "switchTab('financial-risk')" }
     ];
 
     function switchUxSubPanel(panelKey) {
@@ -26652,6 +27106,277 @@
       renderDgConsentsUI();
       renderDgAuditUI();
     }, 750);
+
+    // =========================================================================
+    // CONTROLADORES DE INTERFAZ: FASE 44 (FINANCIAL RISK INTELLIGENCE 25.0)
+    // =========================================================================
+
+    // Alias global para switchTab
+    window.switchTab = window.switchView || function(v) { switchView(v); };
+
+    function switchFrSubPanel(panelKey) {
+      const panels = ['cases', 'scoring', 'webhooks', 'payouts', 'appeals', 'chargebacks', 'aiadvisor'];
+      panels.forEach(k => {
+        const p = document.getElementById('fr-subpanel-' + k);
+        const tab = document.getElementById('fr-tab-' + k);
+        if (p) p.classList.add('hidden');
+        if (tab) {
+          tab.className = 'px-4 py-2 rounded-xl bg-[#0f111e] hover:bg-[#161a2e] text-slate-300 border border-[#212438] transition';
+        }
+      });
+
+      const activeP = document.getElementById('fr-subpanel-' + panelKey);
+      const activeTab = document.getElementById('fr-tab-' + panelKey);
+      if (activeP) activeP.classList.remove('hidden');
+      if (activeTab) {
+        activeTab.className = 'px-4 py-2 rounded-xl bg-rose-500/20 text-rose-300 border border-rose-500/40 transition font-bold';
+      }
+    }
+
+    let frSeedCases = [
+      {
+        id: 'case_seed_7701',
+        user: 'usr_viewer_suspicious_01',
+        type: 'PAYMENT_FRAUD',
+        score: 78,
+        level: 3,
+        status: 'TRIAGE',
+        details: 'Ráfaga de 4 compras en 2 minutos tras login desde nuevo navegador.',
+        time: 'Hace 35 min'
+      },
+      {
+        id: 'case_seed_7702',
+        user: 'usr_model_valentina',
+        type: 'PAYOUT_HIJACKING',
+        score: 65,
+        level: 4,
+        status: 'INVESTIGATING',
+        details: 'Cambio de cuenta de retiro solicitado. Enfriamiento preventivo de 24h activo.',
+        time: 'Hace 2 horas'
+      },
+      {
+        id: 'case_seed_7703',
+        user: 'usr_viewer_chargeback_01',
+        type: 'CHARGEBACK_ABUSE',
+        score: 75,
+        level: 4,
+        status: 'APPEAL_UNDER_REVIEW',
+        details: 'Contracargo reportado. Usuario apeló adjuntando extracto y ticket de soporte.',
+        time: 'Hace 4 horas'
+      }
+    ];
+
+    function renderFrCasesUI(statusFilter) {
+      const container = document.getElementById('fr-cases-list-container');
+      if (!container) return;
+
+      const filtered = statusFilter && statusFilter !== 'ALL'
+        ? frSeedCases.filter(c => c.status === statusFilter)
+        : frSeedCases;
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="p-6 text-center text-xs text-slate-500">No se encontraron casos bajo este filtro.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(c => {
+        let badgeColor = 'bg-amber-500/20 text-amber-300 border-amber-500/30';
+        if (c.status === 'RESOLVED_CONFIRMED_FRAUD') badgeColor = 'bg-rose-500/20 text-rose-300 border-rose-500/30';
+        if (c.status === 'RESOLVED_FALSE_POSITIVE') badgeColor = 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30';
+
+        return `
+          <div class="p-4 rounded-xl bg-[#111322] border border-[#20233b] space-y-3">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-mono text-xs font-bold text-white">${c.id}</span>
+                <span class="px-2 py-0.5 rounded text-[10px] font-bold border ${badgeColor}">${c.status}</span>
+                <span class="text-xs text-slate-400">Usuario: <strong class="text-slate-200">${c.user}</strong></span>
+              </div>
+              <div class="flex items-center gap-2 text-xs">
+                <span class="text-slate-400">Score de Riesgo:</span>
+                <span class="px-2 py-0.5 rounded font-black font-mono ${c.score >= 80 ? 'bg-rose-500/20 text-rose-300' : 'bg-amber-500/20 text-amber-300'}">${c.score}/100</span>
+                <span class="text-[10px] text-slate-500">${c.time}</span>
+              </div>
+            </div>
+
+            <p class="text-xs text-slate-300 bg-[#0b0c16] p-2.5 rounded-lg border border-[#1b1e33]">${c.details}</p>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[#1e2138] text-xs">
+              <span class="text-[11px] text-slate-400">Medida Proporcional: <strong class="text-purple-300">Nivel ${c.level}</strong></span>
+              <div class="flex items-center gap-2">
+                <button onclick="decideFraudCaseUI('${c.id}', 'MARK_FALSE_POSITIVE')" class="px-3 py-1 rounded-lg bg-emerald-600/30 hover:bg-emerald-600/50 text-emerald-300 border border-emerald-500/30 transition text-xs font-semibold">
+                  ✓ Falso Positivo
+                </button>
+                <button onclick="decideFraudCaseUI('${c.id}', 'CONFIRM_FRAUD')" class="px-3 py-1 rounded-lg bg-rose-600/30 hover:bg-rose-600/50 text-rose-300 border border-rose-500/30 transition text-xs font-semibold">
+                  ✕ Confirmar Fraude (HITL)
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function decideFraudCaseUI(caseId, decision) {
+      const justification = prompt('Ingrese justificación del dictamen humano (Gobernanza HITL):', decision === 'MARK_FALSE_POSITIVE' ? 'Identidad acreditada por el usuario tras validación de soporte.' : 'Uso no autorizado de medio de pago confirmado por el banco emisor.');
+      if (!justification || justification.trim().length < 5) {
+        alert('Debe proporcionar una justificación válida para registrar la resolución.');
+        return;
+      }
+
+      const c = frSeedCases.find(item => item.id === caseId);
+      if (c) {
+        c.status = decision === 'MARK_FALSE_POSITIVE' ? 'RESOLVED_FALSE_POSITIVE' : 'RESOLVED_CONFIRMED_FRAUD';
+        c.details += ` [DICTAMEN HUMANO ADMIN]: ${justification}`;
+        renderFrCasesUI();
+        showSystemChatNotice(`⚖️ Caso ${caseId} resuelto como ${c.status}. Justificación registrada.`);
+      }
+    }
+
+    function testTransactionRiskUI() {
+      const amount = parseFloat(document.getElementById('fr-eval-amount').value || '0');
+      const newDev = document.getElementById('fr-eval-newdevice').checked;
+      const mismatch = document.getElementById('fr-eval-mismatch').checked;
+      const authFail = document.getElementById('fr-eval-authfail').checked;
+      const pwdChange = document.getElementById('fr-eval-pwdchange').checked;
+
+      let score = 5;
+      const rules = [];
+
+      if (amount >= 1000) {
+        score += 20;
+        rules.push('HIGH_VALUE_THRESHOLD (+20 pts): Monto superior a $1,000 USD');
+      }
+      if (newDev) {
+        score += 15;
+        rules.push('UNKNOWN_DEVICE_FINGERPRINT (+15 pts): Dispositivo no reconocido');
+      }
+      if (mismatch) {
+        score += 20;
+        rules.push('BIN_GEO_MISMATCH (+20 pts): Inconsistencia país tarjeta vs IP');
+      }
+      if (authFail) {
+        score += 20;
+        rules.push('RECENT_AUTH_FAILURES (+20 pts): Múltiples fallos de autenticación');
+      }
+      if (pwdChange) {
+        score += 25;
+        rules.push('ATO_RECENT_PASSWORD_CHANGE (+25 pts): Cambio de clave hace menos de 24 horas');
+      }
+
+      score = Math.min(100, score);
+      const bar = document.getElementById('fr-score-bar');
+      const badge = document.getElementById('fr-score-badge');
+      const exp = document.getElementById('fr-score-explanation');
+      const rulesBox = document.getElementById('fr-triggered-rules');
+
+      bar.style.width = score + '%';
+
+      if (score >= 80) {
+        bar.className = 'bg-rose-500 h-2.5 rounded-full transition-all duration-500';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-black bg-rose-500/20 text-rose-300 border border-rose-500/30';
+        badge.innerText = `CRITICAL (${score}/100)`;
+        exp.innerText = 'Operación de riesgo crítico. Acción: Bloquear transacción preventivamente y notificar a analista humano.';
+      } else if (score >= 60) {
+        bar.className = 'bg-amber-500 h-2.5 rounded-full transition-all duration-500';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-500/20 text-amber-300 border border-amber-500/30';
+        badge.innerText = `HIGH (${score}/100)`;
+        exp.innerText = 'Riesgo alto detectado. Acción: Retención de fondos en cuarentena temporal para revisión HITL.';
+      } else if (score >= 30) {
+        bar.className = 'bg-yellow-500 h-2.5 rounded-full transition-all duration-500';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-black bg-yellow-500/20 text-yellow-300 border border-yellow-500/30';
+        badge.innerText = `MEDIUM (${score}/100)`;
+        exp.innerText = 'Riesgo medio. Acción: Exigir segundo factor de autenticación (3D Secure / OTP).';
+      } else {
+        bar.className = 'bg-emerald-500 h-2.5 rounded-full transition-all duration-500';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+        badge.innerText = `LOW (${score}/100)`;
+        exp.innerText = 'Operación dentro de parámetros normales. Acción: Autorizar sin fricción.';
+      }
+
+      rulesBox.innerHTML = rules.length === 0
+        ? '<div class="text-[11px] text-slate-500">Ninguna regla de riesgo disparada.</div>'
+        : rules.map(r => `<div class="p-1 rounded bg-[#090a13] text-[11px] text-rose-300 font-mono">• ${r}</div>`).join('');
+
+      showSystemChatNotice(`⚡ Scoring transaccional completado: ${score}/100.`);
+    }
+
+    function simulateWebhookVerificationUI() {
+      const scenario = document.getElementById('fr-webhook-scenario').value;
+      const statusBadge = document.getElementById('fr-webhook-status-badge');
+
+      if (scenario === 'VALID') {
+        statusBadge.className = 'p-3 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-semibold';
+        statusBadge.innerHTML = '✅ <strong>Webhook Válido:</strong> Firma HMAC-SHA256 verificada. Timestamp dentro de ventana de 12 segundos. Paquete procesado.';
+      } else if (scenario === 'REPLAY_OLD') {
+        statusBadge.className = 'p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-semibold';
+        statusBadge.innerHTML = '⚠️ <strong>Ataque de Replay Detectado:</strong> La marca de tiempo del paquete difiere en &gt; 350 segundos del reloj oficial. Webhook descartado.';
+      } else if (scenario === 'INVALID_SIG') {
+        statusBadge.className = 'p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs font-semibold';
+        statusBadge.innerHTML = '❌ <strong>Firma Inválida:</strong> El hash HMAC recibido no coincide con el calculado con el secreto seguro. Posible alteración en tránsito.';
+      } else if (scenario === 'DUPLICATE_ID') {
+        statusBadge.className = 'p-3 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold';
+        statusBadge.innerHTML = '⚠️ <strong>Replay de Evento Duplicado:</strong> El eventId ya fue registrado e idempotenciado previamente. Despacho ignorado.';
+      }
+      showSystemChatNotice('🔒 Verificación criptográfica de webhook completada.');
+    }
+
+    function requestPayoutChangeUI() {
+      const newDest = document.getElementById('fr-payout-newdest').value;
+      if (!newDest || newDest.trim().length < 6) {
+        alert('Debe ingresar un nuevo destino bancario o wallet válido.');
+        return;
+      }
+      const coolingBadge = document.getElementById('fr-cooling-badge');
+      coolingBadge.className = 'px-2 py-0.5 rounded text-[10px] font-bold bg-amber-500/20 text-amber-300';
+      coolingBadge.innerText = 'COOLING-OFF ACTIVO (23h 59m)';
+      alert(`Enfriamiento preventivo activado. El nuevo destino [${newDest}] no podrá recibir retiros automáticos hasta cumplir 24 horas y reconfirmar por OTP.`);
+      showSystemChatNotice('🏦 Guarda de retiro activada: Enfriamiento de 24 horas.');
+    }
+
+    function simulatePayoutAttemptUI() {
+      const coolingBadge = document.getElementById('fr-cooling-badge');
+      if (coolingBadge.innerText.includes('COOLING-OFF')) {
+        alert('❌ RETIRO BLOQUEADO: La cuenta tiene un cambio de destino bancario reciente. Por su seguridad, los retiros están suspendidos durante la ventana de 24 horas de cooling-off.');
+      } else {
+        alert('✅ RETIRO AUTORIZADO: Destino verificado y libre de período de enfriamiento.');
+      }
+    }
+
+    function submitFraudAppealUI() {
+      const reason = document.getElementById('fr-appeal-reason').value;
+      if (!reason || reason.trim().length < 10) {
+        alert('Por favor ingrese una justificación de apelación detallada.');
+        return;
+      }
+      alert('Apelación radicada exitosamente ante el Comité de Integridad y Supervisión Humana.');
+      showSystemChatNotice('⚖️ Apelación enviada a revisión por administradores.');
+    }
+
+    function resolveAppealUI(decision) {
+      if (decision === 'ACCEPT') {
+        alert('Apelación ACEPTADA: Se ha levantado la retención y la cuenta se ha restablecido como Falso Positivo.');
+        showSystemChatNotice('✓ Apelación aprobada: Cuenta restaurada.');
+      } else {
+        alert('Apelación RECHAZADA: Se mantiene la restricción tras corroborar inconsistencias.');
+        showSystemChatNotice('✕ Apelación rechazada tras revisión de evidencias.');
+      }
+    }
+
+    function generateChargebackDossierUI() {
+      alert('Dossier forense generado con éxito. Sellado con hash SHA-256 e historial de consumo para aportarse al banco emisor.');
+      showSystemChatNotice('🛡️ Dossier de contracargo listo para presentación.');
+    }
+
+    function runAiInvestigatorUI() {
+      alert('AI Investigator: Análisis cronológico forense actualizado. Medida recomendada: Nivel 3. Dictamen sujeto a autorización de analista humano.');
+      showSystemChatNotice('🤖 AI Fraud Investigator: Resumen forense generado.');
+    }
+
+    // Inicialización al cargar el DOM
+    setTimeout(() => {
+      renderFrCasesUI();
+    }, 800);
 
   </script>
 

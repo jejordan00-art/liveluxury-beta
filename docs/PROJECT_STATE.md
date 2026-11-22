@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-Fase actual: **43 (FINALIZADA)**. Subtarea completada: **43 (Enterprise Data Governance & Privacy Engineering 24.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 43 - 980 tests pasando)**.
+Fase actual: **44 (FINALIZADA)**. Subtarea completada: **44 (AI Anti-Fraud & Financial Risk Intelligence 25.0)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 44 - 995 tests pasando)**.
 
 Alcance: Colombia mercado principal (internacional bloqueado por defecto), público y privado por minuto, frontend premium independiente (espectador, modelo, admin).
 
@@ -532,13 +532,22 @@ Acciones realizadas en 24.D & Remediación de Auditoría Técnica & Persistencia
   (6) Montaje de 11 endpoints REST en [apps/api/src/main.ts](file:///d:/proyectos/webcams/apps/api/src/main.ts) (`/api/v1/governance/*`);
   (7) Interfaz gráfica interactiva Enterprise Data Governance Center 24.0 (#view-data-governance) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con 7 sub-paneles funcionales;
   (8) Total plataforma: **980 pruebas automatizadas aprobadas (975 Node.js + 5 Python con 0 fallos)**.
-- Registradas decisiones `D108` a `D177` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
+- AI Anti-Fraud & Financial Risk Intelligence 25.0: Detección de Fraude, Prevención ATO, Integridad Criptográfica de Webhooks, Guardas de Payout con Cooling-Off y Gobernanza HITL (Fase 44 - D178):
+  (1) Especificación maestra de arquitectura de riesgo financiero, pipeline de eventos y scoring dinámico explicable (0-100) en [docs/FASE_44_ANTI_FRAUD_ARCHITECTURE.md](file:///d:/proyectos/webcams/docs/FASE_44_ANTI_FRAUD_ARCHITECTURE.md);
+  (2) Integridad de webhooks con firmas HMAC-SHA256, protección anti-replay (ventana de 300s), idempotencia obligatoria, guardas de cambio de cuenta de retiro con 24h de cooling-off y prevención de contracargos en [docs/FASE_44_TRANSACTION_AND_PAYOUT_RISK.md](file:///d:/proyectos/webcams/docs/FASE_44_TRANSACTION_AND_PAYOUT_RISK.md);
+  (3) Centro de investigación forense humana (Human-in-the-Loop), prohibición estricta de bloqueos y congelamientos autónomos por IA, mitigación de falsos positivos y centro de apelaciones en [docs/FASE_44_CASE_MANAGEMENT_AND_APPEALS.md](file:///d:/proyectos/webcams/docs/FASE_44_CASE_MANAGEMENT_AND_APPEALS.md);
+  (4) Implementación del motor `FinancialRiskEngine` en [apps/api/src/financial-risk/financial-risk-engine.ts](file:///d:/proyectos/webcams/apps/api/src/financial-risk/financial-risk-engine.ts);
+  (5) Suite de 15 pruebas unitarias exhaustivas aprobadas en [apps/api/src/financial-risk/financial-risk-engine.test.ts](file:///d:/proyectos/webcams/apps/api/src/financial-risk/financial-risk-engine.test.ts);
+  (6) Montaje de 13 endpoints REST en [apps/api/src/main.ts](file:///d:/proyectos/webcams/apps/api/src/main.ts) (`/api/v1/financial-risk/*`);
+  (7) Interfaz gráfica interactiva AI Anti-Fraud & Risk Intelligence Center 25.0 (#view-financial-risk) en [platform_showcase.html](file:///d:/proyectos/webcams/platform_showcase.html) e `index.html` con 7 sub-paneles operativos;
+  (8) Total plataforma: **995 pruebas automatizadas aprobadas (990 Node.js + 5 Python con 0 fallos)**.
+- Registradas decisiones `D108` a `D178` en [docs/DECISIONS.md](file:///d:/proyectos/webcams/docs/DECISIONS.md).
 - Empaquetado final limpio actualizado en [plataforma_streaming_colombia_clean.zip](file:///d:/proyectos/webcams/plataforma_streaming_colombia_clean.zip).
 
 Bloqueos activos:
 - Proveedores de streaming, verificación de identidad real, pasarelas de pago y hosting pendientes de acuerdos comerciales y legales para despliegue productivo final (detallados en [docs/PRODUCTION_LAUNCH_CHECKLIST.md](file:///d:/proyectos/webcams/docs/PRODUCTION_LAUNCH_CHECKLIST.md)).
 
 Pruebas ejecutadas:
-- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (975 pass, 0 fail).
+- Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (990 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
-- Total plataforma: **980 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+- Total plataforma: **995 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
