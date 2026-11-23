@@ -363,6 +363,53 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.step16_securityTestsPassed, true);
   });
 
+  // =============================================================
+  // PRUEBAS DE INTEGRACIÓN HTTP - FASE 54: AI CREATOR DISCOVERY 35.0
+  // =============================================================
+  await t.test('GET /api/v1/discovery/search retorna búsqueda multifiltro con explicabilidad', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/discovery/search?query=Valentina&liveOnly=true`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.ok(body.data.results.length >= 1);
+    assert.equal(body.data.results[0].creator.stageName, 'Valentina Restrepo');
+    assert.ok(body.data.results[0].explainability.scoreBreakdown.textMatch > 0);
+  });
+
+  await t.test('GET /api/v1/discovery/autocomplete retorna sugerencias por prefijo', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/discovery/autocomplete?prefix=val`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.ok(body.data.suggestions.some((s: any) => s.text.includes('Valentina')));
+  });
+
+  await t.test('GET /api/v1/discovery/taxonomy retorna diccionario gobernado de etiquetas', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/discovery/taxonomy`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.ok(body.data.taxonomy.length >= 8);
+  });
+
+  await t.test('GET /api/v1/discovery/recommendations retorna recomendaciones éticas', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/discovery/recommendations?limit=4`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.ok(body.data.recommendations.length >= 1);
+  });
+
+  await t.test('GET /api/v1/discovery/demonstration ejecuta los 21 pasos de validación práctica', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/discovery/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.success, true);
+    assert.equal(body.data.stepResults.step3_eligibilityGate.mayaBlocked, true);
+    assert.equal(body.data.stepResults.step18_privacyCheck.zeroPiiPreserved, true);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

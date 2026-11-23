@@ -555,6 +555,7 @@
           <option value="production-ops">🚀 Production Operations 30.0 (Fase 49)</option>
               <option value="master-consolidation">🏛️ Master Platform Consolidation 31.0 (Fase 50)</option>
               <option value="codebase-intel">🧠 AI Codebase Intelligence 32.0 (Fase 51)</option>\n              <option value="business-intelligence">📈 Enterprise Business Intelligence 33.0 (Fase 52)</option>\n              <option value="content-protection">🛡️ Creator Content Protection & Anti-Piracy 34.0 (Fase 53)</option>
+              <option value="creator-discovery">🔍 AI Creator Discovery & Smart Search 35.0 (Fase 54)</option>
         </select>
       </div>
 
@@ -22692,6 +22693,283 @@
       </div>
     </footer>
 
+  
+    <!-- =============================================================
+         FASE 54: AI CREATOR DISCOVERY, SMART SEARCH & ETHICAL RECOMMENDATIONS 35.0
+         ============================================================= -->
+    <section id="view-creator-discovery" class="view-panel hidden space-y-6">
+      
+      <!-- HEADER CON ESTILO LUXURY SAPPHIRE & NEON CYAN -->
+      <div class="p-6 rounded-2xl bg-gradient-to-r from-[#071324] via-[#0b1c38] to-[#060e20] border border-cyan-500/40 shadow-2xl relative overflow-hidden">
+        <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 text-[10px] font-extrabold uppercase tracking-wider border border-cyan-500/40">
+                🔍 FASE 54 — SMART DISCOVERY 35.0
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold border border-emerald-500/40">
+                18+ USC 2257 ELIGIBILITY GATE
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 text-[10px] font-bold border border-purple-500/40">
+                LEVENSHTEIN FUZZY & TYPO REPAIR
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-pink-500/20 text-pink-300 text-[10px] font-bold border border-pink-500/40">
+                NEW CREATOR FAIRNESS BOOST (+20)
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold border border-amber-500/40">
+                ETHICAL RECS (OPT-IN/OUT)
+              </span>
+            </div>
+            <h2 class="text-2xl md:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-200 via-teal-300 to-indigo-200 tracking-tight">
+              AI Creator Discovery, Smart Search & Ethical Recommendation Engine 35.0
+            </h2>
+            <p class="text-xs text-zinc-300 max-w-3xl leading-relaxed">
+              Búsqueda de texto completo con tolerancia a errores tipográficos, autocompletado en tiempo real, filtros avanzados multidimensionales, taxonomía gobernada de etiquetas, posicionamiento transparente y explicable con impulso a creadoras emergentes, y recomendaciones éticas basadas en contenido con consentimiento voluntario (cero perfilamiento financiero o íntimo).
+            </p>
+          </div>
+          
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 self-stretch md:self-auto">
+            <button onclick="runDiscoveryDemonstrationUI()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-600 hover:from-cyan-600 hover:to-teal-700 text-white font-extrabold text-xs shadow-lg shadow-cyan-500/20 transition cursor-pointer flex items-center justify-center gap-1.5">
+              <span>⚡ Demostración 21 Pasos</span>
+            </button>
+            <button onclick="switchView('discover')" class="px-3.5 py-2 rounded-xl bg-[#0e1d38] hover:bg-[#162a50] text-zinc-300 hover:text-white border border-[#1e3a68] text-xs font-semibold transition cursor-pointer">
+              ✕ Cerrar
+            </button>
+          </div>
+        </div>
+        
+        <!-- Indicador de Invariantes y Descargo de Responsabilidad -->
+        <div class="mt-4 pt-3 border-t border-[#162744] flex flex-wrap items-center gap-4 text-[11px] text-zinc-300">
+          <span class="flex items-center gap-1 text-cyan-300 font-bold">
+            <span>🛡️</span> Cero Perfilamiento Íntimo: Recomendaciones basadas exclusivamente en metadatos y preferencias explícitas
+          </span>
+          <span class="text-zinc-500">•</span>
+          <span class="text-emerald-300">Gatekeeper 18+ Activo</span>
+          <span class="text-zinc-500">•</span>
+          <span class="text-purple-300">Latencia Sub-15ms</span>
+          <span class="text-zinc-500">•</span>
+          <span class="text-amber-300">Atajo de Teclado: <strong>Alt+S</strong></span>
+        </div>
+      </div>
+
+      <!-- NAVEGACIÓN POR SUBPESTAÑAS DE DESCUBRIMIENTO -->
+      <div class="flex items-center gap-2 border-b border-[#1b2b48] pb-3 overflow-x-auto custom-scrollbar text-xs">
+        <button onclick="switchDiscoverySubTab('search')" id="subtab-btn-disc-search" class="disc-subtab-btn px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-teal-600 text-white font-bold shadow-md shadow-cyan-500/25 border border-cyan-400/40 flex items-center gap-2 transition cursor-pointer">
+          <span>🔍</span> Buscador Inteligente & Filtros
+        </button>
+        <button onclick="switchDiscoverySubTab('taxonomy')" id="subtab-btn-disc-taxonomy" class="disc-subtab-btn px-4 py-2 rounded-xl bg-[#0b172c] hover:bg-[#142340] text-zinc-300 hover:text-white border border-[#1a2d4f] font-semibold flex items-center gap-2 transition cursor-pointer">
+          <span>🏷️</span> Taxonomía & Etiquetas
+        </button>
+        <button onclick="switchDiscoverySubTab('ranking')" id="subtab-btn-disc-ranking" class="disc-subtab-btn px-4 py-2 rounded-xl bg-[#0b172c] hover:bg-[#142340] text-zinc-300 hover:text-white border border-[#1a2d4f] font-semibold flex items-center gap-2 transition cursor-pointer">
+          <span>⚖️</span> Ranking & Transparencia
+        </button>
+        <button onclick="switchDiscoverySubTab('consent')" id="subtab-btn-disc-consent" class="disc-subtab-btn px-4 py-2 rounded-xl bg-[#0b172c] hover:bg-[#142340] text-zinc-300 hover:text-white border border-[#1a2d4f] font-semibold flex items-center gap-2 transition cursor-pointer">
+          <span>🛡️</span> Recomendaciones Éticas
+        </button>
+        <button onclick="switchDiscoverySubTab('visibility')" id="subtab-btn-disc-visibility" class="disc-subtab-btn px-4 py-2 rounded-xl bg-[#0b172c] hover:bg-[#142340] text-zinc-300 hover:text-white border border-[#1a2d4f] font-semibold flex items-center gap-2 transition cursor-pointer">
+          <span>📊</span> Panel de la Creadora
+        </button>
+        <button onclick="switchDiscoverySubTab('demo')" id="subtab-btn-disc-demo" class="disc-subtab-btn px-4 py-2 rounded-xl bg-[#0b172c] hover:bg-[#142340] text-zinc-300 hover:text-white border border-[#1a2d4f] font-semibold flex items-center gap-2 transition cursor-pointer">
+          <span>⚡</span> Laboratorio & 21 Pasos
+        </button>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- SUBTAB 1: BUSCADOR INTELIGENTE & FILTROS AVANZADOS        -->
+      <!-- ========================================================= -->
+      <div id="subtab-disc-search" class="disc-subpanel space-y-4">
+        <div class="p-5 rounded-2xl bg-[#0b172d]/80 border border-[#1b2f52] space-y-4">
+          <div class="flex flex-col md:flex-row gap-3">
+            <div class="relative flex-1">
+              <input type="text" id="disc-search-input" onkeyup="handleDiscoveryInput(event)" placeholder="Busca por nombre artístico, tag (#lovense, #baile), idioma o temática..." class="w-full bg-[#081224] border border-[#1d355e] rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-cyan-400 placeholder:text-zinc-500 shadow-inner">
+              <span id="disc-search-spinner" class="hidden absolute right-3 top-3 text-cyan-400 animate-spin text-sm">⌛</span>
+              <!-- Caja de Autocompletado Flotante -->
+              <div id="disc-autocomplete-box" class="hidden absolute left-0 right-0 top-12 mt-1 bg-[#09152b] border border-cyan-500/40 rounded-xl shadow-2xl z-50 overflow-hidden divide-y divide-[#172b4c]"></div>
+            </div>
+            <button onclick="executeInteractiveSearchUI()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-600 hover:from-cyan-600 text-white font-bold text-sm shadow-lg shadow-cyan-500/20 transition cursor-pointer flex items-center justify-center gap-2">
+              <span>🔍</span> Buscar
+            </button>
+          </div>
+
+          <!-- Filtros Combinables -->
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+            <div>
+              <label class="block text-[11px] text-zinc-400 font-bold mb-1">Categoría</label>
+              <select id="disc-filter-category" onchange="executeInteractiveSearchUI()" class="w-full bg-[#081224] border border-[#1d355e] rounded-xl px-2.5 py-1.5 text-zinc-200">
+                <option value="all">Todas las categorías</option>
+                <option value="chicas">Chicas</option>
+                <option value="parejas">Parejas</option>
+                <option value="chicos">Chicos</option>
+                <option value="trans">Diversidad</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 font-bold mb-1">Estado de Emisión</label>
+              <select id="disc-filter-live" onchange="executeInteractiveSearchUI()" class="w-full bg-[#081224] border border-[#1d355e] rounded-xl px-2.5 py-1.5 text-zinc-200">
+                <option value="all">Todas (En vivo y Offline)</option>
+                <option value="live" selected>● Solo En Vivo</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 font-bold mb-1">Idioma Declarado</label>
+              <select id="disc-filter-lang" onchange="executeInteractiveSearchUI()" class="w-full bg-[#081224] border border-[#1d355e] rounded-xl px-2.5 py-1.5 text-zinc-200">
+                <option value="all">Cualquier Idioma</option>
+                <option value="es">Español</option>
+                <option value="en">English</option>
+                <option value="ja">日本語</option>
+                <option value="pt">Português</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 font-bold mb-1">Hardware / Interacción</label>
+              <select id="disc-filter-hw" onchange="executeInteractiveSearchUI()" class="w-full bg-[#081224] border border-[#1d355e] rounded-xl px-2.5 py-1.5 text-zinc-200">
+                <option value="all">Cualquier Hardware</option>
+                <option value="lovense">💗 Con Lovense</option>
+                <option value="4k">🎥 4K Ultra HD</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 font-bold mb-1">Nuevas Creadoras</label>
+              <select id="disc-filter-new" onchange="executeInteractiveSearchUI()" class="w-full bg-[#081224] border border-[#1d355e] rounded-xl px-2.5 py-1.5 text-zinc-200">
+                <option value="all">Todos los tiempos</option>
+                <option value="new">🆕 Verificadas &lt; 14 días</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-zinc-400 font-bold mb-1">Ordenamiento</label>
+              <select id="disc-filter-sort" onchange="executeInteractiveSearchUI()" class="w-full bg-[#081224] border border-[#1d355e] rounded-xl px-2.5 py-1.5 text-zinc-200 font-semibold text-cyan-300">
+                <option value="RELEVANCE">Relevancia IA</option>
+                <option value="LIVE_FIRST">En Vivo Primero</option>
+                <option value="VIEWERS_DESC">Mayor Audiencia</option>
+                <option value="NEWEST">Más Recientes</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Contenedor Dinámico de Resultados de Búsqueda -->
+        <div id="disc-search-results-container" class="space-y-3">
+          <div class="flex items-center justify-between text-xs text-zinc-400 px-1">
+            <span id="disc-results-count-label">Mostrando resultados del índice canónico</span>
+            <span id="disc-latency-badge" class="px-2 py-0.5 rounded-full bg-cyan-950/60 border border-cyan-500/30 text-cyan-300 font-mono text-[10px]">Latencia: 2.4 ms</span>
+          </div>
+          <div id="disc-search-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <!-- Inyectado dinámicamente -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- SUBTAB 2: TAXONOMÍA & GESTIÓN DE ETIQUETAS               -->
+      <!-- ========================================================= -->
+      <div id="subtab-disc-taxonomy" class="disc-subpanel hidden space-y-4">
+        <div class="p-5 rounded-2xl bg-[#0b172d]/80 border border-[#1b2f52] space-y-4">
+          <div class="flex justify-between items-center">
+            <h3 class="font-bold text-white text-sm flex items-center gap-2">
+              <span>🏷️</span> Diccionario Oficial de Etiquetas Gobernadas
+            </h3>
+            <span class="text-xs text-zinc-400">Moderación y verificación contra contenido ilícito</span>
+          </div>
+          <div id="disc-taxonomy-list" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 text-xs">
+            <!-- Inyectado dinámicamente -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- SUBTAB 3: RANKING & TRANSPARENCIA                         -->
+      <!-- ========================================================= -->
+      <div id="subtab-disc-ranking" class="disc-subpanel hidden space-y-4">
+        <div class="p-5 rounded-2xl bg-[#0b172d]/80 border border-[#1b2f52] space-y-4">
+          <h3 class="font-bold text-white text-sm flex items-center gap-2">
+            <span>⚖️</span> Arquitectura y Pesos del Algoritmo de Posicionamiento
+          </h3>
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            El ranking se calcula de forma transparente y determinista sin discriminación por riqueza ni compras secretas de posiciones orgánicas.
+          </p>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="p-4 rounded-xl bg-[#081224] border border-[#1d355e] space-y-2">
+              <strong class="text-cyan-300 block">1. Coincidencia Textual (40%)</strong>
+              <p class="text-zinc-400 text-[11px]">Exacta: 100 pts • Parcial: 80 pts • Tag: 70 pts • Bio: 40 pts • Levenshtein: 50 pts.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#081224] border border-[#1d355e] space-y-2">
+              <strong class="text-emerald-300 block">2. Señal En Vivo (30%)</strong>
+              <p class="text-zinc-400 text-[11px]">Bonificación activa de +30 pts para emisiones WebRTC reales verificadas por el SFU.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-[#081224] border border-[#1d355e] space-y-2">
+              <strong class="text-pink-300 block">3. Equidad Creadoras Nuevas (+20 pts)</strong>
+              <p class="text-zinc-400 text-[11px]">Impulso para modelos verificadas en los últimos 14 días para evitar el monopolio de veteranas.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- SUBTAB 4: RECOMENDACIONES ÉTICAS & CONSENTIMIENTO         -->
+      <!-- ========================================================= -->
+      <div id="subtab-disc-consent" class="disc-subpanel hidden space-y-4">
+        <div class="p-5 rounded-2xl bg-[#0b172d]/80 border border-[#1b2f52] space-y-4">
+          <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 pb-3 border-b border-[#182a4a]">
+            <div>
+              <h3 class="font-bold text-white text-sm">Centro de Consentimiento y Preferencias Éticas</h3>
+              <p class="text-xs text-zinc-400">Controla si deseas recomendaciones basadas en tus etiquetas e idiomas declarados.</p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span id="disc-consent-status-label" class="text-xs font-bold text-zinc-400">Modo Neutral (Sin seguimiento)</span>
+              <button id="disc-consent-toggle-btn" onclick="toggleRecommendationConsentUI()" class="px-4 py-2 rounded-xl bg-[#142340] border border-[#1f3764] text-zinc-200 text-xs font-bold hover:bg-[#1d335c] transition cursor-pointer">
+                Activar Personalización
+              </button>
+            </div>
+          </div>
+
+          <div id="disc-ethical-recs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <!-- Recomendaciones inyectadas dinámicamente -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- SUBTAB 5: PANEL DE VISIBILIDAD DE LA CREADORA             -->
+      <!-- ========================================================= -->
+      <div id="subtab-disc-visibility" class="disc-subpanel hidden space-y-4">
+        <div class="p-5 rounded-2xl bg-[#0b172d]/80 border border-[#1b2f52] space-y-4">
+          <div class="flex justify-between items-center">
+            <div>
+              <h3 class="font-bold text-white text-sm">Auditoría de Perfil y Diagnóstico IA</h3>
+              <p class="text-xs text-zinc-400">Recomendaciones del Asistente para optimizar tu presencia en el buscador.</p>
+            </div>
+            <button onclick="loadProfileOptimizationUI('creator_valentina')" class="px-3.5 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs transition cursor-pointer">
+              Analizar Perfil de Valentina
+            </button>
+          </div>
+          <div id="disc-profile-opt-result" class="p-4 rounded-xl bg-[#081224] border border-[#1a3056] space-y-3 text-xs">
+            <p class="text-zinc-400">Haz clic en el botón superior para auditar el perfil de la modelo en tiempo real.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- SUBTAB 6: DEMOSTRACIÓN E2E DE 21 PASOS                    -->
+      <!-- ========================================================= -->
+      <div id="subtab-disc-demo" class="disc-subpanel hidden space-y-4">
+        <div class="p-5 rounded-2xl bg-[#0b172d]/80 border border-[#1b2f52] space-y-4">
+          <div class="flex justify-between items-center">
+            <div>
+              <h3 class="font-bold text-white text-sm">Laboratorio de Pruebas de 21 Pasos Verificables</h3>
+              <p class="text-xs text-zinc-400">Ejecuta el ciclo de vida completo: registro, elegibilidad, búsqueda, streaming, suspensión y recomendaciones.</p>
+            </div>
+            <button onclick="runDiscoveryDemonstrationUI()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-600 hover:from-cyan-600 text-white font-extrabold text-xs shadow-lg shadow-cyan-500/20 transition cursor-pointer">
+              ▶ Ejecutar 21 Pasos
+            </button>
+          </div>
+          <div id="disc-demo-terminal" class="p-4 rounded-xl bg-[#040812] border border-[#142646] font-mono text-[11px] text-zinc-300 max-h-96 overflow-y-auto space-y-1">
+            <span class="text-zinc-500">// Presiona "Ejecutar 21 Pasos" para iniciar la demostración en vivo...</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
   </main>
 
   <script>
@@ -23842,7 +24120,16 @@
       
       
       
-                  // Atajo Alt+D: Abrir Creator Content Protection & Digital Rights Shield (Fase 53)
+                  // Atajo Alt+S: Abrir AI Creator Discovery & Smart Search (Fase 54)
+      if (e.altKey && (e.key === 's' || e.key === 'S')) {
+        e.preventDefault();
+        switchView('creator-discovery');
+        showSystemChatNotice('🔍 Centro de Mando: AI Creator Discovery & Smart Search 35.0 abierto (Fase 54).');
+        const sel = document.getElementById('platform-tool-select');
+        if (sel) sel.value = 'creator-discovery';
+      }
+
+      // Atajo Alt+D: Abrir Creator Content Protection & Digital Rights Shield (Fase 53)
       if (e.altKey && (e.key === 'd' || e.key === 'D')) {
         e.preventDefault();
         switchView('content-protection');

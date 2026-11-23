@@ -103,7 +103,10 @@ import { masterPlatformConsolidationEngine } from './master-consolidation/master
 import { aiCodebaseIntelligenceEngine } from './codebase-intel/codebase-intel-engine.ts';
 import { enterpriseBusinessIntelligenceEngine } from './business-intelligence/enterprise-bi-engine.ts';
 import { creatorContentProtectionEngine } from './content-protection/creator-content-protection-engine.ts';
+import { CreatorDiscoveryEngine } from './discovery/creator-discovery-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
+
+const creatorDiscoveryEngine = CreatorDiscoveryEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -6704,6 +6707,115 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/content-protection/demonstration' && req.method === 'GET') {
         const demo = creatorContentProtectionEngine.runMandatoryDemonstration();
+        sendJson(200, { status: 'ok', data: demo });
+        return;
+      }
+
+      // =============================================================
+      // 61. FASE 54: AI CREATOR DISCOVERY, SMART SEARCH & ETHICAL RECOMMENDATION ENGINE 35.0
+      // =============================================================
+      if (pathname === '/api/v1/discovery/search' && req.method === 'GET') {
+        const clientIp = req.socket.remoteAddress || '127.0.0.1';
+        const query = url.searchParams.get('query') || undefined;
+        const category = url.searchParams.get('category') || undefined;
+        const country = url.searchParams.get('country') || undefined;
+        const liveOnly = url.searchParams.get('liveOnly') === 'true';
+        const isNewOnly = url.searchParams.get('isNewOnly') === 'true';
+        const lovense = url.searchParams.get('lovense') === 'true';
+        const uhd4k = url.searchParams.get('uhd4k') === 'true';
+        const languages = url.searchParams.get('languages') ? url.searchParams.get('languages')!.split(',') : undefined;
+        const tags = url.searchParams.get('tags') ? url.searchParams.get('tags')!.split(',') : undefined;
+        const sortBy = (url.searchParams.get('sortBy') as any) || 'RELEVANCE';
+        const page = parseInt(url.searchParams.get('page') || '1', 10);
+        const limit = parseInt(url.searchParams.get('limit') || '12', 10);
+
+        const searchRes = creatorDiscoveryEngine.search({
+          query,
+          category,
+          country,
+          liveOnly,
+          isNewOnly,
+          languages,
+          tags,
+          hardware: (lovense || uhd4k) ? { lovense, uhd4k } : undefined,
+          sortBy,
+          page,
+          limit
+        }, clientIp);
+
+        sendJson(200, { status: 'ok', data: searchRes });
+        return;
+      }
+
+      if (pathname === '/api/v1/discovery/autocomplete' && req.method === 'GET') {
+        const prefix = url.searchParams.get('prefix') || '';
+        const limit = parseInt(url.searchParams.get('limit') || '8', 10);
+        const suggestions = creatorDiscoveryEngine.autocomplete(prefix, limit);
+        sendJson(200, { status: 'ok', data: { suggestions } });
+        return;
+      }
+
+      if (pathname === '/api/v1/discovery/taxonomy' && req.method === 'GET') {
+        const taxonomy = creatorDiscoveryEngine.getTaxonomy();
+        sendJson(200, { status: 'ok', data: { taxonomy } });
+        return;
+      }
+
+      if (pathname === '/api/v1/discovery/creator-tags' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = creatorDiscoveryEngine.updateCreatorTags(body.creatorId, body.tags || []);
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/discovery/recommendations' && req.method === 'GET') {
+        const userId = url.searchParams.get('userId') || undefined;
+        const limit = parseInt(url.searchParams.get('limit') || '6', 10);
+        const recs = creatorDiscoveryEngine.getEthicalRecommendations(userId, limit);
+        sendJson(200, { status: 'ok', data: { recommendations: recs } });
+        return;
+      }
+
+      if (pathname === '/api/v1/discovery/consent' && req.method === 'GET') {
+        const userId = url.searchParams.get('userId') || 'anon';
+        const consent = creatorDiscoveryEngine.getRecommendationConsent(userId);
+        sendJson(200, { status: 'ok', data: consent });
+        return;
+      }
+
+      if (pathname === '/api/v1/discovery/consent' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const updated = creatorDiscoveryEngine.setRecommendationConsent(body.userId, !!body.optIn, {
+          languages: body.languages,
+          categories: body.categories,
+          favoriteTags: body.favoriteTags
+        });
+        sendJson(200, { status: 'ok', data: updated });
+        return;
+      }
+
+      if (pathname === '/api/v1/discovery/sync-event' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const syncRes = creatorDiscoveryEngine.handleSyncEvent(body);
+        sendJson(200, { status: 'ok', data: syncRes });
+        return;
+      }
+
+      if (pathname === '/api/v1/discovery/creator-optimization' && req.method === 'GET') {
+        const creatorId = url.searchParams.get('creatorId') || 'creator_valentina';
+        const report = creatorDiscoveryEngine.analyzeCreatorProfile(creatorId);
+        sendJson(200, { status: 'ok', data: report });
+        return;
+      }
+
+      if (pathname === '/api/v1/discovery/analytics' && req.method === 'GET') {
+        const analytics = creatorDiscoveryEngine.getAnalytics();
+        sendJson(200, { status: 'ok', data: analytics });
+        return;
+      }
+
+      if (pathname === '/api/v1/discovery/demonstration' && req.method === 'GET') {
+        const demo = creatorDiscoveryEngine.runPracticalDemonstration();
         sendJson(200, { status: 'ok', data: demo });
         return;
       }
