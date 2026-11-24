@@ -483,6 +483,74 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.stepResults.step11_aiGrowthCopilot.hitlEnforced, true);
   });
 
+  // --- FASE 56: AI Creator Studio Automation & Professional Workflow Engine 37.0 ---
+  await t.test('GET /api/v1/studio-automation/studios retorna espacio de trabajo de estudio', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/studio-automation/studios?studioId=studio_lux_01`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.name, 'LuxStudio International Bogotá');
+    assert.equal(body.data.isVerified, true);
+  });
+
+  await t.test('GET /api/v1/studio-automation/resources lista salas y equipos del estudio', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/studio-automation/resources?studioId=studio_lux_01`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.ok(body.data.rooms.length >= 1);
+    assert.ok(body.data.equipment.length >= 1);
+  });
+
+  await t.test('POST /api/v1/studio-automation/shifts/propose y /respond gestionan turnos con automatización', async () => {
+    const startIso = new Date(Date.now() + 50000000).toISOString();
+    const endIso = new Date(Date.now() + 57200000).toISOString();
+    const propRes = await fetch(`${baseUrl}/api/v1/studio-automation/shifts/propose`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        studioId: 'studio_lux_01',
+        creatorId: 'creator_val_01',
+        startTimeIso: startIso,
+        endTimeIso: endIso,
+        roomId: 'room_lux_b'
+      })
+    });
+    assert.equal(propRes.status, 201);
+    const propBody = await propRes.json();
+    const shiftId = propBody.data.shift.id;
+
+    const respRes = await fetch(`${baseUrl}/api/v1/studio-automation/shifts/respond`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ shiftId, creatorId: 'creator_val_01', accept: true })
+    });
+    assert.equal(respRes.status, 200);
+    const respBody = await respRes.json();
+    assert.equal(respBody.data.shift.status, 'ACCEPTED');
+  });
+
+  await t.test('GET /api/v1/studio-automation/copilot/advice retorna asesoría con HITL', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/studio-automation/copilot/advice?studioId=studio_lux_01`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.ok(body.data.length >= 2);
+    assert.ok(body.data.every((a: any) => a.canExecuteAutonomously === false));
+  });
+
+  await t.test('GET /api/v1/studio-automation/demonstration ejecuta demostración de 10 pasos', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/studio-automation/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.success, true);
+    assert.equal(body.data.stepResults.step01_studioCreated.isVerified, true);
+    assert.equal(body.data.stepResults.step06_conflictBlocked.blocked, true);
+    assert.equal(body.data.stepResults.step09_mediaHumanApproval.deliverableStatus, 'APPROVED');
+    assert.equal(body.data.stepResults.step10_postLiveCleanupAndSummary.zeroSurveillancePreserved, true);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

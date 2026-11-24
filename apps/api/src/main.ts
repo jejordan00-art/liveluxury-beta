@@ -105,10 +105,12 @@ import { enterpriseBusinessIntelligenceEngine } from './business-intelligence/en
 import { creatorContentProtectionEngine } from './content-protection/creator-content-protection-engine.ts';
 import { CreatorDiscoveryEngine } from './discovery/creator-discovery-engine.ts';
 import { CreatorGrowthEngine } from './growth/creator-growth-engine.ts';
+import { StudioAutomationEngine } from './studio-automation/studio-automation-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const creatorDiscoveryEngine = CreatorDiscoveryEngine.getInstance();
 const creatorGrowthEngine = CreatorGrowthEngine.getInstance();
+const studioAutomationEngine = StudioAutomationEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -6988,6 +6990,187 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/growth/demonstration' && req.method === 'GET') {
         const demo = creatorGrowthEngine.runGrowthDemonstration();
+        sendJson(200, { status: 'ok', data: demo });
+        return;
+      }
+
+      // =============================================================
+      // 63. FASE 56: AI CREATOR STUDIO AUTOMATION & PROFESSIONAL WORKFLOW ENGINE 37.0
+      // =============================================================
+      if (pathname === '/api/v1/studio-automation/studios' && req.method === 'GET') {
+        const studioId = url.searchParams.get('studioId') || 'studio_lux_01';
+        const studio = studioAutomationEngine.getStudio(studioId);
+        if (!studio) {
+          sendJson(404, { status: 'error', message: `Estudio no encontrado: ${studioId}` });
+          return;
+        }
+        sendJson(200, { status: 'ok', data: studio });
+        return;
+      }
+
+      if (pathname === '/api/v1/studio-automation/studios/register' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const studio = studioAutomationEngine.registerStudio({
+          name: body.name || 'Estudio de Transmisión VIP',
+          taxId: body.taxId || '900.123.456-7',
+          country: body.country || 'CO',
+          ownerId: body.ownerId || 'owner_default',
+          status: 'ACTIVE'
+        });
+        sendJson(201, { status: 'ok', data: studio });
+        return;
+      }
+
+      if (pathname === '/api/v1/studio-automation/resources' && req.method === 'GET') {
+        const studioId = url.searchParams.get('studioId') || 'studio_lux_01';
+        const rooms = studioAutomationEngine.getRooms(studioId);
+        const equipment = studioAutomationEngine.getEquipment(studioId);
+        sendJson(200, { status: 'ok', data: { rooms, equipment } });
+        return;
+      }
+
+      if (pathname === '/api/v1/studio-automation/shifts/propose' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = studioAutomationEngine.proposeShift(
+          body.studioId || 'studio_lux_01',
+          body.creatorId || 'creator_val_01',
+          body.startTimeIso || new Date(Date.now() + 3600000).toISOString(),
+          body.endTimeIso || new Date(Date.now() + 7200000).toISOString(),
+          body.roomId,
+          body.equipmentIds || [],
+          body.notes
+        );
+        sendJson(res.conflict ? 409 : 201, { status: res.conflict ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/studio-automation/shifts/respond' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = studioAutomationEngine.respondToShift(body.shiftId, body.creatorId, body.accept !== false);
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/studio-automation/shifts/conflict-check' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = studioAutomationEngine.checkShiftConflict(
+          body.studioId || 'studio_lux_01',
+          body.creatorId || 'creator_val_01',
+          body.roomId,
+          body.equipmentIds || [],
+          body.startTimeIso,
+          body.endTimeIso
+        );
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/studio-automation/tasks' && req.method === 'GET') {
+        const studioId = url.searchParams.get('studioId') || 'studio_lux_01';
+        const tasks = studioAutomationEngine.getTasksByStudio(studioId);
+        sendJson(200, { status: 'ok', data: tasks });
+        return;
+      }
+
+      if (pathname === '/api/v1/studio-automation/tasks/create' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const task = studioAutomationEngine.createTask({
+          studioId: body.studioId || 'studio_lux_01',
+          title: body.title || 'Tarea Operativa',
+          description: body.description || 'Detalles de la tarea',
+          priority: body.priority || 'MEDIUM',
+          status: 'TODO',
+          creatorId: body.creatorId
+        });
+        sendJson(201, { status: 'ok', data: task });
+        return;
+      }
+
+      if (pathname === '/api/v1/studio-automation/tasks/status' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const task = studioAutomationEngine.updateTaskStatus(body.taskId, body.status || 'DONE');
+        sendJson(200, { status: 'ok', data: task });
+        return;
+      }
+
+      if (pathname === '/api/v1/studio-automation/projects/create' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const proj = studioAutomationEngine.createProductionProject({
+          studioId: body.studioId || 'studio_lux_01',
+          creatorId: body.creatorId || 'creator_val_01',
+          title: body.title || 'Producción Audiovisual VIP',
+          category: body.category || 'PHOTO_SHOOT',
+          status: 'IN_PRODUCTION'
+        });
+        sendJson(201, { status: 'ok', data: proj });
+        return;
+      }
+
+      if (pathname === '/api/v1/studio-automation/deliverables/submit' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const deliv = studioAutomationEngine.submitDeliverable(
+          body.projectId,
+          body.title || 'Material de Producción',
+          body.assetUrl || 'https://storage.liveluxury.co/deliv/asset.png',
+          body.fileSizeBytes || 1024000
+        );
+        sendJson(201, { status: 'ok', data: deliv });
+        return;
+      }
+
+      if (pathname === '/api/v1/studio-automation/deliverables/review' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const deliv = studioAutomationEngine.reviewDeliverable(
+          body.projectId,
+          body.deliverableId,
+          body.approved !== false,
+          body.reviewerId || 'producer_reviewer',
+          body.notes
+        );
+        sendJson(200, { status: 'ok', data: deliv });
+        return;
+      }
+
+      if (pathname === '/api/v1/studio-automation/workflows' && req.method === 'GET') {
+        const studioId = url.searchParams.get('studioId') || 'studio_lux_01';
+        const workflows = studioAutomationEngine.getWorkflowsByStudio(studioId);
+        sendJson(200, { status: 'ok', data: workflows });
+        return;
+      }
+
+      if (pathname === '/api/v1/studio-automation/workflows/create' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const wf = studioAutomationEngine.createWorkflow({
+          studioId: body.studioId || 'studio_lux_01',
+          name: body.name || 'Flujo de Trabajo Personalizado',
+          description: body.description || 'Automatización operativa',
+          version: 1,
+          trigger: body.trigger || 'MODEL_ACCEPTED_SHIFT',
+          conditions: body.conditions || [],
+          actions: body.actions || [],
+          isActive: body.isActive !== false,
+          requiresHumanReview: body.requiresHumanReview === true
+        });
+        sendJson(201, { status: 'ok', data: wf });
+        return;
+      }
+
+      if (pathname === '/api/v1/studio-automation/broadcast/complete' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = studioAutomationEngine.completeLiveSession(body.shiftId);
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/studio-automation/copilot/advice' && req.method === 'GET') {
+        const studioId = url.searchParams.get('studioId') || 'studio_lux_01';
+        const advice = studioAutomationEngine.generateStudioOperationsAdvice(studioId);
+        sendJson(200, { status: 'ok', data: advice });
+        return;
+      }
+
+      if (pathname === '/api/v1/studio-automation/demonstration' && req.method === 'GET') {
+        const demo = studioAutomationEngine.runStudioAutomationDemonstration();
         sendJson(200, { status: 'ok', data: demo });
         return;
       }
