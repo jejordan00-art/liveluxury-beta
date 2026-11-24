@@ -551,6 +551,118 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.stepResults.step10_postLiveCleanupAndSummary.zeroSurveillancePreserved, true);
   });
 
+  // -----------------------------------------------------------------
+  // FASE 57: AI REAL-TIME TRANSLATION & MULTILINGUAL HUB 38.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/translation/languages retorna catálogo de idiomas con metadatos de accesibilidad', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/translation/languages`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.ok(Array.isArray(body.data));
+    assert.ok(body.data.length >= 10);
+    const es = body.data.find((l: any) => l.code === 'es');
+    assert.ok(es);
+    assert.equal(es.direction, 'ltr');
+    assert.equal(es.capabilities.textTranslation, true);
+  });
+
+  await t.test('POST /api/v1/translation/detect detecta idioma y script correctamente', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/translation/detect`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: '¡Hola a todos! Bienvenidos a mi transmisión especial en vivo' })
+    });
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.detectedLanguage, 'es');
+    assert.equal(body.data.detectedScript, 'Latin');
+    assert.ok(body.data.confidence >= 0.85);
+  });
+
+  await t.test('POST /api/v1/translation/translate/message traduce preservando glosario y original', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/translation/translate/message`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        roomId: 'room_lux_01',
+        senderId: 'creator_val_01',
+        senderStageName: 'Valentina Luxe',
+        text: '¡Hola a todos! Bienvenidos a mi show especial de Valentina Luxe en LiveLuxury. ¿De dónde se conectan hoy?',
+        sourceLanguage: 'es',
+        targetLanguage: 'en'
+      })
+    });
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.sourceLanguage, 'es');
+    assert.equal(body.data.targetLanguage, 'en');
+    assert.ok(body.data.translatedText.includes('Valentina Luxe'));
+    assert.ok(body.data.translatedText.includes('LiveLuxury'));
+
+    // Consulta de mensaje original
+    const origRes = await fetch(`${baseUrl}/api/v1/translation/message/original/${body.data.id}`);
+    assert.equal(origRes.status, 200);
+    const origBody = await origRes.json();
+    assert.equal(origBody.status, 'ok');
+    assert.equal(origBody.data.originalText, '¡Hola a todos! Bienvenidos a mi show especial de Valentina Luxe en LiveLuxury. ¿De dónde se conectan hoy?');
+  });
+
+  await t.test('POST /api/v1/translation/captions/generate exige consentimiento estricto de la creadora', async () => {
+    // 1. Sin consentimiento: debe retornar 403
+    const deniedRes = await fetch(`${baseUrl}/api/v1/translation/captions/generate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        streamId: 'stream_lux_01',
+        creatorId: 'creator_val_01',
+        creatorConsent: false,
+        text: 'Audio no autorizado',
+        targetLanguages: ['en']
+      })
+    });
+    assert.equal(deniedRes.status, 403);
+    const deniedBody = await deniedRes.json();
+    assert.equal(deniedBody.code, 'TRANSCRIPTION_CONSENT_DENIED');
+
+    // 2. Con consentimiento: debe retornar 201 y generar subtítulo sincronizado
+    const allowedRes = await fetch(`${baseUrl}/api/v1/translation/captions/generate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        streamId: 'stream_lux_01',
+        creatorId: 'creator_val_01',
+        creatorConsent: true,
+        text: 'Gracias por los tokens y el apoyo tan hermoso a mi transmisión de Valentina Luxe',
+        targetLanguages: ['en', 'pt'],
+        timestampStartMs: 1000,
+        timestampEndMs: 4500
+      })
+    });
+    assert.equal(allowedRes.status, 201);
+    const allowedBody = await allowedRes.json();
+    assert.equal(allowedBody.status, 'ok');
+    assert.ok(allowedBody.data.id.startsWith('cap_'));
+    assert.ok(allowedBody.data.translatedCaptions.en);
+    assert.equal(allowedBody.data.accessibility.tag, '[CC]');
+  });
+
+  await t.test('GET /api/v1/translation/demonstration ejecuta demostración de 12 pasos con verificaciones completas', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/translation/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.summary.totalStepsExecuted, 12);
+    assert.equal(body.data.summary.chatBidirectionalVerified, true);
+    assert.equal(body.data.summary.glossaryProtectionVerified, true);
+    assert.equal(body.data.summary.captionAccessibilityVerified, true);
+    assert.equal(body.data.summary.multilingualModerationVerified, true);
+    assert.equal(body.data.summary.hitlGuardrailEnforced, true);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

@@ -106,11 +106,13 @@ import { creatorContentProtectionEngine } from './content-protection/creator-con
 import { CreatorDiscoveryEngine } from './discovery/creator-discovery-engine.ts';
 import { CreatorGrowthEngine } from './growth/creator-growth-engine.ts';
 import { StudioAutomationEngine } from './studio-automation/studio-automation-engine.ts';
+import { TranslationHubEngine } from './translation/translation-hub-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const creatorDiscoveryEngine = CreatorDiscoveryEngine.getInstance();
 const creatorGrowthEngine = CreatorGrowthEngine.getInstance();
 const studioAutomationEngine = StudioAutomationEngine.getInstance();
+const translationHubEngine = TranslationHubEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -7171,6 +7173,166 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/studio-automation/demonstration' && req.method === 'GET') {
         const demo = studioAutomationEngine.runStudioAutomationDemonstration();
+        sendJson(200, { status: 'ok', data: demo });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 59. Fase 57: AI Real-Time Translation & Multilingual Hub 38.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/translation/languages' && req.method === 'GET') {
+        const langs = translationHubEngine.getSupportedLanguages();
+        sendJson(200, { status: 'ok', data: langs });
+        return;
+      }
+
+      if (pathname === '/api/v1/translation/preferences' && req.method === 'GET') {
+        const userId = url.searchParams.get('userId') || 'viewer_default';
+        const prefs = translationHubEngine.getUserPreferences(userId);
+        sendJson(200, { status: 'ok', data: prefs });
+        return;
+      }
+
+      if (pathname === '/api/v1/translation/preferences' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const userId = body.userId || 'viewer_default';
+        const updated = translationHubEngine.setUserPreferences(userId, body);
+        sendJson(200, { status: 'ok', data: updated });
+        return;
+      }
+
+      if (pathname === '/api/v1/translation/detect' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const detected = translationHubEngine.detectLanguage(body.text || '');
+        sendJson(200, { status: 'ok', data: detected });
+        return;
+      }
+
+      if (pathname === '/api/v1/translation/translate/message' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const res = translationHubEngine.translateChatMessage({
+            messageId: body.messageId,
+            roomId: body.roomId || 'room_global',
+            senderId: body.senderId || 'user_anon',
+            senderStageName: body.senderStageName || 'Usuario',
+            text: body.text || '',
+            sourceLanguage: body.sourceLanguage,
+            targetLanguage: body.targetLanguage || 'en',
+            isPrivate: body.isPrivate || false
+          });
+          sendJson(200, { status: 'ok', data: res });
+        } catch (err: any) {
+          if (err.message.startsWith('MODERACION_BLOQUEADA')) {
+            sendJson(403, { status: 'error', code: 'MODERATION_BLOCKED', message: err.message });
+            return;
+          }
+          throw err;
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/translation/translate/group' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = translationHubEngine.translateForGroupRoom({
+          roomId: body.roomId || 'room_global',
+          senderId: body.senderId || 'user_anon',
+          senderStageName: body.senderStageName || 'Usuario',
+          text: body.text || '',
+          recipientLanguages: body.recipientLanguages || ['en', 'es']
+        });
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname.startsWith('/api/v1/translation/message/original/') && req.method === 'GET') {
+        const msgId = pathname.replace('/api/v1/translation/message/original/', '');
+        const original = translationHubEngine.getOriginalMessage(msgId);
+        if (!original) {
+          sendJson(404, { status: 'error', code: 'MESSAGE_NOT_FOUND', message: 'Mensaje no encontrado' });
+          return;
+        }
+        sendJson(200, { status: 'ok', data: original });
+        return;
+      }
+
+      if (pathname === '/api/v1/translation/glossary/terms' && req.method === 'GET') {
+        const creatorId = url.searchParams.get('creatorId') || undefined;
+        const terms = translationHubEngine.getGlossaryTerms(creatorId);
+        sendJson(200, { status: 'ok', data: terms });
+        return;
+      }
+
+      if (pathname === '/api/v1/translation/glossary/terms' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const created = translationHubEngine.addGlossaryTerm({
+          term: body.term || '',
+          targetTranslation: body.targetTranslation,
+          scope: body.scope,
+          creatorId: body.creatorId,
+          studioId: body.studioId,
+          category: body.category,
+          caseSensitive: body.caseSensitive
+        });
+        sendJson(201, { status: 'ok', data: created });
+        return;
+      }
+
+      if (pathname === '/api/v1/translation/captions/generate' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const caption = translationHubEngine.generateLiveCaption({
+            streamId: body.streamId || 'stream_default',
+            creatorId: body.creatorId || 'creator_default',
+            creatorConsent: body.creatorConsent === true,
+            audioChunkBase64OrSimulatedText: body.audioChunkBase64OrSimulatedText || body.text || '',
+            sourceLanguage: body.sourceLanguage,
+            targetLanguages: body.targetLanguages || ['en'],
+            timestampStartMs: body.timestampStartMs || 0,
+            timestampEndMs: body.timestampEndMs || 3000,
+            isFinal: body.isFinal !== false
+          });
+          sendJson(201, { status: 'ok', data: caption });
+        } catch (err: any) {
+          if (err.message.startsWith('TRANSCRIPCION_DENEGADA')) {
+            sendJson(403, { status: 'error', code: 'TRANSCRIPTION_CONSENT_DENIED', message: err.message });
+            return;
+          }
+          if (err.message.startsWith('MODERACION_SUBTITULOS_BLOQUEADA')) {
+            sendJson(403, { status: 'error', code: 'CAPTION_MODERATION_BLOCKED', message: err.message });
+            return;
+          }
+          throw err;
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/translation/moderation/check' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const check = translationHubEngine.checkMultilingualModeration(body.text || '');
+        sendJson(200, { status: 'ok', data: check });
+        return;
+      }
+
+      if (pathname === '/api/v1/translation/copilot/advice' && req.method === 'GET') {
+        const creatorId = url.searchParams.get('creatorId') || 'creator_val_01';
+        const advice = translationHubEngine.generateMultilingualCopilotAdvice(creatorId, {
+          roomType: 'PUBLIC',
+          activeAudienceCount: 120,
+          detectedAudienceLanguages: ['es', 'en', 'pt', 'de']
+        });
+        sendJson(200, { status: 'ok', data: advice });
+        return;
+      }
+
+      if (pathname === '/api/v1/translation/metrics' && req.method === 'GET') {
+        const metrics = translationHubEngine.getMetrics();
+        sendJson(200, { status: 'ok', data: metrics });
+        return;
+      }
+
+      if (pathname === '/api/v1/translation/demonstration' && req.method === 'GET') {
+        const demo = translationHubEngine.runTranslationDemonstration();
         sendJson(200, { status: 'ok', data: demo });
         return;
       }
