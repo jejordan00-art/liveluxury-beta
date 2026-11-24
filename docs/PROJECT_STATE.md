@@ -1,8 +1,21 @@
 # Estado del proyecto
 
-Fase actual: **57 (FINALIZADA)**. Subtarea completada: **57 (AI Real-Time Translation & Multilingual Communication Hub 38.0 - D195)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 57 - 1,240 tests pasando)**.
+Fase actual: **58 (FINALIZADA)**. Subtarea completada: **58 (Global Localization, Regional Compliance & International Expansion Center 39.0 - D196)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 58 - 1,267 tests pasando)**.
 
-Alcance: Plataforma global consolidada (moneda base USD estricta a $0.05/token universal para compras y pagos de creadoras, divisas locales informativas de referencia, pagos reales bloqueados bajo HARD_LOCKED 403 por Regla 7 hasta contratos comerciales formales), catálogo multicategoría internacional preseleccionado en 'Global (Todas las regiones)', buscador inteligente y recomendaciones éticas 35.0 con gatekeeper 18+ USC 2257, estudio de crecimiento interactivo 36.0, automatización de estudios webcam 37.0 con soberanía de modelo y cero vigilancia privada, hub de traducción en tiempo real y comunicación multilingüe 38.0 con subtitulado accesible WCAG 2.2 AA y glosario protegido, streaming de ultra baja latencia WebRTC/OBS/PWA, arquitectura canónica SSOT, compuerta de aprobación de IA con HITL obligatorio (Reglas 15 y 19).
+Alcance: Plataforma global consolidada (moneda base USD estricta a $0.05/token universal para compras y pagos de creadoras, divisas locales informativas de referencia, pagos reales bloqueados bajo HARD_LOCKED 403 por Regla 7 hasta contratos comerciales formales), catálogo multicategoría internacional preseleccionado en 'Global (Todas las regiones)', buscador inteligente y recomendaciones éticas 35.0 con gatekeeper 18+ USC 2257, estudio de crecimiento interactivo 36.0, automatización de estudios webcam 37.0, hub de traducción en tiempo real 38.0 y centro de localización global, cumplimiento regional y expansión internacional 39.0 (sin producción automática), streaming de ultra baja latencia WebRTC/OBS/PWA, arquitectura canónica SSOT, compuerta de aprobación de IA con HITL obligatorio (Reglas 15 y 19).
+
+Acciones realizadas en Fase 58 — Global Localization, Regional Compliance & International Expansion Center 39.0 (D196):
+- Implementación de `GlobalExpansionCenterEngine` en `apps/api/src/global-expansion/global-expansion-engine.ts`, suite unitaria en `apps/api/src/global-expansion/global-expansion-engine.test.ts` (17/17 pruebas aprobadas) y montaje de 14 endpoints REST en `apps/api/src/main.ts` (`/api/v1/global-expansion/*`) con 58 pruebas de integración HTTP superadas en `apps/api/src/main.test.ts`.
+- Global Region Registry (CO, US, US-TX, BR, ES, DE, XX-RESTRICTED) con estados verificables y 0 países habilitados a producción automáticamente.
+- Region Configuration Engine versionado (SHA-256) y feature flags/kill switches con `realPaymentsEnabled: false` forzado por Regla 7.
+- Country Eligibility Gate en backend con separación multi-señal y bloqueo anti-bypass desde navegador (`403 FRONTEND_BYPASS_BLOCKED`).
+- Locale Format Engine (`Intl` / BCP 47), zonas horarias preservando timestamps UTC y evaluación de gobernanza de contratos (`legallyBinding: false` para traducciones automáticas).
+- Global Payment Provider Registry bloqueando Stripe/PayPal (incompatibles con industria adulta) y validando inmutabilidad del Ledger SHA-256 al cambiar moneda visual.
+- Consentimiento territorial por país, Legal Hold en solicitudes de privacidad, Checklist de 17 criterios, Market Scenario Planner (`authorizesMarketEntry: false`) y AI Global Expansion Advisor 39.0 con HITL obligatorio (`canExecuteAutonomously: false`).
+- Demostración integral de 5 flujos (CO, US/TX, BR, ES/DE diferenciados y XX-RESTRICTED).
+- 43 entregables obligatorios (incluyendo `GLOBAL_REGION_REGISTRY.csv`) generados en raíz y `docs/`.
+- Interfaz gráfica interactiva `#view-global-expansion` (Alt+W) inyectada con 100% paridad binaria en `platform_showcase.html` e `index.html`.
+- Total plataforma: 1,267 pruebas automatizadas aprobadas (1,262 Node.js en 117 suites + 5 Python con 0 fallos y 0 regresiones).
 
 Acciones realizadas en Fase 57 — AI Real-Time Translation & Multilingual Communication Hub 38.0 (D195):
 - Implementación de `TranslationHubEngine` en `apps/api/src/translation/translation-hub-engine.ts`, suite unitaria en `apps/api/src/translation/translation-hub-engine.test.ts` (16/16 pruebas aprobadas) y montaje de 13 endpoints REST en `apps/api/src/main.ts` (`/api/v1/translation/*`) con 53 pruebas de integración HTTP superadas en `apps/api/src/main.test.ts`.

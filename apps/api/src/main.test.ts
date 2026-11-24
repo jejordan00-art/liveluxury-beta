@@ -663,6 +663,91 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.summary.hitlGuardrailEnforced, true);
   });
 
+  // -----------------------------------------------------------------
+  // FASE 58: GLOBAL LOCALIZATION & INTERNATIONAL EXPANSION 39.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/global-expansion/overview retorna centro de mando 39.0 sin países en producción automática', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/global-expansion/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, '39.0-fase58');
+    assert.equal(body.data.realPaymentsStatus, 'HARD_LOCKED_403_RULE_7');
+    assert.equal(body.data.summary.productionApprovedCount, 0);
+  });
+
+  await t.test('POST /api/v1/global-expansion/eligibility/check bloquea bypass de país restringido en backend (403)', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/global-expansion/eligibility/check`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        userId: 'viewer_http_bypass',
+        role: 'VIEWER',
+        declaredCountry: 'CO',
+        inferredTechRegion: 'XX-RESTRICTED',
+        ageVerified: true,
+        verifiedAge: 26,
+        serviceRequested: 'LIVE_STREAM'
+      })
+    });
+    assert.equal(res.status, 403);
+    const body = await res.json();
+    assert.equal(body.data.allowed, false);
+    assert.equal(body.data.code, 'FRONTEND_BYPASS_BLOCKED');
+  });
+
+  await t.test('POST /api/v1/global-expansion/sandbox/purchase rechaza Stripe (403) y aprueba CCBill sandbox (201)', async () => {
+    const blockedRes = await fetch(`${baseUrl}/api/v1/global-expansion/sandbox/purchase`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        userId: 'viewer_co_http',
+        regionIso: 'CO',
+        tokens: 100,
+        displayCurrency: 'COP',
+        providerId: 'stripe_blocked'
+      })
+    });
+    assert.equal(blockedRes.status, 403);
+
+    const okRes = await fetch(`${baseUrl}/api/v1/global-expansion/sandbox/purchase`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        userId: 'viewer_co_http',
+        regionIso: 'CO',
+        tokens: 200,
+        displayCurrency: 'COP',
+        providerId: 'ccbill_sandbox'
+      })
+    });
+    assert.equal(okRes.status, 201);
+    const okBody = await okRes.json();
+    assert.equal(okBody.data.baseAmountUsd, 10);
+    assert.equal(okBody.data.mode, 'SANDBOX');
+  });
+
+  await t.test('GET /api/v1/global-expansion/advisor retorna asesoría HITL sin autonomía legal', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/global-expansion/advisor?isoCode=DE`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.data.hitlGuardrail.canExecuteAutonomously, false);
+    assert.equal(body.data.hitlGuardrail.requiresHumanApproval, true);
+  });
+
+  await t.test('GET /api/v1/global-expansion/demonstration ejecuta los 5 flujos obligatorios (CO, US/TX, BR, ES/DE, XX)', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/global-expansion/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.invariantsVerified.restrictedTerritoryBypassBlocked, true);
+    assert.equal(body.data.invariantsVerified.ledgerImmutableOnCurrencyChange, true);
+    assert.equal(body.data.invariantsVerified.machineTranslationNotLegallyBinding, true);
+    assert.equal(body.data.invariantsVerified.territorialConsentEnforced, true);
+    assert.equal(body.data.invariantsVerified.noCountryAutoEnabledForProduction, true);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

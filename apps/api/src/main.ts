@@ -107,12 +107,14 @@ import { CreatorDiscoveryEngine } from './discovery/creator-discovery-engine.ts'
 import { CreatorGrowthEngine } from './growth/creator-growth-engine.ts';
 import { StudioAutomationEngine } from './studio-automation/studio-automation-engine.ts';
 import { TranslationHubEngine } from './translation/translation-hub-engine.ts';
+import { GlobalExpansionCenterEngine } from './global-expansion/global-expansion-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const creatorDiscoveryEngine = CreatorDiscoveryEngine.getInstance();
 const creatorGrowthEngine = CreatorGrowthEngine.getInstance();
 const studioAutomationEngine = StudioAutomationEngine.getInstance();
 const translationHubEngine = TranslationHubEngine.getInstance();
+const globalExpansionEngine = GlobalExpansionCenterEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -7334,6 +7336,140 @@ export async function bootstrap(customPort?: number) {
       if (pathname === '/api/v1/translation/demonstration' && req.method === 'GET') {
         const demo = translationHubEngine.runTranslationDemonstration();
         sendJson(200, { status: 'ok', data: demo });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 60. Fase 58: Global Localization & International Expansion 39.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/global-expansion/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: globalExpansionEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-expansion/regions' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: globalExpansionEngine.getRegions() });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-expansion/eligibility/check' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const decision = globalExpansionEngine.evaluateEligibility(
+          {
+            userId: body.userId || 'viewer_anon',
+            role: body.role || 'VIEWER',
+            declaredCountry: body.declaredCountry || 'CO',
+            verifiedResidencyCountry: body.verifiedResidencyCountry,
+            billingCountry: body.billingCountry,
+            inferredTechRegion: body.inferredTechRegion,
+            preferredLanguage: body.preferredLanguage || 'es-CO',
+            displayCurrency: body.displayCurrency || 'COP',
+            ageVerified: body.ageVerified === true,
+            verifiedAge: body.verifiedAge,
+            kycApproved: body.kycApproved === true
+          },
+          body.serviceRequested || 'LIVE_STREAM'
+        );
+        sendJson(decision.httpStatus, { status: decision.allowed ? 'ok' : 'error', data: decision });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-expansion/locale/format' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const formatted = globalExpansionEngine.formatRegionalPresentation({
+          isoCode: body.isoCode || 'CO',
+          amountUsd: typeof body.amountUsd === 'number' ? body.amountUsd : 25,
+          timestampUtc: body.timestampUtc || new Date().toISOString(),
+          overrideCurrency: body.overrideCurrency
+        });
+        sendJson(200, { status: 'ok', data: formatted });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-expansion/providers' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: globalExpansionEngine.getPaymentProviders() });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-expansion/fx-rates' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: globalExpansionEngine.getFxRates() });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-expansion/legal-matrix' && req.method === 'GET') {
+        const isoCode = url.searchParams.get('isoCode') || undefined;
+        sendJson(200, { status: 'ok', data: globalExpansionEngine.getLegalRequirementsMatrix(isoCode) });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-expansion/sandbox/purchase' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const entry = globalExpansionEngine.executeSandboxTokenPurchase({
+            userId: body.userId || 'viewer_sandbox',
+            regionIso: body.regionIso || 'CO',
+            tokens: body.tokens || 200,
+            displayCurrency: body.displayCurrency || 'COP',
+            providerId: body.providerId || 'ccbill_sandbox',
+            contractCommissionRate: body.contractCommissionRate
+          });
+          sendJson(201, { status: 'ok', data: entry });
+        } catch (err: any) {
+          sendJson(403, { status: 'error', code: 'SANDBOX_PURCHASE_BLOCKED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/global-expansion/contracts/check' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = globalExpansionEngine.evaluateContractLocalization(
+          body.contractId || 'contract_default',
+          body.regionIso || 'CO',
+          body.approvedLegalLanguage || 'es-CO',
+          body.requestedLanguage || 'en-US'
+        );
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-expansion/readiness' && req.method === 'GET') {
+        const isoCode = url.searchParams.get('isoCode') || 'CO';
+        const checklist = globalExpansionEngine.evaluateCountryLaunchReadiness(isoCode);
+        sendJson(200, { status: 'ok', data: checklist });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-expansion/scenario' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const scenario = globalExpansionEngine.simulateMarketScenario(
+          body.isoCode || 'CO',
+          body.projectedActiveUsers || 5000
+        );
+        sendJson(200, { status: 'ok', data: scenario });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-expansion/advisor' && req.method === 'GET') {
+        const isoCode = url.searchParams.get('isoCode') || 'CO';
+        const advice = globalExpansionEngine.consultAiExpansionAdvisor(isoCode);
+        sendJson(200, { status: 'ok', data: advice });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-expansion/feature-flags' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const ver = globalExpansionEngine.updateRegionalFeatureFlags(
+          body.isoCode || 'CO',
+          body.actorId || 'admin_expansion',
+          body.patch || {},
+          body.reason || 'Actualización controlada de flags regionales'
+        );
+        sendJson(200, { status: 'ok', data: ver });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-expansion/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: globalExpansionEngine.runInternationalExpansionDemonstration() });
         return;
       }
 
