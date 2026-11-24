@@ -104,9 +104,11 @@ import { aiCodebaseIntelligenceEngine } from './codebase-intel/codebase-intel-en
 import { enterpriseBusinessIntelligenceEngine } from './business-intelligence/enterprise-bi-engine.ts';
 import { creatorContentProtectionEngine } from './content-protection/creator-content-protection-engine.ts';
 import { CreatorDiscoveryEngine } from './discovery/creator-discovery-engine.ts';
+import { CreatorGrowthEngine } from './growth/creator-growth-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const creatorDiscoveryEngine = CreatorDiscoveryEngine.getInstance();
+const creatorGrowthEngine = CreatorGrowthEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -6816,6 +6818,176 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/discovery/demonstration' && req.method === 'GET') {
         const demo = creatorDiscoveryEngine.runPracticalDemonstration();
+        sendJson(200, { status: 'ok', data: demo });
+        return;
+      }
+
+      // =============================================================
+      // 62. FASE 55: AI CREATOR LIVE GROWTH & AUDIENCE ENGAGEMENT STUDIO 36.0
+      // =============================================================
+      if (pathname === '/api/v1/growth/profile' && req.method === 'GET') {
+        const creatorId = url.searchParams.get('creatorId') || 'creator_val_01';
+        const profile = creatorGrowthEngine.getProfile(creatorId);
+        if (!profile) {
+          sendJson(404, { status: 'error', message: `Perfil no encontrado para creador: ${creatorId}` });
+          return;
+        }
+        sendJson(200, { status: 'ok', data: profile });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth/pre-live/check' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const result = creatorGrowthEngine.runPreLiveCheck({
+          resolution: body.resolution || '1080p',
+          fps: body.fps || 60,
+          bitrateKbps: body.bitrateKbps || 4500,
+          audioSampleRateHz: body.audioSampleRateHz || 48000,
+          audioInputLevelOk: body.audioInputLevelOk !== false,
+          packetLossPercent: body.packetLossPercent || 0.1,
+          jitterMs: body.jitterMs || 15,
+          latencyMs: body.latencyMs || 40,
+          isAgeVerified: body.isAgeVerified !== false,
+          hasAgendaSet: body.hasAgendaSet !== false,
+          hasGoalsSet: body.hasGoalsSet !== false
+        });
+        sendJson(200, { status: 'ok', data: result });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth/schedule/create' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const stream = creatorGrowthEngine.createScheduledStream({
+          creatorId: body.creatorId || 'creator_val_01',
+          title: body.title || 'Sesión en Vivo Especial',
+          description: body.description || 'Transmisión en vivo interactiva',
+          scheduledStartIso: body.scheduledStartIso || new Date(Date.now() + 3600000).toISOString(),
+          durationMinutes: body.durationMinutes || 60,
+          category: body.category || 'chicas',
+          tags: body.tags || ['en-vivo', 'interactivo'],
+          timezone: body.timezone || 'America/Bogota'
+        });
+        sendJson(201, { status: 'ok', data: stream });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth/schedule/list' && req.method === 'GET') {
+        const creatorId = url.searchParams.get('creatorId') || 'creator_val_01';
+        const streams = creatorGrowthEngine.getScheduledStreamsByCreator(creatorId);
+        sendJson(200, { status: 'ok', data: streams });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth/schedule/remind' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = creatorGrowthEngine.subscribeToStreamReminder(body.scheduleId, body.viewerId || 'viewer_anon');
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth/schedule/recommendations' && req.method === 'GET') {
+        const tz = (url.searchParams.get('timezone') as any) || 'America/Bogota';
+        const recs = creatorGrowthEngine.getOptimalTimeRecommendations(tz);
+        sendJson(200, { status: 'ok', data: recs });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth/live/start' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const session = creatorGrowthEngine.startLiveSession(
+          body.sessionId || `session_${Date.now()}`,
+          body.creatorId || 'creator_val_01'
+        );
+        sendJson(201, { status: 'ok', data: session });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth/live/heartbeat' && req.method === 'POST') {
+        const clientIp = req.socket.remoteAddress || '127.0.0.1';
+        const body = await readJsonBody();
+        const res = creatorGrowthEngine.recordViewerHeartbeat(
+          body.sessionId,
+          body.viewerId || 'viewer_anon',
+          clientIp,
+          body.userAgent || (req.headers['user-agent'] as string) || 'Mozilla/5.0'
+        );
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth/live/tip' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = creatorGrowthEngine.recordTipEvent(body.sessionId, body.tokens || 100);
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth/live/polls/create' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const poll = creatorGrowthEngine.createLivePoll(
+          body.sessionId,
+          body.question || '¿Qué hacemos ahora?',
+          body.options || ['Opción A', 'Opción B'],
+          body.durationSeconds || 120
+        );
+        sendJson(201, { status: 'ok', data: poll });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth/live/polls/vote' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = creatorGrowthEngine.voteInLivePoll(body.pollId, body.viewerId, body.optionIndex || 0);
+        sendJson(res.success ? 200 : 400, { status: res.success ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth/followers/register' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const sub = creatorGrowthEngine.registerFollower(
+          body.creatorId || 'creator_val_01',
+          body.viewerId || 'viewer_test',
+          body.optInConsent !== false
+        );
+        sendJson(201, { status: 'ok', data: sub });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth/followers/unsubscribe' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = creatorGrowthEngine.unsubscribeFollower(body.unsubscribeToken || '');
+        sendJson(res.success ? 200 : 400, { status: res.success ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth/campaigns/dispatch' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = creatorGrowthEngine.createAndDispatchCampaign(
+          body.creatorId || 'creator_val_01',
+          body.title || 'Aviso de Transmisión',
+          body.messageBody || 'Hola comunidad, estaremos transmitiendo hoy.',
+          body.channel || 'IN_APP'
+        );
+        sendJson(res.success ? 200 : 429, { status: res.success ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth/live/end' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const report = creatorGrowthEngine.endLiveSession(body.sessionId);
+        sendJson(200, { status: 'ok', data: report });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth/session/compare' && req.method === 'GET') {
+        const sessionA = url.searchParams.get('sessionA') || 'session_hist_001';
+        const sessionB = url.searchParams.get('sessionB') || 'session_hist_001';
+        const comparison = creatorGrowthEngine.compareSessions(sessionA, sessionB);
+        sendJson(200, { status: 'ok', data: comparison });
+        return;
+      }
+
+      if (pathname === '/api/v1/growth/demonstration' && req.method === 'GET') {
+        const demo = creatorGrowthEngine.runGrowthDemonstration();
         sendJson(200, { status: 'ok', data: demo });
         return;
       }

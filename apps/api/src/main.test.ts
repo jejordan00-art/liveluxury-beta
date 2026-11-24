@@ -410,6 +410,79 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.stepResults.step18_privacyCheck.zeroPiiPreserved, true);
   });
 
+  // --- FASE 55: AI Creator Live Growth & Audience Engagement Studio 36.0 ---
+  await t.test('GET /api/v1/growth/profile retorna perfil de creadora con permisos', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/growth/profile?creatorId=creator_val_01`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.stageName, 'Valentina Luxe');
+    assert.equal(body.data.isAgeVerified, true);
+  });
+
+  await t.test('POST /api/v1/growth/pre-live/check evalúa checklist técnico y legal', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/growth/pre-live/check`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        resolution: '1080p',
+        fps: 60,
+        bitrateKbps: 4500,
+        audioSampleRateHz: 48000,
+        audioInputLevelOk: true,
+        packetLossPercent: 0.1,
+        jitterMs: 12,
+        latencyMs: 35,
+        isAgeVerified: true,
+        hasAgendaSet: true,
+        hasGoalsSet: true
+      })
+    });
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.status, 'READY');
+    assert.equal(body.data.score, 100);
+  });
+
+  await t.test('GET /api/v1/growth/schedule/recommendations provee franjas horarias', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/growth/schedule/recommendations?timezone=America/Bogota`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.ok(body.data.length >= 3);
+  });
+
+  await t.test('POST /api/v1/growth/live/start y /api/v1/growth/live/heartbeat gestionan audiencia real', async () => {
+    const startRes = await fetch(`${baseUrl}/api/v1/growth/live/start`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sessionId: 'session_http_test_01', creatorId: 'creator_val_01' })
+    });
+    assert.equal(startRes.status, 201);
+
+    const hbRes = await fetch(`${baseUrl}/api/v1/growth/live/heartbeat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'User-Agent': 'Mozilla/5.0 TestViewer' },
+      body: JSON.stringify({ sessionId: 'session_http_test_01', viewerId: 'viewer_http_fan' })
+    });
+    assert.equal(hbRes.status, 200);
+    const hbBody = await hbRes.json();
+    assert.equal(hbBody.status, 'ok');
+    assert.equal(hbBody.data.accepted, true);
+  });
+
+  await t.test('GET /api/v1/growth/demonstration ejecuta demostración de 16 pasos', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/growth/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.success, true);
+    assert.equal(body.data.stepResults.step01_profileSetup.ageVerified, true);
+    assert.equal(body.data.stepResults.step07_syntheticTrafficDiscarded.accepted, false);
+    assert.equal(body.data.stepResults.step11_aiGrowthCopilot.hitlEnforced, true);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);
