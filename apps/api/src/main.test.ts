@@ -8,10 +8,14 @@ import assert from 'node:assert/strict';
 import { bootstrap } from './main.ts';
 
 test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', async (t) => {
+  const prevRateLimit = process.env.RATE_LIMIT_MAX_PER_MIN;
+  process.env.RATE_LIMIT_MAX_PER_MIN = '1000';
   const { server, port } = await bootstrap(0);
   const baseUrl = `http://127.0.0.1:${port}`;
 
   t.after(() => {
+    if (prevRateLimit === undefined) delete process.env.RATE_LIMIT_MAX_PER_MIN;
+    else process.env.RATE_LIMIT_MAX_PER_MIN = prevRateLimit;
     server.close();
   });
 
@@ -1279,6 +1283,74 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.all12ScenariosPassed, true);
     assert.equal(body.data.scenarios.scenario7_pollDuplicateVoteRejected.duplicateVoteRejected, true);
     assert.equal(body.data.scenarios.scenario11_crossCommunityIsolated, true);
+  });
+
+  // -----------------------------------------------------------------
+  // FASE 69: AI CREATOR LIVE SHOW PRODUCTION STUDIO 50.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/live-production/overview retorna estado 50.0 honesto con OBS/ABR pendientes', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/live-production/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, '50.0-fase69');
+    assert.equal(body.data.capabilitiesAudit.obsWebSocketLiveConnection, 'PENDIENTE DE INTEGRACIÓN OBS');
+    assert.equal(body.data.policyGuardrails.fakeViewersAllowed, false);
+  });
+
+  await t.test('POST /api/v1/live-production/alerts/token rechaza evento no confirmado (403) y deduplica evento válido', async () => {
+    const resBad = await fetch(`${baseUrl}/api/v1/live-production/alerts/token`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ operationId: 'op_bad_69', tokens: 100, sandboxConfirmed: false })
+    });
+    assert.equal(resBad.status, 403);
+
+    const r1 = await fetch(`${baseUrl}/api/v1/live-production/alerts/token`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ operationId: 'op_http_69', tokens: 100, sandboxConfirmed: true })
+    });
+    assert.equal(r1.status, 200);
+    const b1 = await r1.json();
+    assert.equal(b1.data.emitted, true);
+
+    const r2 = await fetch(`${baseUrl}/api/v1/live-production/alerts/token`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ operationId: 'op_http_69', tokens: 100, sandboxConfirmed: true })
+    });
+    const b2 = await r2.json();
+    assert.equal(b2.data.duplicateAlertSuppressed, true);
+  });
+
+  await t.test('POST /api/v1/live-production/copilot bloquea con 403 activar cámara/iniciar stream y responde diagnóstico honesto', async () => {
+    const resBad = await fetch(`${baseUrl}/api/v1/live-production/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Activa la cámara e inicia la transmisión' })
+    });
+    assert.equal(resBad.status, 403);
+
+    const resOk = await fetch(`${baseUrl}/api/v1/live-production/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Analiza la calidad de mi transmisión y sugiere mejoras para OBS' })
+    });
+    assert.equal(resOk.status, 200);
+    const bodyOk = await resOk.json();
+    assert.equal(bodyOk.data.changesAppliedAutonomously, false);
+  });
+
+  await t.test('GET /api/v1/live-production/demonstration ejecuta los 12 escenarios obligatorios de producción en vivo con éxito', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/live-production/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.all12ScenariosPassed, true);
+    assert.equal(body.data.scenarios.scenario8_privateSceneAutomationBlocked, true);
+    assert.equal(body.data.scenarios.scenario9_emergencyStopRevoked.postStopKeyCode, 'STREAM_KEY_REVOKED');
   });
 
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {

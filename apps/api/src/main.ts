@@ -118,6 +118,7 @@ import { DisasterRecoveryEngine } from './disaster-recovery/disaster-recovery-en
 import { CreatorMonetizationEngine } from './creator-monetization/creator-monetization-engine.ts';
 import { CreatorMediaDamEngine } from './creator-media-dam/creator-media-dam-engine.ts';
 import { CreatorCommunityEngine } from './creator-community/creator-community-engine.ts';
+import { LiveProductionEngine } from './live-production/live-production-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const creatorDiscoveryEngine = CreatorDiscoveryEngine.getInstance();
@@ -135,22 +136,24 @@ const disasterRecoveryEngine = DisasterRecoveryEngine.getInstance();
 const creatorMonetizationEngine = CreatorMonetizationEngine.getInstance();
 const creatorMediaDamEngine = CreatorMediaDamEngine.getInstance();
 const creatorCommunityEngine = CreatorCommunityEngine.getInstance();
+const liveProductionEngine = LiveProductionEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
 const MAX_BODY_SIZE_BYTES = 1024 * 1024; // 1 MB límite estricto
 
-// Bucket de Rate-Limiting simple en memoria (120 req/min por IP)
+// Bucket de Rate-Limiting simple en memoria (120 req/min por IP estricto por defecto)
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
 
 function checkRateLimit(ip: string): boolean {
+  const maxReq = parseInt(process.env.RATE_LIMIT_MAX_PER_MIN || '120', 10);
   const now = Date.now();
   const record = rateLimitMap.get(ip);
   if (!record || now > record.resetAt) {
     rateLimitMap.set(ip, { count: 1, resetAt: now + 60000 });
     return true;
   }
-  if (record.count >= 120) {
+  if (record.count >= maxReq) {
     return false;
   }
   record.count += 1;
@@ -8186,6 +8189,55 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/creator-community/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: creatorCommunityEngine.runCreatorCommunityDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 71. Fase 69: AI Creator Live Show Production Studio 50.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/live-production/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: liveProductionEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/live-production/alerts/token' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const res = liveProductionEngine.emitVerifiedSandboxTokenAlert({
+            sessionId: body.sessionId || 'bses_demo',
+            operationId: body.operationId || `op_${Date.now()}`,
+            tokens: typeof body.tokens === 'number' ? body.tokens : 100,
+            sandboxConfirmed: Boolean(body.sandboxConfirmed)
+          });
+          sendJson(200, { status: 'ok', data: res });
+        } catch (err: any) {
+          sendJson(403, { status: 'error', code: 'UNVERIFIED_FINANCIAL_EVENT', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/live-production/overlays' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const ov = liveProductionEngine.createSecureOverlay(
+          body.ownerCreatorId || 'syn_live_69',
+          body.artistName || 'Valentina Luxe (Staging)'
+        );
+        sendJson(201, { status: 'ok', data: ov });
+        return;
+      }
+
+      if (pathname === '/api/v1/live-production/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = liveProductionEngine.consultAiProductionCopilot(
+          body.prompt || 'Analiza la calidad de mi transmisión y sugiere mejoras para OBS',
+          body.sessionId
+        );
+        sendJson(res.actionBlocked ? 403 : 200, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/live-production/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: liveProductionEngine.runLiveProductionDemonstration() });
         return;
       }
 
