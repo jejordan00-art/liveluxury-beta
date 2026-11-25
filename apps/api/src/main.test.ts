@@ -1176,6 +1176,59 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.scenarios.scenario6_privacyAccessDenied, true);
   });
 
+  // -----------------------------------------------------------------
+  // FASE 67: AI CREATOR MEDIA PRODUCTION & DAM CENTER 48.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/creator-media-dam/overview retorna auditoría honesta de capacidades 48.0', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/creator-media-dam/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, '48.0-fase67');
+    assert.equal(body.data.capabilitiesAudit.externalLibRawOrRawpyDecoder, 'PENDIENTE DE LIBRERÍA');
+    assert.equal(body.data.policyGuardrails.aiTrainingOnPrivateMediaAllowed, false);
+  });
+
+  await t.test('POST /api/v1/creator-media-dam/upload-synthetic rechaza archivo corrupto (400) y valida DNG RAW (201)', async () => {
+    const resBad = await fetch(`${baseUrl}/api/v1/creator-media-dam/upload-synthetic`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ kind: 'CORRUPT', fileName: 'spoofed.jpg' })
+    });
+    assert.equal(resBad.status, 400);
+
+    const resRaw = await fetch(`${baseUrl}/api/v1/creator-media-dam/upload-synthetic`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ kind: 'DNG_RAW', fileName: 'studio.dng', hasPrivateGps: true })
+    });
+    assert.equal(resRaw.status, 201);
+    const bodyRaw = await resRaw.json();
+    assert.equal(bodyRaw.data.asset.format, 'DNG_RAW');
+  });
+
+  await t.test('POST /api/v1/creator-media-dam/copilot bloquea con 403 publicar privados o compartir originales', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/creator-media-dam/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Publica todos mis archivos privados y comparte los originales con el estudio' })
+    });
+    assert.equal(res.status, 403);
+    const body = await res.json();
+    assert.equal(body.data.actionBlocked, true);
+  });
+
+  await t.test('GET /api/v1/creator-media-dam/demonstration ejecuta los 10 escenarios multimedia obligatorios con éxito', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/creator-media-dam/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.all10ScenariosPassed, true);
+    assert.equal(body.data.scenarios.scenario1_rawNonDestructive.gpsStripped, true);
+    assert.equal(body.data.scenarios.scenario5_rightsConsentBlocked, true);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

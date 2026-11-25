@@ -1,6 +1,3 @@
-# Centro de Revisión y Aprobación de Medios (HITL)
+# Flujo de Estados de Aprobación Multimedia
 
-## 1. Ciclo de Revisión de Entregables
-- Los archivos entregados quedan en estado `PENDING_REVIEW` con su hash criptográfico SHA-256 inmutable.
-- Un revisor humano calificado (`PRODUCER`, `ADMIN`) inspecciona la pieza y emite su veredicto: `APPROVED` o `CHANGES_REQUESTED`.
-- Prohibida la publicación autónoma por IA de contenido que no cuente con aprobación humana explícita.
+- Estados implementados: `SUBIDO`, `EN_VALIDACION`, `APROBADO_PARA_EDICION`, `EN_EDICION`, `PENDIENTE_DE_REVISION`, `APROBADO_POR_TITULAR`, `PREPARADO_PARA_PUBLICACION`, `PUBLICADO`, `ARCHIVADO`, `BLOQUEADO`.

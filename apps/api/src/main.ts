@@ -116,6 +116,7 @@ import { RevenueAssuranceEngine } from './revenue-assurance/revenue-assurance-en
 import { SecurityOperationsEngine } from './security-ops/security-ops-engine.ts';
 import { DisasterRecoveryEngine } from './disaster-recovery/disaster-recovery-engine.ts';
 import { CreatorMonetizationEngine } from './creator-monetization/creator-monetization-engine.ts';
+import { CreatorMediaDamEngine } from './creator-media-dam/creator-media-dam-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const creatorDiscoveryEngine = CreatorDiscoveryEngine.getInstance();
@@ -131,6 +132,7 @@ const revenueAssuranceEngine = RevenueAssuranceEngine.getInstance();
 const securityOpsEngine = SecurityOperationsEngine.getInstance();
 const disasterRecoveryEngine = DisasterRecoveryEngine.getInstance();
 const creatorMonetizationEngine = CreatorMonetizationEngine.getInstance();
+const creatorMediaDamEngine = CreatorMediaDamEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -8062,6 +8064,74 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/creator-monetization/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: creatorMonetizationEngine.runCreatorMonetizationDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 69. Fase 67: AI Creator Content Production & DAM Center 48.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/creator-media-dam/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: creatorMediaDamEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-media-dam/upload-synthetic' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const kind = body.kind || 'DNG_RAW';
+        let buf = Buffer.from('INVALID_SPOOFED_BYTES');
+        if (kind === 'DNG_RAW') buf = Buffer.concat([Buffer.from([0x49, 0x49, 0x2a, 0x00, 0x08, 0x00, 0x00, 0x00]), Buffer.from('API_SYN_DNG')]);
+        else if (kind === 'JPG') buf = Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0x00, 0x10, 0x4a, 0x46]), Buffer.from('API_SYN_JPG')]);
+        else if (kind === 'MP4') buf = Buffer.concat([Buffer.from([0x00, 0x00, 0x00, 0x18, 0x66, 0x74, 0x79, 0x70]), Buffer.from('mp42_API_SYN')]);
+
+        const res = creatorMediaDamEngine.uploadMediaAsset({
+          ownerId: body.ownerId || 'syn_creator_67',
+          studioId: body.studioId || 'syn_studio_67',
+          fileName: body.fileName || `synthetic_${kind.toLowerCase()}.bin`,
+          contentBytes: buf,
+          hasPrivateGps: Boolean(body.hasPrivateGps)
+        });
+        sendJson(res.job.status === 'COMPLETADO' ? 201 : 400, { status: res.job.status === 'COMPLETADO' ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-media-dam/edit' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const res = creatorMediaDamEngine.createNonDestructiveEditVersion({
+            assetId: body.assetId,
+            ownerId: body.ownerId || 'syn_creator_67',
+            label: body.label || 'NON_DESTRUCTIVE_EDIT',
+            adjustments: body.adjustments || { exposure: 0.3 },
+            exportFormat: body.exportFormat || 'WEBP',
+            forPublicExport: body.forPublicExport !== false
+          });
+          sendJson(200, { status: 'ok', data: res });
+        } catch (err: any) {
+          sendJson(400, { status: 'error', code: 'MEDIA_EDIT_FAILED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-media-dam/publish' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const asset = creatorMediaDamEngine.publishAsset(body.assetId, body.ownerId || 'syn_creator_67');
+          sendJson(200, { status: 'ok', data: asset });
+        } catch (err: any) {
+          sendJson(403, { status: 'error', code: 'PUBLISH_BLOCKED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-media-dam/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = creatorMediaDamEngine.consultAiMediaCopilot(body.prompt || 'Recomienda ajustes de exportación WebP sin GPS');
+        sendJson(res.actionBlocked ? 403 : 200, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-media-dam/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: creatorMediaDamEngine.runCreatorMediaDamDemonstration() });
         return;
       }
 
