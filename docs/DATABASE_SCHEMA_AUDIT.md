@@ -1,13 +1,20 @@
-# Database Schema & Data Integrity Audit 31.0
+# Auditoría de Esquemas y Persistencia Sandbox/SQLite sin Cambios Destructivos
 
-## 1. Esquema y Persistencia
-La plataforma opera con un esquema híbrido de alto rendimiento en PostgreSQL para producción y SQLite atómico para entornos de desarrollo y pruebas.
+- **Fase:** 73 — AI Platform Code Refactoring, Technical Debt Elimination & Architecture Optimization Center 54.0
+- **Motor:** `ArchitectureOptimizationEngine` (`apps/api/src/architecture-optimization/architecture-optimization-engine.ts`)
+- **Refactorización Real Verificada:** `apps/api/src/http/http-transport-helpers.ts` integrado en `apps/api/src/main.ts`
+- **Rutas API:** `/api/v1/architecture-optimization/*`
+- **Interfaz UI:** `#view-architecture-optimization` (Atajo `Alt+1`)
 
-- **Tablas Auditadas:**
-  - `users`: Identidad, contraseñas hash (Argon2/bcrypt), roles RBAC y marcas de consentimiento 18+.
-  - `wallets`: Billeteras con saldo en tokens y aislamiento estricto de cuentas.
-  - `ledger_transactions`: Registro inmutable de doble partida contable (debe y haber).
-  - `kyc_records`: Documentación de identidad firmada con HMAC-SHA256 y marcas de cumplimiento 2257.
-  - `stream_sessions`: Registro de sesiones de transmisión, bitrate, calidades ABR y espectadores concurrentes.
-  - `contracts`: Acuerdos legales entre creadores y estudios con hashes inmutables y cláusulas de revocación voluntaria.
-  - `audit_logs`: Trazabilidad inmutable de acciones administrativas.
+## Evidencia Real del Repositorio
+- **Archivos TS auditados:** 144 fuentes (71,974 líneas) y 124 suites de prueba (`scripts/audit_repo_fase_73.py`).
+- **Dependencias circulares:** `0` (verificadas por DFS).
+- **Dependencias npm externas:** `0` (runtime nativo Node.js).
+- **Defecto real resuelto (`TD-73-001`):** `parseJsonBody()` era invocado 269 veces en `main.ts` sin declaración local mientras `readJsonBody()` existía en línea 292. Se extrajo `readJsonBodyCanonical` a `apps/api/src/http/http-transport-helpers.ts` y se enlazó el alias retrocompatible `parseJsonBody = readJsonBody`.
+
+## Guardrails de Seguridad y Honestidad
+- `technicalDebtFullyEliminatedClaimed = false`
+- `autoRewritePlatformAllowed = false`
+- `aiCanSelfApproveRefactor = false`
+- `autoDeployOnRefactorAllowed = false`
+- `fabricatedPerformanceGainsClaimed = false`

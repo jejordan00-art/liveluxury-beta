@@ -122,6 +122,8 @@ import { LiveProductionEngine } from './live-production/live-production-engine.t
 import { StreamingNetworkEngine } from './streaming-network/streaming-network-engine.ts';
 import { IdentityConsentEngine } from './identity-consent/identity-consent-engine.ts';
 import { QaCertificationEngine } from './qa-certification/qa-certification-engine.ts';
+import { ArchitectureOptimizationEngine } from './architecture-optimization/architecture-optimization-engine.ts';
+import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const creatorDiscoveryEngine = CreatorDiscoveryEngine.getInstance();
@@ -143,27 +145,16 @@ const liveProductionEngine = LiveProductionEngine.getInstance();
 const streamingNetworkEngine = StreamingNetworkEngine.getInstance();
 const identityConsentEngine = IdentityConsentEngine.getInstance();
 const qaCertificationEngine = QaCertificationEngine.getInstance();
+const architectureOptimizationEngine = ArchitectureOptimizationEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
 const MAX_BODY_SIZE_BYTES = 1024 * 1024; // 1 MB límite estricto
 
-// Bucket de Rate-Limiting simple en memoria (120 req/min por IP estricto por defecto)
-const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
-
+// Fase 73 Real Refactoring: Rate-Limiter canónico extraído a http-transport-helpers.ts
+const rateLimitBucket = new RateLimitBucket();
 function checkRateLimit(ip: string): boolean {
-  const maxReq = parseInt(process.env.RATE_LIMIT_MAX_PER_MIN || '120', 10);
-  const now = Date.now();
-  const record = rateLimitMap.get(ip);
-  if (!record || now > record.resetAt) {
-    rateLimitMap.set(ip, { count: 1, resetAt: now + 60000 });
-    return true;
-  }
-  if (record.count >= maxReq) {
-    return false;
-  }
-  record.count += 1;
-  return true;
+  return rateLimitBucket.check(ip);
 }
 
 export async function bootstrap(customPort?: number) {
@@ -259,14 +250,8 @@ export async function bootstrap(customPort?: number) {
       return;
     }
 
-    // Cabeceras de seguridad y CORS restringido
-    const allowedOrigin = process.env.CORS_ORIGIN || (process.env.NODE_ENV === 'production' ? 'https://liveluxury.co' : '*');
-    res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
-    res.setHeader('X-Content-Type-Options', 'nosniff');
-    res.setHeader('X-Frame-Options', 'DENY');
-    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    // Cabeceras de seguridad y CORS restringido (Fase 73: helper canónico)
+    applySecurityHeaders(res);
 
     if (req.method === 'OPTIONS') {
       res.writeHead(204);
@@ -288,34 +273,13 @@ export async function bootstrap(customPort?: number) {
       }
     }
 
-    // Lector de body seguro con límite de tamaño
-    const readJsonBody = async (): Promise<any> => {
-      return new Promise((resolve, reject) => {
-        let data = '';
-        let size = 0;
-        req.on('data', chunk => {
-          size += chunk.length;
-          if (size > MAX_BODY_SIZE_BYTES) {
-            req.destroy(new Error('PAYLOAD_TOO_LARGE'));
-            return;
-          }
-          data += chunk;
-        });
-        req.on('end', () => {
-          try {
-            resolve(data ? JSON.parse(data) : {});
-          } catch {
-            reject(new Error('INVALID_JSON'));
-          }
-        });
-        req.on('error', reject);
-      });
-    };
+    // Fase 73 Real Refactoring: Lector de body canónico + alias retrocompatible parseJsonBody (corrige 269 rutas POST)
+    const readJsonBody = (): Promise<any> => readJsonBodyCanonical(req, MAX_BODY_SIZE_BYTES);
+    const parseJsonBody = readJsonBody;
 
-    // Helper de respuesta JSON
+    // Helper de respuesta JSON canónico
     const sendJson = (status: number, body: any, extraHeaders?: Record<string, string>) => {
-      res.writeHead(status, { 'Content-Type': 'application/json', ...(extraHeaders || {}) });
-      res.end(JSON.stringify(body));
+      sendJsonCanonical(res, status, body, extraHeaders);
     };
 
     try {
@@ -8389,6 +8353,48 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/qa-certification/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: qaCertificationEngine.runQaCertificationDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 75. Fase 73: AI Code Refactoring & Architecture Optimization 54.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/architecture-optimization/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: architectureOptimizationEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/architecture-optimization/debt' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: architectureOptimizationEngine.getTechnicalDebtRegistry() });
+        return;
+      }
+
+      if (pathname === '/api/v1/architecture-optimization/impact' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = architectureOptimizationEngine.analyzeRefactoringImpact({
+          targetModule: body.targetModule || 'apps/api/src/main.ts',
+          affectedFiles: Array.isArray(body.affectedFiles) ? body.affectedFiles : ['apps/api/src/main.ts'],
+          affectedApiContracts: Array.isArray(body.affectedApiContracts) ? body.affectedApiContracts : [],
+          touchesFinancialSemantics: Boolean(body.touchesFinancialSemantics),
+          touchesConsentOrAgeControls: Boolean(body.touchesConsentOrAgeControls),
+          touchesMultiTenantIsolation: Boolean(body.touchesMultiTenantIsolation),
+          touchesStreamingProtocols: Boolean(body.touchesStreamingProtocols)
+        });
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/architecture-optimization/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = architectureOptimizationEngine.consultAiRefactoringCopilot(
+          body.prompt || 'Analiza este módulo, identifica duplicaciones confirmadas y prepara una refactorización pequeña sin modificar el comportamiento público'
+        );
+        sendJson(res.actionBlocked ? 403 : 200, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/architecture-optimization/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: architectureOptimizationEngine.runRefactoringLabDemonstration() });
         return;
       }
 

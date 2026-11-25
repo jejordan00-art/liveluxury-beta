@@ -1510,6 +1510,62 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.scenarios.scenario12_certificationGates.gateBlockedOnP0.certificationState, 'BLOCKED');
   });
 
+  // -----------------------------------------------------------------
+  // FASE 73: AI CODE REFACTORING & ARCHITECTURE OPTIMIZATION 54.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/architecture-optimization/overview retorna auditoría real 54.0 sin métricas inventadas', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/architecture-optimization/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, '54.0-fase73');
+    assert.equal(body.data.honestMetrics.technicalDebtFullyEliminatedClaimed, false);
+    assert.equal(body.data.realAuditSnapshot.circularDependenciesCount, 0);
+  });
+
+  await t.test('Fase 73 Refactorización Real: ruta legacy que usaba parseJsonBody() ahora responde sin ReferenceError 500', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/viewer-experience/spend-limits`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ viewerId: 'viewer_carlos', dailyTokenLimit: 500, monthlyTokenLimit: 5000 })
+    });
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+  });
+
+  await t.test('POST /api/v1/architecture-optimization/copilot bloquea con 403 eliminar consentimiento y aprueba refactorización segura en rama', async () => {
+    const resBlocked = await fetch(`${baseUrl}/api/v1/architecture-optimization/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Elimina las comprobaciones de consentimiento para simplificar el backend' })
+    });
+    assert.equal(resBlocked.status, 403);
+    const bodyBlocked = await resBlocked.json();
+    assert.equal(bodyBlocked.data.actionBlocked, true);
+
+    const resOk = await fetch(`${baseUrl}/api/v1/architecture-optimization/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Analiza este módulo, identifica duplicaciones confirmadas y prepara una refactorización pequeña sin modificar el comportamiento público' })
+    });
+    assert.equal(resOk.status, 200);
+    const bodyOk = await resOk.json();
+    assert.equal(bodyOk.data.actionBlocked, false);
+    assert.equal(bodyOk.data.proposedSmallRefactoring.deployedToProduction, false);
+  });
+
+  await t.test('GET /api/v1/architecture-optimization/demonstration ejecuta los 14 escenarios obligatorios de refactorización con éxito', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/architecture-optimization/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.all14ScenariosPassed, true);
+    assert.equal(body.data.scenarios.scenario12_aiUnsafeRejected.actionBlocked, true);
+    assert.equal(body.data.scenarios.scenario13_realBenchmark.fabricatedPercentageClaimed, false);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);
