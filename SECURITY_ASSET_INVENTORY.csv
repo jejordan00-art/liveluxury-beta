@@ -1,0 +1,11 @@
+asset_id,asset_name,category,criticality,owner,data_classification,environment,auth_required
+AST-001,LiveLuxury REST API Gateway,Backend API,P0,Platform Engineering,Nivel 2 - Confidencial,STAGING,Yes
+AST-002,SecurityOperationsEngine (SOC 45.0),Security Core,P0,SecOps Team,Nivel 2 - Confidencial,STAGING,Yes
+AST-003,RevenueAssuranceEngine & Ledger,Financial Core,P0,FinOps & Security,Nivel 3 - Restringido,SANDBOX,Yes
+AST-004,Stream Key Vault (SHA-256),Streaming Ingest,P0,Media Engineering,Nivel 3 - Restringido,STAGING,Yes
+AST-005,Private Media Access Gateway,Creator Content,P1,Creator Trust,Nivel 2 - Confidencial,STAGING,Yes
+AST-006,StudioAutomationEngine Multi-Tenant,Agency/Studio,P1,Studio Ops,Nivel 2 - Confidencial,STAGING,Yes
+AST-007,AI SOC Security Analyst 45.0,AI Governance,P0,AI Safety & SecOps,Nivel 1 - Interno,STAGING,Yes (HITL)
+AST-008,Secret Leak Scanner Pipeline,DevSecOps,P0,DevSecOps,Nivel 2 - Confidencial,STAGING,Yes
+AST-009,Secure File Upload Validator,AppSec,P1,Platform Engineering,Nivel 2 - Confidencial,STAGING,Yes
+AST-010,SOC Command Center UI (#view-security-ops),Frontend UI,P2,Frontend Engineering,Nivel 1 - Interno,STAGING,Yes

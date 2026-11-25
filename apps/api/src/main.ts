@@ -113,6 +113,7 @@ import { MasterGoLiveCertificationEngine } from './go-live-certification/go-live
 import { ControlledLaunchReliabilityEngine } from './launch-reliability/launch-reliability-engine.ts';
 import { PlatformGrowthScalingEngine } from './platform-growth/platform-growth-engine.ts';
 import { RevenueAssuranceEngine } from './revenue-assurance/revenue-assurance-engine.ts';
+import { SecurityOperationsEngine } from './security-ops/security-ops-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const creatorDiscoveryEngine = CreatorDiscoveryEngine.getInstance();
@@ -125,6 +126,7 @@ const masterCertificationEngine = MasterGoLiveCertificationEngine.getInstance();
 const launchReliabilityEngine = ControlledLaunchReliabilityEngine.getInstance();
 const platformGrowthEngine = PlatformGrowthScalingEngine.getInstance();
 const revenueAssuranceEngine = RevenueAssuranceEngine.getInstance();
+const securityOpsEngine = SecurityOperationsEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -7853,6 +7855,66 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/revenue-assurance/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: revenueAssuranceEngine.runRevenueAssuranceDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 66. Fase 64: AI Security Operations & Threat Defense 45.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/security-ops/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: securityOpsEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/security-ops/events' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = securityOpsEngine.ingestSecurityEvent({
+          service: body.service || 'api-gateway',
+          eventType: body.eventType || 'AUTH_LOGIN_FAILED',
+          severity: body.severity || 'P2',
+          pseudonymousActorId: body.pseudonymousActorId || 'syn_actor_api',
+          resource: body.resource || '/api/v1/auth/login',
+          rawDetails: body.rawDetails || {},
+          isSyntheticTestEvent: body.isSyntheticTestEvent !== false
+        });
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/security-ops/stream-keys/validate' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = securityOpsEngine.validateStreamKeyForIngest(body.rawKey || '');
+        sendJson(res.allowed ? 200 : 403, { status: res.allowed ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/security-ops/secrets/scan' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = securityOpsEngine.scanTextForSecretLeaks(body.sourceRef || 'api_payload', body.content || '');
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/security-ops/uploads/validate' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = securityOpsEngine.validateFileUploadSecurity({
+          fileName: body.fileName || 'unknown.bin',
+          mimeType: body.mimeType || 'application/octet-stream',
+          sizeBytes: typeof body.sizeBytes === 'number' ? body.sizeBytes : 0
+        });
+        sendJson(res.allowed ? 200 : 400, { status: res.allowed ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/security-ops/analyst' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = securityOpsEngine.consultAiSocAnalyst(body.prompt || 'Resumen de alertas SOC');
+        sendJson(res.actionBlocked ? 403 : 200, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/security-ops/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: securityOpsEngine.runSecurityOpsDemonstration() });
         return;
       }
 
