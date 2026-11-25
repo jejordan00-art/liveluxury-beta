@@ -1,0 +1,7 @@
+id,area,severity,type,title,status,owner,evidence_ref
+BLK-EXT-001,Pagos y Retiros Internacionales,P0,EXTERNAL_VENDOR_BLOCKER,Contratos comerciales pendientes con pasarelas compatibles con industria adulta (CCBill/Segpay/Paxum/Cosmo),OPEN_BLOCKER,Direccion Comercial y Finanzas,docs/PAYMENT_PROCESSOR_ACCEPTANCE.md
+BLK-LEG-002,Cumplimiento Legal Privacidad e Impuestos,P0,LEGAL_COMPLIANCE_BLOCKER,Validacion juridica y fiscal formal pendiente (Ley 1581 / 18 USC 2257 / HB1181 / LGPD / GDPR / IVA),OPEN_BLOCKER,Asesoria Juridica y Contable,docs/PRIVACY_DATA_PROTECTION_AUDIT.md
+BLK-INF-003,Infraestructura Productiva y Streaming SFU/TURN,P1,INFRASTRUCTURE_BLOCKER,Cluster productivo dedicado (PostgreSQL gestionado / Redis / SFU / TURN / CDN firmada) pendiente de aprovisionamiento,OPEN_BLOCKER,DevOps y SRE Lead,docs/INFRASTRUCTURE_ACCEPTANCE.md
+BLK-KYC-004,Verificacion de Edad e Identidad (KYC),P1,EXTERNAL_VENDOR_BLOCKER,Integracion productiva con proveedor KYC/Liveness certificado actualmente en modo SANDBOX_MANUAL,OPEN_BLOCKER,Trust & Safety / Identity Lead,docs/CREATOR_IDENTITY_CERTIFICATION.md
+BLK-OPS-005,Soporte Humano 24/7 y Moderacion On-Call,P1,STAFFING_BLOCKER,Personal humano 24/7 para Trust & Safety y soporte aun no contratado en turno real,OPEN_BLOCKER,Operaciones y RRHH,docs/CUSTOMER_SUPPORT_ACCEPTANCE.md
+DEF-CODE-000,Codigo Fuente Monorepo (Fases 0-60),P3,CODE_DEFECT,Cero defectos criticos P0/P1 abiertos en la suite automatizada Node.js + Python,CLOSED,Ingenieria Full Stack,docs/MASTER_E2E_ACCEPTANCE_REPORT.md

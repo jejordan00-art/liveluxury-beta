@@ -1,0 +1,18 @@
+phase,domain,components_real,tests_status,classification,external_dependency,evidence_ref
+0,Core Access & Session Ledger,src/core/ + apps/api/src/ledger,PASS,VERIFICADO,Ninguna en staging,docs/PROJECT_STATE.md
+1-5,Env Security / Design WCAG / Directory / Favorites,packages/ + apps/api/src/creators,PASS,VERIFICADO,Ninguna en staging,docs/FRONTEND_CERTIFICATION.md
+6-10,SRE NOC / Rooms / Compliance 18+ KYC,apps/api/src/compliance + apps/api/src/admin,PASS,VERIFICADO,Contrato proveedor KYC productivo,docs/AGE_VERIFICATION_ACCEPTANCE.md
+11-17,Creators / Trust & Safety / Smart Comm / Viewer Exp / Admin,apps/api/src/trust-safety + communication + viewer-experience,PASS,VERIFICADO,Personal humano moderacion 24/7,docs/TRUST_SAFETY_ACCEPTANCE.md
+18-24,Python AI Service / OBS / Pilot Rollout / Security QA,apps/ai-service + apps/api/src/obs + security-audit,PASS,VERIFICADO,Clúster productivo AI/SFU,docs/AI_AGENT_SECURITY_REPORT.md
+25-33,Creator OS / Media / Monetization / Identity Shield / Growth,apps/api/src/creator-os + identity-shield + growth,PASS,VERIFICADO,Proveedor KYC real,docs/CREATOR_OS_ACCEPTANCE.md
+34-40,Academy / Business Suite / Agency Talent / Content Hub,apps/api/src/academy + business-suite + agency-talent,PASS,VERIFICADO,Revision contractual externa,docs/STUDIO_AGENCY_ACCEPTANCE.md
+41-46,Data Governance / Financial Risk / Global Payments / Mobile PWA,apps/api/src/data-governance + global-payments + mobile,PASS,BLOQUEADO POR PROVEEDOR,Contratos CCBill/Segpay/Paxum,docs/PAYMENT_PROCESSOR_ACCEPTANCE.md
+47-49,Launch Readiness / Controlled Beta / Production Ops,apps/api/src/launch-readiness + controlled-beta + production-ops,PASS,BLOQUEADO POR INFRAESTRUCTURA,Hosting productivo dedicado,docs/INFRASTRUCTURE_ACCEPTANCE.md
+50-52,Master Consolidation / Codebase Intel / Enterprise BI,apps/api/src/master-consolidation + codebase-intel + business-intelligence,PASS,VERIFICADO,Datos reales de produccion,docs/ARCHITECTURE_ACCEPTANCE_REPORT.md
+53,Creator Content Protection & Anti-Piracy 34.0,apps/api/src/content-protection,PASS,VERIFICADO,CDN firmada en produccion,docs/CONSENT_RIGHTS_ACCEPTANCE.md
+54,AI Creator Discovery & Ethical Search 35.0,apps/api/src/discovery,PASS,VERIFICADO,Ninguna en staging,docs/CREATOR_DISCOVERY_ACCEPTANCE.md
+55,AI Creator Live Growth Studio 36.0,apps/api/src/growth,PASS,VERIFICADO,Ninguna en staging,docs/CREATOR_OS_ACCEPTANCE.md
+56,AI Creator Studio Automation 37.0,apps/api/src/studio-automation,PASS,VERIFICADO,Ninguna en staging,docs/STUDIO_AGENCY_ACCEPTANCE.md
+57,AI Real-Time Translation & Multilingual Hub 38.0,apps/api/src/translation,PASS,VERIFICADO,Claves API DeepL/ASR en produccion,docs/TRANSLATION_SUBTITLE_ACCEPTANCE.md
+58,Global Localization & Regional Compliance 39.0,apps/api/src/global-expansion,PASS,BLOQUEADO POR CUMPLIMIENTO,Dictamen legal/fiscal por pais,docs/INTERNATIONAL_READINESS_REPORT.md
+59,AI Customer Support & Creator Care Center 40.0,apps/api/src/customer-support,PASS,VERIFICADO,Personal humano 24/7 en turno real,docs/CUSTOMER_SUPPORT_ACCEPTANCE.md

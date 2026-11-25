@@ -830,6 +830,49 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.scenario3_creatorProtectionFlow.aiAutonomousCloseP0Blocked, true);
   });
 
+  // -----------------------------------------------------------------
+  // FASE 60: MASTER GO-LIVE CERTIFICATION CENTER 41.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/go-live-certification/overview retorna inventario forense 41.0 honesto', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/go-live-certification/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, '41.0-fase60');
+    assert.equal(body.data.repositoryForensics.realPaymentsStatus, 'HARD_LOCKED_403_RULE_7');
+    assert.equal(body.data.repositoryForensics.human247SupportVerified, false);
+  });
+
+  await t.test('GET /api/v1/go-live-certification/defects expone bloqueadores P0/P1 externos sin maquillar', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/go-live-certification/defects`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.ok(Array.isArray(body.data));
+    assert.ok(body.data.some((d: any) => d.id === 'BLK-EXT-001' && d.severity === 'P0'));
+    assert.ok(body.data.some((d: any) => d.id === 'BLK-LEG-002' && d.severity === 'P0'));
+  });
+
+  await t.test('GET /api/v1/go-live-certification/go-no-go dictamina NO_GO producción y bloquea firma autónoma IA', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/go-live-certification/go-no-go`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.data.technicalStagingDecision, 'CONDITIONAL_GO_STAGING');
+    assert.equal(body.data.commercialProductionDecision, 'NO_GO');
+    assert.equal(body.data.aiCanApproveProductionLaunch, false);
+    assert.equal(body.data.requiresHumanExecutiveSignOff, true);
+  });
+
+  await t.test('GET /api/v1/go-live-certification/acceptance-lab ejecuta las 12 pruebas técnicas obligatorias en aislamiento', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/go-live-certification/acceptance-lab`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.totalTests, 12);
+    assert.equal(body.data.passedTests, 12);
+    assert.equal(body.data.productionActivated, false);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

@@ -109,6 +109,7 @@ import { StudioAutomationEngine } from './studio-automation/studio-automation-en
 import { TranslationHubEngine } from './translation/translation-hub-engine.ts';
 import { GlobalExpansionCenterEngine } from './global-expansion/global-expansion-engine.ts';
 import { CustomerSupportCenterEngine } from './customer-support/customer-support-engine.ts';
+import { MasterGoLiveCertificationEngine } from './go-live-certification/go-live-certification-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const creatorDiscoveryEngine = CreatorDiscoveryEngine.getInstance();
@@ -117,6 +118,7 @@ const studioAutomationEngine = StudioAutomationEngine.getInstance();
 const translationHubEngine = TranslationHubEngine.getInstance();
 const globalExpansionEngine = GlobalExpansionCenterEngine.getInstance();
 const customerSupportEngine = CustomerSupportCenterEngine.getInstance();
+const masterCertificationEngine = MasterGoLiveCertificationEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -7595,6 +7597,34 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/customer-support/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: customerSupportEngine.runCustomerSupportDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 62. Fase 60: Master Go-Live Certification Center 41.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/go-live-certification/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: masterCertificationEngine.getCertificationOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/go-live-certification/defects' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: masterCertificationEngine.getDefectsAndBlockers() });
+        return;
+      }
+
+      if (pathname === '/api/v1/go-live-certification/areas' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: masterCertificationEngine.getAreaEvaluations() });
+        return;
+      }
+
+      if (pathname === '/api/v1/go-live-certification/go-no-go' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: masterCertificationEngine.evaluateFinalGoNoGo() });
+        return;
+      }
+
+      if (pathname === '/api/v1/go-live-certification/acceptance-lab' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: masterCertificationEngine.runMasterAcceptanceLab() });
         return;
       }
 

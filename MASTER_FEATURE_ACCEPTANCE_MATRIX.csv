@@ -1,0 +1,13 @@
+id,phase,feature,module,endpoint,env_tested,test_type,result,status
+F-01,3/10,Registro y Gatekeeper 18+ CO,compliance,/api/v1/compliance/age-region,ISOLATED_STAGING,Unit+HTTP,PASS,VERIFICADO
+F-02,10/16,KYC Creadora y Bloqueo sin KYC,global-expansion,/api/v1/global-expansion/eligibility/check,ISOLATED_STAGING,Unit+HTTP,PASS,BLOQUEADO POR PROVEEDOR
+F-03,0/45,Ledger USD $0.05/token e Inmutabilidad,ledger+global-expansion,/api/v1/global-expansion/sandbox/purchase,ISOLATED_STAGING,Unit+HTTP,PASS,VERIFICADO
+F-04,45/58,Pagos Reales Dinero Real,global-payments,HARD_LOCKED_403,ISOLATED_STAGING,Unit+HTTP,BLOCKED_AS_REQUIRED,BLOQUEADO POR PROVEEDOR
+F-05,53,Derechos Consentimiento y URLs Firmadas,content-protection,/api/v1/content-protection/signed-url/generate,ISOLATED_STAGING,Unit+HTTP,PASS,VERIFICADO
+F-06,54,Buscador Etico y Explicabilidad,discovery,/api/v1/discovery/search,ISOLATED_STAGING,Unit+HTTP,PASS,VERIFICADO
+F-07,56,Aislamiento Multi-Tenant Estudios,studio-automation,/api/v1/studio-automation/studios,ISOLATED_STAGING,Unit+HTTP,PASS,VERIFICADO
+F-08,57,Traduccion Bidireccional y Subtitulos ASR,translation,/api/v1/translation/demonstration,ISOLATED_STAGING,Unit+HTTP,PASS,VERIFICADO
+F-09,58,Anti-Bypass Territorial en Backend,global-expansion,/api/v1/global-expansion/eligibility/check,ISOLATED_STAGING,Unit+HTTP,PASS,BLOQUEADO POR CUMPLIMIENTO
+F-10,59,Creator Care Confidencial (403 Estudios),customer-support,/api/v1/customer-support/tickets,ISOLATED_STAGING,Unit+HTTP,PASS,VERIFICADO
+F-11,59,AI Permission Gate Nivel 5 + Anti-Injection,customer-support,/api/v1/customer-support/ai-gate/evaluate,ISOLATED_STAGING,Unit+HTTP,PASS,VERIFICADO
+F-12,60,Master Acceptance Lab 12 Pruebas + GO/NO-GO,go-live-certification,/api/v1/go-live-certification/acceptance-lab,ISOLATED_STAGING,Unit+HTTP,PASS,VERIFICADO
