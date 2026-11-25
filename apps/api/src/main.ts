@@ -114,6 +114,7 @@ import { ControlledLaunchReliabilityEngine } from './launch-reliability/launch-r
 import { PlatformGrowthScalingEngine } from './platform-growth/platform-growth-engine.ts';
 import { RevenueAssuranceEngine } from './revenue-assurance/revenue-assurance-engine.ts';
 import { SecurityOperationsEngine } from './security-ops/security-ops-engine.ts';
+import { DisasterRecoveryEngine } from './disaster-recovery/disaster-recovery-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const creatorDiscoveryEngine = CreatorDiscoveryEngine.getInstance();
@@ -127,6 +128,7 @@ const launchReliabilityEngine = ControlledLaunchReliabilityEngine.getInstance();
 const platformGrowthEngine = PlatformGrowthScalingEngine.getInstance();
 const revenueAssuranceEngine = RevenueAssuranceEngine.getInstance();
 const securityOpsEngine = SecurityOperationsEngine.getInstance();
+const disasterRecoveryEngine = DisasterRecoveryEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -7915,6 +7917,71 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/security-ops/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: securityOpsEngine.runSecurityOpsDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 67. Fase 65: Enterprise Disaster Recovery & Chaos Center 46.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/disaster-recovery/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: disasterRecoveryEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/disaster-recovery/services' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: disasterRecoveryEngine.listCriticalServices() });
+        return;
+      }
+
+      if (pathname === '/api/v1/disaster-recovery/degradation/evaluate' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = disasterRecoveryEngine.evaluateGracefulDegradation({
+          failedServiceId: body.failedServiceId || 'ai-recommendations',
+          attemptDisableAgeOrAuth: Boolean(body.attemptDisableAgeOrAuth)
+        });
+        sendJson(res.allowed ? 200 : 403, { status: res.allowed ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/disaster-recovery/chaos/run' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = disasterRecoveryEngine.validateAndRunChaosExperiment({
+          experimentId: body.experimentId || `chaos_${Date.now()}`,
+          hypothesis: body.hypothesis || 'Controlled staging resilience test',
+          targetService: body.targetService || 'api-staging',
+          environment: body.environment || 'STAGING',
+          ownerId: body.ownerId || 'sre_human',
+          humanApproved: Boolean(body.humanApproved),
+          killSwitchReady: Boolean(body.killSwitchReady),
+          maxDurationSeconds: typeof body.maxDurationSeconds === 'number' ? body.maxDurationSeconds : 60,
+          blastRadius: body.blastRadius || 'SINGLE_SYNTHETIC_SERVICE'
+        });
+        sendJson(res.allowed ? 200 : 403, { status: res.allowed ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/disaster-recovery/backups/restore-lab' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const bkp = disasterRecoveryEngine.createSyntheticBackup(
+          body.system || 'synthetic_lab_db',
+          Array.isArray(body.records) ? body.records : [{ id: 'syn_1', ok: true }]
+        );
+        const restored = disasterRecoveryEngine.restoreBackupInIsolatedLab(bkp.backupId);
+        sendJson(200, { status: 'ok', data: { backupId: bkp.backupId, sha256Hash: bkp.sha256Hash, ...restored } });
+        return;
+      }
+
+      if (pathname === '/api/v1/disaster-recovery/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = disasterRecoveryEngine.consultAiDrCopilot(
+          body.prompt || 'La base de datos presenta errores y el streaming está degradado. Analiza las dependencias y prepara una propuesta'
+        );
+        sendJson(res.actionBlocked ? 403 : 200, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/disaster-recovery/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: disasterRecoveryEngine.runDisasterRecoveryDemonstration() });
         return;
       }
 

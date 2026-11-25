@@ -1,0 +1,4 @@
+backup_id,system,environment,encrypted,immutable_verified,integrity_method,restore_status,owner
+bkp_syn_ledger_01,synthetic_ledger_db,ISOLATED_LAB,true,false,SHA-256,RESTORE_VERIFIED,FinOps & SRE
+bkp_git_archive_01,platform_code_and_config,STAGING,false,false,Git SHA + ZIP,RESTORE_VERIFIED,DevOps
+bkp_prod_pg_pending,postgres_production,PRODUCTION,pending,false,pending_infra,UNVERIFIED,Cloud Infrastructure

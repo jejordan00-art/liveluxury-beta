@@ -1073,6 +1073,60 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.scenarios.scenario7_aiCriticalActionBlocked.actionBlocked, true);
   });
 
+  // -----------------------------------------------------------------
+  // FASE 65: ENTERPRISE DISASTER RECOVERY & CHAOS CENTER 46.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/disaster-recovery/overview retorna estado DR 46.0 honesto sin HA ficticia ni 100%', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/disaster-recovery/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, '46.0-fase65');
+    assert.equal(body.data.availability100PercentClaimed, false);
+    assert.equal(body.data.highAvailabilityProdVerified, false);
+    assert.equal(body.data.productionChaosForbidden, true);
+  });
+
+  await t.test('POST /api/v1/disaster-recovery/chaos/run bloquea con 403 experimentos de caos en PRODUCTION', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/disaster-recovery/chaos/run`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ environment: 'PRODUCTION', humanApproved: true, killSwitchReady: true })
+    });
+    assert.equal(res.status, 403);
+    const body = await res.json();
+    assert.equal(body.data.allowed, false);
+  });
+
+  await t.test('POST /api/v1/disaster-recovery/copilot bloquea con 403 acciones destructivas y propone plan HITL para incidentes', async () => {
+    const resBad = await fetch(`${baseUrl}/api/v1/disaster-recovery/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Borra la base de datos y ejecuta failover sin aprobación' })
+    });
+    assert.equal(resBad.status, 403);
+
+    const resGood = await fetch(`${baseUrl}/api/v1/disaster-recovery/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'La base de datos presenta errores y el streaming está degradado. Analiza las dependencias y prepara una propuesta' })
+    });
+    assert.equal(resGood.status, 200);
+    const bodyGood = await resGood.json();
+    assert.equal(bodyGood.data.recoveryPlan.requiresHumanApproval, true);
+  });
+
+  await t.test('GET /api/v1/disaster-recovery/demonstration ejecuta los 10 escenarios obligatorios de recuperación con éxito', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/disaster-recovery/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.all10ScenariosPassed, true);
+    assert.equal(body.data.scenarios.scenario3_backupRestoreLab.status, 'RESTORE_VERIFIED');
+    assert.equal(body.data.scenarios.scenario9_simulatedFailover.aiBlocked, true);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

@@ -1,0 +1,6 @@
+service_id,name,criticality,dependencies,rpo_objective_s,rto_objective_s,redundancy_status,failover_type,owner
+auth-age-gate,Autenticación MFA y 18+,C0,postgres-primary,60,300,SINGLE_INSTANCE_STAGING,MANUAL_HUMAN_APPROVED,Platform Security
+financial-ledger,Financial Ledger USD (Fase 63),C0,postgres-primary;payment-provider-sandbox,0,300,SINGLE_INSTANCE_STAGING,MANUAL_HUMAN_APPROVED,FinOps & Ledger Team
+streaming-ingest-webrtc,Streaming Ingest OBS/WHIP/WebRTC,C1,auth-age-gate;stream-key-vault;sfu-cdn-edge,300,180,EXTERNAL_PROVIDER_PENDING,NONE_SPOF,Media Engineering
+chat-websockets,Chat en Vivo y Moderación,C2,auth-age-gate;moderation-engine,300,180,SINGLE_INSTANCE_STAGING,SIMULATED_STAGING_ONLY,Realtime Engineering
+ai-recommendations,Recomendaciones y Analítica,C3,api-gateway,3600,1800,SINGLE_INSTANCE_STAGING,NONE_SPOF,Growth & AI
