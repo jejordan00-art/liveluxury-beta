@@ -1,8 +1,17 @@
 # Estado del proyecto
 
-Fase actual: **74 (FINALIZADA — AI PLATFORM RELEASE ENGINEERING, DEPLOYMENT AUTOMATION & PRODUCTION CHANGE GOVERNANCE CENTER 55.0)**. Subtarea completada: **74 (AI Platform Release Engineering, Deployment Automation & Production Change Governance Center 55.0 - D212)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 74 — CI/Staging: OPERATIVA Y VERIFICADA / STAGING_VALIDATED | Producción Real: BLOCKED/PENDING_APPROVAL — 1,451 tests pasando)**.
+Fase actual: **75 (FINALIZADA — AI PLATFORM INFRASTRUCTURE FINOPS, CLOUD COST INTELLIGENCE & SUSTAINABLE SCALING CENTER 56.0)**. Subtarea completada: **75 (AI Platform Infrastructure FinOps, Cloud Cost Intelligence & Sustainable Scaling Center 56.0 - D213)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO (Fases 0 a 75 — FinOps Lab: OPERATIVO Y VERIFICADO / PROBADO CON DATOS SINTÉTICOS | Facturación Real & Infra Prod: PENDIENTE DE DATOS REALES / AUTORIZACIÓN — 1,460 tests pasando)**.
 
-Alcance: Plataforma global consolidada SSOT (Fases 0–74) culminando con artefactos CI/CD reales (`.github/workflows/ci-release-pipeline.yml`, `.github/CODEOWNERS`, `.github/pull_request_template.md`) y el Centro de Release Engineering, Versionado y Gobernanza de Cambios 55.0 (`ReleaseEngineeringEngine`).
+Alcance: Plataforma global consolidada SSOT (Fases 0–75) culminando con el Centro Empresarial de FinOps e Inteligencia de Costos de Infraestructura 56.0 (`InfrastructureFinopsEngine`) separado de ganancias de modelos/ledger, con unit economics de streaming, presupuestos seguros, RBAC y AI FinOps Copilot HITL.
+
+Acciones realizadas en Fase 75 — AI Platform Infrastructure FinOps, Cloud Cost Intelligence & Sustainable Scaling Center 56.0 (D213):
+- Implementación de `InfrastructureFinopsEngine` en `apps/api/src/infra-finops/infra-finops-engine.ts` (5/5 unit tests en `infra-finops-engine.test.ts`) y montaje de 6 endpoints REST (`/api/v1/infra-finops/*`) con 127 pruebas de integración HTTP en `apps/api/src/main.test.ts`.
+- Gobernanza honesta: `realBillingApiConnectedInProd: false`, `autoBuyOrShutdownInfraAllowed: false`, `aiCanDeleteBackupsOrRedundancy: false`, `securityOrModerationDisabledForCost: false`.
+- Importación/normalización deduplicada de facturas sintéticas, presupuestos y alertas sin apagar servicios críticos, detección de anomalías, simulador transparente de costo por transmisión/viewer-hour (`SIMULADO`, `isRealInvoice: false`), RBAC FinOps (`403 FINOPS_ADMIN_ROLE_REQUIRED` a no-admins) y AI FinOps Copilot HITL bloqueando `403` apagar servidores redundantes o borrar backups.
+- Laboratorio Obligatorio de 14 escenarios aprobado al 100% (`all14ScenariosPassed: true`).
+- 53 entregables obligatorios generados en raíz y `docs/` (incluyendo `COST_BASELINE.csv` con 16 columnas, `COST_FORECAST_SCENARIOS.csv` y `FASE_75_FINAL_REPORT.md`).
+- Interfaz gráfica interactiva `#view-infra-finops` (`Alt+3`) inyectada con 100% paridad binaria en `platform_showcase.html` e `index.html`.
+- Total plataforma: 1,460 pruebas automatizadas aprobadas (1,455 Node.js en 129 suites + 5 Python con 0 fallos y 0 regresiones).
 
 Acciones realizadas en Fase 74 — AI Platform Release Engineering, Deployment Automation & Production Change Governance Center 55.0 (D212):
 - Artefactos CI/CD ejecutables creados para el stack real Node.js + Python: `.github/workflows/ci-release-pipeline.yml`, `.github/CODEOWNERS` y `.github/pull_request_template.md` (sin asumir K8s/Docker ni habilitar auto-deploy productivo).

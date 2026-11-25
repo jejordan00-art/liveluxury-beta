@@ -1,0 +1,4 @@
+Escenario,Modelos_Simultaneos,Espectadores_Concurrentes,Duracion_Horas,Bitrate_Mbps,Viewer_Hours,Egress_Estimado_GB,TURN_Relay_15pct_GB,Costo_Streaming_Estimado_USD,Clasificacion,Supuestos_y_Riesgos
+Operacion Inicial,5,20,2,2.5,40,45.00,6.75,2.07,SIMULADO,"Tarifa prueba $0.04/GB CDN, $0.08/GB TURN; capacidad real pendiente de medir"
+Crecimiento Moderado,25,150,4,3.5,600,945.00,141.75,43.47,SIMULADO,Requiere nodos SFU/TURN dedicados y CDN multi-POP verificada
+Crecimiento Alto,100,600,6,4.5,3600,7290.00,1093.50,335.34,SIMULADO,Alto riesgo de egress y saturacion TURN sin pruebas de carga previas

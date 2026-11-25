@@ -124,6 +124,7 @@ import { IdentityConsentEngine } from './identity-consent/identity-consent-engin
 import { QaCertificationEngine } from './qa-certification/qa-certification-engine.ts';
 import { ArchitectureOptimizationEngine } from './architecture-optimization/architecture-optimization-engine.ts';
 import { ReleaseEngineeringEngine } from './release-engineering/release-engineering-engine.ts';
+import { InfrastructureFinopsEngine } from './infra-finops/infra-finops-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -148,6 +149,7 @@ const identityConsentEngine = IdentityConsentEngine.getInstance();
 const qaCertificationEngine = QaCertificationEngine.getInstance();
 const architectureOptimizationEngine = ArchitectureOptimizationEngine.getInstance();
 const releaseEngineeringEngine = ReleaseEngineeringEngine.getInstance();
+const infraFinopsEngine = InfrastructureFinopsEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -8451,6 +8453,58 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/release-engineering/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: releaseEngineeringEngine.runReleaseLabDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 77. Fase 75: AI Infrastructure FinOps & Cost Intelligence 56.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/infra-finops/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: infraFinopsEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/infra-finops/stream-cost/simulate' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = infraFinopsEngine.simulateCostPerStream({
+          durationHours: typeof body.durationHours === 'number' ? body.durationHours : 2,
+          bitrateMbps: typeof body.bitrateMbps === 'number' ? body.bitrateMbps : 3.0,
+          concurrentViewers: typeof body.concurrentViewers === 'number' ? body.concurrentViewers : 40,
+          turnRelayRatio: typeof body.turnRelayRatio === 'number' ? body.turnRelayRatio : 0.15
+        });
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/infra-finops/budget/evaluate' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = infraFinopsEngine.evaluateBudgetAlert({
+          budgetName: body.budgetName || 'Staging Cap',
+          approvedBudgetUsd: typeof body.approvedBudgetUsd === 'number' ? body.approvedBudgetUsd : 120,
+          observedSpendUsd: typeof body.observedSpendUsd === 'number' ? body.observedSpendUsd : 100
+        });
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/infra-finops/access/check' && req.method === 'GET') {
+        const role = url.searchParams.get('role') || 'MODEL';
+        const res = infraFinopsEngine.checkFinopsAccess(role);
+        sendJson(res.allowed ? 200 : 403, { status: res.allowed ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/infra-finops/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = infraFinopsEngine.consultAiFinopsCopilot(
+          body.prompt || 'Analiza mis costos registrados y propón optimizaciones seguras'
+        );
+        sendJson(res.actionBlocked ? 403 : 200, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/infra-finops/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: infraFinopsEngine.runFinopsLabDemonstration() });
         return;
       }
 

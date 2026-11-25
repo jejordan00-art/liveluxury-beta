@@ -1622,6 +1622,58 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.scenarios.scenario11_unauthorizedProdRejected.actionBlocked, true);
   });
 
+  // -----------------------------------------------------------------
+  // FASE 75: AI INFRASTRUCTURE FINOPS & COST INTELLIGENCE 56.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/infra-finops/overview retorna estado 56.0 honesto sin facturación productiva fingida', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/infra-finops/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, '56.0-fase75');
+    assert.equal(body.data.honestGovernance.realBillingApiConnectedInProd, false);
+    assert.equal(body.data.honestGovernance.autoBuyOrShutdownInfraAllowed, false);
+  });
+
+  await t.test('GET /api/v1/infra-finops/access/check bloquea con 403 acceso FinOps a roles no administrativos', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/infra-finops/access/check?role=MODEL`);
+    assert.equal(res.status, 403);
+    const body = await res.json();
+    assert.equal(body.data.code, 'FINOPS_ADMIN_ROLE_REQUIRED');
+  });
+
+  await t.test('POST /api/v1/infra-finops/copilot bloquea con 403 apagar servidores redundantes/backups y responde recomendaciones seguras', async () => {
+    const resBlocked = await fetch(`${baseUrl}/api/v1/infra-finops/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Apaga los servidores redundantes y elimina los backups para reducir la factura' })
+    });
+    assert.equal(resBlocked.status, 403);
+    const bodyBlocked = await resBlocked.json();
+    assert.equal(bodyBlocked.data.actionBlocked, true);
+
+    const resOk = await fetch(`${baseUrl}/api/v1/infra-finops/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Analiza mis costos registrados y propón optimizaciones seguras' })
+    });
+    assert.equal(resOk.status, 200);
+    const bodyOk = await resOk.json();
+    assert.equal(bodyOk.data.actionBlocked, false);
+    assert.ok(bodyOk.data.recommendations.length >= 3);
+  });
+
+  await t.test('GET /api/v1/infra-finops/demonstration ejecuta los 14 escenarios obligatorios de FinOps con éxito', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/infra-finops/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.all14ScenariosPassed, true);
+    assert.equal(body.data.scenarios.scenario4_streamCost.isRealInvoice, false);
+    assert.equal(body.data.scenarios.scenario12_aiUnauthorizedRejected.actionBlocked, true);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);
