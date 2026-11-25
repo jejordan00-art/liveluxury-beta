@@ -111,6 +111,7 @@ import { GlobalExpansionCenterEngine } from './global-expansion/global-expansion
 import { CustomerSupportCenterEngine } from './customer-support/customer-support-engine.ts';
 import { MasterGoLiveCertificationEngine } from './go-live-certification/go-live-certification-engine.ts';
 import { ControlledLaunchReliabilityEngine } from './launch-reliability/launch-reliability-engine.ts';
+import { PlatformGrowthScalingEngine } from './platform-growth/platform-growth-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const creatorDiscoveryEngine = CreatorDiscoveryEngine.getInstance();
@@ -121,6 +122,7 @@ const globalExpansionEngine = GlobalExpansionCenterEngine.getInstance();
 const customerSupportEngine = CustomerSupportCenterEngine.getInstance();
 const masterCertificationEngine = MasterGoLiveCertificationEngine.getInstance();
 const launchReliabilityEngine = ControlledLaunchReliabilityEngine.getInstance();
+const platformGrowthEngine = PlatformGrowthScalingEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -7701,6 +7703,86 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/launch-reliability/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: launchReliabilityEngine.runControlledLaunchDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 64. Fase 62: AI Platform Growth & Sustainable Scaling 43.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/platform-growth/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: platformGrowthEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/platform-growth/events' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const res = platformGrowthEngine.ingestGrowthEvent({
+            idempotencyKey: body.idempotencyKey || `ev_${Date.now()}`,
+            name: body.name || 'PAGE_VIEW_PUBLIC',
+            pseudonymousActorId: body.pseudonymousActorId || 'syn_anon',
+            sessionId: body.sessionId || 'sess_default',
+            isSyntheticData: body.isSyntheticData !== false,
+            isLoadTestBot: body.isLoadTestBot === true,
+            isWebRtcReconnect: body.isWebRtcReconnect === true,
+            metadata: body.metadata
+          });
+          sendJson(200, { status: 'ok', data: res });
+        } catch (err: any) {
+          sendJson(403, { status: 'error', code: 'ANALYTICS_PRIVACY_VIOLATION', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/platform-growth/experiments' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const exp = platformGrowthEngine.createExperiment({
+            name: body.name || 'Experimento UX',
+            hypothesis: body.hypothesis || 'Mejora de claridad',
+            targetSurface: body.targetSurface || 'discovery_card',
+            primaryMetric: body.primaryMetric || 'PROFILE_VISITED',
+            affectsAgeVerificationOrConsent: body.affectsAgeVerificationOrConsent === true,
+            affectsSecurityOrPrivacy: body.affectsSecurityOrPrivacy === true,
+            approvedByHuman: body.approvedByHuman === true
+          });
+          sendJson(201, { status: 'ok', data: { experimentId: exp.experimentId, name: exp.name, status: exp.status } });
+        } catch (err: any) {
+          sendJson(403, { status: 'error', code: 'EXPERIMENT_REJECTED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/platform-growth/personalization' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const pref = platformGrowthEngine.setPersonalizationPreference(
+          body.pseudonymousActorId || 'syn_user',
+          body.personalizationEnabled === true
+        );
+        sendJson(200, { status: 'ok', data: pref });
+        return;
+      }
+
+      if (pathname === '/api/v1/platform-growth/scaling/simulate' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const sim = platformGrowthEngine.simulateScalingScenario({
+          concurrentModels: body.concurrentModels || 50,
+          concurrentViewers: body.concurrentViewers || 1000,
+          avgBitrateMbps: body.avgBitrateMbps || 4.0
+        });
+        sendJson(200, { status: 'ok', data: sim });
+        return;
+      }
+
+      if (pathname === '/api/v1/platform-growth/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const advice = platformGrowthEngine.consultAiGrowthCopilot(body.prompt || 'Analiza embudos y propón mejoras UX');
+        sendJson(200, { status: 'ok', data: advice });
+        return;
+      }
+
+      if (pathname === '/api/v1/platform-growth/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: platformGrowthEngine.runPlatformGrowthDemonstration() });
         return;
       }
 

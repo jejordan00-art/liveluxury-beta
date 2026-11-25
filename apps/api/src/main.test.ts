@@ -930,6 +930,59 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.tests.test10_goNoGoGate.decision, 'NO_GO');
   });
 
+  // -----------------------------------------------------------------
+  // FASE 62: AI PLATFORM GROWTH & SUSTAINABLE SCALING 43.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/platform-growth/overview retorna estado 43.0 sin reclamar crecimiento comercial en staging', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/platform-growth/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, '43.0-fase62');
+    assert.equal(body.data.commercialGrowthClaimed, false);
+  });
+
+  await t.test('POST /api/v1/platform-growth/events bloquea campos íntimos/financieros invasivos (403)', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/platform-growth/events`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        idempotencyKey: 'http62_bad_priv',
+        name: 'PROFILE_VISITED',
+        pseudonymousActorId: 'u_http_62',
+        sessionId: 'sess_62',
+        metadata: { estimated_wealth: 'vip' }
+      })
+    });
+    assert.equal(res.status, 403);
+  });
+
+  await t.test('POST /api/v1/platform-growth/experiments rechaza experimento que omita verificación 18+ (403)', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/platform-growth/experiments`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: 'Omitir edad 18+',
+        hypothesis: 'Subir conversión quitando edad',
+        targetSurface: 'age_gate',
+        affectsAgeVerificationOrConsent: true,
+        approvedByHuman: true
+      })
+    });
+    assert.equal(res.status, 403);
+  });
+
+  await t.test('GET /api/v1/platform-growth/demonstration ejecuta los 8 escenarios obligatorios con éxito', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/platform-growth/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.all8ScenariosPassed, true);
+    assert.equal(body.data.productionOpened, false);
+    assert.equal(body.data.scenarios.scenario7_unsafeAgeExperimentRejected, true);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

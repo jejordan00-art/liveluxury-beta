@@ -1,0 +1,6 @@
+source_id,module,data_type,is_synthetic_currently,privacy_level,retention_policy,owner
+SRC-01,platform-growth,Canonical Growth Events,true,PSEUDONYMOUS_AGGREGATED,90d_staging,Growth Engineering
+SRC-02,discovery,Search & Filter Telemetry,true,PSEUDONYMOUS_AGGREGATED,90d_staging,Discovery Team
+SRC-03,customer-support,Aggregated CSAT & Ticket Categories,true,ANONYMIZED_NO_PRIVATE_TEXT,180d,Support Ops
+SRC-04,business-intelligence,Sandbox Financial & Cost Estimates,true,FINANCE_RESTRICTED,365d,FinOps
+SRC-05,launch-reliability,SLI/SLO & Streaming Diagnostics,true,TECHNICAL_TELEMETRY,90d,SRE
