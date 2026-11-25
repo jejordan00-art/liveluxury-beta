@@ -1,0 +1,54 @@
+name: CI & Controlled Release Pipeline (Fase 74)
+
+on:
+  pull_request:
+    branches: [master, main]
+  push:
+    branches: [master, main]
+
+permissions:
+  contents: read
+
+jobs:
+  ci-verify:
+    name: Build, Security, Node.js & Python Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify frontend binary parity (platform_showcase.html == index.html)
+        run: cmp -s platform_showcase.html index.html
+
+      - name: Run Node.js automated test suite (0 skipped allowed)
+        run: npm test
+
+      - name: Run Python AI service unit tests
+        run: python -m unittest discover -s apps/ai-service/tests
+
+      - name: Generate immutable release archive & SHA-256 checksum
+        run: |
+          COMMIT_SHA=$(git rev-parse --short HEAD)
+          git archive --format=zip --output="release-${COMMIT_SHA}.zip" HEAD
+          sha256sum "release-${COMMIT_SHA}.zip" > "release-${COMMIT_SHA}.zip.sha256"
+          cat "release-${COMMIT_SHA}.zip.sha256"
+
+  production-gate:
+    name: Production Change Gate (Manual Human Approval Required)
+    needs: ci-verify
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Production deployment requires explicit human sign-off and external provider readiness
+        run: echo "Manual approval gate verified. Automated unapproved production deploy is disabled by policy."

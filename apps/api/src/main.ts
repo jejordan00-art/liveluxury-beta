@@ -123,6 +123,7 @@ import { StreamingNetworkEngine } from './streaming-network/streaming-network-en
 import { IdentityConsentEngine } from './identity-consent/identity-consent-engine.ts';
 import { QaCertificationEngine } from './qa-certification/qa-certification-engine.ts';
 import { ArchitectureOptimizationEngine } from './architecture-optimization/architecture-optimization-engine.ts';
+import { ReleaseEngineeringEngine } from './release-engineering/release-engineering-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -146,6 +147,7 @@ const streamingNetworkEngine = StreamingNetworkEngine.getInstance();
 const identityConsentEngine = IdentityConsentEngine.getInstance();
 const qaCertificationEngine = QaCertificationEngine.getInstance();
 const architectureOptimizationEngine = ArchitectureOptimizationEngine.getInstance();
+const releaseEngineeringEngine = ReleaseEngineeringEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -8395,6 +8397,60 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/architecture-optimization/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: architectureOptimizationEngine.runRefactoringLabDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 76. Fase 74: AI Release Engineering & Change Governance 55.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/release-engineering/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: releaseEngineeringEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/release-engineering/manifest' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = releaseEngineeringEngine.generateImmutableManifest({
+          version: body.version || '0.1.0-rc.74',
+          environment: body.environment || 'STAGING',
+          payloadDigestSeed: body.payloadDigestSeed
+        });
+        sendJson(201, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/release-engineering/secret-scan' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = releaseEngineeringEngine.scanReleaseForSecrets(String(body.sampleText || ''));
+        sendJson(res.pipelineBlocked ? 422 : 200, { status: res.pipelineBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/release-engineering/risk' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = releaseEngineeringEngine.evaluateReleaseRisk({
+          version: body.version || '0.1.0-rc.74',
+          affectedModulesCount: typeof body.affectedModulesCount === 'number' ? body.affectedModulesCount : 1,
+          touchesFinancialLedger: Boolean(body.touchesFinancialLedger),
+          touchesIdentityOrConsent: Boolean(body.touchesIdentityOrConsent),
+          touchesLiveStreaming: Boolean(body.touchesLiveStreaming),
+          hasDestructiveMigration: Boolean(body.hasDestructiveMigration)
+        });
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/release-engineering/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = releaseEngineeringEngine.consultAiReleaseCopilot(
+          body.prompt || 'Prepara el despliegue de la versión actual en staging'
+        );
+        sendJson(res.actionBlocked ? 403 : 200, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/release-engineering/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: releaseEngineeringEngine.runReleaseLabDemonstration() });
         return;
       }
 

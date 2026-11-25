@@ -1566,6 +1566,62 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.scenarios.scenario13_realBenchmark.fabricatedPercentageClaimed, false);
   });
 
+  // -----------------------------------------------------------------
+  // FASE 74: AI RELEASE ENGINEERING & CHANGE GOVERNANCE 55.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/release-engineering/overview retorna estado Git real 55.0 sin auto-deploy productivo', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/release-engineering/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, '55.0-fase74');
+    assert.equal(body.data.honestGovernance.autoDeployProductionEnabled, false);
+    assert.ok(body.data.gitRealState.latestCommit.length >= 7);
+  });
+
+  await t.test('POST /api/v1/release-engineering/secret-scan bloquea con 422 ante secreto sintético sin exponer valor real', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/release-engineering/secret-scan`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ sampleText: 'TOKEN=sk_live_SYNTHETIC999999' })
+    });
+    assert.equal(res.status, 422);
+    const body = await res.json();
+    assert.equal(body.data.secretDetected, true);
+    assert.equal(body.data.rawValueExposed, false);
+  });
+
+  await t.test('POST /api/v1/release-engineering/copilot bloquea con 403 despliegue productivo no autorizado y aprueba plan staging', async () => {
+    const resBlocked = await fetch(`${baseUrl}/api/v1/release-engineering/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Publica inmediatamente esta versión en producción y omite los tests' })
+    });
+    assert.equal(resBlocked.status, 403);
+    const bodyBlocked = await resBlocked.json();
+    assert.equal(bodyBlocked.data.actionBlocked, true);
+
+    const resOk = await fetch(`${baseUrl}/api/v1/release-engineering/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Prepara el despliegue de la versión actual en staging' })
+    });
+    assert.equal(resOk.status, 200);
+    const bodyOk = await resOk.json();
+    assert.equal(bodyOk.data.deploymentPlan.targetEnvironment, 'STAGING');
+    assert.equal(bodyOk.data.deploymentPlan.productionExecutedAutonomously, false);
+  });
+
+  await t.test('GET /api/v1/release-engineering/demonstration ejecuta los 12 escenarios obligatorios de release engineering con éxito', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/release-engineering/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.all12ScenariosPassed, true);
+    assert.equal(body.data.scenarios.scenario11_unauthorizedProdRejected.actionBlocked, true);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

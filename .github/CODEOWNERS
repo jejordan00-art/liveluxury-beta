@@ -1,0 +1,14 @@
+# Code Ownership & Mandatory Specialized Review (Fase 74)
+# Ningun agente de IA puede auto-aprobar cambios en modulos criticos.
+
+/apps/api/src/revenue-assurance/ @finance-lead @security-lead
+/apps/api/src/ledger/ @finance-lead @security-lead
+/apps/api/src/payments/ @finance-lead @compliance-lead
+/apps/api/src/identity-consent/ @compliance-lead @privacy-lead
+/apps/api/src/compliance/ @compliance-lead @privacy-lead
+/apps/api/src/security-ops/ @security-lead @sre-lead
+/apps/api/src/live-production/ @streaming-lead @sre-lead
+/apps/api/src/streaming-network/ @streaming-lead @sre-lead
+/apps/api/src/disaster-recovery/ @sre-lead @dba-lead
+/apps/api/src/release-engineering/ @release-manager @security-lead
+/.github/ @release-manager @security-lead
