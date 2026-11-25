@@ -108,6 +108,7 @@ import { CreatorGrowthEngine } from './growth/creator-growth-engine.ts';
 import { StudioAutomationEngine } from './studio-automation/studio-automation-engine.ts';
 import { TranslationHubEngine } from './translation/translation-hub-engine.ts';
 import { GlobalExpansionCenterEngine } from './global-expansion/global-expansion-engine.ts';
+import { CustomerSupportCenterEngine } from './customer-support/customer-support-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const creatorDiscoveryEngine = CreatorDiscoveryEngine.getInstance();
@@ -115,6 +116,7 @@ const creatorGrowthEngine = CreatorGrowthEngine.getInstance();
 const studioAutomationEngine = StudioAutomationEngine.getInstance();
 const translationHubEngine = TranslationHubEngine.getInstance();
 const globalExpansionEngine = GlobalExpansionCenterEngine.getInstance();
+const customerSupportEngine = CustomerSupportCenterEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -7470,6 +7472,129 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/global-expansion/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: globalExpansionEngine.runInternationalExpansionDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 61. Fase 59: AI Customer Support & Creator Care Center 40.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/customer-support/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: customerSupportEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/customer-support/categories' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: customerSupportEngine.getSupportedCategories() });
+        return;
+      }
+
+      if (pathname === '/api/v1/customer-support/chatbot/ask' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = customerSupportEngine.askSupportChatbot({
+          userId: body.userId || 'viewer_anon',
+          query: body.query || '',
+          language: body.language || 'es'
+        });
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/customer-support/tickets' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const ticket = customerSupportEngine.createTicket({
+          userId: body.userId || 'viewer_anon',
+          accountType: body.accountType || 'VIEWER',
+          studioId: body.studioId,
+          subject: body.subject || 'Solicitud de soporte',
+          description: body.description || '',
+          category: body.category,
+          language: body.language || 'es',
+          isConfidentialCreatorReport: body.isConfidentialCreatorReport === true,
+          sandboxTxId: body.sandboxTxId,
+          isSyntheticTestData: body.isSyntheticTestData !== false
+        });
+        sendJson(201, { status: 'ok', data: ticket });
+        return;
+      }
+
+      if (pathname.startsWith('/api/v1/customer-support/tickets/') && req.method === 'GET') {
+        const ticketId = pathname.replace('/api/v1/customer-support/tickets/', '');
+        const actorId = url.searchParams.get('actorId') || 'viewer_anon';
+        const role = (url.searchParams.get('role') || 'VIEWER') as any;
+        const studioId = url.searchParams.get('studioId') || undefined;
+        try {
+          const ticket = customerSupportEngine.getTicketWithAccessControl(ticketId, { actorId, role, studioId });
+          sendJson(200, { status: 'ok', data: ticket });
+        } catch (err: any) {
+          sendJson(403, { status: 'error', code: 'SUPPORT_ACCESS_DENIED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/customer-support/tickets/reply' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const updated = customerSupportEngine.addTicketReplyAndTransition({
+            ticketId: body.ticketId,
+            actorId: body.actorId || 'agent_gen_test_01',
+            actorRole: body.actorRole || 'SUPPORT_AGENT',
+            message: body.message || '',
+            nextStatus: body.nextStatus,
+            internalNote: body.internalNote === true
+          });
+          sendJson(200, { status: 'ok', data: updated });
+        } catch (err: any) {
+          sendJson(403, { status: 'error', code: 'TICKET_TRANSITION_DENIED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/customer-support/refunds/sandbox' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const updated = customerSupportEngine.processSandboxRefundStep({
+            ticketId: body.ticketId,
+            actorId: body.actorId || 'agent_fin_test_01',
+            actorRole: body.actorRole || 'FINANCE_SPECIALIST',
+            providerConfirmationId: body.providerConfirmationId
+          });
+          sendJson(200, { status: 'ok', data: updated });
+        } catch (err: any) {
+          sendJson(403, { status: 'error', code: 'REFUND_ACTION_BLOCKED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/customer-support/diagnostics/streaming' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const diag = customerSupportEngine.runStreamingObsDiagnostics({
+          bitrateKbps: typeof body.bitrateKbps === 'number' ? body.bitrateKbps : 4500,
+          fps: typeof body.fps === 'number' ? body.fps : 60,
+          packetLossPercent: typeof body.packetLossPercent === 'number' ? body.packetLossPercent : 0.2,
+          protocol: body.protocol || 'WHIP',
+          cameraDetected: body.cameraDetected !== false,
+          microphoneDetected: body.microphoneDetected !== false
+        });
+        sendJson(200, { status: 'ok', data: diag });
+        return;
+      }
+
+      if (pathname === '/api/v1/customer-support/pre-login/recovery' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = customerSupportEngine.submitPreLoginRecoveryRequest(body.contact || '');
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/customer-support/ai-gate/evaluate' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const gate = customerSupportEngine.evaluateAiPermissionGate(body.requestedAction || 'QUERY_PUBLIC_DOCS');
+        sendJson(200, { status: 'ok', data: gate });
+        return;
+      }
+
+      if (pathname === '/api/v1/customer-support/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: customerSupportEngine.runCustomerSupportDemonstration() });
         return;
       }
 
