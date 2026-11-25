@@ -873,6 +873,63 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.productionActivated, false);
   });
 
+  // -----------------------------------------------------------------
+  // FASE 61: CONTROLLED LAUNCH & RELIABILITY CENTER 42.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/launch-reliability/overview integra Fase 60 NO_GO sin declarar producción desplegada', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/launch-reliability/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, '42.0-fase61');
+    assert.equal(body.data.productionDeployed, false);
+    assert.equal(body.data.phase60Certification.commercialProductionDecision, 'NO_GO');
+  });
+
+  await t.test('POST /api/v1/launch-reliability/beta/verify bloquea usuario no invitado (403) y autoriza invitado válido', async () => {
+    const denied = await fetch(`${baseUrl}/api/v1/launch-reliability/beta/verify`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ userId: 'no_inv_http', ageVerified: true, role: 'VIEWER' })
+    });
+    assert.equal(denied.status, 403);
+
+    const invRes = await fetch(`${baseUrl}/api/v1/launch-reliability/beta/invite`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ invitedUserId: 'inv_http_ok', role: 'VIEWER' })
+    });
+    assert.equal(invRes.status, 201);
+    const invBody = await invRes.json();
+
+    const ok = await fetch(`${baseUrl}/api/v1/launch-reliability/beta/verify`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ userId: 'inv_http_ok', inviteCode: invBody.data.inviteCode, ageVerified: true, role: 'VIEWER' })
+    });
+    assert.equal(ok.status, 200);
+  });
+
+  await t.test('POST /api/v1/launch-reliability/kill-switch bloquea desactivar verificación 18+ (403)', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/launch-reliability/kill-switch`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ featureName: 'age_verification_18_plus', enable: false, actorId: 'sre_test' })
+    });
+    assert.equal(res.status, 403);
+  });
+
+  await t.test('GET /api/v1/launch-reliability/demonstration ejecuta las 10 pruebas obligatorias sin abrir producción', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/launch-reliability/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.all10TestsPassed, true);
+    assert.equal(body.data.productionOpened, false);
+    assert.equal(body.data.tests.test10_goNoGoGate.decision, 'NO_GO');
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

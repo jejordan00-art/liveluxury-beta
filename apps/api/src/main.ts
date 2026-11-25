@@ -110,6 +110,7 @@ import { TranslationHubEngine } from './translation/translation-hub-engine.ts';
 import { GlobalExpansionCenterEngine } from './global-expansion/global-expansion-engine.ts';
 import { CustomerSupportCenterEngine } from './customer-support/customer-support-engine.ts';
 import { MasterGoLiveCertificationEngine } from './go-live-certification/go-live-certification-engine.ts';
+import { ControlledLaunchReliabilityEngine } from './launch-reliability/launch-reliability-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const creatorDiscoveryEngine = CreatorDiscoveryEngine.getInstance();
@@ -119,6 +120,7 @@ const translationHubEngine = TranslationHubEngine.getInstance();
 const globalExpansionEngine = GlobalExpansionCenterEngine.getInstance();
 const customerSupportEngine = CustomerSupportCenterEngine.getInstance();
 const masterCertificationEngine = MasterGoLiveCertificationEngine.getInstance();
+const launchReliabilityEngine = ControlledLaunchReliabilityEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -7625,6 +7627,80 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/go-live-certification/acceptance-lab' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: masterCertificationEngine.runMasterAcceptanceLab() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 63. Fase 61: Controlled Launch, Hypercare & Reliability 42.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/launch-reliability/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: launchReliabilityEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/launch-reliability/beta/invite' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const inv = launchReliabilityEngine.issueBetaInvite({
+          invitedUserId: body.invitedUserId || 'beta_user_anon',
+          role: body.role || 'VIEWER',
+          ttlHours: body.ttlHours || 24,
+          isSyntheticTestAccount: body.isSyntheticTestAccount !== false
+        });
+        sendJson(201, { status: 'ok', data: inv });
+        return;
+      }
+
+      if (pathname === '/api/v1/launch-reliability/beta/verify' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = launchReliabilityEngine.verifyBetaAccess({
+          userId: body.userId || 'anon',
+          inviteCode: body.inviteCode,
+          ageVerified: body.ageVerified === true,
+          kycApproved: body.kycApproved === true,
+          role: body.role || 'VIEWER'
+        });
+        sendJson(res.httpStatus, { status: res.allowed ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/launch-reliability/kill-switch' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const res = launchReliabilityEngine.toggleEmergencyKillSwitch(
+            body.featureName || '',
+            body.enable === true,
+            body.actorId || 'sre_admin'
+          );
+          sendJson(200, { status: 'ok', data: res });
+        } catch (err: any) {
+          sendJson(403, { status: 'error', code: 'KILL_SWITCH_REJECTED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/launch-reliability/rollback/staging' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const rb = launchReliabilityEngine.executeStagingRollback(
+            body.actorId || 'human_sre_lead',
+            body.actorIsAi === true
+          );
+          sendJson(200, { status: 'ok', data: rb });
+        } catch (err: any) {
+          sendJson(403, { status: 'error', code: 'ROLLBACK_BLOCKED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/launch-reliability/decision' && req.method === 'GET') {
+        const stage = (url.searchParams.get('stage') || 'PUBLIC_PRODUCTION') as any;
+        const requestedByAi = url.searchParams.get('byAi') === 'true';
+        sendJson(200, { status: 'ok', data: launchReliabilityEngine.evaluateProgressiveLaunchDecision(stage, requestedByAi) });
+        return;
+      }
+
+      if (pathname === '/api/v1/launch-reliability/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: launchReliabilityEngine.runControlledLaunchDemonstration() });
         return;
       }
 
