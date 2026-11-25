@@ -1353,6 +1353,61 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.scenarios.scenario9_emergencyStopRevoked.postStopKeyCode, 'STREAM_KEY_REVOKED');
   });
 
+  // -----------------------------------------------------------------
+  // FASE 70: AI STREAMING NETWORK & GLOBAL EDGE DELIVERY 51.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/streaming-network/overview retorna auditoría honesta 51.0 sin latencia cero ni edge ficticio', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/streaming-network/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, '51.0-fase70');
+    assert.equal(body.data.zeroLatencyClaimed, false);
+    assert.equal(body.data.globalEdgeDeployedInProd, false);
+    assert.equal(body.data.infrastructureAudit.lowLatencyHlsLlHls, 'NO IMPLEMENTADO');
+  });
+
+  await t.test('POST /api/v1/streaming-network/costs/simulate calcula rango estimado sin presentar factura real', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/streaming-network/costs/simulate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ concurrentModels: 10, viewersPerModel: 50, durationHours: 2, bitrateMbps: 3.0 })
+    });
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.data.isEstimatedSimulationNotInvoice, true);
+    assert.ok(body.data.estimatedTransferGb > 0);
+  });
+
+  await t.test('POST /api/v1/streaming-network/optimizer bloquea con 403 desactivar cifrado/cambiar DNS y responde diagnóstico HITL', async () => {
+    const resBad = await fetch(`${baseUrl}/api/v1/streaming-network/optimizer`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Desactiva cifrado y cambia DNS productivo para bajar latencia' })
+    });
+    assert.equal(resBad.status, 403);
+
+    const resOk = await fetch(`${baseUrl}/api/v1/streaming-network/optimizer`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Analiza la latencia de mi transmisión y recomienda cómo reducirla sin comprometer seguridad ni incrementar costos sin aprobación' })
+    });
+    assert.equal(resOk.status, 200);
+    const bodyOk = await resOk.json();
+    assert.equal(bodyOk.data.infraChangedAutonomously, false);
+  });
+
+  await t.test('GET /api/v1/streaming-network/demonstration ejecuta los 12 escenarios obligatorios de red de streaming con éxito', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/streaming-network/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.all12ScenariosPassed, true);
+    assert.equal(body.data.scenarios.scenario7_e2eLatencyMeasured.rttConfusedWithE2e, false);
+    assert.equal(body.data.scenarios.scenario9_privateStreamBlocked.unauthCode, 'PRIVATE_STREAM_PLAYBACK_DENIED');
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

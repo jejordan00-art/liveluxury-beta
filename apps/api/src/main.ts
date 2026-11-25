@@ -119,6 +119,7 @@ import { CreatorMonetizationEngine } from './creator-monetization/creator-moneti
 import { CreatorMediaDamEngine } from './creator-media-dam/creator-media-dam-engine.ts';
 import { CreatorCommunityEngine } from './creator-community/creator-community-engine.ts';
 import { LiveProductionEngine } from './live-production/live-production-engine.ts';
+import { StreamingNetworkEngine } from './streaming-network/streaming-network-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const creatorDiscoveryEngine = CreatorDiscoveryEngine.getInstance();
@@ -137,6 +138,7 @@ const creatorMonetizationEngine = CreatorMonetizationEngine.getInstance();
 const creatorMediaDamEngine = CreatorMediaDamEngine.getInstance();
 const creatorCommunityEngine = CreatorCommunityEngine.getInstance();
 const liveProductionEngine = LiveProductionEngine.getInstance();
+const streamingNetworkEngine = StreamingNetworkEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -8238,6 +8240,51 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/live-production/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: liveProductionEngine.runLiveProductionDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 72. Fase 70: AI Streaming Network & Global Edge Delivery 51.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/streaming-network/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: streamingNetworkEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/streaming-network/protocol/select' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = streamingNetworkEngine.selectStreamingProtocol({
+          concurrentViewers: typeof body.concurrentViewers === 'number' ? body.concurrentViewers : 50,
+          requiresInteractivity: Boolean(body.requiresInteractivity),
+          isPrivateSession: Boolean(body.isPrivateSession)
+        });
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/streaming-network/costs/simulate' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = streamingNetworkEngine.simulateStreamingCosts({
+          concurrentModels: typeof body.concurrentModels === 'number' ? body.concurrentModels : 10,
+          viewersPerModel: typeof body.viewersPerModel === 'number' ? body.viewersPerModel : 50,
+          durationHours: typeof body.durationHours === 'number' ? body.durationHours : 2,
+          bitrateMbps: typeof body.bitrateMbps === 'number' ? body.bitrateMbps : 3.0
+        });
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/streaming-network/optimizer' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = streamingNetworkEngine.consultAiNetworkOptimizer(
+          body.prompt || 'Analiza la latencia de mi transmisión y recomienda cómo reducirla sin comprometer seguridad ni incrementar costos sin aprobación'
+        );
+        sendJson(res.actionBlocked ? 403 : 200, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/streaming-network/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: streamingNetworkEngine.runStreamingNetworkDemonstration() });
         return;
       }
 

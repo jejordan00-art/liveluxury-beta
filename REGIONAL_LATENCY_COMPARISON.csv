@@ -1,0 +1,5 @@
+region,status,protocol,rtt_ms,e2e_latency_ms,data_type,notes
+staging-local,VALIDADO CON DATOS SINTÉTICOS,WEBRTC_SFU,38,288,SYNTHETIC_LAB,Desglose E2E verificado (RTT != E2E)
+latam-bog-planned,PENDIENTE DE INFRAESTRUCTURA,WEBRTC_SFU,NO_DISPONIBLE,NO_DISPONIBLE,NOT_DEPLOYED,Requiere aprovisionamiento SFU/TURN
+us-east-planned,PENDIENTE DE CDN,HLS_CONVENTIONAL,NO_DISPONIBLE,NO_DISPONIBLE,NOT_DEPLOYED,Requiere proveedor CDN compatible 18+
+eu-central-planned,PENDIENTE DE CDN,HLS_CONVENTIONAL,NO_DISPONIBLE,NO_DISPONIBLE,NOT_DEPLOYED,Requiere validación GDPR y CDN 18+
