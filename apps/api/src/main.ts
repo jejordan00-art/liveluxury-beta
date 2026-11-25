@@ -120,6 +120,7 @@ import { CreatorMediaDamEngine } from './creator-media-dam/creator-media-dam-eng
 import { CreatorCommunityEngine } from './creator-community/creator-community-engine.ts';
 import { LiveProductionEngine } from './live-production/live-production-engine.ts';
 import { StreamingNetworkEngine } from './streaming-network/streaming-network-engine.ts';
+import { IdentityConsentEngine } from './identity-consent/identity-consent-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const creatorDiscoveryEngine = CreatorDiscoveryEngine.getInstance();
@@ -139,6 +140,7 @@ const creatorMediaDamEngine = CreatorMediaDamEngine.getInstance();
 const creatorCommunityEngine = CreatorCommunityEngine.getInstance();
 const liveProductionEngine = LiveProductionEngine.getInstance();
 const streamingNetworkEngine = StreamingNetworkEngine.getInstance();
+const identityConsentEngine = IdentityConsentEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -8285,6 +8287,50 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/streaming-network/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: streamingNetworkEngine.runStreamingNetworkDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 73. Fase 71: AI Identity, Consent & Content Rights 52.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/identity-consent/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: identityConsentEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/identity-consent/consents' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const cons = identityConsentEngine.grantGranularConsent({
+            personId: body.personId || 'unknown',
+            allowedScopes: Array.isArray(body.allowedScopes) ? body.allowedScopes : ['PHOTO_CAPTURE'],
+            createdByStudioOnBehalf: Boolean(body.createdByStudioOnBehalf)
+          });
+          sendJson(201, { status: 'ok', data: cons });
+        } catch (err: any) {
+          sendJson(403, { status: 'error', code: 'CONSENT_GRANT_DENIED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/identity-consent/publication/check' && req.method === 'GET') {
+        const assetId = url.searchParams.get('assetId') || 'unregistered_asset';
+        const res = identityConsentEngine.authorizePublication(assetId);
+        sendJson(res.allowed ? 200 : 403, { status: res.allowed ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/identity-consent/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = identityConsentEngine.consultAiIdentityCopilot(
+          body.prompt || 'Resumen documental de consentimientos y auditoría'
+        );
+        sendJson(res.actionBlocked ? 403 : 200, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/identity-consent/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: identityConsentEngine.runIdentityConsentDemonstration() });
         return;
       }
 

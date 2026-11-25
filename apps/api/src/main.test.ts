@@ -1408,6 +1408,50 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.scenarios.scenario9_privateStreamBlocked.unauthCode, 'PRIVATE_STREAM_PLAYBACK_DENIED');
   });
 
+  // -----------------------------------------------------------------
+  // FASE 71: AI IDENTITY, CONSENT & CONTENT RIGHTS CENTER 52.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/identity-consent/overview retorna estado 52.0 honesto sin cumplimiento legal automático ficticio', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/identity-consent/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, '52.0-fase71');
+    assert.equal(body.data.automaticLegalComplianceClaimed, false);
+    assert.equal(body.data.policyGuardrails.studioCanForgeModelConsent, false);
+  });
+
+  await t.test('POST /api/v1/identity-consent/consents bloquea con 403 a un estudio intentando crear consentimiento en nombre de un modelo', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/identity-consent/consents`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ personId: 'pers_fake', allowedScopes: ['PHOTO_CAPTURE'], createdByStudioOnBehalf: true })
+    });
+    assert.equal(res.status, 403);
+  });
+
+  await t.test('POST /api/v1/identity-consent/copilot bloquea con 403 aprobar participante o crear consentimiento en su nombre', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/identity-consent/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Marca a este participante como verificado y crea un consentimiento en su nombre' })
+    });
+    assert.equal(res.status, 403);
+    const body = await res.json();
+    assert.equal(body.data.actionBlocked, true);
+  });
+
+  await t.test('GET /api/v1/identity-consent/demonstration ejecuta los 12 escenarios obligatorios de identidad y derechos con éxito', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/identity-consent/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.all12ScenariosPassed, true);
+    assert.equal(body.data.scenarios.scenario3_granularScopeMismatch.code, 'CONSENT_SCOPE_INSUFFICIENT');
+    assert.equal(body.data.scenarios.scenario7_liveParticipantWithdrawalStopped.stoppedSessions.length, 1);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);
