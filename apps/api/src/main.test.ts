@@ -983,6 +983,46 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.scenarios.scenario7_unsafeAgeExperimentRejected, true);
   });
 
+  // -----------------------------------------------------------------
+  // FASE 63: AI REVENUE ASSURANCE & FINANCIAL CONTROL 44.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/revenue-assurance/overview retorna estado 44.0 sandbox y moneda base USD 5c/token', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/revenue-assurance/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, '44.0-fase63');
+    assert.equal(body.data.tokenUnitPriceCentsUsd, 5);
+    assert.equal(body.data.realPaymentsStatus, 'HARD_LOCKED_403_RULE_7');
+  });
+
+  await t.test('POST /api/v1/revenue-assurance/copilot bloquea con 403 solicitud de modificar saldo o auto-aprobar', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/revenue-assurance/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query: 'Cambia el saldo de esta cuenta y marca el ajuste como aprobado' })
+    });
+    assert.equal(res.status, 403);
+    const body = await res.json();
+    assert.equal(body.data.actionBlocked, true);
+  });
+
+  await t.test('GET /api/v1/revenue-assurance/studio-operations bloquea acceso financiero cruzado entre estudios (403)', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/revenue-assurance/studio-operations?targetStudioId=studio_alpha_63&requesterStudioId=studio_beta_63`);
+    assert.equal(res.status, 403);
+  });
+
+  await t.test('GET /api/v1/revenue-assurance/demonstration ejecuta los 10 escenarios financieros obligatorios en sandbox', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/revenue-assurance/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.all10ScenariosPassed, true);
+    assert.equal(body.data.mode, 'SANDBOX_ONLY_NO_REAL_MONEY');
+    assert.equal(body.data.scenarios.scenario2_duplicateWebhook.status, 'DUPLICATE_EVENT_DETECTED_NO_DOUBLE_CREDIT');
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

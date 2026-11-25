@@ -1,0 +1,3 @@
+discrepancy_id,operation_ref,category,internal_cents_usd,external_cents_usd,diff_cents_usd,status,severity,owner
+disc_demo_001,ord_demo63_003,CONFIRMED_PAYMENT_MISSING_TOKENS,0,2000,2000,EN_INVESTIGACION,P1,Finance Reconciliation Team
+disc_demo_002,ord_demo63_comm_bad,COMMISSION_MISMATCH,3500,2000,-1500,EN_INVESTIGACION,P1,Finance Reconciliation Team

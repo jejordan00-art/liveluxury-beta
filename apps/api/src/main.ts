@@ -112,6 +112,7 @@ import { CustomerSupportCenterEngine } from './customer-support/customer-support
 import { MasterGoLiveCertificationEngine } from './go-live-certification/go-live-certification-engine.ts';
 import { ControlledLaunchReliabilityEngine } from './launch-reliability/launch-reliability-engine.ts';
 import { PlatformGrowthScalingEngine } from './platform-growth/platform-growth-engine.ts';
+import { RevenueAssuranceEngine } from './revenue-assurance/revenue-assurance-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const creatorDiscoveryEngine = CreatorDiscoveryEngine.getInstance();
@@ -123,6 +124,7 @@ const customerSupportEngine = CustomerSupportCenterEngine.getInstance();
 const masterCertificationEngine = MasterGoLiveCertificationEngine.getInstance();
 const launchReliabilityEngine = ControlledLaunchReliabilityEngine.getInstance();
 const platformGrowthEngine = PlatformGrowthScalingEngine.getInstance();
+const revenueAssuranceEngine = RevenueAssuranceEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -7783,6 +7785,74 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/platform-growth/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: platformGrowthEngine.runPlatformGrowthDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 65. Fase 63: AI Revenue Assurance & Financial Control 44.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/revenue-assurance/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: revenueAssuranceEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/revenue-assurance/webhook/sandbox' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const res = revenueAssuranceEngine.ingestProviderPaymentWebhook(body.event, body.simulateMissingTokenCreditBug === true);
+          sendJson(200, { status: 'ok', data: res });
+        } catch (err: any) {
+          sendJson(403, { status: 'error', code: 'WEBHOOK_REJECTED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/revenue-assurance/commissions/audit' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = revenueAssuranceEngine.auditCommissionAgainstVersionedRule({
+          ruleId: body.ruleId || 'comm_rule_lux_01',
+          ruleVersion: body.ruleVersion || 1,
+          operationRef: body.operationRef || `op_${Date.now()}`,
+          grossAmountCentsUsd: body.grossAmountCentsUsd || 10000,
+          appliedStudioShareCentsUsd: body.appliedStudioShareCentsUsd || 2000
+        });
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/revenue-assurance/studio-operations' && req.method === 'GET') {
+        const targetStudioId = url.searchParams.get('targetStudioId') || 'studio_alpha_63';
+        const requesterStudioId = url.searchParams.get('requesterStudioId') || 'studio_alpha_63';
+        try {
+          const ops = revenueAssuranceEngine.getStudioOperationsWithIsolation(targetStudioId, requesterStudioId);
+          sendJson(200, { status: 'ok', data: ops });
+        } catch (err: any) {
+          sendJson(403, { status: 'error', code: 'CROSS_STUDIO_DENIED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/revenue-assurance/multicurrency/reconcile' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = revenueAssuranceEngine.reconcileMulticurrencyPrecision(
+          body.amountCentsForeign || 1000,
+          body.currency || 'EUR',
+          body.fxRateToUsd || 1.087,
+          body.fxSource || 'ECB_SANDBOX_FEED'
+        );
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/revenue-assurance/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = revenueAssuranceEngine.consultAiFinancialAuditCopilot(body.query || 'Muéstrame el estado de conciliación');
+        sendJson(res.actionBlocked ? 403 : 200, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/revenue-assurance/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: revenueAssuranceEngine.runRevenueAssuranceDemonstration() });
         return;
       }
 
