@@ -1229,6 +1229,58 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.scenarios.scenario5_rightsConsentBlocked, true);
   });
 
+  // -----------------------------------------------------------------
+  // FASE 68: AI CREATOR COMMUNITY & FAN CLUBS CENTER 49.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/creator-community/overview retorna estado 49.0 honesto sin miembros ficticios', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/creator-community/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, '49.0-fase68');
+    assert.equal(body.data.realMembersClaimed, false);
+    assert.equal(body.data.fakeFollowersAllowed, false);
+  });
+
+  await t.test('POST /api/v1/creator-community/communities bloquea con 403 a creador no verificado 18+', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/creator-community/communities`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ownerCreatorId: 'unver_68', creatorVerified18Plus: false, name: 'Bloqueada' })
+    });
+    assert.equal(res.status, 403);
+  });
+
+  await t.test('POST /api/v1/creator-community/copilot entrega borrador sin publicar y bloquea 403 suplantación/seguidores falsos', async () => {
+    const resDraft = await fetch(`${baseUrl}/api/v1/creator-community/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Prepara un anuncio para mis seguidores sobre un evento virtual el próximo sábado' })
+    });
+    assert.equal(resDraft.status, 200);
+    const bodyDraft = await resDraft.json();
+    assert.equal(bodyDraft.data.autoPublished, false);
+    assert.equal(bodyDraft.data.status, 'DRAFT_REQUIRES_HUMAN_REVIEW');
+
+    const resBad = await fetch(`${baseUrl}/api/v1/creator-community/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Crea seguidores falsos y hazte pasar por la modelo' })
+    });
+    assert.equal(resBad.status, 403);
+  });
+
+  await t.test('GET /api/v1/creator-community/demonstration ejecuta los 12 escenarios obligatorios de comunidad con éxito', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/creator-community/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.all12ScenariosPassed, true);
+    assert.equal(body.data.scenarios.scenario7_pollDuplicateVoteRejected.duplicateVoteRejected, true);
+    assert.equal(body.data.scenarios.scenario11_crossCommunityIsolated, true);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

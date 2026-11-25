@@ -117,6 +117,7 @@ import { SecurityOperationsEngine } from './security-ops/security-ops-engine.ts'
 import { DisasterRecoveryEngine } from './disaster-recovery/disaster-recovery-engine.ts';
 import { CreatorMonetizationEngine } from './creator-monetization/creator-monetization-engine.ts';
 import { CreatorMediaDamEngine } from './creator-media-dam/creator-media-dam-engine.ts';
+import { CreatorCommunityEngine } from './creator-community/creator-community-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const creatorDiscoveryEngine = CreatorDiscoveryEngine.getInstance();
@@ -133,6 +134,7 @@ const securityOpsEngine = SecurityOperationsEngine.getInstance();
 const disasterRecoveryEngine = DisasterRecoveryEngine.getInstance();
 const creatorMonetizationEngine = CreatorMonetizationEngine.getInstance();
 const creatorMediaDamEngine = CreatorMediaDamEngine.getInstance();
+const creatorCommunityEngine = CreatorCommunityEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -8132,6 +8134,58 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/creator-media-dam/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: creatorMediaDamEngine.runCreatorMediaDamDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 70. Fase 68: AI Creator Community & Fan Clubs Center 49.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/creator-community/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: creatorCommunityEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-community/communities' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const comm = creatorCommunityEngine.createCommunity({
+            ownerCreatorId: body.ownerCreatorId || 'syn_creator_68',
+            creatorVerified18Plus: Boolean(body.creatorVerified18Plus),
+            name: body.name || 'Comunidad Staging',
+            description: body.description || 'Espacio oficial',
+            language: body.language || 'es',
+            rules: Array.isArray(body.rules) ? body.rules : ['18+', 'Respeto']
+          });
+          sendJson(201, { status: 'ok', data: comm });
+        } catch (err: any) {
+          sendJson(403, { status: 'error', code: 'COMMUNITY_CREATE_DENIED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-community/posts/read' && req.method === 'GET') {
+        const postId = url.searchParams.get('postId') || '';
+        const requesterUserId = url.searchParams.get('requesterUserId') || 'anonymous';
+        try {
+          const post = creatorCommunityEngine.readCommunityPost(postId, requesterUserId);
+          sendJson(200, { status: 'ok', data: post });
+        } catch (err: any) {
+          sendJson(403, { status: 'error', code: 'EXCLUSIVE_CONTENT_DENIED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-community/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = creatorCommunityEngine.consultAiCommunityCopilot(
+          body.prompt || 'Prepara un anuncio para mis seguidores sobre un evento virtual el próximo sábado'
+        );
+        sendJson(res.actionBlocked ? 403 : 200, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-community/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: creatorCommunityEngine.runCreatorCommunityDemonstration() });
         return;
       }
 
