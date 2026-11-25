@@ -1,3 +1,3 @@
-# Reportes y Exportaciones Financieras Autorizadas
+# Exportaciones de Reportes Financieros Personales (Escenario 9)
 
-- Formatos CSV/XLSX/PDF sujetos a permisos de rol y enmascaramiento de PII; prohibidas exportaciones masivas sin autorización.
+- Cada reporte incluye fuente, período, moneda base, moneda visual, tasa FX, estado `SANDBOX`, nota metodológica y fecha UTC.

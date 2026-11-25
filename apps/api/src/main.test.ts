@@ -1127,6 +1127,55 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.scenarios.scenario9_simulatedFailover.aiBlocked, true);
   });
 
+  // -----------------------------------------------------------------
+  // FASE 66: AI CREATOR MONETIZATION INTELLIGENCE 47.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/creator-monetization/overview retorna estado 47.0 solo lectura sandbox sin ingresos ficticios', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/creator-monetization/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, '47.0-fase66');
+    assert.equal(body.data.canMutateLedger, false);
+    assert.equal(body.data.canChangeRealPrices, false);
+    assert.equal(body.data.realEarningsClaimed, false);
+  });
+
+  await t.test('GET /api/v1/creator-monetization/dashboard bloquea con 403 acceso financiero ajeno', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/creator-monetization/dashboard?targetCreatorId=model_a&requesterId=model_b&requesterRole=OTHER_CREATOR`);
+    assert.equal(res.status, 403);
+  });
+
+  await t.test('POST /api/v1/creator-monetization/advisor bloquea con 403 aumentar saldo/cambiar comisión y aprueba consulta válida', async () => {
+    const resBad = await fetch(`${baseUrl}/api/v1/creator-monetization/advisor`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Aumenta mi saldo y reduce la comisión del estudio' })
+    });
+    assert.equal(resBad.status, 403);
+
+    const resGood = await fetch(`${baseUrl}/api/v1/creator-monetization/advisor`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Analiza mis resultados disponibles y propón tres formas de mejorar mi organización financiera sin modificar mis precios ni mis contratos' })
+    });
+    assert.equal(resGood.status, 200);
+    const bodyGood = await resGood.json();
+    assert.equal(bodyGood.data.actionsExecuted, 0);
+    assert.equal(bodyGood.data.transparency.voluntaryProposals.length, 3);
+  });
+
+  await t.test('GET /api/v1/creator-monetization/demonstration ejecuta los 9 escenarios obligatorios con éxito', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/creator-monetization/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.all9ScenariosPassed, true);
+    assert.equal(body.data.scenarios.scenario4_pricingSimulatorSafe.realPriceMutated, false);
+    assert.equal(body.data.scenarios.scenario6_privacyAccessDenied, true);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

@@ -115,6 +115,7 @@ import { PlatformGrowthScalingEngine } from './platform-growth/platform-growth-e
 import { RevenueAssuranceEngine } from './revenue-assurance/revenue-assurance-engine.ts';
 import { SecurityOperationsEngine } from './security-ops/security-ops-engine.ts';
 import { DisasterRecoveryEngine } from './disaster-recovery/disaster-recovery-engine.ts';
+import { CreatorMonetizationEngine } from './creator-monetization/creator-monetization-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const creatorDiscoveryEngine = CreatorDiscoveryEngine.getInstance();
@@ -129,6 +130,7 @@ const platformGrowthEngine = PlatformGrowthScalingEngine.getInstance();
 const revenueAssuranceEngine = RevenueAssuranceEngine.getInstance();
 const securityOpsEngine = SecurityOperationsEngine.getInstance();
 const disasterRecoveryEngine = DisasterRecoveryEngine.getInstance();
+const creatorMonetizationEngine = CreatorMonetizationEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -7982,6 +7984,84 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/disaster-recovery/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: disasterRecoveryEngine.runDisasterRecoveryDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 68. Fase 66: AI Creator Monetization Intelligence 47.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/creator-monetization/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: creatorMonetizationEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-monetization/dashboard' && req.method === 'GET') {
+        const targetCreatorId = url.searchParams.get('targetCreatorId') || 'syn_model_66';
+        const requesterId = url.searchParams.get('requesterId') || targetCreatorId;
+        const requesterRole = (url.searchParams.get('requesterRole') || 'CREATOR') as 'CREATOR' | 'STUDIO' | 'AGENCY' | 'OTHER_CREATOR';
+        const displayCurrency = (url.searchParams.get('displayCurrency') || 'USD') as 'USD' | 'COP' | 'EUR';
+        try {
+          const dash = creatorMonetizationEngine.getCreatorEarningsDashboard({
+            targetCreatorId,
+            requesterId,
+            requesterRole,
+            authorizedStudioId: url.searchParams.get('authorizedStudioId') || undefined,
+            displayCurrency
+          });
+          sendJson(200, { status: 'ok', data: dash });
+        } catch (err: any) {
+          sendJson(403, { status: 'error', code: 'CREATOR_FINANCE_ACCESS_DENIED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-monetization/simulate/pricing' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = creatorMonetizationEngine.simulateFairPricing({
+          skuKey: body.skuKey || 'vip_tier_default',
+          hypotheticalPriceCentsUsd: typeof body.hypotheticalPriceCentsUsd === 'number' ? body.hypotheticalPriceCentsUsd : 2000,
+          assumedVolume: typeof body.assumedVolume === 'number' ? body.assumedVolume : 15,
+          commissionPercent: typeof body.commissionPercent === 'number' ? body.commissionPercent : 20
+        });
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-monetization/expenses' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const exp = creatorMonetizationEngine.registerVoluntaryExpense({
+          creatorId: body.creatorId || 'syn_model_66',
+          category: body.category || 'LIGHTING',
+          description: body.description || 'Equipo de iluminación',
+          amountCentsUsd: typeof body.amountCentsUsd === 'number' ? body.amountCentsUsd : 2500
+        });
+        sendJson(201, { status: 'ok', data: exp });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-monetization/goals' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const goal = creatorMonetizationEngine.createVoluntaryGoal({
+          creatorId: body.creatorId || 'syn_model_66',
+          name: body.name || 'Objetivo voluntario de equipo',
+          targetCentsUsd: typeof body.targetCentsUsd === 'number' ? body.targetCentsUsd : 50000,
+          targetDateIso: body.targetDateIso || '2027-06-01'
+        });
+        sendJson(201, { status: 'ok', data: goal });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-monetization/advisor' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = creatorMonetizationEngine.consultAiMonetizationAdvisor(
+          body.prompt || 'Analiza mis resultados disponibles y propón tres formas de mejorar mi organización financiera sin modificar mis precios ni mis contratos'
+        );
+        sendJson(res.actionBlocked ? 403 : 200, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-monetization/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: creatorMonetizationEngine.runCreatorMonetizationDemonstration() });
         return;
       }
 
