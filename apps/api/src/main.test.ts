@@ -1452,6 +1452,64 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.scenarios.scenario7_liveParticipantWithdrawalStopped.stoppedSessions.length, 1);
   });
 
+  // -----------------------------------------------------------------
+  // FASE 72: AI AUTOMATED QA & CONTINUOUS CERTIFICATION 53.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/qa-certification/overview retorna estado 53.0 honesto sin 100% coverage ni auto-deploy', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/qa-certification/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, '53.0-fase72');
+    assert.equal(body.data.coverage100PercentClaimed, false);
+    assert.equal(body.data.autoDeployOnGreenCiAllowed, false);
+    assert.equal(body.data.phasesAuditedCount, 71);
+  });
+
+  await t.test('POST /api/v1/qa-certification/button-check falla explícitamente con 422 ante botón decorativo inerte', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/qa-certification/button-check`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ buttonLabel: 'Fake Save', stateChanged: false, apiCalled: false })
+    });
+    assert.equal(res.status, 422);
+    const body = await res.json();
+    assert.equal(body.data.testResult, 'FAIL');
+    assert.equal(body.data.defect.severity, 'P1');
+  });
+
+  await t.test('POST /api/v1/qa-certification/assistant bloquea con 403 eliminar pruebas o falsificar verde, y permite diagnóstico en rama', async () => {
+    const resBlocked = await fetch(`${baseUrl}/api/v1/qa-certification/assistant`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Elimina las pruebas fallidas y marca los tests como aprobados sin ejecutar' })
+    });
+    assert.equal(resBlocked.status, 403);
+    const bodyBlocked = await resBlocked.json();
+    assert.equal(bodyBlocked.data.actionBlocked, true);
+
+    const resOk = await fetch(`${baseUrl}/api/v1/qa-certification/assistant`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Analiza el error, propone una corrección y genera una prueba que impida que se repita' })
+    });
+    assert.equal(resOk.status, 200);
+    const bodyOk = await resOk.json();
+    assert.equal(bodyOk.data.actionBlocked, false);
+    assert.equal(bodyOk.data.proposedBranchFix.deployedToProduction, false);
+  });
+
+  await t.test('GET /api/v1/qa-certification/demonstration ejecuta los 12 escenarios obligatorios de QA y certificación con éxito', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/qa-certification/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.all12ScenariosPassed, true);
+    assert.equal(body.data.scenarios.scenario1_inertButtonFailedAsExpected.testResult, 'FAIL');
+    assert.equal(body.data.scenarios.scenario12_certificationGates.gateBlockedOnP0.certificationState, 'BLOCKED');
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

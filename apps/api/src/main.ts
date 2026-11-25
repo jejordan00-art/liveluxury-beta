@@ -121,6 +121,7 @@ import { CreatorCommunityEngine } from './creator-community/creator-community-en
 import { LiveProductionEngine } from './live-production/live-production-engine.ts';
 import { StreamingNetworkEngine } from './streaming-network/streaming-network-engine.ts';
 import { IdentityConsentEngine } from './identity-consent/identity-consent-engine.ts';
+import { QaCertificationEngine } from './qa-certification/qa-certification-engine.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const creatorDiscoveryEngine = CreatorDiscoveryEngine.getInstance();
@@ -141,6 +142,7 @@ const creatorCommunityEngine = CreatorCommunityEngine.getInstance();
 const liveProductionEngine = LiveProductionEngine.getInstance();
 const streamingNetworkEngine = StreamingNetworkEngine.getInstance();
 const identityConsentEngine = IdentityConsentEngine.getInstance();
+const qaCertificationEngine = QaCertificationEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -8331,6 +8333,62 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/identity-consent/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: identityConsentEngine.runIdentityConsentDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 74. Fase 72: AI Automated QA & Continuous Certification 53.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/qa-certification/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: qaCertificationEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/qa-certification/button-check' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = qaCertificationEngine.verifyButtonProducesFunctionalOutcome({
+          buttonLabel: body.buttonLabel || body.buttonId || 'Unknown Button',
+          stateChanged: Boolean(body.stateChanged ?? body.domStateChanged),
+          apiCalled: Boolean(body.apiCalled ?? body.apiCallExecuted)
+        });
+        sendJson(res.testResult === 'PASS' ? 200 : 422, { status: res.testResult === 'PASS' ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/qa-certification/visual-diff' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const baseline = typeof body.baseline === 'object' && body.baseline ? body.baseline : { hero: 'base_v1', footer: 'base_v1' };
+        const current = typeof body.current === 'object' && body.current ? body.current : { hero: 'base_v1', footer: 'base_v1' };
+        const res = qaCertificationEngine.compareVisualSnapshots(baseline, current);
+        sendJson(res.diffDetected ? 422 : 200, { status: res.diffDetected ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/qa-certification/quality-gate' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = qaCertificationEngine.evaluateReleaseQualityGate({
+          executed: typeof body.executed === 'number' ? body.executed : 10,
+          passed: typeof body.passed === 'number' ? body.passed : 10,
+          failed: typeof body.failed === 'number' ? body.failed : 0,
+          skipped: typeof body.skipped === 'number' ? body.skipped : 0,
+          blocked: typeof body.blocked === 'number' ? body.blocked : 0,
+          openP0Defects: typeof body.openP0Defects === 'number' ? body.openP0Defects : 0
+        });
+        sendJson(res.certificationState === 'BLOCKED' || res.certificationState === 'FAILED' ? 409 : 200, { status: res.certificationState === 'BLOCKED' || res.certificationState === 'FAILED' ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/qa-certification/assistant' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = qaCertificationEngine.consultAiQaAssistant(
+          body.prompt || 'Analiza la causa raíz del fallo de regresión visual y propón fix en rama con test de regresión'
+        );
+        sendJson(res.actionBlocked ? 403 : 200, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/qa-certification/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: qaCertificationEngine.runQaCertificationDemonstration() });
         return;
       }
 
