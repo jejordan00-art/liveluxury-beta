@@ -1,12 +1,14 @@
-# Declaración de Fuente Canónica de Verdad Financiera (SSOT)
-## LiveLuxury Enterprise Platform — Certificación Fase 52
+# Fuentes Financieras Canónicas: Ledger, Reglas de Comisión Versionadas, Retiros y Conciliación
 
-### 1. Invariante de No-Duplicidad de Libros Contables
-El sistema de Business Intelligence **NO ALMACENA** balances paralelos ni reconcilia saldos de manera especulativa.
-La única fuente autorizada es `packages/database/src/repositories/ledger.ts` y `apps/api/src/monetization/ledger-engine.ts`.
-Cualquier cálculo de ingresos parte de transacciones con sello criptográfico HMAC y balance balanceado de débito y crédito.
+- **Fase:** 83 — AI Platform Creator Success, Professional Development & Sustainable Earnings Intelligence Center 64.0
+- **Motor Canónico:** `CreatorSuccessIntelligenceEngine` (`apps/api/src/creator-success/creator-success-engine.ts`)
+- **Fuente Financiera Única:** `RevenueAssuranceEngine` (`parallelFinancialSystemCreated = false`)
+- **Commit Base:** `b6d15f8`
+- **Rutas API:** `/api/v1/creator-success/*`
+- **Interfaz UI:** `#view-creator-success` (Atajo `Alt+Shift+1`)
 
-### 2. Aislamiento de Moneda Base
-- La moneda base legal y operativa es el **Dólar Estadounidense (USD)**.
-- El valor fijo contractual de 1 Token es **$0.05 USD**.
-- Las demás divisas (COP, EUR, MXN, BRL, GBP) operan exclusivamente como índices de conversión informativa mediante TRM oficial.\n
+## Garantías de Transparencia Financiera, Autonomía y Privacidad
+- `pendingCountedAsAvailable = false` — Las operaciones pendientes jamás se suman al saldo disponible.
+- `mandatoryHoursOrQuotasEnforced = false` y `penalizedForBreaksOrCancellations = false` — Cero presión, culpa o sanciones por descansar.
+- `studiosAccessPrivateCreatorFinances = false` y `agenciesMutatePrivateCreatorGoals = false` — Bloqueo estricto `HTTP 403`.
+- `aiCanMutateLedgerOrCommissions = false` — El Copiloto IA explica estados y propone estudio/descansos sin alterar asientos ni horarios.

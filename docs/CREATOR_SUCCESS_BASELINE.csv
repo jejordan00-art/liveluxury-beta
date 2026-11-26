@@ -1,0 +1,8 @@
+Area_Exito_Profesional,Fuente_Canonica,Entorno,Clasificacion_Datos,Moneda,Pendiente_Sumado_a_Disponible,Cuotas_Horarias_Impuestas,Estado_Verificacion
+Ganancias Confirmadas y Netas,RevenueAssuranceEngine (Fase 63),SANDBOX,SINTETICO_TRAZABLE,USD,false,false,OPERATIVO_Y_VERIFICADO
+Operaciones Pendientes,CreatorSuccess Pending Ops,SANDBOX,SINTETICO_TRAZABLE,USD,false,false,SEPARADO_ESTRICTAMENTE
+Retiros y Reembolsos Sandbox,RevenueAssuranceEngine,SANDBOX,SINTETICO_TRAZABLE,USD,false,false,SIN_DINERO_REAL_REGLA_7
+Objetivos Voluntarios Privados,CreatorSuccessIntelligenceEngine,STAGING,SINTETICO,N/A,false,false,PRIVADO_POR_DEFECTO_403_TERCEROS
+Descansos Voluntarios,scheduleVoluntaryBreak,STAGING,SINTETICO,N/A,false,false,SIN_SANCIONES_NI_DIAGNOSTICOS
+Formacion OBS y Seguridad Digital,creatorAcademyEngine (Fase 34),STAGING,PERSISTENTE,N/A,false,false,NO_BLOQUEA_RETIROS
+Flujo Fotografico RAW,CreatorMediaDamEngine (Fase 67),STAGING,DNG_RAW_INMUTABLE,N/A,false,false,ORIGINAL_INTACTO

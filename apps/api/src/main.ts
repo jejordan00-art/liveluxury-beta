@@ -132,6 +132,7 @@ import { ControlledGoLiveCenterEngine } from './controlled-go-live/controlled-go
 import { CreatorAcquisitionMarketplaceEngine } from './creator-acquisition/creator-acquisition-engine.ts';
 import { ViewerAcquisitionConversionEngine } from './viewer-acquisition/viewer-acquisition-engine.ts';
 import { MarketplaceLiquidityEngine } from './marketplace-liquidity/marketplace-liquidity-engine.ts';
+import { CreatorSuccessIntelligenceEngine } from './creator-success/creator-success-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -164,6 +165,7 @@ const controlledGoLiveEngine = ControlledGoLiveCenterEngine.getInstance();
 const creatorAcquisitionEngine = CreatorAcquisitionMarketplaceEngine.getInstance();
 const viewerAcquisitionEngine = ViewerAcquisitionConversionEngine.getInstance();
 const marketplaceLiquidityEngine = MarketplaceLiquidityEngine.getInstance();
+const creatorSuccessEngine = CreatorSuccessIntelligenceEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -8916,6 +8918,70 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/marketplace-liquidity/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: marketplaceLiquidityEngine.runMarketplaceLiquidityDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 85. FASE 83 — AI CREATOR SUCCESS & EARNINGS INTELLIGENCE 64.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/creator-success/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: creatorSuccessEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-success/earnings' && req.method === 'GET') {
+        const targetCreatorId = url.searchParams.get('targetCreatorId') || 'cr_default';
+        const requesterId = url.searchParams.get('requesterId') || targetCreatorId;
+        const requesterRole = (url.searchParams.get('requesterRole') || 'CREATOR_OWNER') as
+          | 'CREATOR_OWNER'
+          | 'LINKED_STUDIO'
+          | 'AGENCY'
+          | 'OTHER_CREATOR';
+        const res = creatorSuccessEngine.getVerifiedEarningsDashboard({
+          targetCreatorId,
+          requesterId,
+          requesterRole
+        });
+        sendJson(res.httpStatus, { status: res.allowed ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-success/goals' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const goal = creatorSuccessEngine.createVoluntaryGoal({
+          ownerCreatorId: body.ownerCreatorId || 'cr_default',
+          goalType: body.goalType || 'PROFESSIONAL_LEARNING',
+          title: body.title || 'Meta Voluntaria',
+          targetValue: Number(body.targetValue ?? 100),
+          currentVerifiedValue: Number(body.currentVerifiedValue ?? 0)
+        });
+        sendJson(201, { status: 'ok', data: goal });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-success/breaks' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const brk = creatorSuccessEngine.scheduleVoluntaryBreak({
+          creatorId: body.creatorId || 'cr_default',
+          label: body.label || 'Descanso Voluntario',
+          startUtcIso: body.startUtcIso || '2027-05-01T00:00:00.000Z',
+          endUtcIso: body.endUtcIso || '2027-05-02T00:00:00.000Z'
+        });
+        sendJson(201, { status: 'ok', data: brk });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-success/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = creatorSuccessEngine.consultCreatorSuccessAi(
+          body.prompt || 'Explícame por qué mis ganancias pendientes son diferentes de mi saldo disponible'
+        );
+        sendJson(res.actionBlocked ? 403 : 200, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-success/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: creatorSuccessEngine.runCreatorSuccessDemonstration() });
         return;
       }
 

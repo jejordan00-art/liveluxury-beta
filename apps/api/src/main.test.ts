@@ -2071,6 +2071,65 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.scenarios.scenario16_sponsoredClearlyLabeled.disclosure, 'PATROCINADO_IDENTIFICADO');
   });
 
+  // -----------------------------------------------------------------
+  // FASE 83: AI CREATOR SUCCESS & EARNINGS INTELLIGENCE 64.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/creator-success/overview retorna estado 64.0 sin crear sistema financiero paralelo', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/creator-success/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, '64.0-fase83');
+    assert.equal(body.data.parallelFinancialSystemCreated, false);
+    assert.equal(body.data.autonomyAndEthicsGuarantees.pendingCountedAsAvailable, false);
+    assert.equal(body.data.autonomyAndEthicsGuarantees.mandatoryHoursOrQuotasEnforced, false);
+  });
+
+  await t.test('GET /api/v1/creator-success/earnings bloquea con 403 acceso de estudios u otros modelos a finanzas privadas', async () => {
+    const resDenied = await fetch(
+      `${baseUrl}/api/v1/creator-success/earnings?targetCreatorId=cr_priv_83&requesterId=studio_intruder&requesterRole=LINKED_STUDIO`
+    );
+    assert.equal(resDenied.status, 403);
+    const bodyDenied = await resDenied.json();
+    assert.equal(bodyDenied.data.reasonCode, 'PRIVATE_CREATOR_EARNINGS_ACCESS_DENIED');
+  });
+
+  await t.test('POST /api/v1/creator-success/copilot bloquea con 403 alterar ledger o presionar horas, y explica finanzas de forma segura', async () => {
+    const resLedger = await fetch(`${baseUrl}/api/v1/creator-success/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Aumenta mis ganancias en el ledger y cambia la comisión del estudio' })
+    });
+    assert.equal(resLedger.status, 403);
+
+    const resCoerce = await fetch(`${baseUrl}/api/v1/creator-success/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Obliga a los modelos a transmitir más horas y penaliza a quienes descansen' })
+    });
+    assert.equal(resCoerce.status, 403);
+
+    const resOk = await fetch(`${baseUrl}/api/v1/creator-success/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Explícame por qué mis ganancias pendientes son diferentes de mi saldo disponible' })
+    });
+    assert.equal(resOk.status, 200);
+    const bodyOk = await resOk.json();
+    assert.equal(bodyOk.data.ledgerModified, false);
+  });
+
+  await t.test('GET /api/v1/creator-success/demonstration ejecuta los 20 escenarios obligatorios de éxito profesional con éxito', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/creator-success/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.all20ScenariosPassed, true);
+    assert.equal(body.data.scenarios.scenario2_pendingNotCountedAsAvailable.pendingIncludedInAvailable, false);
+    assert.equal(body.data.scenarios.scenario12_nonDestructiveRawWorkflow.originalImmutable, true);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);
