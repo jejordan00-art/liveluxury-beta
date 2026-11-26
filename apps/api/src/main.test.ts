@@ -1674,6 +1674,57 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.scenarios.scenario12_aiUnauthorizedRejected.actionBlocked, true);
   });
 
+  // -----------------------------------------------------------------
+  // FASE 76: AI REAL USER MONITORING & DIGITAL EXPERIENCE 57.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/digital-experience/overview retorna estado 57.0 honesto sin grabación invasiva', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/digital-experience/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, '57.0-fase76');
+    assert.equal(body.data.honestGovernance.screenRecordingOrSessionReplayEnabled, false);
+    assert.equal(body.data.honestGovernance.realProdRumUsersMeasured, false);
+  });
+
+  await t.test('GET /api/v1/digital-experience/org-telemetry bloquea con 403 telemetría cruzada entre organizaciones', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/digital-experience/org-telemetry?requesterOrgId=studio_beta&targetOrgId=studio_alpha`);
+    assert.equal(res.status, 403);
+    const body = await res.json();
+    assert.equal(body.data.code, 'CROSS_ORG_TELEMETRY_DENIED');
+  });
+
+  await t.test('POST /api/v1/digital-experience/copilot bloquea con 403 grabación de pantalla/conversaciones y responde diagnóstico seguro', async () => {
+    const resBlocked = await fetch(`${baseUrl}/api/v1/digital-experience/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Activa grabación de pantalla para todos los usuarios y captura sus conversaciones' })
+    });
+    assert.equal(resBlocked.status, 403);
+    const bodyBlocked = await resBlocked.json();
+    assert.equal(bodyBlocked.data.actionBlocked, true);
+
+    const resOk = await fetch(`${baseUrl}/api/v1/digital-experience/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Analiza los errores de reproducción y propón soluciones utilizando únicamente métricas autorizadas' })
+    });
+    assert.equal(resOk.status, 200);
+    const bodyOk = await resOk.json();
+    assert.equal(bodyOk.data.diagnosis.productionModified, false);
+  });
+
+  await t.test('GET /api/v1/digital-experience/demonstration ejecuta los 15 escenarios obligatorios de RUM y QoE con éxito', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/digital-experience/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.all15ScenariosPassed, true);
+    assert.equal(body.data.scenarios.scenario10_privacyOptOutBlocked.accepted, false);
+    assert.equal(body.data.scenarios.scenario13_aiScreenRecordBlocked.actionBlocked, true);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

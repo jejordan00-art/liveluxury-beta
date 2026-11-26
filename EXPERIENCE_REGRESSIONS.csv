@@ -1,0 +1,2 @@
+Regression_ID,Baseline_Version,Candidate_Version,Sample_Size,LCP_Delta_ms,Rebuffer_Delta_pct,Regression_Detected,Alert_Triggered,Auto_Attributed_Without_Investigation,Status
+REG-76-LAB-001,0.1.0-rc.75,0.1.0-rc.76-bad,120,+900,+2.40,true,true,false,DETECTED_IN_STAGING_LAB

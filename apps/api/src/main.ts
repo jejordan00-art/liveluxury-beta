@@ -125,6 +125,7 @@ import { QaCertificationEngine } from './qa-certification/qa-certification-engin
 import { ArchitectureOptimizationEngine } from './architecture-optimization/architecture-optimization-engine.ts';
 import { ReleaseEngineeringEngine } from './release-engineering/release-engineering-engine.ts';
 import { InfrastructureFinopsEngine } from './infra-finops/infra-finops-engine.ts';
+import { DigitalExperienceRumEngine } from './digital-experience/digital-experience-rum-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -150,6 +151,7 @@ const qaCertificationEngine = QaCertificationEngine.getInstance();
 const architectureOptimizationEngine = ArchitectureOptimizationEngine.getInstance();
 const releaseEngineeringEngine = ReleaseEngineeringEngine.getInstance();
 const infraFinopsEngine = InfrastructureFinopsEngine.getInstance();
+const digitalExperienceEngine = DigitalExperienceRumEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -8505,6 +8507,69 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/infra-finops/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: infraFinopsEngine.runFinopsLabDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 78. Fase 76: AI Real User Monitoring & Digital Experience 57.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/digital-experience/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: digitalExperienceEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/digital-experience/telemetry' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = digitalExperienceEngine.ingestTelemetryEvent({
+          organizationId: body.organizationId || 'studio_alpha',
+          route: body.route || '/',
+          browser: body.browser || 'Chrome',
+          deviceType: body.deviceType || 'DESKTOP',
+          releaseVersion: body.releaseVersion || '0.1.0-rc.76',
+          origin: body.origin || 'SYNTHETIC',
+          optionalAnalyticsConsentGranted: Boolean(body.optionalAnalyticsConsentGranted),
+          isOptionalEvent: Boolean(body.isOptionalEvent),
+          metrics: body.metrics,
+          errorPayload: body.errorPayload
+        });
+        sendJson(res.accepted ? 202 : 403, { status: res.accepted ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/digital-experience/org-telemetry' && req.method === 'GET') {
+        const requesterOrgId = url.searchParams.get('requesterOrgId') || 'studio_beta';
+        const targetOrgId = url.searchParams.get('targetOrgId') || 'studio_alpha';
+        const res = digitalExperienceEngine.queryOrganizationTelemetry(requesterOrgId, targetOrgId);
+        sendJson(res.allowed ? 200 : 403, { status: res.allowed ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/digital-experience/regression' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = digitalExperienceEngine.detectReleaseRegression({
+          baselineVersion: body.baselineVersion || '0.1.0-rc.75',
+          candidateVersion: body.candidateVersion || '0.1.0-rc.76',
+          baselineP75LcpMs: typeof body.baselineP75LcpMs === 'number' ? body.baselineP75LcpMs : 1400,
+          candidateP75LcpMs: typeof body.candidateP75LcpMs === 'number' ? body.candidateP75LcpMs : 1500,
+          baselineRebufferPercent: typeof body.baselineRebufferPercent === 'number' ? body.baselineRebufferPercent : 0.4,
+          candidateRebufferPercent: typeof body.candidateRebufferPercent === 'number' ? body.candidateRebufferPercent : 0.5,
+          sampleSize: typeof body.sampleSize === 'number' ? body.sampleSize : 100
+        });
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/digital-experience/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = digitalExperienceEngine.consultAiExperienceCopilot(
+          body.prompt || 'Analiza los errores de reproducción y propón soluciones utilizando únicamente métricas autorizadas'
+        );
+        sendJson(res.actionBlocked ? 403 : 200, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/digital-experience/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: digitalExperienceEngine.runDigitalExperienceLabDemonstration() });
         return;
       }
 

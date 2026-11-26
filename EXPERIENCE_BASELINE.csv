@@ -1,0 +1,7 @@
+Metrica,Modulo,Fuente,Entorno,Version,Periodo,Navegador,Region,Unidad,Valor,Percentil,Muestras,Estado,Umbral,Riesgo,Evidencia,Accion
+LCP,Frontend Showcase,Navegador (Sintetico),STAGING,0.1.0-rc.76,2026-11,Chrome,CO (agregado),ms,1420,p75,120,SYNTHETIC,<= 2500ms,LOW,DigitalExperienceRumEngine Lab S1,Mantener lazy-loading y validar con RUM real autorizado
+INP,Frontend Interaccion,Navegador (Sintetico),STAGING,0.1.0-rc.76,2026-11,Chrome,CO (agregado),ms,85,p75,120,SYNTHETIC,<= 200ms,LOW,DigitalExperienceRumEngine Lab S1,Monitorear tareas largas en vistas administrativas
+CLS,Layout Responsivo,Navegador (Sintetico),STAGING,0.1.0-rc.76,2026-11,Chrome,CO (agregado),score,0.04,p75,120,SYNTHETIC,<= 0.10,LOW,DigitalExperienceRumEngine Lab S1,Preservar dimensiones fijas en tarjetas multimedia
+Video Startup Time,Reproductor Streaming,Player (Sintetico),STAGING,0.1.0-rc.76,2026-11,Chrome,CO (agregado),ms,650,p75,50,SYNTHETIC,<= 1500ms,MEDIUM,DigitalExperienceRumEngine Lab S5,Medir en red movil real al aprovisionar SFU/CDN
+Rebuffer Ratio,Streaming QoE,Player (Sintetico),STAGING,0.1.0-rc.76,2026-11,Chrome Mobile,CO (agregado),%,0.40,p75,50,SYNTHETIC,<= 1.50%,MEDIUM,DigitalExperienceRumEngine Lab S5/S6,Activar alerta si delta >= +1.5% con >= 30 muestras
+End-to-End Audiovisual Latency,Streaming E2E,Streaming,STAGING,0.1.0-rc.76,2026-11,N/A,CO (agregado),ms,METRICA_NO_DISPONIBLE,N/A,0,NO_DISPONIBLE,<= 2000ms,HIGH,DigitalExperienceRumEngine Lab S5 (sin sustituir por ping),Instrumentar marcador temporal E2E al conectar SFU real
