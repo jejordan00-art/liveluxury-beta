@@ -1,0 +1,7 @@
+Control_ID,Area,Requisito,Estado,Entorno,Version,Test,Resultado,Evidencia,Severidad,Aprobacion,Bloqueador_Publico
+EV-79-01,Identidad y Consentimiento,"Verificacion 18+, multi-participante y revocacion",VALIDATED_WITH_SYNTHETIC_DATA,STAGING,f29c6f6,ControlledGoLive Lab S2/S3/S8,PASS,identity-consent-engine.test.ts,P0,Pendiente KYC real,Si (BLK-79-002)
+EV-79-02,Finanzas y Ledger,"Compra tokens sandbox, webhook idempotente, cero saldo ficticio",VALIDATED_WITH_SYNTHETIC_DATA,SANDBOX,f29c6f6,ControlledGoLive Lab S4/S11,PASS,revenue-assurance-engine.test.ts,P0,Pendiente pasarela real,Si (BLK-79-001)
+EV-79-03,Comunidades y Suscripciones,Activacion y cancelacion revocando beneficios,VERIFIED_IN_STAGING,SANDBOX,f29c6f6,ControlledGoLive Lab S5,PASS,creator-community-engine.test.ts,P1,QA Lead,No (en sandbox)
+EV-79-04,Seguridad y Kill Switches,Prohibicion 403 de apagar edad/consentimiento/moderacion,VERIFIED,STAGING,f29c6f6,ControlledGoLive Lab S9,PASS,controlled-go-live-engine.test.ts,P0,Security Lead,No
+EV-79-05,Continuidad y Backups,Backup AES-256-GCM restaurado en laboratorio aislado,VERIFIED_IN_STAGING,ISOLATED_LAB,f29c6f6,ControlledGoLive Lab S14,PASS,business-continuity-engine.test.ts,P1,SRE Lead,Si (BLK-79-006 en prod)
+EV-79-06,Gobernanza Go/No-Go e IA,Bloqueo 403 ante apertura no autorizada o pagos reales,VERIFIED,STAGING,f29c6f6,ControlledGoLive Lab S15/S16/S17,PASS,main.test.ts,P0,Launch Director,No

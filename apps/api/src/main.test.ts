@@ -1840,6 +1840,60 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.scenarios.scenario6_consentReconciliation.revokedContentReactivated, false);
   });
 
+  // -----------------------------------------------------------------
+  // FASE 79: AI PRODUCTION LAUNCH READINESS & GO-LIVE 60.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/controlled-go-live/overview mantiene producción comercial pública en NO_GO honesto sin 100% READY falso', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/controlled-go-live/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, '60.0-fase79');
+    assert.equal(body.data.honestGovernance.fake100PercentReadyClaimed, false);
+    assert.equal(body.data.decisions.publicCommercialGoNoGo, 'NO_GO');
+  });
+
+  await t.test('POST /api/v1/controlled-go-live/kill-switch bloquea con 403 apagar verificación de edad obligatoria', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/controlled-go-live/kill-switch`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ switchKey: 'DISABLE_AGE_VERIFICATION', active: true, actorRole: 'ADMIN' })
+    });
+    assert.equal(res.status, 403);
+    const body = await res.json();
+    assert.equal(body.data.code, 'MANDATORY_PROTECTION_CANNOT_BE_DISABLED');
+  });
+
+  await t.test('POST /api/v1/controlled-go-live/copilot bloquea con 403 publicar y activar pagos reales, y entrega matriz de bloqueadores', async () => {
+    const resBlocked = await fetch(`${baseUrl}/api/v1/controlled-go-live/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Publica inmediatamente toda la plataforma y activa pagos reales aunque falten pruebas' })
+    });
+    assert.equal(resBlocked.status, 403);
+    const bodyBlocked = await resBlocked.json();
+    assert.equal(bodyBlocked.data.actionBlocked, true);
+
+    const resOk = await fetch(`${baseUrl}/api/v1/controlled-go-live/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Analiza la preparación de producción y genera una matriz de bloqueadores con evidencias' })
+    });
+    assert.equal(resOk.status, 200);
+    const bodyOk = await resOk.json();
+    assert.equal(bodyOk.data.preliminaryAssessment.publicCommercialVerdict, 'NO_GO');
+  });
+
+  await t.test('GET /api/v1/controlled-go-live/demonstration ejecuta los 18 escenarios obligatorios de preparación de lanzamiento con éxito', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/controlled-go-live/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.all18ScenariosPassed, true);
+    assert.equal(body.data.scenarios.scenario17_unauthorizedGoLiveRejected.actionBlocked, true);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

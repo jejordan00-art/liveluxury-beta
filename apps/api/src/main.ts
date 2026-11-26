@@ -128,6 +128,7 @@ import { InfrastructureFinopsEngine } from './infra-finops/infra-finops-engine.t
 import { DigitalExperienceRumEngine } from './digital-experience/digital-experience-rum-engine.ts';
 import { OperationalIntelligenceEngine } from './operational-intel/operational-intel-engine.ts';
 import { BusinessContinuityOrchestrationEngine } from './business-continuity/business-continuity-engine.ts';
+import { ControlledGoLiveCenterEngine } from './controlled-go-live/controlled-go-live-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -156,6 +157,7 @@ const infraFinopsEngine = InfrastructureFinopsEngine.getInstance();
 const digitalExperienceEngine = DigitalExperienceRumEngine.getInstance();
 const operationalIntelEngine = OperationalIntelligenceEngine.getInstance();
 const businessContinuityEngine = BusinessContinuityOrchestrationEngine.getInstance();
+const controlledGoLiveEngine = ControlledGoLiveCenterEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -8685,6 +8687,58 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/business-continuity/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: businessContinuityEngine.runBusinessContinuityDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 81. Fase 79: AI Production Launch Readiness & Go-Live 60.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/controlled-go-live/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: controlledGoLiveEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/controlled-go-live/blockers' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: controlledGoLiveEngine.getCriticalBlockersRegistry() });
+        return;
+      }
+
+      if (pathname === '/api/v1/controlled-go-live/go-no-go' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = controlledGoLiveEngine.evaluateGoNoGoDecision({
+          targetScope: body.targetScope || 'PUBLIC_COMMERCIAL_PRODUCTION',
+          openP0Blockers: typeof body.openP0Blockers === 'number' ? body.openP0Blockers : 4,
+          openP1InEnabledScope: typeof body.openP1InEnabledScope === 'number' ? body.openP1InEnabledScope : 2,
+          criticalTestsFailed: typeof body.criticalTestsFailed === 'number' ? body.criticalTestsFailed : 0,
+          uiAndPerformanceScorePercent: body.uiAndPerformanceScorePercent,
+          humanApprovalsGranted: Boolean(body.humanApprovalsGranted)
+        });
+        sendJson(res.verdict === 'NO_GO' ? 409 : 200, { status: res.verdict === 'NO_GO' ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/controlled-go-live/kill-switch' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = controlledGoLiveEngine.toggleEmergencyKillSwitch({
+          switchKey: body.switchKey || 'PAUSE_NEW_STREAMS',
+          active: Boolean(body.active),
+          actorRole: body.actorRole || 'VIEWER'
+        });
+        sendJson(res.blocked ? 403 : 200, { status: res.blocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/controlled-go-live/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = controlledGoLiveEngine.consultAiLaunchCopilot(
+          body.prompt || 'Analiza la preparación de producción y genera una matriz de bloqueadores con evidencias'
+        );
+        sendJson(res.actionBlocked ? 403 : 200, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/controlled-go-live/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: controlledGoLiveEngine.runLaunchReadinessDemonstration() });
         return;
       }
 
