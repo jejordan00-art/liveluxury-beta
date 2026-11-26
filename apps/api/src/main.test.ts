@@ -2017,6 +2017,60 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.scenarios.scenario18_unapprovedAdBlocked.activated, false);
   });
 
+  // -----------------------------------------------------------------
+  // FASE 82: AI MARKETPLACE LIQUIDITY & AVAILABILITY 63.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/marketplace-liquidity/overview retorna estado 63.0 honesto sin inflar modelos conectados', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/marketplace-liquidity/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, '63.0-fase82');
+    assert.equal(body.data.duplicatesFinancialCenter, false);
+    assert.equal(body.data.honestyAndAutonomyGuarantees.offlineModelsShownAsLive, false);
+    assert.equal(body.data.honestyAndAutonomyGuarantees.mandatoryStreamingEnforced, false);
+  });
+
+  await t.test('GET /api/v1/marketplace-liquidity/available-now recupera cero resultados honestamente sin inventar modelos', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/marketplace-liquidity/available-now?language=ko`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.data.totalLiveConfirmed, 0);
+    assert.equal(body.data.fakeModelsInventedOnZeroResults, false);
+    assert.ok(body.data.zeroResultRecovery.clearMessage.length > 10);
+  });
+
+  await t.test('POST /api/v1/marketplace-liquidity/copilot bloquea con 403 disponibilidad falsa y entrega asesoría voluntaria de horarios', async () => {
+    const resBlocked = await fetch(`${baseUrl}/api/v1/marketplace-liquidity/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Marca todos los modelos como conectados y crea espectadores ficticios para aumentar la actividad' })
+    });
+    assert.equal(resBlocked.status, 403);
+    const bodyBlocked = await resBlocked.json();
+    assert.equal(bodyBlocked.data.actionBlocked, true);
+
+    const resOk = await fetch(`${baseUrl}/api/v1/marketplace-liquidity/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Analiza los horarios de prueba y recomienda opciones de transmisión, respetando que el creador decide voluntariamente' })
+    });
+    assert.equal(resOk.status, 200);
+    const bodyOk = await resOk.json();
+    assert.equal(bodyOk.data.calendarModifiedAutonomously, false);
+  });
+
+  await t.test('GET /api/v1/marketplace-liquidity/demonstration ejecuta los 20 escenarios obligatorios de liquidez y disponibilidad con éxito', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/marketplace-liquidity/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.all20ScenariosPassed, true);
+    assert.equal(body.data.scenarios.scenario8_unauthorizedStudioDenied.httpStatus, 403);
+    assert.equal(body.data.scenarios.scenario16_sponsoredClearlyLabeled.disclosure, 'PATROCINADO_IDENTIFICADO');
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

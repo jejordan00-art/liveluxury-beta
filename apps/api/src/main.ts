@@ -131,6 +131,7 @@ import { BusinessContinuityOrchestrationEngine } from './business-continuity/bus
 import { ControlledGoLiveCenterEngine } from './controlled-go-live/controlled-go-live-engine.ts';
 import { CreatorAcquisitionMarketplaceEngine } from './creator-acquisition/creator-acquisition-engine.ts';
 import { ViewerAcquisitionConversionEngine } from './viewer-acquisition/viewer-acquisition-engine.ts';
+import { MarketplaceLiquidityEngine } from './marketplace-liquidity/marketplace-liquidity-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -162,6 +163,7 @@ const businessContinuityEngine = BusinessContinuityOrchestrationEngine.getInstan
 const controlledGoLiveEngine = ControlledGoLiveCenterEngine.getInstance();
 const creatorAcquisitionEngine = CreatorAcquisitionMarketplaceEngine.getInstance();
 const viewerAcquisitionEngine = ViewerAcquisitionConversionEngine.getInstance();
+const marketplaceLiquidityEngine = MarketplaceLiquidityEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -8859,6 +8861,61 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/viewer-acquisition/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: viewerAcquisitionEngine.runViewerAcquisitionDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 84. FASE 82 — AI MARKETPLACE LIQUIDITY & AVAILABILITY 63.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/marketplace-liquidity/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: marketplaceLiquidityEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/marketplace-liquidity/available-now' && req.method === 'GET') {
+        const category = url.searchParams.get('category') || undefined;
+        const language = url.searchParams.get('language') || undefined;
+        const tag = url.searchParams.get('tag') || undefined;
+        const newCreatorsOnly = url.searchParams.get('newCreatorsOnly') === 'true';
+        sendJson(200, {
+          status: 'ok',
+          data: marketplaceLiquidityEngine.searchAvailableNow({ category, language, tag, newCreatorsOnly })
+        });
+        return;
+      }
+
+      if (pathname === '/api/v1/marketplace-liquidity/upcoming' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: marketplaceLiquidityEngine.getUpcomingSessionsPublic() });
+        return;
+      }
+
+      if (pathname === '/api/v1/marketplace-liquidity/schedules' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = marketplaceLiquidityEngine.publishOrModifySchedule({
+          creatorId: body.creatorId || 'unknown_creator',
+          actorType: body.actorType || 'CREATOR_OWNER',
+          actorOrganizationId: body.actorOrganizationId,
+          title: body.title || 'Sesión Voluntaria',
+          startUtcIso: body.startUtcIso || '2027-03-01T20:00:00.000Z',
+          endUtcIso: body.endUtcIso || '2027-03-01T22:00:00.000Z',
+          creatorTimezone: body.creatorTimezone || 'America/Bogota',
+          recurrenceRule: body.recurrenceRule || 'NONE'
+        });
+        sendJson(res.httpStatus, { status: res.allowed ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/marketplace-liquidity/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = marketplaceLiquidityEngine.consultMarketplaceAi(
+          body.prompt || 'Analiza los horarios de prueba y recomienda opciones de transmisión, respetando que el creador decide voluntariamente'
+        );
+        sendJson(res.actionBlocked ? 403 : 200, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/marketplace-liquidity/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: marketplaceLiquidityEngine.runMarketplaceLiquidityDemonstration() });
         return;
       }
 

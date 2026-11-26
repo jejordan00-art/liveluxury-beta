@@ -1,0 +1,7 @@
+Metrica_Marketplace,Definicion_Tecnica,Entorno,Clasificacion_Datos,Valor_Produccion_Real,Valor_Sintetico_Lab,Contamina_Produccion,Fuente_Canonica
+Modelos LIVE_CONFIRMED,Sesion autorizada + ingesta activa + heartbeat vigente,STAGING_LAB,SINTETICO_AISLADO,0,2 (reconciliados),false,MarketplaceLiquidityEngine
+Sesiones Programadas,Horarios voluntarios publicados por el creador,STAGING_LAB,SINTETICO_AISLADO,0,"2 (1 activa, 1 cancelada)",false,publishOrModifySchedule
+Busquedas Available Now,Consultas filtradas a LIVE_CONFIRMED elegibles,STAGING_LAB,SINTETICO_AISLADO,0,3+,false,searchAvailableNow
+Busquedas Cero Resultados,Consultas sin oferta activa con recuperacion honesta,STAGING_LAB,SINTETICO_AISLADO,0,1+ (idioma ja/ko),false,searchAvailableNow
+Perfiles Reconciliados por Heartbeat,Transicion fuera de LIVE al expirar TTL,STAGING_LAB,OPERATIVO_VERIFICADO,0,1+,false,reconcileStaleAvailability
+Intentos Estudio No Vinculado,Mutacion de calendario bloqueada en backend,STAGING_LAB,BLOCKED_403,0,1+,false,publishOrModifySchedule

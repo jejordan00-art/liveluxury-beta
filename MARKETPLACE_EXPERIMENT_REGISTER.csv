@@ -1,0 +1,3 @@
+Experiment_ID,Nombre,Superficie,Hipotesis,Metrica_Primaria,Entorno,Clasificacion,Falsifica_Disponibilidad,Estado_Aprobacion_Humana
+EXP-82-001,Orden Filtro Proximas Transmisiones Fase 82,UPCOMING_SESSIONS_HEADER,Destacar zona horaria local mejora claridad de eventos voluntarios,REMINDER_OPT_IN_RATE,STAGING,SINTETICO,false,APPROVED_BY_HUMAN
+EXP-82-002,Recuperacion Honesta Cero Resultados,SEARCH_EMPTY_STATE,Sugerir proximas sesiones programadas reduce abandono sin inventar perfiles,UPCOMING_SESSION_VIEW_RATE,STAGING,SINTETICO,false,APPROVED_BY_HUMAN
