@@ -107,11 +107,15 @@ export class ReleaseEngineeringEngine {
     return ReleaseEngineeringEngine.instance;
   }
 
+  private cachedGitMeta?: { branch: string; commitSha: string };
+
   public getRealGitMetadata(): { branch: string; commitSha: string } {
+    if (this.cachedGitMeta) return this.cachedGitMeta;
     try {
       const branch = execSync('git rev-parse --abbrev-ref HEAD', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
       const commitSha = execSync('git rev-parse --short HEAD', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-      return { branch: branch || 'master', commitSha: commitSha || 'unknown' };
+      this.cachedGitMeta = { branch: branch || 'master', commitSha: commitSha || 'unknown' };
+      return this.cachedGitMeta;
     } catch {
       return { branch: 'master', commitSha: 'unavailable' };
     }

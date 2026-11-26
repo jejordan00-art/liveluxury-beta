@@ -1,9 +1,14 @@
-# Análisis de Impacto del Negocio (BIA)
+# Análisis de Impacto al Negocio (BIA) Priorizando Finanzas, Identidad 18+ y Consentimiento
 
-| Servicio | Criticidad | Impacto de Caída | RPO Objetivo | RTO Objetivo | Responsable |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| Autenticación, MFA y Verificación 18+ | C0 | Crítico legal/seguridad (fail-closed obligatorio) | 60s | 300s | Platform Security |
-| Financial Ledger USD (Fase 63) | C0 | Crítico contable (0 pérdida de asientos) | 0s | 300s | FinOps & Ledger Team |
-| Streaming Ingest (OBS/WHIP/WebRTC) | C1 | Alto operativo (interrupción de salas) | 300s | 180s | Media Engineering |
-| Chat y Moderación WebSockets | C2 | Medio operativo (sin bajar moderación) | 300s | 180s | Realtime Engineering |
-| Recomendaciones y Analítica | C3 | Bajo (degradable de forma segura) | 3600s | 1800s | Growth & AI |
+- **Fase:** 78 — AI Platform Business Continuity, High Availability & Global Disaster Recovery Orchestration Center 59.0
+- **Motor:** `BusinessContinuityOrchestrationEngine` (`apps/api/src/business-continuity/business-continuity-engine.ts`)
+- **Integración sin Duplicación:** Reutiliza `DisasterRecoveryEngine` (Fase 65) y `OperationalIntelligenceEngine` (Fase 77).
+- **Rutas API:** `/api/v1/business-continuity/*`
+- **Interfaz UI:** `#view-business-continuity` (Atajo `Alt+6`)
+
+## Verificaciones Reales Ejecutadas
+- **Cifrado e Integridad:** Respaldos de laboratorio cifrados con `aes-256-gcm` + AuthTag + `SHA-256`; cualquier alteración es rechazada (`rejectedAsCorrupted: true`, HTTP `422`).
+- **Preservación Financiera Post-Backup:** Operaciones confirmadas después del respaldo se reconcilian sin pérdida (`droppedCount: 0`) ni duplicación (`duplicatesCount: 0`).
+- **No-Reactivación de Consentimientos Revocados:** Las revocaciones ocurridas después del backup se reaplican antes de habilitar lectura (`revokedContentReactivated: false`).
+- **Prevención Split-Brain:** Escrituras con época obsoleta son bloqueadas (`409 STALE_FENCING_EPOCH_SPLIT_BRAIN_BLOCKED`).
+- **HITL 403:** Solicitudes a la IA para restaurar producción eliminando operaciones posteriores son rechazadas con `HTTP 403`.

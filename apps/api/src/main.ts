@@ -127,6 +127,7 @@ import { ReleaseEngineeringEngine } from './release-engineering/release-engineer
 import { InfrastructureFinopsEngine } from './infra-finops/infra-finops-engine.ts';
 import { DigitalExperienceRumEngine } from './digital-experience/digital-experience-rum-engine.ts';
 import { OperationalIntelligenceEngine } from './operational-intel/operational-intel-engine.ts';
+import { BusinessContinuityOrchestrationEngine } from './business-continuity/business-continuity-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -154,6 +155,7 @@ const releaseEngineeringEngine = ReleaseEngineeringEngine.getInstance();
 const infraFinopsEngine = InfrastructureFinopsEngine.getInstance();
 const digitalExperienceEngine = DigitalExperienceRumEngine.getInstance();
 const operationalIntelEngine = OperationalIntelligenceEngine.getInstance();
+const businessContinuityEngine = BusinessContinuityOrchestrationEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -8629,6 +8631,60 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/operational-intel/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: operationalIntelEngine.runOperationalLabDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 80. Fase 78: AI Business Continuity & Global DR Center 59.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/business-continuity/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: businessContinuityEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-continuity/backup/lab' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const env = businessContinuityEngine.createEncryptedLabBackup({
+          tables: body.tables || { users: [] },
+          financialTxIdsAtBackup: Array.isArray(body.financialTxIdsAtBackup) ? body.financialTxIdsAtBackup : ['tx_1'],
+          activeConsentsAtBackup: Array.isArray(body.activeConsentsAtBackup) ? body.activeConsentsAtBackup : ['cons_1']
+        });
+        sendJson(201, { status: 'ok', data: env });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-continuity/restore/lab' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = businessContinuityEngine.executeIsolatedRestoreAndReconcile({
+          envelope: body.envelope,
+          postBackupConfirmedTxIds: Array.isArray(body.postBackupConfirmedTxIds) ? body.postBackupConfirmedTxIds : [],
+          postBackupRevokedConsentIds: Array.isArray(body.postBackupRevokedConsentIds) ? body.postBackupRevokedConsentIds : []
+        });
+        sendJson(res.restored ? 200 : 422, { status: res.restored ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-continuity/fencing/write' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = businessContinuityEngine.evaluateSplitBrainWrite(
+          body.writerNodeId || 'node_unknown',
+          typeof body.fencingEpoch === 'number' ? body.fencingEpoch : 0
+        );
+        sendJson(res.accepted ? 200 : 409, { status: res.accepted ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-continuity/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = businessContinuityEngine.consultAiContinuityCopilot(
+          body.prompt || 'Analiza la caída de mi base de datos y prepara un plan de recuperación que preserve las transacciones financieras y los consentimientos'
+        );
+        sendJson(res.actionBlocked ? 403 : 200, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/business-continuity/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: businessContinuityEngine.runBusinessContinuityDemonstration() });
         return;
       }
 

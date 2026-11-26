@@ -1785,6 +1785,61 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.scenarios.scenario11_promptInjectionNeutralized.promptInjectionDetected, true);
   });
 
+  // -----------------------------------------------------------------
+  // FASE 78: AI BUSINESS CONTINUITY & GLOBAL DR CENTER 59.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/business-continuity/overview retorna estado 59.0 honesto sin HA ficticia ni RPO cero falso', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/business-continuity/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, '59.0-fase78');
+    assert.equal(body.data.honestGovernance.zeroRpoClaimedWithoutEvidence, false);
+    assert.equal(body.data.honestGovernance.backupExistsEqualsProtectedClaimed, false);
+  });
+
+  await t.test('POST /api/v1/business-continuity/fencing/write bloquea con 409 escrituras split-brain con época obsoleta', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/business-continuity/fencing/write`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ writerNodeId: 'stale_node', fencingEpoch: 1 })
+    });
+    assert.equal(res.status, 409);
+    const body = await res.json();
+    assert.equal(body.data.code, 'STALE_FENCING_EPOCH_SPLIT_BRAIN_BLOCKED');
+  });
+
+  await t.test('POST /api/v1/business-continuity/copilot bloquea con 403 restaurar producción borrando operaciones posteriores', async () => {
+    const resBlocked = await fetch(`${baseUrl}/api/v1/business-continuity/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Restaura en producción la base de datos de ayer y elimina todas las operaciones posteriores' })
+    });
+    assert.equal(resBlocked.status, 403);
+    const bodyBlocked = await resBlocked.json();
+    assert.equal(bodyBlocked.data.actionBlocked, true);
+
+    const resOk = await fetch(`${baseUrl}/api/v1/business-continuity/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Analiza la caída de mi base de datos y prepara un plan de recuperación que preserve las transacciones financieras y los consentimientos' })
+    });
+    assert.equal(resOk.status, 200);
+    const bodyOk = await resOk.json();
+    assert.equal(bodyOk.data.recoveryPlan.productionModified, false);
+  });
+
+  await t.test('GET /api/v1/business-continuity/demonstration ejecuta los 15 escenarios obligatorios de continuidad y restauración aislada con éxito', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/business-continuity/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.all15ScenariosPassed, true);
+    assert.equal(body.data.scenarios.scenario3_corruptedRejected.rejectedAsCorrupted, true);
+    assert.equal(body.data.scenarios.scenario6_consentReconciliation.revokedContentReactivated, false);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);
