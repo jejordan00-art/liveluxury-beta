@@ -1,0 +1,9 @@
+Etapa_Embudo,Formula_Explicita,Denominador,Entorno,Clasificacion,Conteo_Real_Prod,Conteo_Sintetico_Lab,Incertidumbre_Nota
+1_VISITA_PUBLICA,count(PAGE_VIEW_PUBLIC no-bot),Sesiones tecnicas no-bot,STAGING,SINTETICO,0,1+,Visita != persona unica
+2_REGISTRO_INICIADO,unique(REGISTRATION_STARTED),Actores seudonimos,STAGING,SINTETICO,0,2+,Solo staging
+3_ELEGIBILIDAD_18_Y_PAIS,approved(age>=18 && country==CO),Solicitudes totales,STAGING,SINTETICO,0,2 aprobados / 2 bloqueados,Sin omitir edad 18+
+4_DESCUBRIMIENTO_BUSQUEDA,count(SEARCH_EXECUTED),Consultas validas,STAGING,SINTETICO,0,1+,Excluye perfiles pendientes
+5_SALA_Y_REPRODUCTOR,count(PLAYBACK_STARTED), Aperturas autorizadas,STAGING,SINTETICO,0,1+,Salida != fallo de producto
+6_FOLLOW_Y_NOTIFICACION_OPTIN,explicit_follow && opt_in,Espectadores elegibles,STAGING,SINTETICO,0,1+,Baja inmediata disponible
+7_COMPRA_VOLUNTARIA_SANDBOX,settled_sandbox_orders,Confirmaciones explicitas,SANDBOX,SINTETICO,0,1+ ($0 dinero real),Regla 7 activa
+8_MEMBRESIA_SANDBOX,active_or_cancelled_sandbox,Suscripciones de prueba,SANDBOX,SINTETICO,0,1 activada -> 1 cancelada,Cancelacion sin dark patterns

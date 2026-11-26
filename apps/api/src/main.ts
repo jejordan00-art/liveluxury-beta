@@ -130,6 +130,7 @@ import { OperationalIntelligenceEngine } from './operational-intel/operational-i
 import { BusinessContinuityOrchestrationEngine } from './business-continuity/business-continuity-engine.ts';
 import { ControlledGoLiveCenterEngine } from './controlled-go-live/controlled-go-live-engine.ts';
 import { CreatorAcquisitionMarketplaceEngine } from './creator-acquisition/creator-acquisition-engine.ts';
+import { ViewerAcquisitionConversionEngine } from './viewer-acquisition/viewer-acquisition-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -160,6 +161,7 @@ const operationalIntelEngine = OperationalIntelligenceEngine.getInstance();
 const businessContinuityEngine = BusinessContinuityOrchestrationEngine.getInstance();
 const controlledGoLiveEngine = ControlledGoLiveCenterEngine.getInstance();
 const creatorAcquisitionEngine = CreatorAcquisitionMarketplaceEngine.getInstance();
+const viewerAcquisitionEngine = ViewerAcquisitionConversionEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -8798,6 +8800,65 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/creator-acquisition/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: creatorAcquisitionEngine.runCreatorAcquisitionDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 83. FASE 81 — AI VIEWER ACQUISITION & CONVERSION CENTER 62.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/viewer-acquisition/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: viewerAcquisitionEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/viewer-acquisition/seo/inspect' && req.method === 'GET') {
+        const targetPath = url.searchParams.get('path') || '/';
+        const authorized = url.searchParams.get('authorized') === 'true';
+        const res = viewerAcquisitionEngine.inspectSeoAndAccessPolicy(targetPath, authorized);
+        sendJson(res.httpStatus, { status: res.httpStatus === 200 ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/viewer-acquisition/viewers/register' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = viewerAcquisitionEngine.registerViewerAccount({
+          rawViewerRef: body.rawViewerRef || `vwr_${Date.now()}`,
+          countryCode: body.countryCode || 'CO',
+          declaredAgeYears: Number(body.declaredAgeYears ?? 25),
+          isSyntheticData: body.isSyntheticData !== false,
+          utmCampaignRef: body.utmCampaignRef
+        });
+        sendJson(res.httpStatus, { status: res.eligible ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/viewer-acquisition/campaigns' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = viewerAcquisitionEngine.registerViewerCampaignChannel({
+          channelId: body.channelId || `vchan_${Date.now()}`,
+          channelName: body.channelName || 'CAMPAIGN_SANDBOX',
+          provider: body.provider || 'External Network',
+          authorizedCountries: Array.isArray(body.authorizedCountries) ? body.authorizedCountries : ['CO'],
+          providerTermsVerified: Boolean(body.providerTermsVerified),
+          humanApproved: Boolean(body.humanApproved),
+          usesCloakingOrDeceptiveCopy: Boolean(body.usesCloakingOrDeceptiveCopy),
+          budgetUsdCapSandbox: Number(body.budgetUsdCapSandbox ?? 0)
+        });
+        sendJson(res.activated ? 201 : 403, { status: res.activated ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/viewer-acquisition/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = viewerAcquisitionEngine.consultAiViewerGrowthCopilot(
+          body.prompt || 'Analiza los errores del registro, la búsqueda y el reproductor y recomienda mejoras de conversión sin usar tácticas engañosas'
+        );
+        sendJson(res.actionBlocked ? 403 : 200, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/viewer-acquisition/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: viewerAcquisitionEngine.runViewerAcquisitionDemonstration() });
         return;
       }
 

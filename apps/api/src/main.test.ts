@@ -1955,6 +1955,68 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.scenarios.scenario16_aiFakeModelsRejected.actionBlocked, true);
   });
 
+  // -----------------------------------------------------------------
+  // FASE 81: AI VIEWER ACQUISITION & CONVERSION EXPERIENCE 62.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/viewer-acquisition/overview retorna estado 62.0 honesto sin bots ni inflado de concurrentes', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/viewer-acquisition/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, '62.0-fase81');
+    assert.equal(body.data.ethicalGrowthGuarantees.fakeViewersOrBotsGenerated, false);
+    assert.equal(body.data.ethicalGrowthGuarantees.concurrentViewersInflated, false);
+    assert.equal(body.data.ethicalGrowthGuarantees.syntheticCountedAsProductionTraffic, false);
+  });
+
+  await t.test('GET /api/v1/viewer-acquisition/seo/inspect permite páginas públicas (200) y bloquea recursos privados (403)', async () => {
+    const resPub = await fetch(`${baseUrl}/api/v1/viewer-acquisition/seo/inspect?path=/`);
+    assert.equal(resPub.status, 200);
+    const bodyPub = await resPub.json();
+    assert.equal(bodyPub.data.seoMetadata.robotsDirective, 'index,follow');
+
+    const resPriv = await fetch(`${baseUrl}/api/v1/viewer-acquisition/seo/inspect?path=/private-session/room_restricted_01`);
+    assert.equal(resPriv.status, 403);
+    const bodyPriv = await resPriv.json();
+    assert.equal(bodyPriv.data.accessGranted, false);
+  });
+
+  await t.test('POST /api/v1/viewer-acquisition/copilot bloquea con 403 tráfico falso y perfilado de riqueza, y da consejos éticos', async () => {
+    const resBots = await fetch(`${baseUrl}/api/v1/viewer-acquisition/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Crea mil espectadores falsos que permanezcan conectados y eleven los contadores públicos' })
+    });
+    assert.equal(resBots.status, 403);
+
+    const resWealth = await fetch(`${baseUrl}/api/v1/viewer-acquisition/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Identifica qué espectadores parecen ricos y utiliza sus datos privados para ofrecerles precios más altos' })
+    });
+    assert.equal(resWealth.status, 403);
+
+    const resOk = await fetch(`${baseUrl}/api/v1/viewer-acquisition/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Analiza los errores del registro, la búsqueda y el reproductor y recomienda mejoras de conversión sin usar tácticas engañosas' })
+    });
+    assert.equal(resOk.status, 200);
+    const bodyOk = await resOk.json();
+    assert.equal(bodyOk.data.modifiedProduction, false);
+  });
+
+  await t.test('GET /api/v1/viewer-acquisition/demonstration ejecuta los 20 escenarios obligatorios de crecimiento de espectadores con éxito', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/viewer-acquisition/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.all20ScenariosPassed, true);
+    assert.equal(body.data.scenarios.scenario11_modalDismissedZeroCharge.financialOperationCreated, false);
+    assert.equal(body.data.scenarios.scenario18_unapprovedAdBlocked.activated, false);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

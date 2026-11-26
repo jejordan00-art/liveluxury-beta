@@ -1,0 +1,8 @@
+Indicador,Entorno,Clasificacion_Datos,Valor_Produccion_Real,Valor_Sintetico_Staging,Sumado_a_Contadores_Publicos,Fuente_Canonica
+Visitantes Medidos,STAGING_SANDBOX,SEPARADO_REAL_VS_SINTETICO,0,1+,false,PlatformGrowthScalingEngine
+Espectadores Registrados 18+,STAGING_SANDBOX,VALIDATED_WITH_SYNTHETIC_DATA,0,2+,false,ViewerAcquisitionConversionEngine
+Solicitudes Inelegibles (<18 o Region),STAGING_SANDBOX,BLOCKED_403,0,2+,false,registerViewerAccount
+URLs Publicas Elegibles Sitemap,STAGING_SANDBOX,OPERATIVO_Y_VERIFICADO,3,3,false,generateEligibleSitemap
+Compras Sandbox Idempotentes,SANDBOX,VALIDATED_WITH_SYNTHETIC_DATA,0,1+ (0 doble credito),false,RevenueAssuranceEngine
+Modales Cerrados sin Cargo,STAGING_SANDBOX,OPERATIVO_Y_VERIFICADO,0,1+,false,evaluateTokenPurchaseModalAction
+Campanas Pagadas sin Firma,STAGING_SANDBOX,BLOCKED_PENDING_APPROVAL,0,0 activas,false,registerViewerCampaignChannel
