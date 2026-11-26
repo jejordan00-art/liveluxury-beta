@@ -1,0 +1,6 @@
+Etapa_Embudo,Entorno,Clasificacion_Datos,Conteo_Real_Produccion,Conteo_Sintetico_Laboratorio,Sumado_a_Crecimiento_Real,Fuente_Canonica
+Solicitudes Enviadas,STAGING_SANDBOX,SEPARADO_REAL_VS_SINTETICO,0,3+,false,CreatorAcquisitionMarketplaceEngine
+Verificaciones 18+ Sandbox,STAGING_SANDBOX,VALIDATED_WITH_SYNTHETIC_DATA,0,1+,false,IdentityConsentEngine + Fase 80
+Perfiles Activados,STAGING_SANDBOX,VALIDATED_WITH_SYNTHETIC_DATA,0,1+,false,activateCreatorProfile (HITL)
+Referidos Atribuidos,STAGING_SANDBOX,SANDBOX_ONLY,0,1,false,processReferralRewardSandbox
+Campanas Pagadas,STAGING_SANDBOX,BLOCKED_WITHOUT_HUMAN_APPROVAL,0,0 activas sin firma,false,registerAcquisitionCampaign

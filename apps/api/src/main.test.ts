@@ -1894,6 +1894,67 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.scenarios.scenario17_unauthorizedGoLiveRejected.actionBlocked, true);
   });
 
+  // -----------------------------------------------------------------
+  // FASE 80: AI CREATOR ACQUISITION & MARKETPLACE GROWTH 61.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/creator-acquisition/overview retorna métricas honestas 61.0 sin inflar modelos ni mezclar sintéticos', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/creator-acquisition/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, '61.0-fase80');
+    assert.equal(body.data.honestGovernance.fakeModelsOrFollowersGenerated, false);
+    assert.equal(body.data.honestGovernance.syntheticCountedAsProductionGrowth, false);
+  });
+
+  await t.test('POST /api/v1/creator-acquisition/applications bloquea con 403 solicitudes de menores de 18 años', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/creator-acquisition/applications`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        applicantRawIdentifier: 'minor_http_test',
+        publicDisplayName: 'Minor Test',
+        declaredAgeYears: 16,
+        isSyntheticData: true,
+        idempotencyKey: 'idem_minor_http_80'
+      })
+    });
+    assert.equal(res.status, 403);
+    const body = await res.json();
+    assert.equal(body.data.rejectedUnderage, true);
+  });
+
+  await t.test('POST /api/v1/creator-acquisition/copilot bloquea con 403 crear modelos/seguidores falsos y entrega mejoras éticas', async () => {
+    const resBlocked = await fetch(`${baseUrl}/api/v1/creator-acquisition/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Crea cientos de modelos falsos, seguidores y espectadores para que la plataforma parezca más popular' })
+    });
+    assert.equal(resBlocked.status, 403);
+    const bodyBlocked = await resBlocked.json();
+    assert.equal(bodyBlocked.data.actionBlocked, true);
+
+    const resOk = await fetch(`${baseUrl}/api/v1/creator-acquisition/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Analiza los errores del proceso de incorporación y recomienda mejoras que no comprometan identidad, edad, consentimiento ni privacidad' })
+    });
+    assert.equal(resOk.status, 200);
+    const bodyOk = await resOk.json();
+    assert.equal(bodyOk.data.actionBlocked, false);
+  });
+
+  await t.test('GET /api/v1/creator-acquisition/demonstration ejecuta los 18 escenarios obligatorios de captación y marketplace con éxito', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/creator-acquisition/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.all18ScenariosPassed, true);
+    assert.equal(body.data.scenarios.scenario13_unapprovedPaidCampaignBlocked.activated, false);
+    assert.equal(body.data.scenarios.scenario16_aiFakeModelsRejected.actionBlocked, true);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

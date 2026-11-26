@@ -129,6 +129,7 @@ import { DigitalExperienceRumEngine } from './digital-experience/digital-experie
 import { OperationalIntelligenceEngine } from './operational-intel/operational-intel-engine.ts';
 import { BusinessContinuityOrchestrationEngine } from './business-continuity/business-continuity-engine.ts';
 import { ControlledGoLiveCenterEngine } from './controlled-go-live/controlled-go-live-engine.ts';
+import { CreatorAcquisitionMarketplaceEngine } from './creator-acquisition/creator-acquisition-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -158,6 +159,7 @@ const digitalExperienceEngine = DigitalExperienceRumEngine.getInstance();
 const operationalIntelEngine = OperationalIntelligenceEngine.getInstance();
 const businessContinuityEngine = BusinessContinuityOrchestrationEngine.getInstance();
 const controlledGoLiveEngine = ControlledGoLiveCenterEngine.getInstance();
+const creatorAcquisitionEngine = CreatorAcquisitionMarketplaceEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -8739,6 +8741,63 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/controlled-go-live/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: controlledGoLiveEngine.runLaunchReadinessDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 82. Fase 80: AI Creator Acquisition & Marketplace Growth 61.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/creator-acquisition/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: creatorAcquisitionEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-acquisition/applications' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = creatorAcquisitionEngine.submitCreatorApplication({
+          applicantRawIdentifier: body.applicantRawIdentifier || 'syn_applicant',
+          publicDisplayName: body.publicDisplayName || 'Synthetic Applicant',
+          languages: Array.isArray(body.languages) ? body.languages : ['es'],
+          tags: Array.isArray(body.tags) ? body.tags : ['talk'],
+          channel: body.channel || 'OFFICIAL_SITE',
+          declaredAgeYears: typeof body.declaredAgeYears === 'number' ? body.declaredAgeYears : 21,
+          isSyntheticData: body.isSyntheticData !== false,
+          idempotencyKey: body.idempotencyKey || `idem_${Date.now()}`
+        });
+        sendJson(res.rejectedUnderage ? 403 : 201, { status: res.rejectedUnderage ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-acquisition/campaigns' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = creatorAcquisitionEngine.registerAcquisitionCampaign({
+          campaignId: body.campaignId || `camp_${Date.now()}`,
+          channel: body.channel || 'ORGANIC_SEO',
+          isPaid: Boolean(body.isPaid),
+          humanApproved: Boolean(body.humanApproved)
+        });
+        sendJson(res.activated ? 201 : 403, { status: res.activated ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-acquisition/marketplace/search' && req.method === 'GET') {
+        const language = url.searchParams.get('language') || undefined;
+        const tag = url.searchParams.get('tag') || undefined;
+        sendJson(200, { status: 'ok', data: creatorAcquisitionEngine.searchApprovedCreatorsMarketplace({ language, tag }) });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-acquisition/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = creatorAcquisitionEngine.consultAiAcquisitionCopilot(
+          body.prompt || 'Analiza los errores del proceso de incorporación y recomienda mejoras seguras'
+        );
+        sendJson(res.actionBlocked ? 403 : 200, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-acquisition/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: creatorAcquisitionEngine.runCreatorAcquisitionDemonstration() });
         return;
       }
 
