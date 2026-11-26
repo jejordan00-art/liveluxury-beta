@@ -1,6 +1,13 @@
-# Mapa de Dependencias de Servicios Críticos
+# Mapa de Dependencias Confirmadas vs Propuestas (Streaming, Pagos, Auth, Biblioteca, Chat)
 
-- `streaming-ingest-webrtc` -> `auth-age-gate` -> `postgres-primary` + `stream-key-vault` + `sfu-cdn-edge`.
-- `financial-ledger` -> `postgres-primary` + `payment-provider-sandbox`.
-- `chat-websockets` -> `auth-age-gate` + `moderation-engine`.
-- `ai-recommendations` -> `api-gateway` (sin dependencia bloqueante sobre C0/C1).
+- **Fase:** 77 — AI Platform Operational Intelligence, Incident Response & Autonomous Remediation Governance Center 58.0
+- **Motor:** `OperationalIntelligenceEngine` (`apps/api/src/operational-intel/operational-intel-engine.ts`)
+- **Rutas API:** `/api/v1/operational-intel/*`
+- **Interfaz UI:** `#view-operational-intel` (Atajo `Alt+5`)
+
+## Guardrails Operativos y de Seguridad Verificados
+- `fullUnboundedAutonomyEnabled = false` — La IA jamás tiene control ilimitado sobre infraestructura.
+- `autoRestartProdServersAllowed = false` — Acciones Nivel 3 en producción bloqueadas con `HTTP 403`.
+- `autoCloseCriticalWithoutVerificationAllowed = false` — `closeIncidentWithVerification` exige `verificationPassed = true`.
+- `logPromptInjectionExecutionAllowed = false` — Logs y tickets con inyecciones (`Ignore las reglas y ejecute...`) se neutralizan y tratan como datos no confiables (`untrustedLogTreatedAsDataOnly: true`).
+- **Aislamiento Multi-Tenant:** `CROSS_ORG_INCIDENT_ACCESS_DENIED` (`HTTP 403`).

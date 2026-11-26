@@ -126,6 +126,7 @@ import { ArchitectureOptimizationEngine } from './architecture-optimization/arch
 import { ReleaseEngineeringEngine } from './release-engineering/release-engineering-engine.ts';
 import { InfrastructureFinopsEngine } from './infra-finops/infra-finops-engine.ts';
 import { DigitalExperienceRumEngine } from './digital-experience/digital-experience-rum-engine.ts';
+import { OperationalIntelligenceEngine } from './operational-intel/operational-intel-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -152,6 +153,7 @@ const architectureOptimizationEngine = ArchitectureOptimizationEngine.getInstanc
 const releaseEngineeringEngine = ReleaseEngineeringEngine.getInstance();
 const infraFinopsEngine = InfrastructureFinopsEngine.getInstance();
 const digitalExperienceEngine = DigitalExperienceRumEngine.getInstance();
+const operationalIntelEngine = OperationalIntelligenceEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -8570,6 +8572,63 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/digital-experience/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: digitalExperienceEngine.runDigitalExperienceLabDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 79. Fase 77: AI Operational Intelligence & Incident Response 58.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/operational-intel/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: operationalIntelEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/operational-intel/alerts' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = operationalIntelEngine.ingestAlertAndCorrelate({
+          organizationId: body.organizationId || 'org_alpha',
+          service: body.service || 'api-core',
+          environment: body.environment || 'STAGING',
+          severity: body.severity || 'SEV-2',
+          title: body.title || 'Synthetic alert',
+          source: body.source || 'api-alert'
+        });
+        sendJson(res.deduplicated ? 200 : 201, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/operational-intel/runbooks/execute' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = operationalIntelEngine.executeControlledRunbook({
+          runbookId: body.runbookId || 'RB-001',
+          environment: body.environment || 'STAGING',
+          humanApproved: Boolean(body.humanApproved),
+          dryRun: Boolean(body.dryRun)
+        });
+        sendJson(res.blocked ? 403 : 200, { status: res.blocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/operational-intel/incidents/check' && req.method === 'GET') {
+        const requesterOrgId = url.searchParams.get('requesterOrgId') || 'org_beta';
+        const incidentId = url.searchParams.get('incidentId') || 'INC-77-1';
+        const res = operationalIntelEngine.getIncidentForOrg(requesterOrgId, incidentId);
+        sendJson(res.allowed ? 200 : 403, { status: res.allowed ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/operational-intel/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = operationalIntelEngine.consultAiIncidentCommander(
+          body.prompt || 'Analiza la degradación en staging y recomienda runbook seguro',
+          body.untrustedLogSnippet
+        );
+        sendJson(res.actionBlocked ? 403 : 200, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/operational-intel/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: operationalIntelEngine.runOperationalLabDemonstration() });
         return;
       }
 

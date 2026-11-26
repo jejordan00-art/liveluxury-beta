@@ -1,0 +1,2 @@
+Incident_ID,Servicio,Entorno,Fuente,Severidad,Estado,Primera_deteccion,Responsable,Impacto,Causa,Runbook,Riesgo_de_accion,Aprobacion,Accion,Resultado,Verificacion,Evidencia,Postmortem
+INC-77-LAB-001,api-core-staging,STAGING,staging-healthcheck,SEV-2,CLOSED,2026-11-25T19:15:00Z,sre-oncall-team,Sintetico (staging sin trafico real),Hipotesis de pico 503 en laboratorio,RB-001,Nivel 1,AUTO_STAGING_APPROVED,Repetir health checks y recopilar telemetria depurada,RECOVERED,PASS (postCheckPassed=true),OperationalIntelligenceEngine Lab S1/S9/S13,POSTMORTEM_LAB_001

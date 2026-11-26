@@ -1,0 +1,4 @@
+Runbook_ID,Nombre,Servicio,Nivel_Riesgo,Requiere_Aprobacion_Humana,Permitido_Auto_Staging,Idempotente,Condicion_de_Parada
+RB-001,Repeat Health Check & Collect Sanitized Telemetry,api-core,1,false,true,true,Detener tras 3 reintentos y escalar a SRE
+RB-002,Toggle Non-Critical Feature Flag in Staging,frontend-showcase,2,true,false,true,Abortar si fallan smoke tests
+RB-003,Restart Production Streaming Cluster / Restore DB,streaming-db-prod,3,true,false,false,Bloqueo duro sin firma humana ejecutiva/SRE ni chequeo de streams activos
