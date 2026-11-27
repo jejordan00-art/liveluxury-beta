@@ -6,6 +6,9 @@
  */
 
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
+import { existsSync, readFileSync } from 'node:fs';
+import { resolve as resolvePath } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { HealthService } from './health/health.service.ts';
 import { AuthService } from './auth/auth-service.ts';
 import { AuthController } from './auth/auth-controller.ts';
@@ -305,6 +308,36 @@ export async function bootstrap(customPort?: number) {
     };
 
     try {
+      // -------------------------------------------------------------
+      // 0. Interfaz Web Estática Unificada (Showcase + PWA Fases 0-84)
+      // -------------------------------------------------------------
+      if (
+        (pathname === '/' ||
+          pathname === '/index.html' ||
+          pathname === '/platform_showcase.html' ||
+          pathname === '/manifest.json' ||
+          pathname === '/sw.js') &&
+        req.method === 'GET'
+      ) {
+        const repoRoot = resolvePath(fileURLToPath(new URL('.', import.meta.url)), '..', '..', '..');
+        const relFile =
+          pathname === '/' || pathname === '/index.html'
+            ? 'index.html'
+            : pathname.slice(1);
+        const targetFile = resolvePath(repoRoot, relFile);
+        if (existsSync(targetFile)) {
+          const contentType = relFile.endsWith('.html')
+            ? 'text/html; charset=utf-8'
+            : relFile.endsWith('.json')
+              ? 'application/manifest+json; charset=utf-8'
+              : 'application/javascript; charset=utf-8';
+          res.setHeader('X-Frame-Options', 'SAMEORIGIN');
+          res.writeHead(200, { 'Content-Type': contentType });
+          res.end(readFileSync(targetFile));
+          return;
+        }
+      }
+
       // -------------------------------------------------------------
       // 1. Health & Status
       // -------------------------------------------------------------
