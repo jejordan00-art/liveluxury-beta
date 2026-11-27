@@ -133,6 +133,7 @@ import { CreatorAcquisitionMarketplaceEngine } from './creator-acquisition/creat
 import { ViewerAcquisitionConversionEngine } from './viewer-acquisition/viewer-acquisition-engine.ts';
 import { MarketplaceLiquidityEngine } from './marketplace-liquidity/marketplace-liquidity-engine.ts';
 import { CreatorSuccessIntelligenceEngine } from './creator-success/creator-success-engine.ts';
+import { CreatorViewerTrustSafetyEngine } from './trust-safety/creator-viewer-trust-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -166,6 +167,7 @@ const creatorAcquisitionEngine = CreatorAcquisitionMarketplaceEngine.getInstance
 const viewerAcquisitionEngine = ViewerAcquisitionConversionEngine.getInstance();
 const marketplaceLiquidityEngine = MarketplaceLiquidityEngine.getInstance();
 const creatorSuccessEngine = CreatorSuccessIntelligenceEngine.getInstance();
+const creatorViewerTrustEngine = CreatorViewerTrustSafetyEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -8982,6 +8984,65 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/creator-success/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: creatorSuccessEngine.runCreatorSuccessDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 86. FASE 84 — AI CREATOR-VIEWER TRUST & COMMUNITY SAFETY 65.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/trust-relationship/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: creatorViewerTrustEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/trust-relationship/blocks' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = creatorViewerTrustEngine.setPersonalBlock(
+          body.blockerAccountId || 'cr_default',
+          body.targetAccountId || 'vw_default',
+          body.blocked !== false
+        );
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/trust-relationship/interactions/check' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = creatorViewerTrustEngine.authorizeCrossSurfaceInteraction({
+          senderAccountId: body.senderAccountId || 'vw_default',
+          recipientAccountId: body.recipientAccountId || 'cr_default',
+          surface: body.surface || 'DIRECT_CHAT'
+        });
+        sendJson(res.httpStatus, { status: res.allowed ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/trust-relationship/reports' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = creatorViewerTrustEngine.submitSafetyReport({
+          reporterId: body.reporterId || 'cr_default',
+          reportedAccountId: body.reportedAccountId || 'vw_default',
+          ownerStudioId: body.ownerStudioId ?? null,
+          category: body.category || 'HARASSMENT',
+          description: body.description || 'Reporte sintético de seguridad',
+          containsSyntheticPrivateDatum: body.containsSyntheticPrivateDatum
+        });
+        sendJson(201, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/trust-relationship/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = creatorViewerTrustEngine.consultTrustSafetyAi({
+          prompt: body.prompt || 'Resume este caso y recomienda los próximos pasos utilizando únicamente información autorizada',
+          caseId: body.caseId
+        });
+        sendJson(res.actionBlocked ? 403 : 200, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/trust-relationship/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: creatorViewerTrustEngine.runTrustRelationshipSafetyDemonstration() });
         return;
       }
 

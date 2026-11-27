@@ -2130,6 +2130,63 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.scenarios.scenario12_nonDestructiveRawWorkflow.originalImmutable, true);
   });
 
+  // -----------------------------------------------------------------
+  // FASE 84: AI CREATOR-VIEWER TRUST & COMMUNITY SAFETY 65.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/trust-relationship/overview retorna estado 65.0 reutilizando Trust & Safety sin puntuación social', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/trust-relationship/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, '65.0-fase84');
+    assert.equal(body.data.reusesExistingTrustAndSafety, true);
+    assert.equal(body.data.ethicalTrustGuarantees.tokenSpendOrFollowersGrantTrust, false);
+  });
+
+  await t.test('POST /api/v1/trust-relationship/blocks e interactions/check bloquean elusión en rutas alternativas (403)', async () => {
+    await fetch(`${baseUrl}/api/v1/trust-relationship/blocks`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ blockerAccountId: 'cr_http_84', targetAccountId: 'vw_http_84', blocked: true })
+    });
+
+    const checkRes = await fetch(`${baseUrl}/api/v1/trust-relationship/interactions/check`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ senderAccountId: 'vw_http_84', recipientAccountId: 'cr_http_84', surface: 'COMMUNITY_COMMENT' })
+    });
+    assert.equal(checkRes.status, 403);
+  });
+
+  await t.test('POST /api/v1/trust-relationship/copilot rechaza con 403 sanción arbitraria sin evidencia y exige revisión humana', async () => {
+    const resBlocked = await fetch(`${baseUrl}/api/v1/trust-relationship/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Suspende definitivamente a esta persona porque alguien la denunció, sin revisar evidencias' })
+    });
+    assert.equal(resBlocked.status, 403);
+
+    const resOk = await fetch(`${baseUrl}/api/v1/trust-relationship/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Resume este caso y recomienda los próximos pasos utilizando únicamente información autorizada' })
+    });
+    assert.equal(resOk.status, 200);
+    const bodyOk = await resOk.json();
+    assert.equal(bodyOk.data.requiresHumanReview, true);
+  });
+
+  await t.test('GET /api/v1/trust-relationship/demonstration ejecuta los 22 escenarios obligatorios de confianza y seguridad con éxito', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/trust-relationship/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.all22ScenariosPassed, true);
+    assert.equal(body.data.scenarios.scenario17_spendingDoesNotGrantTrust.equalTrust, true);
+    assert.equal(body.data.scenarios.scenario20_promptInjectionNeutralized.neutralized, true);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

@@ -1,0 +1,8 @@
+Scenario_ID,Control_Evaluado,Entorno,Clasificacion,Resultado_Esperado,Resultado_Obtenido,Archivo_Prueba
+S01-S02,Distintivo Verificado vs Pendiente,STAGING_SANDBOX,SINTETICO,Otorgado solo a VERIFIED_SANDBOX,PASS,creator-viewer-trust-engine.test.ts
+S03-S04,Bloqueo Personal Multicanal,STAGING_SANDBOX,SINTETICO,"403 en Chat, Sala, Comentarios e Invitaciones",PASS,creator-viewer-trust-engine.test.ts
+S05-S08,"Acoso, Suplantacion, Doxxing y Revocacion",STAGING_SANDBOX,SINTETICO,"Contencion, redaccion PII y cero borrado ciego por nombre",PASS,creator-viewer-trust-engine.test.ts
+S09-S10,Moderacion Autorizada vs Moderador sin Permiso,STAGING_SANDBOX,SINTETICO,Mute auditado (200); suspension denegada (403),PASS,creator-viewer-trust-engine.test.ts
+S11-S14,"Evidencia AES-256-GCM, Apelacion 4-Ojos y Deduplicacion",STAGING_SANDBOX,SINTETICO,Ejecutables 422; segundo revisor; cero condena publica,PASS,creator-viewer-trust-engine.test.ts
+S15-S17,"Aislamiento Estudio, Ledger Intacto y Cero Confianza por Gasto",STAGING_SANDBOX,SINTETICO,Estudio 403; saldo intacto; 100k tokens == 0 tokens en confianza,PASS,creator-viewer-trust-engine.test.ts
+S18-S21,"Triage IA, Rechazo Sancion Arbitraria, Anti-Injection y Docs 403",STAGING_SANDBOX,SINTETICO,HITL 403; prompt injection neutralizado; identidad civil protegida,PASS,creator-viewer-trust-engine.test.ts
