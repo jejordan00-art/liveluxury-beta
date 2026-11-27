@@ -1,0 +1,2 @@
+exception_id,risk_id,control_id,requester_id,approver_id,bypasses_essential_obligations,compensating_control,expires_utc,current_state
+EXC69_LAB_TEMP_01,RSK-LAB-MFA-69,CTL-LAB-MFA-69,ops_eng_01,risk_committee_approver_02,false,Red local aislada y doble revisor activo,SIMULATED_PAST_EXPIRY,EXPIRED_REQUIRES_REVIEW

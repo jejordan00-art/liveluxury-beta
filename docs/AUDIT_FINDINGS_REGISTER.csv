@@ -1,0 +1,3 @@
+finding_id,engagement_id,control_id,severity,description,assigned_owner,state,retest_passed,verified_by_auditor,is_synthetic_lab
+FND69_LAB_MFA_FAIL,CONTINUOUS_MONITOR_69,CTL-LAB-MFA-69,HIGH,Desactivación simulada de MFA administrativo en staging detectada y corregida tras retest,Security Engineering Lead,CLOSED,true,lead_auditor_independent_01,true
+FND69_LAB_DRIFT,DRIFT_ANALYZER_69,CTL-LAB-MFA-69,HIGH,Desviación de configuración no autorizada detectada frente a snapshot aprobado,Security Engineering Lead,ASSIGNED,false,PENDING_RETEST,true

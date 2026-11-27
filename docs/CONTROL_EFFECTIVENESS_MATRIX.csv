@@ -1,0 +1,7 @@
+control_id,control_name,control_type,canonical_system,design_backend_enforced,operating_state,evidence_id,last_test_reference,residual_reduction_applied
+CTL-LAB-MFA-69,Admin MFA Gate & Drift Monitor,PREVENTIVE,SecurityOperationsEngine_Fase64,true,CONTROL_VERIFICADO,EVD69_LAB_MFA,enterprise-risk-audit-engine.test.ts#S2-S5,true
+CTL-SOD-69,Segregation of Duties Self-Approval Block,PREVENTIVE,EnterpriseRiskAuditEngine_69,true,CONTROL_VERIFICADO,EVD69_LAB_SOD,enterprise-risk-audit-engine.test.ts#S8,true
+CTL-FIN-LEDGER-63,Ledger Reconciliation & Non-Mutation Audit,DETECTIVE,RevenueAssuranceEngine_Fase63,true,CONTROL_VERIFICADO,EVD69_LAB_FIN,enterprise-risk-audit-engine.test.ts#S10,true
+CTL-CONSENT-71,Consent Revocation & Age 18+ Enforcement,PREVENTIVE,IdentityConsentEngine_Fase71,true,CONTROL_VERIFICADO,EVD69_LAB_CONSENT,enterprise-risk-audit-engine.test.ts#S11-S12,true
+CTL-RESTORE-78,Isolated Encrypted Backup Restore Verification,CORRECTIVE,BusinessContinuity_Fase78,true,CONTROL_VERIFICADO,EVD69_LAB_BKP,enterprise-risk-audit-engine.test.ts#S15,true
+CTL-UNPROVEN-LAB,Untested Control Without Evidence Sample,DETECTIVE,LabSampleSystem,true,CONTROL_SIN_EVIDENCIA,NONE_REJECTED_422,enterprise-risk-audit-engine.test.ts#S3,false

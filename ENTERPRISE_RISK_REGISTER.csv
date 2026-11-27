@@ -1,0 +1,8 @@
+risk_id,category,process_area,service_module,risk_owner_role,likelihood,impact,inherent_score,inherent_band,linked_control_id,residual_score,residual_band,treatment_strategy,is_synthetic_lab,status
+RSK-BLK-79-001,PAYMENTS,FINANZAS,ControlledGoLiveCenterEngine,Director Financiero & Arquitecto Pagos,4,5,20,CRITICAL,CTL-79-NO-GO-GATE,20,CRITICAL,ESCALATE,false,BLOCKED_NO_GO_PROD
+RSK-BLK-79-002,IDENTITY,SEGURIDAD_IDENTIDAD,IdentityConsentEngine,Identity Shield Lead,4,5,20,CRITICAL,CTL-71-AGE-KYC-GATE,20,CRITICAL,ESCALATE,false,BLOCKED_NO_GO_PROD
+RSK-BLK-79-003,REGULATORY,LEGAL,GlobalPolicyComplianceEngine,Responsable Jurídico & Oficial Privacidad,4,5,20,CRITICAL,CTL-87-TERRITORIAL-GATE,20,CRITICAL,ESCALATE,false,BLOCKED_NO_GO_PROD
+RSK-BLK-79-004,OPERATIONAL,MODERACION_24_7,CreatorViewerTrustSafetyEngine,Director Operaciones & Trust Safety,4,5,20,CRITICAL,CTL-84-HUMAN-MOD-GATE,20,CRITICAL,ESCALATE,false,PARTIALLY_VERIFIED_STAGING
+RSK-BLK-79-005,STREAMING,INFRA_STREAMING,StreamingNetworkEngine,Arquitecto Streaming & SRE,4,4,16,CRITICAL,CTL-70-PRIVATE-EDGE-GATE,16,CRITICAL,MITIGATE,false,PROVIDER_PENDING
+RSK-BLK-79-006,BUSINESS_CONTINUITY,INFRA_DB_BACKUPS,BusinessContinuityOrchestrationEngine,DBA & Cloud Architect,4,4,16,CRITICAL,CTL-78-RESTORE-LAB,10,HIGH,MITIGATE,false,LAB_VERIFIED_PROD_PENDING
+RSK-LAB-MFA-69,SECURITY,PRIVILEGED_ACCESS,SecurityOperationsEngine,CISO & Security Ops Lead,4,5,20,CRITICAL,CTL-LAB-MFA-69,12,HIGH,MITIGATE,true,VALIDADO_CON_DATOS_SINTETICOS

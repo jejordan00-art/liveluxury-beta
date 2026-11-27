@@ -1,0 +1,3 @@
+capa_id,finding_id,root_cause,immediate_correction,preventive_action,owner_role,due_date_utc,retest_status,closure_state
+CAPA-69-001,FND69_LAB_MFA_FAIL,Parámetro de prueba alterado en laboratorio,Restaurar adminMfaRequired=true en servidor,Bloquear cambio en CI con Controls-as-Code,Security Engineering Lead,2026-12-20T00:00:00Z,PASSED_WITH_SHA256_EVIDENCE,CLOSED
+CAPA-69-002,FND69_LAB_DRIFT,Cambio manual sin ticket autorizado,Revertir snapshot de configuración a línea base,Alerta continua de Drift Analyzer 69.0,Security Engineering Lead,2026-12-20T00:00:00Z,PENDING_EXECUTION,REMEDIATION_IN_PROGRESS

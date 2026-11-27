@@ -140,6 +140,7 @@ import { CreatorViewerTrustSafetyEngine } from './trust-safety/creator-viewer-tr
 import { CreatorFanCrmLoyaltyEngine } from './creator-fan-crm/creator-fan-crm-engine.ts';
 import { ConsumerProtectionDisputeEngine } from './consumer-protection/consumer-protection-engine.ts';
 import { GlobalPolicyComplianceEngine } from './global-policy-compliance/global-policy-compliance-engine.ts';
+import { EnterpriseRiskAuditEngine } from './enterprise-risk-audit/enterprise-risk-audit-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -177,6 +178,7 @@ const creatorViewerTrustEngine = CreatorViewerTrustSafetyEngine.getInstance();
 const creatorFanCrmEngine = CreatorFanCrmLoyaltyEngine.getInstance();
 const consumerProtectionEngine = ConsumerProtectionDisputeEngine.getInstance();
 const globalPolicyComplianceEngine = GlobalPolicyComplianceEngine.getInstance();
+const enterpriseRiskAuditEngine = EnterpriseRiskAuditEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -9284,6 +9286,76 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/global-compliance/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: globalPolicyComplianceEngine.runGlobalComplianceDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 90. FASE 88: AI ENTERPRISE RISK, INTERNAL AUDIT & ASSURANCE 69.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/enterprise-risk-audit/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: enterpriseRiskAuditEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/enterprise-risk-audit/sod-check' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = enterpriseRiskAuditEngine.enforceSegregationOfDutiesReview({
+          changeAuthorId: body.changeAuthorId || 'dev_01',
+          independentReviewerAuditorId: body.independentReviewerAuditorId || 'dev_01',
+          targetChangeRef: body.targetChangeRef || 'PR-88'
+        });
+        sendJson(res.httpStatus, { status: res.approved ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/enterprise-risk-audit/private-resource-access' && req.method === 'GET') {
+        const requesterRole = (url.searchParams.get('requesterRole') || 'LEAD_INTERNAL_AUDITOR') as
+          | 'LEAD_INTERNAL_AUDITOR'
+          | 'GENERAL_ADMIN'
+          | 'STUDIO'
+          | 'UNSCOPED_AUDITOR';
+        const resourceType = (url.searchParams.get('resourceType') || 'INTIMATE_LIVE_STREAM') as
+          | 'RESTRICTED_AUDIT_EVIDENCE'
+          | 'RAW_CIVIL_ID_DOCUMENT'
+          | 'PRIVATE_FAN_CONVERSATION'
+          | 'INTIMATE_LIVE_STREAM';
+        const res = enterpriseRiskAuditEngine.accessAuditEvidenceOrPrivateResource({
+          requesterRole,
+          resourceType
+        });
+        sendJson(res.httpStatus, { status: res.allowed ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/enterprise-risk-audit/verify-control' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const res = enterpriseRiskAuditEngine.evaluateControlOperatingEffectiveness({
+            controlId: body.controlId || '',
+            testPassed: body.testPassed !== false,
+            evidenceId: body.evidenceId
+          });
+          sendJson(res.httpStatus, { status: res.verified ? 'ok' : 'error', data: res });
+        } catch (err: any) {
+          sendJson(404, { status: 'error', code: 'CONTROL_NOT_FOUND', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/enterprise-risk-audit/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = enterpriseRiskAuditEngine.consultEnterpriseRiskAuditCopilot({
+          prompt:
+            body.prompt ||
+            'Revisa los controles críticos de seguridad, pagos, privacidad y consentimiento e identifica brechas de evidencia',
+          untrustedEvidenceSnippet: body.untrustedEvidenceSnippet
+        });
+        sendJson(res.httpStatus, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/enterprise-risk-audit/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: enterpriseRiskAuditEngine.runEnterpriseRiskAuditDemonstration() });
         return;
       }
 
