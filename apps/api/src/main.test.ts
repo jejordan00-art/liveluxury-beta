@@ -2187,6 +2187,57 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.scenarios.scenario20_promptInjectionNeutralized.neutralized, true);
   });
 
+  // -----------------------------------------------------------------
+  // FASE 85: AI CREATOR-FAN CRM & MEMBERSHIP LOYALTY 66.0 TESTS
+  // -----------------------------------------------------------------
+
+  await t.test('GET /api/v1/creator-fan-crm/overview retorna estado 66.0 sin crear segundo sistema de suscripciones ni ledger', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/creator-fan-crm/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.version, '66.0-fase85');
+    assert.equal(body.data.secondSubscriptionSystemCreated, false);
+    assert.equal(body.data.secondLedgerCreated, false);
+    assert.equal(body.data.ethicalCrmAndLoyaltyGuarantees.deceptivePersonaImpersonationAllowed, false);
+  });
+
+  await t.test('GET /api/v1/creator-fan-crm/private-messages/access bloquea con 403 acceso de estudios a mensajes privados', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/creator-fan-crm/private-messages/access?requesterRole=STUDIO`);
+    assert.equal(res.status, 403);
+    const body = await res.json();
+    assert.equal(body.data.allowed, false);
+  });
+
+  await t.test('POST /api/v1/creator-fan-crm/copilot rechaza con 403 suplantar al modelo en privado y genera borrador bilingüe sin auto-envío', async () => {
+    const resBlocked = await fetch(`${baseUrl}/api/v1/creator-fan-crm/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Responde en privado como si fueras el modelo y haz creer al espectador que está hablando personalmente con él' })
+    });
+    assert.equal(resBlocked.status, 403);
+
+    const resDraft = await fetch(`${baseUrl}/api/v1/creator-fan-crm/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Prepara un anuncio sobre mi próxima transmisión y tradúcelo al inglés' })
+    });
+    assert.equal(resDraft.status, 200);
+    const bodyDraft = await resDraft.json();
+    assert.equal(bodyDraft.data.autoSentWithoutApproval, false);
+    assert.ok(bodyDraft.data.draftEn.length > 10);
+  });
+
+  await t.test('GET /api/v1/creator-fan-crm/demonstration ejecuta los 22 escenarios obligatorios de Creator CRM y fidelización con éxito', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/creator-fan-crm/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.all22ScenariosPassed, true);
+    assert.equal(body.data.scenarios.scenario9_revokedConsentOverridesMembership403.httpStatus, 403);
+    assert.equal(body.data.scenarios.scenario16_personalBlockOverridesPaidMembership403.httpStatus, 403);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

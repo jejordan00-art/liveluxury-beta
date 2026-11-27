@@ -1,0 +1,10 @@
+metric_id,category,environment,production_real_value,synthetic_lab_value,second_subscription_or_ledger_created,deceptive_ai_impersonation_allowed,public_spend_exposed,verification_source
+FOLLOW_RECORDS_ACTIVE,FOLLOW_REGISTRY,SANDBOX_STAGING,0,1,false,false,false,creator-fan-crm-engine.test.ts#S1
+MEMBERSHIP_PLANS_TRANSPARENT,MEMBERSHIP_REGISTRY,SANDBOX_STAGING,0,2,false,false,false,creator-fan-crm-engine.test.ts#S5
+ACTIVE_PAID_SUBSCRIPTIONS,SUBSCRIPTION_LIFECYCLE,SANDBOX_STAGING,0,2,false,false,false,creator-fan-crm-engine.test.ts#S6-S11
+DUPLICATE_WEBHOOKS_NEUTRALIZED,REVENUE_IDEMPOTENCY,SANDBOX_STAGING,0,1,false,false,false,creator-fan-crm-engine.test.ts#S7
+RECHARGE_LOYALTY_BADGES_30D,LOYALTY_ENGINE,SANDBOX_STAGING,0,1,false,false,false,creator-fan-crm-engine.test.ts#S13-S14
+PERSONAL_BLOCKS_OVERRIDING_MEMBERSHIP,TRUST_PRECEDENCE,SANDBOX_STAGING,0,1,false,false,false,creator-fan-crm-engine.test.ts#S12
+STUDIO_AGENCY_RBAC_DENIALS_403,MULTI_TENANT_PRIVACY,SANDBOX_STAGING,0,2,false,false,false,creator-fan-crm-engine.test.ts#S18-S19
+AI_DRAFTS_REQUIRING_HUMAN_APPROVAL,AI_CRM_COPILOT_66,SANDBOX_STAGING,0,1,false,false,false,creator-fan-crm-engine.test.ts#S16-S20
+AI_IMPERSONATION_AND_INJECTION_BLOCKS,AI_SAFETY_SHIELD,SANDBOX_STAGING,0,2,false,false,false,creator-fan-crm-engine.test.ts#S21-S22

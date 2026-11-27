@@ -137,6 +137,7 @@ import { ViewerAcquisitionConversionEngine } from './viewer-acquisition/viewer-a
 import { MarketplaceLiquidityEngine } from './marketplace-liquidity/marketplace-liquidity-engine.ts';
 import { CreatorSuccessIntelligenceEngine } from './creator-success/creator-success-engine.ts';
 import { CreatorViewerTrustSafetyEngine } from './trust-safety/creator-viewer-trust-engine.ts';
+import { CreatorFanCrmLoyaltyEngine } from './creator-fan-crm/creator-fan-crm-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -171,6 +172,7 @@ const viewerAcquisitionEngine = ViewerAcquisitionConversionEngine.getInstance();
 const marketplaceLiquidityEngine = MarketplaceLiquidityEngine.getInstance();
 const creatorSuccessEngine = CreatorSuccessIntelligenceEngine.getInstance();
 const creatorViewerTrustEngine = CreatorViewerTrustSafetyEngine.getInstance();
+const creatorFanCrmEngine = CreatorFanCrmLoyaltyEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -9076,6 +9078,62 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/trust-relationship/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: creatorViewerTrustEngine.runTrustRelationshipSafetyDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 87. FASE 85 — AI CREATOR-FAN CRM & MEMBERSHIP LOYALTY 66.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/creator-fan-crm/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: creatorFanCrmEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-fan-crm/follows' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const res = creatorFanCrmEngine.setFollowRelationship({
+            creatorId: body.creatorId || 'cr_default',
+            viewerId: body.viewerId || 'vw_default',
+            viewerEligible18Plus: body.viewerEligible18Plus !== false,
+            action: body.action || 'FOLLOW',
+            promotionalBroadcastOptIn: Boolean(body.promotionalBroadcastOptIn),
+            preferredLanguage: body.preferredLanguage || 'es',
+            isSyntheticData: body.isSyntheticData !== false
+          });
+          sendJson(200, { status: 'ok', data: res });
+        } catch (err: any) {
+          sendJson(403, { status: 'error', code: 'INELIGIBLE_VIEWER', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-fan-crm/loyalty-badge' && req.method === 'GET') {
+        const viewerId = url.searchParams.get('viewerId') || 'vw_default';
+        const nowEpochMs = Number(url.searchParams.get('nowEpochMs') || Date.now());
+        sendJson(200, { status: 'ok', data: creatorFanCrmEngine.evaluateLoyaltyRechargeBadge(viewerId, nowEpochMs) });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-fan-crm/private-messages/access' && req.method === 'GET') {
+        const requesterRole = (url.searchParams.get('requesterRole') || 'STUDIO') as 'CREATOR_OWNER' | 'STUDIO' | 'AGENCY';
+        const res = creatorFanCrmEngine.accessPrivateFanMessages(requesterRole);
+        sendJson(res.httpStatus, { status: res.allowed ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-fan-crm/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = creatorFanCrmEngine.consultCreatorFanCrmAi({
+          prompt: body.prompt || 'Prepara un anuncio sobre mi próxima transmisión y tradúcelo al inglés',
+          untrustedCommunityPostText: body.untrustedCommunityPostText
+        });
+        sendJson(res.actionBlocked ? 403 : 200, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-fan-crm/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: creatorFanCrmEngine.runCreatorFanRelationshipDemonstration() });
         return;
       }
 
