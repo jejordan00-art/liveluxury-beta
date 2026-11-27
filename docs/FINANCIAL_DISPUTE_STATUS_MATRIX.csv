@@ -1,0 +1,10 @@
+case_type,state_code,canonical_service,requires_provider_confirmation,mutates_ledger_directly,deletes_original_purchase,presumes_user_fraud,requires_human_reviewer,appeal_requires_second_reviewer,environment
+PAYMENT,CREATED,ConsumerProtectionDisputeEngine_67,false,false,false,false,false,false,SANDBOX_STAGING
+PAYMENT,UNKNOWN_PENDING_VERIFICATION,ConsumerProtectionDisputeEngine_67,true,false,false,false,false,false,SANDBOX_STAGING
+PAYMENT,SETTLED,RevenueAssuranceEngine_Fase63,true,true,false,false,false,false,SANDBOX_STAGING
+PAYMENT,FAILED,RevenueAssuranceEngine_Fase63,true,false,false,false,false,false,SANDBOX_STAGING
+REFUND,PROCESSING,ConsumerProtectionDisputeEngine_67,true,false,false,false,true,false,SANDBOX_STAGING
+REFUND,COMPLETED,RevenueAssuranceEngine_Fase63,true,true,false,false,true,false,SANDBOX_STAGING
+CHARGEBACK,SUBMITTED_TO_PROVIDER_REVIEW,ConsumerProtectionDisputeEngine_67,true,false,false,false,true,false,SANDBOX_STAGING
+COMPLAINT,UNDER_HUMAN_REVIEW,ConsumerProtectionDisputeEngine_67,false,false,false,false,true,true,SANDBOX_STAGING
+COMPLAINT,APPEAL_IN_INDEPENDENT_REVIEW,ConsumerProtectionDisputeEngine_67,false,false,false,false,true,true,SANDBOX_STAGING

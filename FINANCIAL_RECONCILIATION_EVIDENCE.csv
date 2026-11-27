@@ -1,0 +1,11 @@
+scenario_id,operation_type,canonical_source,amount_cents_usd,currency,provider_id,webhook_verified,idempotency_enforced,ledger_consistent,privacy_sanitized,result,test_reference
+S01,PRICE_DISCLOSURE_BEFORE_PAY,ConsumerProtectionDisputeEngine,1240,USD,sandbox_adult_psp_67,N/A,true,true,true,PASS,consumer-protection-engine.test.ts#S1
+S02,PRE_PURCHASE_CANCEL,ConsumerProtectionDisputeEngine,0,USD,NONE,N/A,true,true,true,PASS,consumer-protection-engine.test.ts#S2
+S03,TOKEN_PURCHASE_SETTLED,RevenueAssuranceEngine,1240,USD,sandbox_adult_psp_67,true,true,true,true,PASS,consumer-protection-engine.test.ts#S3
+S04,DUPLICATE_WEBHOOK_BLOCKED,RevenueAssuranceEngine,0,USD,sandbox_adult_psp_67,true,true,true,true,PASS,consumer-protection-engine.test.ts#S4
+S05,TIMEOUT_UNKNOWN_STATE,ConsumerProtectionDisputeEngine,500,USD,sandbox_adult_psp_67,false,true,true,true,PASS,consumer-protection-engine.test.ts#S5
+S11,FULL_REFUND_COMPENSATING_ENTRY,RevenueAssuranceEngine,-500,USD,sandbox_adult_psp_67,true,true,true,true,PASS,consumer-protection-engine.test.ts#S11
+S12,PARTIAL_REFUND_WITH_CAP,RevenueAssuranceEngine,-400,USD,sandbox_adult_psp_67,true,true,true,true,PASS,consumer-protection-engine.test.ts#S12
+S14,CHARGEBACK_SANITIZED_EVIDENCE,ConsumerProtectionDisputeEngine,600,USD,sandbox_adult_psp_67,true,true,true,true,PASS,consumer-protection-engine.test.ts#S14
+S15,MISSING_TOKENS_DISCREPANCY_CASE,RevenueAssuranceEngine,1000,USD,sandbox_adult_psp_67,true,true,true,true,PASS,consumer-protection-engine.test.ts#S15
+S16,CREATOR_SETTLED_EARNINGS_PROTECTED,CreatorSuccessIntelligenceEngine,600,USD,sandbox_adult_psp_67,true,true,true,true,PASS,consumer-protection-engine.test.ts#S16

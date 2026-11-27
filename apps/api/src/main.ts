@@ -138,6 +138,7 @@ import { MarketplaceLiquidityEngine } from './marketplace-liquidity/marketplace-
 import { CreatorSuccessIntelligenceEngine } from './creator-success/creator-success-engine.ts';
 import { CreatorViewerTrustSafetyEngine } from './trust-safety/creator-viewer-trust-engine.ts';
 import { CreatorFanCrmLoyaltyEngine } from './creator-fan-crm/creator-fan-crm-engine.ts';
+import { ConsumerProtectionDisputeEngine } from './consumer-protection/consumer-protection-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -173,6 +174,7 @@ const marketplaceLiquidityEngine = MarketplaceLiquidityEngine.getInstance();
 const creatorSuccessEngine = CreatorSuccessIntelligenceEngine.getInstance();
 const creatorViewerTrustEngine = CreatorViewerTrustSafetyEngine.getInstance();
 const creatorFanCrmEngine = CreatorFanCrmLoyaltyEngine.getInstance();
+const consumerProtectionEngine = ConsumerProtectionDisputeEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -9134,6 +9136,88 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/creator-fan-crm/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: creatorFanCrmEngine.runCreatorFanRelationshipDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 88. FASE 86: AI CONSUMER PROTECTION & PAYMENT DISPUTE CENTER 67.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/consumer-protection/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: consumerProtectionEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/consumer-protection/price-disclosure' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const res = consumerProtectionEngine.createTransparentPriceDisclosure({
+            buyerUserId: body.buyerUserId || 'vw_default_86',
+            buyerVerified18Plus: body.buyerVerified18Plus !== false,
+            buyerRegionAuthorized: body.buyerRegionAuthorized !== false,
+            productType: body.productType || 'TOKEN_PACKAGE',
+            productName: body.productName || 'Paquete 200 Tokens Sandbox',
+            quantity: Number(body.quantity || 200),
+            basePriceCents: Number(body.basePriceCents || 1000),
+            configuredTaxRatePercent: Number(body.configuredTaxRatePercent || 19),
+            configuredServiceFeeCents: Number(body.configuredServiceFeeCents || 50),
+            displayCurrency: body.displayCurrency || 'USD',
+            autoRenewRequested: Boolean(body.autoRenewRequested),
+            explicitAutoRenewConsent: Boolean(body.explicitAutoRenewConsent)
+          });
+          sendJson(200, { status: 'ok', data: res });
+        } catch (err: any) {
+          sendJson(403, { status: 'error', code: 'PRICE_DISCLOSURE_BLOCKED', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/consumer-protection/viewer-history' && req.method === 'GET') {
+        const targetViewerId = url.searchParams.get('targetViewerId') || 'vw_default_86';
+        const requesterId = url.searchParams.get('requesterId') || 'studio_intruder';
+        const requesterRole = (url.searchParams.get('requesterRole') || 'STUDIO') as
+          | 'VIEWER_OWNER'
+          | 'STUDIO'
+          | 'AGENCY'
+          | 'CREATOR'
+          | 'AUTHORIZED_FINANCE_CASE_OFFICER';
+        const res = consumerProtectionEngine.getViewerFinancialHistory({
+          targetViewerId,
+          requesterId,
+          requesterRole
+        });
+        sendJson(res.httpStatus, { status: res.allowed ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/consumer-protection/validate-subscription-plan' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = consumerProtectionEngine.validateSubscriptionPlanTransparency({
+          planName: body.planName || 'Plan Prueba 67',
+          priceCentsUsd: Number(body.priceCentsUsd || 1499),
+          billingPeriodDays: Number(body.billingPeriodDays || 30),
+          benefits: Array.isArray(body.benefits) ? body.benefits : ['Posts exclusivos'],
+          cancellationHiddenOrObstructed: Boolean(body.cancellationHiddenOrObstructed),
+          silentPriceIncreaseEnabled: Boolean(body.silentPriceIncreaseEnabled)
+        });
+        sendJson(res.httpStatus, { status: res.accepted ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/consumer-protection/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = consumerProtectionEngine.consultConsumerProtectionCopilot({
+          prompt:
+            body.prompt ||
+            'Explícame por qué esta compra aparece confirmada en el proveedor pero aún no se reflejan los tokens',
+          orderRef: body.orderRef,
+          untrustedComplaintText: body.untrustedComplaintText
+        });
+        sendJson(res.httpStatus, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/consumer-protection/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: consumerProtectionEngine.runConsumerProtectionDemonstration() });
         return;
       }
 
