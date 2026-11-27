@@ -139,6 +139,7 @@ import { CreatorSuccessIntelligenceEngine } from './creator-success/creator-succ
 import { CreatorViewerTrustSafetyEngine } from './trust-safety/creator-viewer-trust-engine.ts';
 import { CreatorFanCrmLoyaltyEngine } from './creator-fan-crm/creator-fan-crm-engine.ts';
 import { ConsumerProtectionDisputeEngine } from './consumer-protection/consumer-protection-engine.ts';
+import { GlobalPolicyComplianceEngine } from './global-policy-compliance/global-policy-compliance-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -175,6 +176,7 @@ const creatorSuccessEngine = CreatorSuccessIntelligenceEngine.getInstance();
 const creatorViewerTrustEngine = CreatorViewerTrustSafetyEngine.getInstance();
 const creatorFanCrmEngine = CreatorFanCrmLoyaltyEngine.getInstance();
 const consumerProtectionEngine = ConsumerProtectionDisputeEngine.getInstance();
+const globalPolicyComplianceEngine = GlobalPolicyComplianceEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -9218,6 +9220,70 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/consumer-protection/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: consumerProtectionEngine.runConsumerProtectionDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 89. FASE 87: AI GLOBAL POLICY & REGULATORY COMPLIANCE CENTER 68.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/global-compliance/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: globalPolicyComplianceEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-compliance/evaluate-access' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = globalPolicyComplianceEngine.evaluateServiceAccessByJurisdiction({
+          declaredOrVerifiedCountry: body.declaredOrVerifiedCountry || 'UNASSESSED_XX',
+          ipSignalCountry: body.ipSignalCountry,
+          service: body.service || 'LIVE_STREAMING',
+          userAge18PlusVerified: body.userAge18PlusVerified !== false,
+          creatorKycVerified: body.creatorKycVerified
+        });
+        sendJson(res.httpStatus, { status: res.allowed ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-compliance/legal-review' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = globalPolicyComplianceEngine.completeHumanLegalReview({
+          jurisdictionCode: body.jurisdictionCode || 'CO',
+          specialistHumanId: body.specialistHumanId,
+          evidenceRef: body.evidenceRef,
+          approvedServicesScope: Array.isArray(body.approvedServicesScope)
+            ? body.approvedServicesScope
+            : ['LIVE_STREAMING']
+        });
+        sendJson(res.httpStatus, { status: res.approved ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-compliance/transfer-check' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = globalPolicyComplianceEngine.evaluateCrossBorderDataTransfer({
+          originJurisdiction: body.originJurisdiction || 'CO',
+          processorId: body.processorId || 'unapproved_proc',
+          containsSensitivePersonalData: body.containsSensitivePersonalData !== false
+        });
+        sendJson(res.httpStatus, { status: res.allowed ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-compliance/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = globalPolicyComplianceEngine.consultGlobalComplianceCopilot({
+          prompt:
+            body.prompt ||
+            'Investiga los requisitos aplicables a este mercado y prepara una matriz preliminar de obligaciones, fuentes oficiales y controles técnicos',
+          jurisdictionCode: body.jurisdictionCode || 'CO',
+          untrustedRetrievedLegalDocumentText: body.untrustedRetrievedLegalDocumentText
+        });
+        sendJson(res.httpStatus, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/global-compliance/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: globalPolicyComplianceEngine.runGlobalComplianceDemonstration() });
         return;
       }
 

@@ -1,0 +1,5 @@
+record_id,artifact_type,jurisdiction_or_doc,version,specialist_id,approval_state,evidence_reference,is_synthetic_lab_fixture
+PAE-87-001,JURISDICTION_SCOPE_LAB,SYNTH-LIMITED-LAB,1,legal_counsel_synth_01,APPROVED_FOR_SPECIFIC_SCOPE_LAB,global-policy-compliance-engine.test.ts#S2,true
+PAE-87-002,UNVERIFIED_REVIEW_REJECTION,SYNTH-UNASSESSED-LAB,1,MISSING_REJECTED_422,LEGAL_REVIEW_REQUIRED,global-policy-compliance-engine.test.ts#S21,true
+PAE-87-003,LEGAL_DOCUMENT_LAB,TERMS_OF_SERVICE,2,legal_doc_owner_01,VALIDADO_CON_DATOS_SINTETICOS,global-policy-compliance-engine.test.ts#S16,true
+PAE-87-004,PRODUCTION_COMMERCIAL_CO,CO,1,PENDING_EXTERNAL_COUNSEL,BLOCKED_NO_GO_FASE_79,CRITICAL_LAUNCH_BLOCKERS.csv#BLK-79-003,false
