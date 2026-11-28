@@ -147,6 +147,7 @@ import { AdvancedExperimentationCausalEngine } from './experimentation/experimen
 import { AutonomousQualityEngineeringEngine } from './autonomous-quality/autonomous-quality-engine.ts';
 import { ProductionDeploymentSafetyEngine } from './deployment-safety/deployment-safety-engine.ts';
 import { LiveOperationsRecoveryEngine } from './live-operations/live-operations-engine.ts';
+import { CreatorStudioBroadcastSupportEngine } from './creator-studio-ops/creator-studio-ops-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -191,6 +192,7 @@ const experimentationEngine = AdvancedExperimentationCausalEngine.getInstance();
 const autonomousQualityEngine = AutonomousQualityEngineeringEngine.getInstance();
 const deploymentSafetyEngine = ProductionDeploymentSafetyEngine.getInstance();
 const liveOperationsEngine = LiveOperationsRecoveryEngine.getInstance();
+const creatorStudioOpsEngine = CreatorStudioBroadcastSupportEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -9748,6 +9750,112 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/live-operations/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: liveOperationsEngine.runLiveOperationsDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 97. FASE 95: AI CREATOR STUDIO OPERATIONS & BROADCAST SUPPORT 76.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/creator-studio-ops/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: creatorStudioOpsEngine.getStudioOperationsOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-studio-ops/connection-ping' && req.method === 'GET') {
+        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+        sendJson(200, {
+          status: 'ok',
+          data: {
+            probeType: 'HTTP_DIAGNOSTIC_ENDPOINT_NOT_WEBRTC_MEDIA',
+            serverTimestampMs: Date.now()
+          }
+        });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-studio-ops/connection-upload-probe' && req.method === 'POST') {
+        res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
+        const body = await readJsonBody();
+        const payloadStr = typeof body.probePayload === 'string' ? body.probePayload : '';
+        const receivedBytes = Buffer.byteLength(payloadStr, 'utf8');
+        if (receivedBytes > 262144) {
+          sendJson(413, {
+            status: 'error',
+            code: 'DIAGNOSTIC_UPLOAD_PROBE_TOO_LARGE',
+            message: 'El bloque de prueba excede el máximo seguro de 256 KB.'
+          });
+          return;
+        }
+        sendJson(200, {
+          status: 'ok',
+          data: {
+            receivedBytes,
+            storedOnServer: false,
+            serverTimestampMs: Date.now()
+          }
+        });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-studio-ops/connection-diagnostic' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const diag = creatorStudioOpsEngine.runConnectionDiagnosticAnalysis({
+          creatorOrActorId: body.creatorOrActorId || 'USR-MOD-101',
+          role: body.role || 'MODEL',
+          endpointReachable: body.endpointReachable !== false,
+          cancelledByUser: Boolean(body.cancelledByUser),
+          latencyMsSamples: Array.isArray(body.latencyMsSamples) ? body.latencyMsSamples.map(Number) : [],
+          uploadProbeBytes: Number(body.uploadProbeBytes ?? 0),
+          uploadDurationMs: Number(body.uploadDurationMs ?? 0),
+          failedPingsCount: Number(body.failedPingsCount ?? 0),
+          totalPingsAttempted: Number(body.totalPingsAttempted ?? 0)
+        });
+        sendJson(diag.httpStatus, { status: diag.httpStatus === 200 ? 'ok' : 'error', data: diag });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-studio-ops/validate-config' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const validation = creatorStudioOpsEngine.validateBroadcastConfiguration({
+          profileOrLabel: body.profileOrLabel,
+          width: Number(body.width ?? 1920),
+          height: Number(body.height ?? 1080),
+          fps: Number(body.fps ?? 30),
+          bitrateKbps: Number(body.bitrateKbps ?? 4500)
+        });
+        sendJson(validation.httpStatus, { status: validation.valid ? 'ok' : 'error', data: validation });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-studio-ops/start-broadcast' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const result = creatorStudioOpsEngine.attemptStartLiveBroadcast({
+          actorId: body.actorId || 'USR-MOD-101',
+          role: body.role || 'MODEL',
+          ageVerified18Plus: body.ageVerified18Plus !== false,
+          identityAndConsentVerified: body.identityAndConsentVerified !== false,
+          requestedWidth: Number(body.requestedWidth ?? 1920),
+          requestedHeight: Number(body.requestedHeight ?? 1080),
+          requestedFps: Number(body.requestedFps ?? 30),
+          requestedBitrateKbps: Number(body.requestedBitrateKbps ?? 4500)
+        });
+        sendJson(result.httpStatus, { status: result.started ? 'ok' : 'error', data: result });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-studio-ops/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const copilotRes = creatorStudioOpsEngine.consultBroadcastSupportCopilot({
+          prompt: body.prompt || '¿Qué configuración hasta 1080p recomiendas según mi prueba de conexión?',
+          diagnosticContext: body.diagnosticContext,
+          untrustedDiagnosticNote: body.untrustedDiagnosticNote
+        });
+        sendJson(copilotRes.httpStatus, { status: copilotRes.actionBlocked ? 'error' : 'ok', data: copilotRes });
+        return;
+      }
+
+      if (pathname === '/api/v1/creator-studio-ops/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: creatorStudioOpsEngine.runCreatorStudioOpsDemonstration() });
         return;
       }
 

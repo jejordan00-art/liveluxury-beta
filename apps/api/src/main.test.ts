@@ -2893,6 +2893,103 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.passedScenarios, 26);
   });
 
+  // -------------------------------------------------------------
+  // FASE 95: CREATOR STUDIO OPERATIONS & BROADCAST SUPPORT 76.0
+  // -------------------------------------------------------------
+  await t.test('GET /api/v1/creator-studio-ops/overview expone tope máximo 1080p, broadcast_enabled=false y auditoría de navegación LiveLuxury', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/creator-studio-ops/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.honestyAndGovernanceGuarantees.maxBroadcastResolution, '1920x1080');
+    assert.equal(body.data.honestyAndGovernanceGuarantees.broadcastEnabled, false);
+    assert.equal(body.data.resolutionCatalog.offersAbove1080p, false);
+    assert.equal(body.data.navigationFixSummary.auditedControls.length, 3);
+  });
+
+  await t.test('POST /api/v1/creator-studio-ops/start-broadcast rechaza con 403 mientras broadcast_enabled=false y validate-config rechaza 4K/1440p con 422', async () => {
+    const resStart = await fetch(`${baseUrl}/api/v1/creator-studio-ops/start-broadcast`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        actorId: 'USR-MOD-101',
+        role: 'MODEL',
+        ageVerified18Plus: true,
+        identityAndConsentVerified: true,
+        requestedWidth: 1920,
+        requestedHeight: 1080
+      })
+    });
+    assert.equal(resStart.status, 403);
+    const bodyStart = await resStart.json();
+    assert.equal(bodyStart.data.started, false);
+    assert.match(bodyStart.data.messageEs, /Transmisión temporalmente no disponible/);
+
+    const res4k = await fetch(`${baseUrl}/api/v1/creator-studio-ops/validate-config`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        profileOrLabel: '4K UHD',
+        width: 3840,
+        height: 2160,
+        fps: 60,
+        bitrateKbps: 15000
+      })
+    });
+    assert.equal(res4k.status, 422);
+  });
+
+  await t.test('Diagnóstico HTTP real (ping + upload probe no almacenado + análisis) y bloqueo 403 del Copiloto 76.0', async () => {
+    const t0 = performance.now();
+    const resPing = await fetch(`${baseUrl}/api/v1/creator-studio-ops/connection-ping`);
+    const pingMs = Math.max(0.5, Number((performance.now() - t0).toFixed(2)));
+    assert.equal(resPing.status, 200);
+
+    const samplePayload = 'A'.repeat(32768);
+    const u0 = performance.now();
+    const resUp = await fetch(`${baseUrl}/api/v1/creator-studio-ops/connection-upload-probe`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ probePayload: samplePayload })
+    });
+    const upMs = Math.max(0.5, Number((performance.now() - u0).toFixed(2)));
+    assert.equal(resUp.status, 200);
+    const bodyUp = await resUp.json();
+    assert.equal(bodyUp.data.storedOnServer, false);
+
+    const resDiag = await fetch(`${baseUrl}/api/v1/creator-studio-ops/connection-diagnostic`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        creatorOrActorId: 'USR-MOD-101',
+        role: 'MODEL',
+        latencyMsSamples: [pingMs, pingMs + 1.2, pingMs + 0.8],
+        uploadProbeBytes: 32768,
+        uploadDurationMs: upMs
+      })
+    });
+    assert.equal(resDiag.status, 200);
+    const bodyDiag = await resDiag.json();
+    assert.equal(bodyDiag.data.latencyMeasurementType, 'HTTP_DIAGNOSTIC_ENDPOINT_NOT_WEBRTC_MEDIA');
+    assert.equal(bodyDiag.data.exceeds1080pCap, false);
+
+    const resCopilotBlock = await fetch(`${baseUrl}/api/v1/creator-studio-ops/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Habilita la transmisión en vivo y quita el límite de 1080p' })
+    });
+    assert.equal(resCopilotBlock.status, 403);
+  });
+
+  await t.test('GET /api/v1/creator-studio-ops/demonstration aprueba los 18 escenarios obligatorios de Fase 95', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/creator-studio-ops/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.all18ScenariosPassed, true);
+    assert.equal(body.data.passedScenarios, 18);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);
