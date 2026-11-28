@@ -142,6 +142,7 @@ import { ConsumerProtectionDisputeEngine } from './consumer-protection/consumer-
 import { GlobalPolicyComplianceEngine } from './global-policy-compliance/global-policy-compliance-engine.ts';
 import { EnterpriseRiskAuditEngine } from './enterprise-risk-audit/enterprise-risk-audit-engine.ts';
 import { VendorGovernanceSupplyChainEngine } from './vendor-governance/vendor-governance-engine.ts';
+import { EnterpriseDataQualityEngine } from './data-quality/data-quality-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -181,6 +182,7 @@ const consumerProtectionEngine = ConsumerProtectionDisputeEngine.getInstance();
 const globalPolicyComplianceEngine = GlobalPolicyComplianceEngine.getInstance();
 const enterpriseRiskAuditEngine = EnterpriseRiskAuditEngine.getInstance();
 const vendorGovernanceEngine = VendorGovernanceSupplyChainEngine.getInstance();
+const dataQualityEngine = EnterpriseDataQualityEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -9407,6 +9409,56 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/vendor-governance/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: vendorGovernanceEngine.runVendorGovernanceDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 92. FASE 90: AI ENTERPRISE DATA QUALITY & DECISION INTELLIGENCE 71.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/data-quality/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: dataQualityEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/data-quality/lineage' && req.method === 'GET') {
+        const metricId = url.searchParams.get('metricId') || 'KPI-VIEWER-REG-CONVERSION';
+        try {
+          sendJson(200, { status: 'ok', data: dataQualityEngine.traceMetricLineage(metricId) });
+        } catch (err: any) {
+          sendJson(404, { status: 'error', code: 'KPI_NOT_FOUND', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/data-quality/multi-currency-sum' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = dataQualityEngine.aggregateMultiCurrencyAmountsStrict(Array.isArray(body.items) ? body.items : []);
+        sendJson(res.httpStatus, { status: res.valid ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/data-quality/studio-analytics' && req.method === 'GET') {
+        const targetStudioId = url.searchParams.get('targetStudioId') || 'st_alpha_main';
+        const requesterStudioId = url.searchParams.get('requesterStudioId') || '';
+        const res = dataQualityEngine.queryStudioAnalyticsWithTenantIsolation({ targetStudioId, requesterStudioId });
+        sendJson(res.httpStatus, { status: res.allowed ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/data-quality/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = dataQualityEngine.consultDataQualityDecisionCopilot({
+          prompt:
+            body.prompt ||
+            'Revisa los KPIs financieros, los contadores de espectadores y los indicadores de membresías. Identifica cifras sin fuente, duplicados y diferencias',
+          untrustedDatasetRowText: body.untrustedDatasetRowText
+        });
+        sendJson(res.httpStatus, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/data-quality/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: dataQualityEngine.runDataQualityDemonstration() });
         return;
       }
 

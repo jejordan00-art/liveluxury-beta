@@ -1,0 +1,6 @@
+metric_key,evaluated_value,unit,environment,truth_classification,notes
+total_registered_sources,7,SOURCES,REPOSITORY_RUNTIME,VERIFIED_FACT,Includes 6 evaluated internal canonical engines and 1 unevaluated external feed
+evaluated_sources_count,6,SOURCES,REPOSITORY_RUNTIME,VERIFIED_FACT,Evaluated with deterministic rules and automated tests
+unevaluated_sources_count,1,SOURCES,EXTERNAL_PENDING,NOT_VERIFIED,Prevents claiming a fake global 100% data quality score
+evaluated_sources_average_score,97.67,PERCENT,SANDBOX_AND_STAGING,VERIFIED_FACT,Mean across the 6 evaluated sources only
+commercial_live_concurrent_viewers,0,VIEWERS,PRODUCTION,VERIFIED_FACT,Zero real commercial traffic while publicCommercialGoNoGo remains NO_GO

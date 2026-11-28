@@ -1,0 +1,4 @@
+finding_id,source_id,dimension,rule_code,severity,summary,financial_records_deleted,status
+DQF-71-BOOT-01,SRC-EXT-AD-ATTRIBUTION,COMPLETENESS,DQ-EXT-CONTRACT-MISSING,P2,External paid ad attribution feed lacks signed schema contract and remains unevaluated,false,OPEN
+DQF-71-LAB-02,SRC-CRM-85,REFERENTIAL_INTEGRITY,DQ-REF-03,P1,Lab orphan creatorId detected and isolated without deleting financial history,false,VERIFIED_IN_LAB
+DQF-71-LAB-03,SRC-FINOPS-75,VALIDITY,DQ-FINOPS-CLASSIFICATION,P2,Simulated stream cost blocked (422) when attempted to be displayed as real vendor invoice,false,VERIFIED_IN_LAB

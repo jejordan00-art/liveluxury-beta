@@ -1,0 +1,3 @@
+remediation_id,finding_ref,action_type,canonical_source_mutated,new_ledger_entries_created,approved_by_role,retest_status
+REM-71-01,DQF-71-BOOT-01,Keep SRC-EXT-AD-ATTRIBUTION excluded from executive ROAS until schema contract is signed,false,0,Data Governance Lead,CONTAINED_HONESTLY
+REM-71-02,LAB-CORRUPTED-AGGREGATE,Recompute cached aggregate from immutable canonical source array with human approval,false,0,Data Steward Approver,RETEST_PASSED

@@ -1,0 +1,8 @@
+source_id,name,domain,owner,environment,schema_version,has_data_contract,evaluated,freshness_sla_seconds,quality_score_percent,status
+SRC-LEDGER-63,RevenueAssuranceEngine Immutable SHA-256 Ledger,FINANCE_LEDGER,Finance & Ledger Architecture,SANDBOX_LAB,63.0.1,true,true,5,100,VERIFIED
+SRC-GROWTH-62,PlatformGrowthScalingEngine Funnel & Analytics,GROWTH_ACQUISITION,Growth & Analytics Engineering,STAGING_OBSERVED,62.0.0,true,true,60,96,VERIFIED
+SRC-LIQUIDITY-82,MarketplaceLiquidityEngine Creator & Room Presence,STREAMING_PRESENCE,Realtime Marketplace Team,STAGING_OBSERVED,63.0.0,true,true,15,98,VERIFIED
+SRC-CRM-85,CreatorFanCrmLoyaltyEngine Follows & Memberships,CRM_MEMBERSHIPS,Creator Economy Team,SANDBOX_LAB,66.0.0,true,true,30,97,VERIFIED
+SRC-IDENTITY-71,IdentityConsentEngine 18+ & Granular Consent,IDENTITY_CONSENT,Trust Privacy & Legal,STAGING_OBSERVED,52.0.0,true,true,10,100,VERIFIED
+SRC-FINOPS-75,InfrastructureFinopsEngine Simulated Unit Costs,FINOPS_INFRA,SRE & Cloud FinOps,SYNTHETIC_BENCHMARK,56.0.0,true,true,300,95,SYNTHETIC_ONLY
+SRC-EXT-AD-ATTRIBUTION,External Paid Ad Network Postback Feed,EXTERNAL_ATTRIBUTION,Performance Marketing,EXTERNAL_PENDING,1.0.0-draft,false,false,3600,,NOT_VERIFIED

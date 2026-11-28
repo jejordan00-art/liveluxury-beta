@@ -1,0 +1,7 @@
+rule_code,dimension,target_source_id,severity,enforcement_mode,description,auto_deletes_financial_records
+DQ-COMP-01,COMPLETENESS,SRC-GROWTH-62,P2,REJECT_AND_LOG_FINDING,Rejects analytics events missing required sessionId eventName or timestampUtc,false
+DQ-UNIQ-02,UNIQUENESS,SRC-GROWTH-62,P2,IDEMPOTENT_DEDUP,Detects duplicate eventId ingestion without double-counting metrics,false
+DQ-REF-03,REFERENTIAL_INTEGRITY,SRC-CRM-85,P1,QUARANTINE_AND_GRC_LINK,Detects orphan foreign keys without deleting historical or financial records,false
+DQ-FRESH-04,FRESHNESS,SRC-GROWTH-62,P3,MEASURE_LAG_HONESTLY,Measures receivedAt minus eventTimestamp without fabricating processing times,false
+DQ-FIN-FX-05,VALIDITY,SRC-LEDGER-63,P1,HTTP_422_BLOCK,Blocks summing mixed currencies (COP + USD + EUR) without authorized FX rate and timestamp,false
+DQ-TENANT-06,CONSISTENCY,SRC-LEDGER-63,P1,HTTP_403_ISOLATION,Blocks cross-studio analytics queries across multi-tenant boundaries,false

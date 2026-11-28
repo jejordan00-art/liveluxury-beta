@@ -1,0 +1,5 @@
+metric_id,name,domain,canonical_source_id,approved_formula,numerator_def,denominator_def,unit,excludes_synthetic,excludes_pending_unsettled,owner
+KPI-VIEWER-REG-CONVERSION,Viewer Registration Conversion Rate,GROWTH_ACQUISITION,SRC-GROWTH-62,completedEligibleRegistrations / uniqueEligibleLandingSessions,Completed 18+ verified registrations,Unique non-synthetic landing sessions,RATIO,true,true,Growth Analytics Lead
+KPI-CONCURRENT-COMMERCIAL-VIEWERS,Commercial Verified Concurrent Viewers,STREAMING_PRESENCE,SRC-LIQUIDITY-82,COUNT(DISTINCT activeCommercialSessionId WHERE NOT reconnect AND NOT synthetic),Deduplicated active commercial viewer sessions,1,COUNT,true,true,Realtime Analytics Lead
+KPI-ACTIVE-PAID-MEMBERSHIPS,Active Paid Fan Club Memberships,CRM_MEMBERSHIPS,SRC-CRM-85,COUNT(membershipId WHERE state == 'MEMBER_ACTIVE' AND settledInLedger),Confirmed settled active memberships,1,COUNT,true,true,Creator Economy Lead
+KPI-CREATOR-NET-AVAILABLE-USD,Creator Net Available Balance USD,FINANCE_LEDGER,SRC-LEDGER-63,(confirmedGrossCentsUsd - contractualCommissionCentsUsd) / 100,Settled gross minus contractual studio/platform split,100,USD,true,true,Finance Controller

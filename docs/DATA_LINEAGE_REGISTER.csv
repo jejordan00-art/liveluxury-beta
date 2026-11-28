@@ -1,0 +1,5 @@
+lineage_id,aggregate_metric_id,transformation_steps,upstream_canonical_source_id,upstream_engine_name,reconciled_with_source,audit_signature_required
+LIN-71-01,KPI-VIEWER-REG-CONVERSION,ingest_funnel_event -> filter_out_synthetic -> deduplicate_session_id -> divide_completed_by_unique_landing,SRC-GROWTH-62,PlatformGrowthScalingEngine,true,true
+LIN-71-02,KPI-CONCURRENT-COMMERCIAL-VIEWERS,webrtc_presence_join -> collapse_ice_reconnects -> segregate_synthetic_load -> count_distinct_commercial_sessions,SRC-LIQUIDITY-82,MarketplaceLiquidityEngine,true,true
+LIN-71-03,KPI-ACTIVE-PAID-MEMBERSHIPS,read_crm_subscriptions -> exclude_pending_and_expired -> cross_check_ledger_settlement -> count_active,SRC-CRM-85,CreatorFanCrmLoyaltyEngine,true,true
+LIN-71-04,KPI-CREATOR-NET-AVAILABLE-USD,read_immutable_sha256_ledger -> exclude_pending_holds -> subtract_contractual_commission -> render_cents_usd,SRC-LEDGER-63,RevenueAssuranceEngine,true,true
