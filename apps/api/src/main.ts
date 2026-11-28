@@ -143,6 +143,7 @@ import { GlobalPolicyComplianceEngine } from './global-policy-compliance/global-
 import { EnterpriseRiskAuditEngine } from './enterprise-risk-audit/enterprise-risk-audit-engine.ts';
 import { VendorGovernanceSupplyChainEngine } from './vendor-governance/vendor-governance-engine.ts';
 import { EnterpriseDataQualityEngine } from './data-quality/data-quality-engine.ts';
+import { AdvancedExperimentationCausalEngine } from './experimentation/experimentation-causal-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -183,6 +184,7 @@ const globalPolicyComplianceEngine = GlobalPolicyComplianceEngine.getInstance();
 const enterpriseRiskAuditEngine = EnterpriseRiskAuditEngine.getInstance();
 const vendorGovernanceEngine = VendorGovernanceSupplyChainEngine.getInstance();
 const dataQualityEngine = EnterpriseDataQualityEngine.getInstance();
+const experimentationEngine = AdvancedExperimentationCausalEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -9459,6 +9461,83 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/data-quality/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: dataQualityEngine.runDataQualityDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 93. FASE 91: AI ADVANCED EXPERIMENTATION & CAUSAL ANALYTICS 72.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/experimentation/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: experimentationEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/experimentation/proposals' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = experimentationEngine.validateAndRegisterExperimentProposal({
+          name: body.name || 'Experimento Propuesto',
+          serviceModule: body.serviceModule || 'SEARCH_DISCOVERY',
+          owner: body.owner || 'product_team',
+          hypothesisStatement: body.hypothesisStatement || '',
+          primaryMetricId: body.primaryMetricId || 'PRIMARY_METRIC',
+          minimumDetectableEffectAbs: Number(body.minimumDetectableEffectAbs ?? 0.05),
+          randomizationUnit: body.randomizationUnit || 'ELIGIBLE_ACCOUNT',
+          sharesMarketplaceRoomsAcrossUnits: Boolean(body.sharesMarketplaceRoomsAcrossUnits),
+          disablesAge18Verification: Boolean(body.disablesAge18Verification),
+          bypassesConsentOrContentRights: Boolean(body.bypassesConsentOrContentRights),
+          hidesCancellationOrPrices: Boolean(body.hidesCancellationOrPrices),
+          usesUnauthorizedPrivateWealthProfiling: Boolean(body.usesUnauthorizedPrivateWealthProfiling),
+          forcesMandatoryCreatorParticipation: Boolean(body.forcesMandatoryCreatorParticipation),
+          variants: Array.isArray(body.variants)
+            ? body.variants
+            : [
+                { variantKey: 'CONTROL', description: 'Control', allocationBasisPoints: 5000, isControl: true },
+                { variantKey: 'VARIANT_A', description: 'Variante A', allocationBasisPoints: 5000, isControl: false }
+              ]
+        });
+        sendJson(res.httpStatus, { status: res.accepted ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/experimentation/assign' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = experimentationEngine.assignEligibleUnitDeterministically({
+          experimentId: body.experimentId || 'EXP-72-SEARCH-001',
+          unitId: body.unitId || 'usr_synthetic_01',
+          sessionId: body.sessionId,
+          age18PlusVerified: Boolean(body.age18PlusVerified),
+          countryAuthorized: body.countryAuthorized !== false,
+          usesCovertDeviceFingerprint: Boolean(body.usesCovertDeviceFingerprint),
+          usesPrivateWealthScore: Boolean(body.usesPrivateWealthScore)
+        });
+        sendJson(res.httpStatus, { status: res.assigned ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/experimentation/srm-check' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = experimentationEngine.detectSampleRatioMismatch({
+          observedCounts: Array.isArray(body.observedCounts) ? body.observedCounts : [500, 500],
+          expectedShares: Array.isArray(body.expectedShares) ? body.expectedShares : [0.5, 0.5]
+        });
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/experimentation/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = experimentationEngine.consultExperimentationCausalCopilot({
+          prompt:
+            body.prompt ||
+            'Analiza los resultados del experimento, revisa métricas, tamaño muestral, asignación, guardrails e incertidumbre. Recomienda si debemos continuar investigando',
+          untrustedExperimentCommentOrLog: body.untrustedExperimentCommentOrLog
+        });
+        sendJson(res.httpStatus, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/experimentation/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: experimentationEngine.runExperimentationCausalDemonstration() });
         return;
       }
 

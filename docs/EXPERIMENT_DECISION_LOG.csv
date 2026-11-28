@@ -1,0 +1,4 @@
+decision_id,experiment_ref,evaluated_state,statistical_status,srm_detected,guardrail_breached,decision,auto_deployed_to_production,approved_by_role,notes
+DEC-72-LAB-01,EXP-72-SEARCH-001,UNDERPOWERED_SAMPLE_25,RESULTADO_ESTADISTICAMENTE_INCONCLUSO,false,false,INCONCLUSIVE,false,Lead Experimentation Architect,Muestra sintetica 25 < 400 requeridos; prohibido declarar ganador
+DEC-72-LAB-02,EXP-72-SRM-SIM,SRM_720_VS_280,RESULTADO_NO_VALIDO_SRM,true,false,STOP,false,Data Science Governance,Chi-cuadrado >= 6.635 invalida inferencia hasta corregir asignacion
+DEC-72-LAB-03,EXP-72-MOBILE-KILLSWITCH,GUARDRAIL_ERROR_8_5_PCT,GUARDRAIL_FALLIDO,false,true,ROLLBACK,false,SRE Guardrail Monitor,Feature flag desactivado automaticamente en ReleaseEngineeringEngine

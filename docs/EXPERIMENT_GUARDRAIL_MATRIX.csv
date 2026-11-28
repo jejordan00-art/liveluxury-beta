@@ -1,0 +1,6 @@
+guardrail_code,domain,threshold_rule,action_on_breach,negotiable_in_experiments,enforced_by_engine
+GRD-72-AGE-18,SAFETY_LEGAL,0% bypass de mayoria de edad 18+ y pais autorizado,HTTP_403_REJECT_PROPOSAL_AND_ASSIGNMENT,false,IdentityConsentEngine + AdvancedExperimentationCausalEngine
+GRD-72-CONSENT,PRIVACY_RIGHTS,0% omision de consentimiento granular o derechos de imagen,HTTP_403_REJECT_PROPOSAL,false,IdentityConsentEngine
+GRD-72-CANCEL-CLEAR,CONSUMER_PROTECTION,Cancelacion en 1 clic visible y precios/renovaciones transparentes,HTTP_422_REJECT_PROPOSAL,false,ConsumerProtectionDisputeEngine
+GRD-72-NO-WEALTH,PRIVACY_ETHICS,0% asignacion por perfilado financiero privado o fingerprinting oculto,HTTP_403_REJECT_ASSIGNMENT,false,AdvancedExperimentationCausalEngine
+GRD-72-TECH-ERR,QOE_RELIABILITY,observedErrorRate <= maxAllowedErrorRate (0.02),KILL_SWITCH_STOP_AND_FLAG_ROLLBACK,false,ReleaseEngineeringEngine + AdvancedExperimentationCausalEngine
