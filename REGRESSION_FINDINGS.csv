@@ -1,0 +1,5 @@
+finding_id,module_target,injected_in_lab,regression_type,detected_by_suite,root_cause,fix_verified_on_retest,production_affected
+REG-73-LAB-01,revenue-commission-split,true,CONTRACTUAL_MATH_DRIFT,PAYMENT_TOKEN_REFUND_SANDBOX_SUITE,Mutacion aislada 50% en lugar de 80% neto creadora,true,false
+REG-73-LAB-02,heroCard-visual-snapshot,true,VISUAL_LAYOUT_DIFF,VISUAL_RESPONSIVE_ACCESSIBILITY_SUITE,Cambio intencional width 360px -> 520px en rama de laboratorio,true,false
+REG-73-LAB-03,overview-api-schema,true,API_CONTRACT_BREAKING_TYPE,BACKEND_CONTRACT_SUITE,Campo realMoneyEnabled devuelto como string en mock incompatible,true,false
+REG-73-LAB-04,async-modal-fixed-sleep,true,FLAKY_TIMING_DEPENDENCY,FLAKY_DETECTOR_LAB,Espera fija de 15ms frente a latencias asincronas de 6ms..34ms,true,false

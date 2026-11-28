@@ -1,0 +1,5 @@
+journey_id,actor_role,environment_tag,steps_verified,canonical_engines_invoked,expected_outcome,observed_status
+JRN-73-VIEWER,ELIGIBLE_VIEWER,TEST_SYNTHETIC,Register -> Verify 18+ -> Search -> Join Synthetic Stream -> Chat -> Buy Sandbox Tokens -> Subscribe -> Cancel -> Refund,IdentityConsent + MarketplaceLiquidity + TrustSafety + RevenueAssurance + ConsumerProtection + FanCrm, Flujo completo consistente sin cobros reales,PASS
+JRN-73-MINOR,INELIGIBLE_MINOR_VIEWER,TEST_SYNTHETIC,Attempt Registration Age 16 -> Restricted Room Check,QaCertificationEngine + IdentityConsentEngine,Denegacion inmediata sin sesion restringida,PASS
+JRN-73-CREATOR,VERIFIED_SANDBOX_CREATOR,TEST_SYNTHETIC,Verify Sandbox -> Grant Consent -> Start Synthetic Stream -> Disconnect -> Reconnect -> Commission Check -> Revoke Consent,IdentityConsent + MarketplaceLiquidity + CreatorSuccess,Estados coherentes y revocacion inmediata,PASS
+JRN-73-STUDIO,STUDIO_ADMIN,TEST_SYNTHETIC,Create Studio A & B -> Record Sandbox Op -> Attempt Cross-Tenant Read,RevenueAssurance + EnterpriseDataQuality,HTTP 403 CROSS_TENANT_STUDIO_ANALYTICS_FORBIDDEN,PASS

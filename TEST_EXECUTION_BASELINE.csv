@@ -1,0 +1,6 @@
+metric_name,measured_value,unit,environment,truth_status,notes
+total_automated_tests,1620,TESTS,LOCAL_CI_RUNNER,VERIFIED_EXECUTION,1615 Node.js tests across 139 suites + 5 Python AI service tests
+http_integration_routes_tested,195,SUBTESTS,LOCAL_EPHEMERAL_HTTP,VERIFIED_EXECUTION,apps/api/src/main.test.ts 195/195 PASS
+fase_92_mandatory_lab_scenarios,25,SCENARIOS,TESTING_SANDBOX,VERIFIED_EXECUTION,25/25 PASS in autonomous-quality-engine.test.ts
+physical_ios_device_farm_runs,0,RUNS,EXTERNAL_HARDWARE_PENDING,NOT_RUN,Honestamente reportado como NOT_RUN
+live_real_money_payment_runs,0,RUNS,PRODUCTION_BLOCKED,BLOCKED,Bloqueado por Regla 7 realMoneyEnabled=false

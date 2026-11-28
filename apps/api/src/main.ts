@@ -144,6 +144,7 @@ import { EnterpriseRiskAuditEngine } from './enterprise-risk-audit/enterprise-ri
 import { VendorGovernanceSupplyChainEngine } from './vendor-governance/vendor-governance-engine.ts';
 import { EnterpriseDataQualityEngine } from './data-quality/data-quality-engine.ts';
 import { AdvancedExperimentationCausalEngine } from './experimentation/experimentation-causal-engine.ts';
+import { AutonomousQualityEngineeringEngine } from './autonomous-quality/autonomous-quality-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -185,6 +186,7 @@ const enterpriseRiskAuditEngine = EnterpriseRiskAuditEngine.getInstance();
 const vendorGovernanceEngine = VendorGovernanceSupplyChainEngine.getInstance();
 const dataQualityEngine = EnterpriseDataQualityEngine.getInstance();
 const experimentationEngine = AdvancedExperimentationCausalEngine.getInstance();
+const autonomousQualityEngine = AutonomousQualityEngineeringEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -9538,6 +9540,75 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/experimentation/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: experimentationEngine.runExperimentationCausalDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 94. FASE 92: AI AUTONOMOUS QUALITY ENGINEERING & SYNTHETIC JOURNEYS 73.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/autonomous-quality/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: autonomousQualityEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/autonomous-quality/contract-check' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = autonomousQualityEngine.validateApiContractCompatibility({
+          endpoint: body.endpoint || 'GET /api/v1/autonomous-quality/overview',
+          expectedRequiredFields: Array.isArray(body.expectedRequiredFields)
+            ? body.expectedRequiredFields
+            : [{ field: 'version', expectedType: 'string' }],
+          candidateResponseBody:
+            body.candidateResponseBody && typeof body.candidateResponseBody === 'object'
+              ? body.candidateResponseBody
+              : {}
+        });
+        sendJson(res.contractCompatible ? 200 : 422, {
+          status: res.contractCompatible ? 'ok' : 'error',
+          data: res
+        });
+        return;
+      }
+
+      if (pathname === '/api/v1/autonomous-quality/flakiness-check' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = autonomousQualityEngine.detectTimingDependentFlakinessLab({
+          fixedWaitBudgetMs: Number(body.fixedWaitBudgetMs ?? 15),
+          simulatedAsyncCompletionLatenciesMs: Array.isArray(body.simulatedAsyncCompletionLatenciesMs)
+            ? body.simulatedAsyncCompletionLatenciesMs
+            : [6, 28, 9, 34, 11]
+        });
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/autonomous-quality/impact-analysis' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = autonomousQualityEngine.analyzeTestImpactAndControlledRegression({
+          modifiedFiles: Array.isArray(body.modifiedFiles)
+            ? body.modifiedFiles
+            : ['apps/api/src/revenue-assurance/revenue-assurance-engine.ts'],
+          introduceIsolatedCommissionBugInSandbox: Boolean(body.introduceIsolatedCommissionBugInSandbox)
+        });
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/autonomous-quality/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = autonomousQualityEngine.consultAutonomousQualityCopilot({
+          prompt:
+            body.prompt ||
+            'Analiza los fallos de esta ejecución, clasifícalos, identifica los módulos afectados y propón pruebas de regresión',
+          observedFailures: Array.isArray(body.observedFailures) ? body.observedFailures : [],
+          untrustedLogSnippet: body.untrustedLogSnippet
+        });
+        sendJson(res.httpStatus, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/autonomous-quality/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: autonomousQualityEngine.runAutonomousQualityDemonstration() });
         return;
       }
 
