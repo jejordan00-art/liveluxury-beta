@@ -1,0 +1,5 @@
+service_id,metric_key,observed_value,unit,threshold_rule,environment,truth_classification
+SVC-75-API-CORE,p95_response_time_lab,42,MS,<= 500 ms,STAGING_OBSERVED,VERIFIED_LAB_PROBE
+SVC-75-STREAM-WEBRTC-OBS,rebuffer_ratio_threshold,2.5,PERCENT,Alert if > 2.5%,SANDBOX_LAB,VERIFIED_RULE
+SVC-75-LEDGER-TOKENS,ledger_invariance_drift,0,CENTS_USD,== 0 cents,SANDBOX_LAB,VERIFIED_INVARIANT
+SVC-75-IDENTITY-CONSENT,fail_closed_on_outage,1,BOOLEAN_TRUE,HTTP 503 block on auth outage,STAGING_OBSERVED,VERIFIED_SECURITY_GATE

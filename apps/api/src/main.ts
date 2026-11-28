@@ -146,6 +146,7 @@ import { EnterpriseDataQualityEngine } from './data-quality/data-quality-engine.
 import { AdvancedExperimentationCausalEngine } from './experimentation/experimentation-causal-engine.ts';
 import { AutonomousQualityEngineeringEngine } from './autonomous-quality/autonomous-quality-engine.ts';
 import { ProductionDeploymentSafetyEngine } from './deployment-safety/deployment-safety-engine.ts';
+import { LiveOperationsRecoveryEngine } from './live-operations/live-operations-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -189,6 +190,7 @@ const dataQualityEngine = EnterpriseDataQualityEngine.getInstance();
 const experimentationEngine = AdvancedExperimentationCausalEngine.getInstance();
 const autonomousQualityEngine = AutonomousQualityEngineeringEngine.getInstance();
 const deploymentSafetyEngine = ProductionDeploymentSafetyEngine.getInstance();
+const liveOperationsEngine = LiveOperationsRecoveryEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -9679,6 +9681,73 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/deployment-safety/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: deploymentSafetyEngine.runDeploymentSafetyDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 96. FASE 94: AI LIVE OPERATIONS COMMAND & SERVICE RECOVERY 75.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/live-operations/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: liveOperationsEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/live-operations/deep-health-check' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = liveOperationsEngine.evaluateDeepServiceHealthCheck({
+          serviceId: body.serviceId || 'SVC-75-API-CORE',
+          shallowHttpStatus: Number(body.shallowHttpStatus ?? 200),
+          criticalDependenciesHealthy:
+            body.criticalDependenciesHealthy && typeof body.criticalDependenciesHealthy === 'object'
+              ? body.criticalDependenciesHealthy
+              : { 'SVC-75-STATE-DB': true },
+          functionalProbePassed: body.functionalProbePassed !== false,
+          responseTimeMs: Number(body.responseTimeMs ?? 50),
+          latencyThresholdMs: Number(body.latencyThresholdMs ?? 500)
+        });
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/live-operations/correlate-storm' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = liveOperationsEngine.correlateAlertStorm({
+          organizationId: body.organizationId || 'org_liveops_lab',
+          serviceId: body.serviceId || 'SVC-75-API-CORE',
+          symptomTitle: body.symptomTitle || 'Tormenta sintética de latencia',
+          alertEventsCount: Number(body.alertEventsCount ?? 100),
+          severity: body.severity || 'P1'
+        });
+        sendJson(200, { status: 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/live-operations/recovery-runbook' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = liveOperationsEngine.executeControlledRecoveryRunbook({
+          runbookId: body.runbookId || 'RB-75-FLAG-PAUSE',
+          environment: body.environment || 'STAGING',
+          humanApproverId: body.humanApproverId ?? null,
+          postActionDeepHealthCheckPasses: body.postActionDeepHealthCheckPasses !== false
+        });
+        sendJson(res.httpStatus, { status: res.executed ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/live-operations/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = liveOperationsEngine.consultLiveOperationsCopilot({
+          prompt:
+            body.prompt ||
+            'Investiga el aumento de errores en streaming, chat y APIs. Relaciona alertas y prepara un diagnóstico con hipótesis y evidencia',
+          untrustedLogLine: body.untrustedLogLine
+        });
+        sendJson(res.httpStatus, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/live-operations/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: liveOperationsEngine.runLiveOperationsDemonstration() });
         return;
       }
 

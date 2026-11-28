@@ -1,0 +1,9 @@
+service_id,name,domain,owner_role,environment,criticality,health_check_type,state,runbook_id,escalation_role
+SVC-75-WEB-SHOWCASE,Unified Web Showcase & PWA Shell,FRONTEND,Frontend Platform Team,STAGING_OBSERVED,P1_HIGH,DEEP_FUNCTIONAL_AND_DEPENDENCY,HEALTHY,RB-75-FLAG-PAUSE,Frontend Tech Lead (Business Hours)
+SVC-75-API-CORE,Node.js Canonical REST & Transport Gateway,API_CORE,Backend Architecture Team,STAGING_OBSERVED,P0_CRITICAL,DEEP_FUNCTIONAL_AND_DEPENDENCY,HEALTHY,RB-75-DIAG-PROBE,Principal Backend Engineer
+SVC-75-STATE-DB,Transactional Persistence & State Store,DATABASE,Database Reliability Team,STAGING_OBSERVED,P0_CRITICAL,DEEP_FUNCTIONAL_AND_DEPENDENCY,HEALTHY,RB-75-DB-CRITICAL,Database Architect (Human Gate)
+SVC-75-STREAM-WEBRTC-OBS,Streaming Presence OBS Ingest & WebRTC Signaling,STREAMING_MEDIA,Streaming & Media Engineering,SANDBOX_LAB,P0_CRITICAL,SYNTHETIC_HEARTBEAT_AND_INGEST,HEALTHY,RB-75-DIAG-PROBE,Streaming Lead
+SVC-75-CHAT-WS,Realtime Room Chat & WebSocket Delivery,REALTIME_CHAT,Realtime Messaging Team,SANDBOX_LAB,P1_HIGH,DEEP_FUNCTIONAL_AND_DEPENDENCY,HEALTHY,RB-75-DIAG-PROBE,Messaging Engineer
+SVC-75-LEDGER-TOKENS,Immutable SHA-256 Financial Ledger & Token Sandbox,FINANCE_LEDGER,Financial Systems & Audit,SANDBOX_LAB,P0_CRITICAL,READ_ONLY_INVARIANCE,HEALTHY,RB-75-PAUSE-RELEASE,Financial Controller (Level 3 Gate)
+SVC-75-IDENTITY-CONSENT,18+ Eligibility Identity Shield & Revocable Consent Gate,IDENTITY_CONSENT,Trust Safety & Privacy Team,STAGING_OBSERVED,P0_CRITICAL,DEEP_FUNCTIONAL_AND_DEPENDENCY,HEALTHY,RB-75-PAUSE-RELEASE,Privacy & Security Officer
+SVC-75-EXT-PSP-SANDBOX,External Adult Payment Gateway Integration (Sandbox),EXTERNAL_VENDOR,Vendor & Payment Operations,SANDBOX_LAB,P1_HIGH,DEEP_FUNCTIONAL_AND_DEPENDENCY,HEALTHY,RB-75-DIAG-PROBE,Payment Ops Lead

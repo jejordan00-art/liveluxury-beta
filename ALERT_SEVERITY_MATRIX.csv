@@ -1,0 +1,5 @@
+severity_code,operational_impact,deduplication_window_sec,auto_close_by_ai_allowed,escalation_policy,on_call_reality_note
+P0,Afectacion critica generalizada o riesgo de ledger/consentimiento,300,false,Immediate Executive + Engineering Lead,Guardia humana 24/7 aun pendiente (BLK-79-004)
+P1,Degradacion alta en streaming OBS WebRTC o pagos sandbox,300,false,Domain Owner + SRE Lead,Atencion en horario operativo configurado
+P2,Degradacion parcial o retraso de jobs no criticos,600,false,Service Maintainer Queue,Triage programado
+P3,Observacion menor o advertencia preventiva,1800,false,Backlog Operativo,Revision en sprint

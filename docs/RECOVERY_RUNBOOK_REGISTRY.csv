@@ -1,0 +1,5 @@
+runbook_id,title,target_service_id,approval_level,allowlisted_action_key,auto_in_staging,requires_human_signoff,idempotent
+RB-75-DIAG-PROBE,Sonda Diagnostica en Solo Lectura y Telemetria Sanitizada,SVC-75-API-CORE,0,READ_ONLY_DIAGNOSTIC_PROBE,true,false,true
+RB-75-FLAG-PAUSE,Desactivacion Idempotente de Feature Flag Opcional en Staging,SVC-75-WEB-SHOWCASE,1,PAUSE_OPTIONAL_FEATURE_FLAG_STAGING,true,false,true
+RB-75-PAUSE-RELEASE,Pausa Operativa de Promocion de Release Candidato,SVC-75-LEDGER-TOKENS,2,PAUSE_CANDIDATE_RELEASE_PROMOTION,false,true,true
+RB-75-DB-CRITICAL,Reinicio o Intervencion Critica de Base de Datos Productiva,SVC-75-STATE-DB,3,RESTART_PRODUCTION_DATABASE_CLUSTER,false,true,false

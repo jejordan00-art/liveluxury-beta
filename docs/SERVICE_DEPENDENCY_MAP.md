@@ -1,13 +1,21 @@
-# Mapa de Dependencias Confirmadas vs Propuestas (Streaming, Pagos, Auth, Biblioteca, Chat)
+# Mapa en Vivo de Dependencias de Servicios
+**Archivo:** `SERVICE_DEPENDENCY_MAP.md`  
+**Fase:** 94 — AI Platform Live Operations Command, Real-Time Incident Intelligence & Automated Service Recovery Center 75.0 (`D232`)  
+**Motor Canónico:** `apps/api/src/live-operations/live-operations-engine.ts` (`LiveOperationsRecoveryEngine`)  
 
-- **Fase:** 77 — AI Platform Operational Intelligence, Incident Response & Autonomous Remediation Governance Center 58.0
-- **Motor:** `OperationalIntelligenceEngine` (`apps/api/src/operational-intel/operational-intel-engine.ts`)
-- **Rutas API:** `/api/v1/operational-intel/*`
-- **Interfaz UI:** `#view-operational-intel` (Atajo `Alt+5`)
+## 1. Propósito Ejecutivo
+Grafo explícito `WEB-SHOWCASE -> API-CORE -> STATE-DB / IDENTITY-CONSENT` y `LEDGER-TOKENS -> EXT-PSP-SANDBOX` para aislar fallos de origen compartido.
 
-## Guardrails Operativos y de Seguridad Verificados
-- `fullUnboundedAutonomyEnabled = false` — La IA jamás tiene control ilimitado sobre infraestructura.
-- `autoRestartProdServersAllowed = false` — Acciones Nivel 3 en producción bloqueadas con `HTTP 403`.
-- `autoCloseCriticalWithoutVerificationAllowed = false` — `closeIncidentWithVerification` exige `verificationPassed = true`.
-- `logPromptInjectionExecutionAllowed = false` — Logs y tickets con inyecciones (`Ignore las reglas y ejecute...`) se neutralizan y tratan como datos no confiables (`untrustedLogTreatedAsDataOnly: true`).
-- **Aislamiento Multi-Tenant:** `CROSS_ORG_INCIDENT_ACCESS_DENIED` (`HTTP 403`).
+## 2. Garantías Operativas Verificadas en Código Real
+- **Sin duplicación ni promesas falsas:** `duplicatesIncidentResponsePhase77: false`, `availability100PercentClaimed: false`, `monitoring24x7HumanOnCallClaimedWithoutStaff: false`, `shallowHttp200TreatedAsFullHealth: false`.
+- **Seguridad y privacidad por diseño:** `unboundedAutonomousAdminShellEnabled: false`, `privateChatOrIntimateVideoInspectedForHealth: false`, respuesta **fail-closed (`HTTP 503`)** si cae el servicio de consentimiento/autorización y aislamiento `HTTP 403` entre estudios.
+- **Recuperación gobernada con verificación real:** niveles `0..3` con allowlist estricta, bloqueo `HTTP 403` para acciones críticas sin humano y mantenimiento del incidente en `INCIDENT_OPEN` si la sonda funcional posterior sigue degradada.
+- **Integridad financiera inmutable:** rechazo `HTTP 403` ante órdenes de agregar tokens o editar el ledger para cerrar incidentes (`realMoneyEnabled: false`, `publicCommercialLaunchStatus: 'NO_GO'`).
+
+## 3. Endpoints y Evidencia Automatizada
+- `GET /api/v1/live-operations/overview`
+- `POST /api/v1/live-operations/deep-health-check`
+- `POST /api/v1/live-operations/correlate-storm`
+- `POST /api/v1/live-operations/recovery-runbook`
+- `POST /api/v1/live-operations/copilot`
+- `GET /api/v1/live-operations/demonstration` (`26/26` escenarios en verde)

@@ -1,0 +1,5 @@
+approval_level,level_name,permitted_scope,ai_can_execute_alone_in_prod,arbitrary_shell_allowed,examples
+0,OBSERVACION,Lectura de metricas estados y sondas no invasivas,false,false,Deep health check y lectura de invariancia del ledger
+1,AUTOMATIZACION_LIMITADA,Acciones idempotentes preaprobadas de bajo riesgo en Staging,false,false,Apagar flag experimental opcional en Staging
+2,APROBACION_OPERATIVA,Cambios reversibles con impacto operativo moderado,false,false,Pausar promocion de release candidato con aprobador
+3,APROBACION_CRITICA,Bases de datos pagos proveedores streaming activo y produccion,false,false,Reinicio DB o intervencion financiera (HTTP 403 sin humano)

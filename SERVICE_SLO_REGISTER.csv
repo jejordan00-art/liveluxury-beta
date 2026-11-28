@@ -1,0 +1,5 @@
+slo_id,service_id,indicator_name,internal_target_pct,window,is_external_contractual_sla,error_budget_relaxes_security
+SLO-75-API,SVC-75-API-CORE,Deep Functional Request Success Rate,99.5,30_DAYS_ROLLING,false,false
+SLO-75-LEDGER,SVC-75-LEDGER-TOKENS,Zero Unreconciled Ledger Discrepancy Rate,99.95,30_DAYS_ROLLING,false,false
+SLO-75-CONSENT,SVC-75-IDENTITY-CONSENT,18+ & Consent Enforcement Availability (Fail-Closed),99.95,30_DAYS_ROLLING,false,false
+SLO-75-STREAM,SVC-75-STREAM-WEBRTC-OBS,Authorized Synthetic Stream Session Stability,99.0,30_DAYS_ROLLING,false,false

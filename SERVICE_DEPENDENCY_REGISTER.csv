@@ -1,0 +1,5 @@
+downstream_service_id,upstream_dependency_id,dependency_type,failure_propagation_mode,mitigation_policy
+SVC-75-WEB-SHOWCASE,SVC-75-API-CORE,HTTP_JSON_API,Degrades interactive panels,Show graceful error without losing form state
+SVC-75-API-CORE,SVC-75-STATE-DB,PERSISTENCE_STORE,Shallow HTTP 200 rejected; marked DEGRADED,Deep dependency health check + Level 3 human escalation
+SVC-75-API-CORE,SVC-75-IDENTITY-CONSENT,AUTH_AND_CONSENT_GATE,Fail-closed 503 on restricted assets,Never fail-open on 18+ or consent verification
+SVC-75-LEDGER-TOKENS,SVC-75-EXT-PSP-SANDBOX,SIGNED_HMAC_WEBHOOKS,Preserve UNKNOWN_PENDING_VERIFICATION,Idempotent deduplication + zero invented settlement
