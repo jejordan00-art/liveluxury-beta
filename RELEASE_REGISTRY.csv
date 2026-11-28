@@ -1,0 +1,5 @@
+release_id,version,environment,strategy,infra_profile,qa_passed,config_validated,migration_compatible,backup_verified,approved_by_human,state,rollback_viable
+REL-74-BASE-073,0.73.0-stable,STAGING_ISOLATED,FEATURE_FLAG_PROGRESSIVE_ROLLOUT,LOCAL_SINGLE_NODE_DEV_STAGING,true,true,true,true,cto_release_approver,PROMOTED,true
+REL-74-CAND-074-STG,0.74.0-rc.1,STAGING_ISOLATED,FEATURE_FLAG_PROGRESSIVE_ROLLOUT,LOCAL_SINGLE_NODE_DEV_STAGING,true,true,true,true,qa_release_lead,APPROVED,true
+REL-74-HIGH-UNAPPROVED,0.74.0-rc.highrisk,PRODUCTION_GATED,CONTROLLED_MAINTENANCE_WINDOW,LOCAL_SINGLE_NODE_DEV_STAGING,true,true,true,true,,READY_FOR_REVIEW,true
+REL-74-LEDGER-DRIFT,0.74.0-rc.ledger-drift,STAGING_ISOLATED,FEATURE_FLAG_PROGRESSIVE_ROLLOUT,LOCAL_SINGLE_NODE_DEV_STAGING,false,true,true,true,finance_controller_01,VALIDATION_FAILED,true

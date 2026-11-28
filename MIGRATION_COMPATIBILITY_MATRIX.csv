@@ -1,0 +1,5 @@
+migration_pattern,compatible_with_old_backend,compatible_with_new_backend,http_gate_result,recommended_action
+ADD_NULLABLE_COLUMN,true,true,200_SAFE_BACKWARD_COMPATIBLE,Permitir coexistencia de backend anterior y nuevo
+CREATE_CONCURRENT_INDEX,true,true,200_SAFE_BACKWARD_COMPATIBLE,Ejecutar evaluando bloqueos y tamano de tabla
+DROP_COLUMN_USED_BY_ACTIVE_BACKEND,false,true,422_BLOCKED_ESCALATE_TO_EXPAND_CONTRACT,Dividir en Expand -> Dual Read/Write -> Backfill -> Contract posterior
+DROP_PRODUCTION_TABLE,false,false,422_BLOCKED_ESCALATE_TO_EXPAND_CONTRACT,Bloqueo duro contra perdida destructiva de datos

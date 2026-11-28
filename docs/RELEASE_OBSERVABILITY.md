@@ -1,15 +1,21 @@
-# Observabilidad de Releases y Evaluación de SLOs contra Línea Base
+# Observabilidad en Tiempo Real de Lanzamientos
+**Archivo:** `RELEASE_OBSERVABILITY.md`  
+**Fase:** 93 — AI Platform Production Deployment Safety, Progressive Delivery & Zero-Downtime Release Intelligence Center 74.0 (`D231`)  
+**Motor Canónico:** `apps/api/src/deployment-safety/deployment-safety-engine.ts` (`ProductionDeploymentSafetyEngine`)  
 
-- **Fase:** 74 — AI Platform Release Engineering, Deployment Automation & Production Change Governance Center 55.0
-- **Motor:** `ReleaseEngineeringEngine` (`apps/api/src/release-engineering/release-engineering-engine.ts`)
-- **Commit Git Real Base:** `5c46c91` (rama `master`)
-- **Artefactos CI/CD Reales:** `.github/workflows/ci-release-pipeline.yml`, `.github/CODEOWNERS`, `.github/pull_request_template.md`
-- **Rutas API:** `/api/v1/release-engineering/*`
-- **Interfaz UI:** `#view-release-engineering` (Atajo `Alt+2`)
+## 1. Propósito Ejecutivo
+Comparación separada staging vs producción de tasas de error, latencia, webhooks y reconexiones.
 
-## Principios de Gobernanza Verificados
-- `autoDeployProductionEnabled = false` — Ningún despliegue productivo se ejecuta sin aprobación humana explícita.
-- `stagingEqualsProductionClaimed = false` — Diferencias entre staging y producción documentadas honestamente.
-- `yamlFileEqualsContinuousDeliveryClaimed = false` — Tener un YAML de CI no equivale a despliegue productivo certificado.
-- `aiCanSelfApproveRelease = false` — La IA bloquea con `HTTP 403` solicitudes de publicar en producción u omitir tests.
-- `destructiveMigrationsAutoAllowed = false` — Cambios sobre ledger o migraciones destructivas exigen `FORWARD_RECOVERY_ONLY` y aprobación.
+## 2. Garantías de Seguridad de Despliegue Verificadas en Código Real
+- **Cero duplicación ni promesas falsas de infraestructura:** `duplicatesReleaseEngineeringPhase74: false`, `duplicatesBusinessContinuityPhase78: false`, `zeroDowntimeClaimedWithoutSupportingInfra: false`, `availability100PercentClaimed: false`.
+- **Protección de datos y finanzas:** rechazo `HTTP 422` ante eliminación de columnas activas o divergencias en el ledger, y rechazo `HTTP 409` ante restauraciones de base de datos que sobrescribirían transacciones recientes confirmadas.
+- **Continuidad operativa verificable:** preservación de claves OBS, retención de bundles estáticos `N-1`, actualización diferida del Service Worker PWA y conservación estricta de revocaciones de consentimiento tras desplegar.
+- **Supervisión humana obligatoria:** `autoDeployProductionWithoutHumanApprovalAllowed: false`, rechazo `HTTP 403` en el Copiloto 74.0 ante despliegues sin pruebas, `realMoneyEnabled: false` y `publicCommercialLaunchStatus: 'NO_GO'`.
+
+## 3. Endpoints y Evidencia Automatizada
+- `GET /api/v1/deployment-safety/overview`
+- `POST /api/v1/deployment-safety/pre-deploy-check`
+- `POST /api/v1/deployment-safety/migration-check`
+- `POST /api/v1/deployment-safety/db-rollback-check`
+- `POST /api/v1/deployment-safety/copilot`
+- `GET /api/v1/deployment-safety/demonstration` (`25/25` escenarios en verde)

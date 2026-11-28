@@ -1,0 +1,6 @@
+guardrail_code,metric_monitored,threshold_rule,automatic_action_on_breach,destructive_restore_executed
+GRD-74-ERR-SPIKE,observedCandidateErrorRate,<= 0.02 (2.0%),PAUSE_PROMOTION_AND_PREPARE_APP_ROLLBACK,false
+GRD-74-LEDGER-INV,ledgerDiscrepancyCents,== 0 cents USD,HTTP_422_BLOCK_RELEASE_IMMEDIATELY,false
+GRD-74-WEBHOOK-DUP,duplicateWebhookCredits,== 0 extra tokens,IDEMPOTENT_DEDUP_NO_DOUBLE_CREDIT,false
+GRD-74-CONSENT-REV,revokedAssetAuthorizedPostDeploy,== false,BLOCK_PROMOTION_AND_ENFORCE_RESTRICTION,false
+GRD-74-OBS-KEY,obsStreamKeyRegeneratedUnnecessarily,== false,PRESERVE_EXISTING_INGEST_CREDENTIALS,false

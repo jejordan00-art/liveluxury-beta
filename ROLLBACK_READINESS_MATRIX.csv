@@ -1,0 +1,5 @@
+scenario_type,application_artifact_rollback,feature_flag_kill_switch,full_db_overwrite_allowed,approved_recovery_procedure
+Frontend or Stateless API Defect,VIABLE_IMMEDIATE,VIABLE_IMMEDIATE,false,Restaurar artefacto N-1 o apagar flag conservando datos
+Additive Expand Migration Defect,VIABLE_COMPATIBLE,VIABLE_IMMEDIATE,false,Revertir codigo manteniendo columna nula inocua
+Post-Deploy Settled Financial Tx Present,VIABLE_KEEPING_DB,VIABLE_IMMEDIATE,false,HTTP 409 ante overwrite; aplicar rollback de app + forward-fix contable
+Revoked Consent Recorded Post-Backup,VIABLE_WITH_RECONCILIATION,VIABLE_IMMEDIATE,false,Reaplicar revocaciones posteriores al snapshot (Fase 78)

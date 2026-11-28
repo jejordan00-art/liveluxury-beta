@@ -1,0 +1,6 @@
+change_domain,risk_level,mandatory_pre_deploy_gates,requires_independent_human_sod,safe_rollback_type,notes
+FRONTEND_VISUAL_AND_PWA,LOW,Build + Visual Diff + Responsive + SW Deferred Banner,true,APP_ARTIFACT_SWITCH_KEEPING_N_MINUS_1_BUNDLES,No elimina inmediatamente bundles usados por pestanas activas
+STREAMING_OBS_WEBRTC,HIGH,Active Stream Audit + OBS Key Hash Invariance + Reconnect Lab,true,DRAIN_OR_HOT_FLAG_ROLLBACK,Documenta ventana de mantenimiento si hay reinicio monoproceso
+DATABASE_SCHEMA_MIGRATION,HIGH,Expand-Contract Check + Lock Analysis + Encrypted Backup Restore,true,APP_ROLLBACK_PLUS_FORWARD_FIX,Prohibido DROP de columna activa
+FINANCIAL_LEDGER_AND_WEBHOOKS,CRITICAL,Zero Ledger Divergence + HMAC Webhook Idempotency + Sandbox Refund,true,APP_ROLLBACK_KEEPING_RECENT_LEDGER_TX_INTACT,Rechaza 409 sobrescribir base con transacciones recientes
+IDENTITY_AGE_AND_CONSENT,CRITICAL,18+ Gate + Post-Deploy Revocation Preservation + Multi-Tenant 403,true,IMMEDIATE_APP_REVERT_PRESERVING_REVOCATIONS,Jamas reactiva contenido revocado

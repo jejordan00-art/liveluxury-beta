@@ -145,6 +145,7 @@ import { VendorGovernanceSupplyChainEngine } from './vendor-governance/vendor-go
 import { EnterpriseDataQualityEngine } from './data-quality/data-quality-engine.ts';
 import { AdvancedExperimentationCausalEngine } from './experimentation/experimentation-causal-engine.ts';
 import { AutonomousQualityEngineeringEngine } from './autonomous-quality/autonomous-quality-engine.ts';
+import { ProductionDeploymentSafetyEngine } from './deployment-safety/deployment-safety-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -187,6 +188,7 @@ const vendorGovernanceEngine = VendorGovernanceSupplyChainEngine.getInstance();
 const dataQualityEngine = EnterpriseDataQualityEngine.getInstance();
 const experimentationEngine = AdvancedExperimentationCausalEngine.getInstance();
 const autonomousQualityEngine = AutonomousQualityEngineeringEngine.getInstance();
+const deploymentSafetyEngine = ProductionDeploymentSafetyEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -9609,6 +9611,74 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/autonomous-quality/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: autonomousQualityEngine.runAutonomousQualityDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 95. FASE 93: AI PRODUCTION DEPLOYMENT SAFETY & PROGRESSIVE DELIVERY 74.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/deployment-safety/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: deploymentSafetyEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/deployment-safety/pre-deploy-check' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = deploymentSafetyEngine.evaluatePreDeploymentGates({
+          version: body.version || '0.74.0-rc.1',
+          riskLevel: body.riskLevel || 'HIGH',
+          criticalTestsFailedCount: Number(body.criticalTestsFailedCount ?? 0),
+          requiredEnvVarNames: Array.isArray(body.requiredEnvVarNames) ? body.requiredEnvVarNames : ['PORT'],
+          providedEnvVarPresenceMap:
+            body.providedEnvVarPresenceMap && typeof body.providedEnvVarPresenceMap === 'object'
+              ? body.providedEnvVarPresenceMap
+              : { PORT: true },
+          requestedBy: body.requestedBy || 'dev_requester',
+          approvedByHuman: body.approvedByHuman ?? null,
+          ledgerDiscrepancyCents: Number(body.ledgerDiscrepancyCents ?? 0)
+        });
+        sendJson(res.httpStatus, { status: res.allowedToDeploy ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/deployment-safety/migration-check' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = deploymentSafetyEngine.evaluateSchemaMigrationSafety({
+          migrationId: body.migrationId || 'mig_check',
+          operationType: body.operationType || 'ADD_NULLABLE_COLUMN',
+          columnStillReferencedByCurrentVersion: Boolean(body.columnStillReferencedByCurrentVersion)
+        });
+        sendJson(res.httpStatus, { status: res.compatibleWithActiveBackend ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/deployment-safety/db-rollback-check' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = deploymentSafetyEngine.evaluateDatabaseRollbackVsForwardFix({
+          backupSnapshotEpochMs: Number(body.backupSnapshotEpochMs ?? Date.now() - 60_000),
+          postMigrationConfirmedFinancialTxIds: Array.isArray(body.postMigrationConfirmedFinancialTxIds)
+            ? body.postMigrationConfirmedFinancialTxIds
+            : [],
+          requestedAction: body.requestedAction || 'APPLICATION_CODE_ROLLBACK_AND_FORWARD_FIX'
+        });
+        sendJson(res.httpStatus, { status: res.allowed ? 'ok' : 'error', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/deployment-safety/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = deploymentSafetyEngine.consultReleaseIntelligenceCopilot({
+          prompt:
+            body.prompt ||
+            'Analiza la versión candidata, las migraciones, el streaming activo, los resultados QA y los riesgos financieros. Recomienda si debemos aprobar el despliegue',
+          untrustedChangelogOrLogText: body.untrustedChangelogOrLogText
+        });
+        sendJson(res.httpStatus, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/deployment-safety/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: deploymentSafetyEngine.runDeploymentSafetyDemonstration() });
         return;
       }
 
