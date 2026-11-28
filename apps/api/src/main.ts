@@ -141,6 +141,7 @@ import { CreatorFanCrmLoyaltyEngine } from './creator-fan-crm/creator-fan-crm-en
 import { ConsumerProtectionDisputeEngine } from './consumer-protection/consumer-protection-engine.ts';
 import { GlobalPolicyComplianceEngine } from './global-policy-compliance/global-policy-compliance-engine.ts';
 import { EnterpriseRiskAuditEngine } from './enterprise-risk-audit/enterprise-risk-audit-engine.ts';
+import { VendorGovernanceSupplyChainEngine } from './vendor-governance/vendor-governance-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -179,6 +180,7 @@ const creatorFanCrmEngine = CreatorFanCrmLoyaltyEngine.getInstance();
 const consumerProtectionEngine = ConsumerProtectionDisputeEngine.getInstance();
 const globalPolicyComplianceEngine = GlobalPolicyComplianceEngine.getInstance();
 const enterpriseRiskAuditEngine = EnterpriseRiskAuditEngine.getInstance();
+const vendorGovernanceEngine = VendorGovernanceSupplyChainEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -9356,6 +9358,55 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/enterprise-risk-audit/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: enterpriseRiskAuditEngine.runEnterpriseRiskAuditDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 91. FASE 89: AI VENDOR GOVERNANCE & SUPPLY CHAIN CENTER 70.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/vendor-governance/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: vendorGovernanceEngine.getCommandCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/vendor-governance/sbom' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: vendorGovernanceEngine.generateRealRepositorySbom() });
+        return;
+      }
+
+      if (pathname === '/api/v1/vendor-governance/credentials-inventory' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: vendorGovernanceEngine.getSanitizedCredentialInventory() });
+        return;
+      }
+
+      if (pathname === '/api/v1/vendor-governance/data-access-check' && req.method === 'POST') {
+        const body = await readJsonBody();
+        try {
+          const res = vendorGovernanceEngine.authorizeVendorDataTransmission({
+            vendorId: body.vendorId || 'VND-PSP-ADULT-SANDBOX',
+            dataCategory: body.dataCategory || 'CIVIL_ID_VERIFICATION'
+          });
+          sendJson(res.httpStatus, { status: res.allowed ? 'ok' : 'error', data: res });
+        } catch (err: any) {
+          sendJson(404, { status: 'error', code: 'VENDOR_NOT_FOUND', message: err.message });
+        }
+        return;
+      }
+
+      if (pathname === '/api/v1/vendor-governance/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const res = vendorGovernanceEngine.consultVendorGovernanceCopilot({
+          prompt:
+            body.prompt ||
+            'Analiza los proveedores críticos, las dependencias, los contratos pendientes, los riesgos de seguridad y los costos disponibles',
+          untrustedContractOrVendorText: body.untrustedContractOrVendorText
+        });
+        sendJson(res.httpStatus, { status: res.actionBlocked ? 'error' : 'ok', data: res });
+        return;
+      }
+
+      if (pathname === '/api/v1/vendor-governance/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: vendorGovernanceEngine.runVendorGovernanceDemonstration() });
         return;
       }
 

@@ -1,0 +1,4 @@
+contract_id,vendor_id,version,status,auto_renew_authorized,obligations_tracked,expiration_alert_verified,is_synthetic_lab
+CTR-PROD-PSP-PENDING,VND-PSP-ADULT-SANDBOX,0,PENDING_SIGNATURE,false,Underwriting adulto + DPA + tarifas liquidación,false,false
+CTR-PROD-KYC-PENDING,VND-KYC-SANDBOX,0,PENDING_SIGNATURE,false,DPA biométrico mínimo + retención limitada,false,false
+CTR70_LAB_CDN,VND-LAB-CDN-70,1,EXPIRED_REVIEW_REQUIRED,false,Aviso incidentes 24h + rutas privadas sin caché público,true,true

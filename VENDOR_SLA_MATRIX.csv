@@ -1,0 +1,3 @@
+sla_id,vendor_id,service_name,committed_availability_pct,observed_availability_pct,delta_pct,confirmed_legal_breach_claimed,service_credit_counted_as_cash
+SLA-PROD-NONE,VND-PSP-ADULT-SANDBOX,Production Checkout,NO_CONTRACT_YET,NOT_APPLICABLE,0,false,false
+SLA70_LAB_EDGE,VND-LAB-CDN-70,Edge Relay Staging,99.9,99.45,-0.45,false,false

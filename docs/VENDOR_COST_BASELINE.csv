@@ -1,0 +1,3 @@
+cost_record_ref,vendor_name,service_name,environment,currency,amount_usd,classification,anomaly_detected,contract_auto_cancelled
+FINOPS-BASE-LOCAL,Local Node/Python Runtime,Dev & Staging Execution,STAGING,USD,0.00,CONSUMO_MEDIDO_NO_FACTURADO,false,false
+INV_VND_LAB_70,EdgeStream Adult-Friendly CDN Lab,CDN Egress Lab (5000 GB),SANDBOX,USD,250.00,SIMULADO,true,false

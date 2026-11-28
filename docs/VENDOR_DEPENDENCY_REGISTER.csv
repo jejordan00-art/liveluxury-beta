@@ -1,0 +1,7 @@
+dependency_id,vendor_or_manifest,component_or_service,version_or_scope,ecosystem,dependent_modules,vulnerability_state
+DEP-NODE-STD,package.json,node-runtime-stdlib,>=20.0.0,NODE_NATIVE_RUNTIME,apps/api + src/core (0 external npm packages),CLEAN_VERIFIED
+DEP-API-PKG,apps/api/package.json,@platform/api,0.1.0,NPM_WORKSPACE,Unified API & Web Showcase Server,CLEAN_VERIFIED
+DEP-PY-FASTAPI,apps/ai-service/requirements.txt,fastapi,>=0.110.0,PYTHON_PIP,apps/ai-service,CLEAN_VERIFIED
+DEP-PY-UVICORN,apps/ai-service/requirements.txt,uvicorn[standard],>=0.28.0,PYTHON_PIP,apps/ai-service,CLEAN_VERIFIED
+DEP-PY-PYDANTIC,apps/ai-service/requirements.txt,pydantic,>=2.6.0,PYTHON_PIP,apps/ai-service,CLEAN_VERIFIED
+DEP-LAB-FIXTURE,ISOLATED_LAB_FIXTURE_ONLY,legacy-xml-parser-lab-fixture,1.0.2-vulnerable-fixture,SYNTHETIC_FIXTURE_NOT_INSTALLED,None (Lab Test S13),CVE-2099-0001_LINKED_TO_GRC

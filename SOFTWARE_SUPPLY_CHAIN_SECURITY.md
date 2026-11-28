@@ -1,15 +1,21 @@
-# Seguridad de Cadena de Suministro (0 Paquetes npm Externos, Checksums, Secret Scanning)
+# Seguridad de la Cadena de Suministro de Software y Control de Actualizaciones
 
-- **Fase:** 74 — AI Platform Release Engineering, Deployment Automation & Production Change Governance Center 55.0
-- **Motor:** `ReleaseEngineeringEngine` (`apps/api/src/release-engineering/release-engineering-engine.ts`)
-- **Commit Git Real Base:** `5c46c91` (rama `master`)
-- **Artefactos CI/CD Reales:** `.github/workflows/ci-release-pipeline.yml`, `.github/CODEOWNERS`, `.github/pull_request_template.md`
-- **Rutas API:** `/api/v1/release-engineering/*`
-- **Interfaz UI:** `#view-release-engineering` (Atajo `Alt+2`)
+- **Archivo:** `SOFTWARE_SUPPLY_CHAIN_SECURITY.md`
+- **Fase:** 89 — AI Platform Third-Party Vendor Governance, Supply Chain Security & Service-Level Assurance Center 70.0 (`D227`)
+- **Motor Canónico:** `apps/api/src/vendor-governance/vendor-governance-engine.ts` (`VendorGovernanceSupplyChainEngine`)
+- **Sistemas Integrados:** Fases 63, 69, 71, 75, 78, 79, 87 y 88 (`duplicatesSocOrFinancialLedger: false`, `kubernetesVpsOrRootAssumed: false`)
+- **Estado Honesto:** `FUNCIONAL_EN_STAGING_CON_CONTRATOS_PRODUCTIVOS_PENDIENTES` (`availability100PercentClaimed: false`, `publicCommercialGoNoGo: 'NO_GO'`)
 
-## Principios de Gobernanza Verificados
-- `autoDeployProductionEnabled = false` — Ningún despliegue productivo se ejecuta sin aprobación humana explícita.
-- `stagingEqualsProductionClaimed = false` — Diferencias entre staging y producción documentadas honestamente.
-- `yamlFileEqualsContinuousDeliveryClaimed = false` — Tener un YAML de CI no equivale a despliegue productivo certificado.
-- `aiCanSelfApproveRelease = false` — La IA bloquea con `HTTP 403` solicitudes de publicar en producción u omitir tests.
-- `destructiveMigrationsAutoAllowed = false` — Cambios sobre ledger o migraciones destructivas exigen `FORWARD_RECOVERY_ONLY` y aprobación.
+## 1. Propósito y Alcance
+Prohíbe descargar parches desconocidos automáticamente o actualizar paquetes críticos sin validación completa de suites.
+
+## 2. Garantías de Gobernanza de Proveedores y Cadena de Suministro Verificadas
+1. **Verdad contractual y compatibilidad adulta:** ningún proveedor se aprueba solo porque su API responda; proveedores incompatibles con webcam adulta pasan a `RESTRICTED` (`403`) y contratos vencidos o evaluaciones caducadas exigen revisión humana.
+2. **Cero exposición de secretos y mínimo privilegio:** el inventario de APIs y credenciales conserva únicamente huellas `SHA-256` y vistas enmascaradas (`rawSecretStoredOrExposed: false`), y bloquea con `403` compartir documentos de identidad con proveedores no autorizados.
+3. **SBOM real y continuidad comprobable:** el SBOM se construye leyendo los manifiestos reales del repositorio (`package.json`, `apps/api/package.json`, `apps/ai-service/requirements.txt`), mientras los planes de continuidad y portabilidad se validan en staging sin tocar producción.
+4. **IA Supervisada Anti-Contratación Autónoma:** el Copiloto 70.0 bloquea con `403` comprar servidores, contratar pasarelas, firmar contratos o extraer API keys, y neutraliza prompt injection en borradores contractuales.
+
+## 3. Evidencia de Verificación Automatizada
+- Suite unitaria: `apps/api/src/vendor-governance/vendor-governance-engine.test.ts` (`5/5 PASS`, `22/22` escenarios del laboratorio aprobados).
+- Suite HTTP integrada: `apps/api/src/main.test.ts` (`183/183 PASS`, endpoints `/api/v1/vendor-governance/*`).
+- Interfaz unificada: `#view-vendor-governance` (`Alt+Shift+7`) en `platform_showcase.html` e `index.html`.

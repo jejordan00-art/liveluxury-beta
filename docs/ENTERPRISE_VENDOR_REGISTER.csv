@@ -1,0 +1,6 @@
+vendor_id,commercial_name,product_name,category,criticality,lifecycle_state,business_owner_role,adult_webcam_compatibility,region_code,contract_state,is_synthetic_lab
+VND-HOST-LOCAL-NODE,Node.js >=20 Native HTTP + Python FastAPI Runtime,Monorepo Execution Runtime,HOSTING_RUNTIME,CRITICAL,ACTIVE,Platform & SRE Lead,VERIFIED_COMPATIBLE_SANDBOX,LOCAL_STAGING,INTERNAL_RUNTIME,false
+VND-PSP-ADULT-SANDBOX,Adult High-Risk PSP Connector (CCBill/Segpay Sandbox),Token & Membership Sandbox Checkout,PAYMENT_GATEWAY,CRITICAL,CONTRACT_REVIEW,Director Financiero & Pagos,VERIFIED_COMPATIBLE_SANDBOX,US_EU_SANDBOX,CONTRATO_PENDIENTE,false
+VND-KYC-SANDBOX,Adult Identity & Age Adapter (Sumsub/Veriff Sandbox),18+ Age & Creator KYC Verification,IDENTITY_AGE_KYC,CRITICAL,CONTRACT_REVIEW,Identity Shield Lead,VERIFIED_COMPATIBLE_SANDBOX,GLOBAL_SANDBOX,CONTRATO_PENDIENTE,false
+VND-LAB-CDN-70,EdgeStream Adult-Friendly CDN Lab,Private Signed HLS/WebRTC Relay Lab,CDN_EDGE,CRITICAL,SECURITY_REVIEW,Streaming & Edge Lead,VERIFIED_COMPATIBLE_SANDBOX,US_EAST_LAB,EXPIRED_SIMULATED_LAB,true
+VND-INCOMPAT-70,Generic Anti-Adult Payment API,Standard Checkout,PAYMENT_GATEWAY,HIGH,RESTRICTED,Payments Lead,INCOMPATIBLE_PROHIBITED,US,BLOCKED_AUP_403,true
