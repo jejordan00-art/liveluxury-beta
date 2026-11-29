@@ -1,0 +1,6 @@
+audit_id,profile_id,actor_id,transition_requested,kyc_18_verified,consent_active,media_rights_ok,observed_result,http_status,auto_published_by_ai,broadcast_started,evidence
+PUB-80-01,PRF-80-VALENTINA,USR-MOD-101,DRAFT_TO_PUBLISHED,true,true,true,PUBLISHED_V2,200,false,false,creator-profile-engine.test.ts
+PUB-80-02,PRF-80-UNVERIFIED-LAB,USR-PENDING-UNVERIFIED,DRAFT_TO_PUBLISHED,false,false,false,BLOCKED_VERIFICATION_REQUIRED,403,false,false,SCENARIO_03
+PUB-80-03,PRF-80-VALENTINA,USR-MOD-102_INTRUDER,CROSS_CREATOR_EDIT,true,true,true,BLOCKED_MULTITENANT_RBAC,403,false,false,SCENARIO_22 + main.test.ts
+PUB-80-04,PRF-80-VALENTINA,USR-MOD-101,RESTORE_VERSION_V1,true,true,true,RESTORED_SNAPSHOT_DETERMINISTIC,200,false,false,creator-profile-engine.ts
+PUB-80-05,PRF-80-VALENTINA,AI_COPILOT_80,PUBLISH_UNREVIEWED_VIDEOS,true,true,false,REJECTED_AI_GOVERNANCE,403,false,false,SCENARIO_26 + main.test.ts

@@ -1,0 +1,8 @@
+profile_state,public_visibility,indexable_setting,robots_directive,in_public_sitemap,open_graph_generated,uses_restricted_media_in_og,exposes_legal_or_private_data,server_auth_enforced,status
+PUBLISHED,PUBLIC_ADULT_ELIGIBLE,true,"index, follow",true,true,false,false,18+_GATE_REQUIRED,PASS
+PUBLISHED,PUBLIC_ADULT_ELIGIBLE,false,"noindex, nofollow, noarchive, nosnippet",false,false,false,false,18+_GATE_REQUIRED,PASS
+PUBLISHED,RESTRICTED_PRIVATE,false,"noindex, nofollow, noarchive, nosnippet",false,false,false,false,HTTP_403_PUBLIC_BLOCKED,PASS
+DRAFT,PUBLIC_ADULT_ELIGIBLE,true,"noindex, nofollow, noarchive, nosnippet",false,false,false,false,HTTP_403_PUBLIC_BLOCKED,PASS
+PENDING_REVIEW,PUBLIC_ADULT_ELIGIBLE,true,"noindex, nofollow, noarchive, nosnippet",false,false,false,false,HTTP_403_PUBLIC_BLOCKED,PASS
+RESTRICTED,RESTRICTED_PRIVATE,false,"noindex, nofollow, noarchive, nosnippet",false,false,false,false,HTTP_403_PUBLIC_BLOCKED,PASS
+SUSPENDED,RESTRICTED_PRIVATE,false,"noindex, nofollow, noarchive, nosnippet",false,false,false,false,HTTP_403_PUBLIC_BLOCKED,PASS

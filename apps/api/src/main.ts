@@ -151,6 +151,10 @@ import { CreatorStudioBroadcastSupportEngine } from './creator-studio-ops/creato
 import { LiveRoomExperienceControlsEngine } from './live-room-experience/live-room-experience-engine.ts';
 import { RoomCommerceMonetizationEngine } from './room-commerce/room-commerce-engine.ts';
 import { CreatorInteractionStudioEngine } from './interaction-studio/interaction-studio-engine.ts';
+import {
+  CreatorPublicProfileCenterEngine,
+  CreatorPublicProfileHttpError,
+} from './creator-profile/creator-profile-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -199,6 +203,7 @@ const creatorStudioOpsEngine = CreatorStudioBroadcastSupportEngine.getInstance()
 const liveRoomExperienceEngine = LiveRoomExperienceControlsEngine.getInstance();
 const roomCommerceEngine = RoomCommerceMonetizationEngine.getInstance();
 const interactionStudioEngine = CreatorInteractionStudioEngine.getInstance();
+const creatorProfileEngine = CreatorPublicProfileCenterEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -10238,6 +10243,308 @@ export async function bootstrap(customPort?: number) {
       if (pathname === '/api/v1/interaction-studio/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: interactionStudioEngine.runInteractionStudioDemonstration() });
         return;
+      }
+
+      // -------------------------------------------------------------
+      // 59.19 FASE 99 — AI Creator Public Profile Builder & Social Discovery 80.0
+      // -------------------------------------------------------------
+      if (pathname.startsWith('/api/v1/creator-profile/')) {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        try {
+          if (pathname === '/api/v1/creator-profile/overview' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: creatorProfileEngine.getOverview() });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-profile/editor' && req.method === 'GET') {
+            const profileId = urlObj.searchParams.get('profileId') || 'PRF-80-VALENTINA';
+            const actorId = urlObj.searchParams.get('actorId') || 'USR-MOD-101';
+            const actorRole = (urlObj.searchParams.get('actorRole') || 'MODEL') as 'MODEL' | 'STUDIO_ADMIN' | 'VIEWER' | 'ADMIN';
+            const actorStudioId = urlObj.searchParams.get('actorStudioId') || undefined;
+            const data = creatorProfileEngine.getProfileForEditor({ profileId, actorId, actorRole, actorStudioId });
+            sendJson(200, { status: 'ok', data });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-profile/public' && req.method === 'GET') {
+            const profileIdOrUsername = urlObj.searchParams.get('username') || urlObj.searchParams.get('profileId') || 'valentina_restrepo';
+            const viewerId = urlObj.searchParams.get('viewerId') || 'USR-VIEWER-WEB-01';
+            const viewerAge18Verified = urlObj.searchParams.get('age18') !== 'false';
+            const data = creatorProfileEngine.getPublicProfileView({
+              profileIdOrUsername,
+              viewerId,
+              viewerAge18Verified,
+              isSyntheticTestVisit: true,
+            });
+            sendJson(200, { status: 'ok', data });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-profile/profiles' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const created = creatorProfileEngine.createProfile(body);
+            sendJson(201, { status: 'ok', data: { profile: created } });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-profile/builder' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const updated = creatorProfileEngine.updateProfileBuilder({
+              profileId: body.profileId || 'PRF-80-VALENTINA',
+              actorId: body.actorId || 'USR-MOD-101',
+              actorRole: body.actorRole || 'MODEL',
+              actorStudioId: body.actorStudioId,
+              displayName: body.displayName,
+              username: body.username,
+              headline: body.headline,
+              biography: body.biography,
+              welcomeMessage: body.welcomeMessage,
+              publicInterests: body.publicInterests,
+              templateId: body.templateId,
+              accentColorHex: body.accentColorHex,
+              fontFamily: body.fontFamily,
+              sectionOrder: body.sectionOrder,
+              hiddenSections: body.hiddenSections,
+              declaredLanguages: body.declaredLanguages,
+              approvedTags: body.approvedTags,
+              privacySettings: body.privacySettings,
+            });
+            sendJson(200, { status: 'ok', data: { profile: updated } });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-profile/avatar-cover' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const asset = creatorProfileEngine.uploadAvatarOrCover({
+              profileId: body.profileId || 'PRF-80-VALENTINA',
+              actorId: body.actorId || 'USR-MOD-101',
+              actorRole: body.actorRole || 'MODEL',
+              actorStudioId: body.actorStudioId,
+              kind: body.kind || 'AVATAR',
+              fileName: body.fileName || 'portrait.webp',
+              declaredMime: body.declaredMime || 'image/webp',
+              magicBytesHex: body.magicBytesHex || '524946462400000057454250',
+              sizeBytes: Number(body.sizeBytes ?? 140_000),
+              widthPx: Number(body.widthPx ?? 800),
+              heightPx: Number(body.heightPx ?? 800),
+              cropBox: body.cropBox,
+              containsSimulatedExifGps: body.containsSimulatedExifGps,
+              isGovIdentityDocumentPhoto: body.isGovIdentityDocumentPhoto,
+              altText: body.altText,
+            });
+            sendJson(200, { status: 'ok', data: { asset } });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-profile/photos' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const resBatch = creatorProfileEngine.uploadPhotosBatch({
+              profileId: body.profileId || 'PRF-80-VALENTINA',
+              actorId: body.actorId || 'USR-MOD-101',
+              actorRole: body.actorRole || 'MODEL',
+              actorStudioId: body.actorStudioId,
+              files: body.files || [],
+            });
+            sendJson(200, { status: 'ok', data: resBatch });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-profile/photos/reorder' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const ordered = creatorProfileEngine.reorderPhotoGallery({
+              profileId: body.profileId || 'PRF-80-VALENTINA',
+              actorId: body.actorId || 'USR-MOD-101',
+              actorRole: body.actorRole || 'MODEL',
+              actorStudioId: body.actorStudioId,
+              orderedMediaIds: body.orderedMediaIds || [],
+              featuredMediaId: body.featuredMediaId,
+            });
+            sendJson(200, { status: 'ok', data: { photoGallery: ordered } });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-profile/videos' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const resVid = creatorProfileEngine.uploadProfileVideo({
+              profileId: body.profileId || 'PRF-80-VALENTINA',
+              actorId: body.actorId || 'USR-MOD-101',
+              actorRole: body.actorRole || 'MODEL',
+              actorStudioId: body.actorStudioId,
+              fileName: body.fileName || 'intro.mp4',
+              declaredMime: body.declaredMime || 'video/mp4',
+              magicBytesHex: body.magicBytesHex || '00000018667479706D703432',
+              sizeBytes: Number(body.sizeBytes ?? 3_100_000),
+              durationSec: Number(body.durationSec ?? 25),
+              widthPx: Number(body.widthPx ?? 1920),
+              heightPx: Number(body.heightPx ?? 1080),
+              rightsVerified: body.rightsVerified !== false,
+              coParticipantsCount: body.coParticipantsCount,
+              allCoParticipantsConsented: body.allCoParticipantsConsented,
+              visibility: body.visibility,
+              approveInSandboxLab: body.approveInSandboxLab,
+              altText: body.altText,
+            });
+            sendJson(200, { status: 'ok', data: resVid });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-profile/media/revoke' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const rev = creatorProfileEngine.revokeMediaConsent({
+              mediaId: body.mediaId,
+              actorId: body.actorId || 'USR-MOD-101',
+              actorRole: body.actorRole || 'MODEL',
+              reason: body.reason || 'Revocación solicitada por titular',
+            });
+            sendJson(200, { status: 'ok', data: rev });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-profile/social-links' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const link = creatorProfileEngine.addOrUpdateSocialLink({
+              profileId: body.profileId || 'PRF-80-VALENTINA',
+              actorId: body.actorId || 'USR-MOD-101',
+              actorRole: body.actorRole || 'MODEL',
+              actorStudioId: body.actorStudioId,
+              platform: body.platform || 'INSTAGRAM',
+              url: body.url,
+              publicHandle: body.publicHandle || '@handle',
+              visibility: body.visibility || 'PUBLIC',
+              privacyWarningAcknowledged: Boolean(body.privacyWarningAcknowledged),
+            });
+            sendJson(200, { status: 'ok', data: { link } });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-profile/schedule' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const sch = creatorProfileEngine.addScheduleSlot({
+              profileId: body.profileId || 'PRF-80-VALENTINA',
+              actorId: body.actorId || 'USR-MOD-101',
+              actorRole: body.actorRole || 'MODEL',
+              actorStudioId: body.actorStudioId,
+              dayOfWeek: body.dayOfWeek || 'VIERNES',
+              startTimeLocal: body.startTimeLocal || '20:00',
+              endTimeLocal: body.endTimeLocal || '22:00',
+              timezoneIana: body.timezoneIana || 'America/Bogota',
+              recurrence: body.recurrence || 'WEEKLY',
+              description: body.description || 'Sesión programada',
+            });
+            sendJson(200, { status: 'ok', data: sch });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-profile/follow' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const fol = creatorProfileEngine.toggleFollowOrFavorite({
+              profileId: body.profileId || 'PRF-80-VALENTINA',
+              viewerId: body.viewerId || 'USR-VIEWER-WEB-01',
+              viewerAge18Verified: body.viewerAge18Verified !== false,
+              action: body.action || 'FOLLOW',
+            });
+            sendJson(200, { status: 'ok', data: fol });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-profile/lifecycle' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const updated = creatorProfileEngine.transitionProfileLifecycle({
+              profileId: body.profileId || 'PRF-80-VALENTINA',
+              actorId: body.actorId || 'USR-MOD-101',
+              actorRole: body.actorRole || 'MODEL',
+              actorStudioId: body.actorStudioId,
+              action: body.action || 'SAVE_VERSION',
+              targetVersionToRestore: body.targetVersionToRestore,
+            });
+            sendJson(200, { status: 'ok', data: { profile: updated } });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-profile/seo' && req.method === 'GET') {
+            const profileId = urlObj.searchParams.get('profileId') || 'PRF-80-VALENTINA';
+            sendJson(200, { status: 'ok', data: creatorProfileEngine.getSafeSeoAndOpenGraphMetadata(profileId) });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-profile/discover' && req.method === 'GET') {
+            const query = urlObj.searchParams.get('q') || undefined;
+            const tag = urlObj.searchParams.get('tag') || undefined;
+            const language = urlObj.searchParams.get('lang') || undefined;
+            const relatedToProfileId = urlObj.searchParams.get('relatedTo') || undefined;
+            const viewerAge18Verified = urlObj.searchParams.get('age18') !== 'false';
+            sendJson(200, {
+              status: 'ok',
+              data: creatorProfileEngine.searchAndDiscoverProfiles({
+                query,
+                tag,
+                language,
+                relatedToProfileId,
+                viewerAge18Verified,
+              }),
+            });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-profile/broadcast-attempt' && req.method === 'POST') {
+            const body = await readJsonBody();
+            creatorProfileEngine.attemptStartBroadcastFromProfile(
+              body.profileId || 'PRF-80-VALENTINA',
+              body.actorId || 'USR-MOD-101'
+            );
+          }
+
+          if (pathname === '/api/v1/creator-profile/bio-assistant' && req.method === 'POST') {
+            const body = await readJsonBody();
+            if (body.approveSuggestionId) {
+              const updated = creatorProfileEngine.approveAiBiographySuggestion({
+                profileId: body.profileId || 'PRF-80-VALENTINA',
+                suggestionId: body.approveSuggestionId,
+                actorId: body.actorId || 'USR-MOD-101',
+                actorRole: body.actorRole || 'MODEL',
+              });
+              sendJson(200, { status: 'ok', data: { profile: updated, approved: true } });
+              return;
+            }
+            const resBio = creatorProfileEngine.assistBiographyDraft({
+              profileId: body.profileId || 'PRF-80-VALENTINA',
+              actorId: body.actorId || 'USR-MOD-101',
+              actorRole: body.actorRole || 'MODEL',
+              rawDraftText: body.rawDraftText || 'música acústica en vivo y conversación bilingüe',
+              tone: body.tone || 'ELEGANT',
+              targetTranslationLang: body.targetTranslationLang || 'en',
+            });
+            sendJson(200, { status: 'ok', data: resBio });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-profile/copilot' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const resCopilot = creatorProfileEngine.consultProfileCopilot({
+              profileId: body.profileId || 'PRF-80-VALENTINA',
+              actorId: body.actorId || 'USR-MOD-101',
+              prompt: body.prompt || 'Revisa SEO público, legibilidad de biografía, enlaces y diseño móvil de mi perfil',
+              untrustedBiographyContext: body.untrustedBiographyContext,
+            });
+            sendJson(200, { status: 'ok', data: resCopilot });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-profile/demonstration' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: creatorProfileEngine.runMandatory28ScenariosLab() });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof CreatorPublicProfileHttpError) {
+            sendJson(err.statusCode, {
+              status: 'error',
+              code: err.errorCode,
+              message: err.message,
+            });
+            return;
+          }
+          throw err;
+        }
       }
 
       // -------------------------------------------------------------

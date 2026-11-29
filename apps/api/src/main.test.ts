@@ -3312,6 +3312,115 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(bodyDemo.data.passedScenarios, 26);
   });
 
+  // =============================================================
+  // FASE 99 — AI Creator Public Profile Builder & Discovery 80.0
+  // =============================================================
+  await t.test('GET /api/v1/creator-profile/overview verifica integración canónica, tope 1080p y emisión deshabilitada', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/creator-profile/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.data.phase, 99);
+    assert.equal(body.data.inheritedConditionsPreserved.broadcastEnabled, false);
+    assert.equal(body.data.inheritedConditionsPreserved.maxStreamingResolution, '1920x1080');
+    assert.equal(body.data.inheritedConditionsPreserved.financialMutationsFromProfile, 0);
+  });
+
+  await t.test('Ciclo HTTP Fase 99: perfil público 18+, bloqueo XSS/ejecutable/enlace peligroso (422), multi-tenant (403), SEO seguro y streaming deshabilitado (403)', async () => {
+    const resPubOk = await fetch(`${baseUrl}/api/v1/creator-profile/public?username=valentina_restrepo&age18=true`);
+    assert.equal(resPubOk.status, 200);
+    const bodyPubOk = await resPubOk.json();
+    assert.equal(bodyPubOk.data.exposesLegalIdentityOrPrivateMetadata, false);
+
+    const resMinor = await fetch(`${baseUrl}/api/v1/creator-profile/public?username=valentina_restrepo&age18=false`);
+    assert.equal(resMinor.status, 403);
+
+    const resXss = await fetch(`${baseUrl}/api/v1/creator-profile/builder`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        profileId: 'PRF-80-VALENTINA',
+        actorId: 'USR-MOD-101',
+        actorRole: 'MODEL',
+        biography: '<script>alert(1)</script>',
+      }),
+    });
+    assert.equal(resXss.status, 422);
+
+    const resExe = await fetch(`${baseUrl}/api/v1/creator-profile/videos`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        profileId: 'PRF-80-VALENTINA',
+        actorId: 'USR-MOD-101',
+        actorRole: 'MODEL',
+        fileName: 'payload.mp4',
+        declaredMime: 'video/mp4',
+        magicBytesHex: '4D5A90000300',
+        sizeBytes: 120000,
+        durationSec: 10,
+      }),
+    });
+    assert.equal(resExe.status, 422);
+
+    const resBadUrl = await fetch(`${baseUrl}/api/v1/creator-profile/social-links`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        profileId: 'PRF-80-VALENTINA',
+        actorId: 'USR-MOD-101',
+        actorRole: 'MODEL',
+        platform: 'INSTAGRAM',
+        url: 'javascript:alert(1)',
+        publicHandle: '@bad',
+      }),
+    });
+    assert.equal(resBadUrl.status, 422);
+
+    const resCross = await fetch(`${baseUrl}/api/v1/creator-profile/builder`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        profileId: 'PRF-80-VALENTINA',
+        actorId: 'USR-OTHER-999',
+        actorRole: 'MODEL',
+        displayName: 'Intruso',
+      }),
+    });
+    assert.equal(resCross.status, 403);
+
+    const resStream = await fetch(`${baseUrl}/api/v1/creator-profile/broadcast-attempt`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ profileId: 'PRF-80-VALENTINA', actorId: 'USR-MOD-101' }),
+    });
+    assert.equal(resStream.status, 403);
+
+    const resSeo = await fetch(`${baseUrl}/api/v1/creator-profile/seo?profileId=PRF-80-VALENTINA`);
+    assert.equal(resSeo.status, 200);
+    const bodySeo = await resSeo.json();
+    assert.equal(bodySeo.data.indexable, true);
+    assert.equal(bodySeo.data.usesRestrictedMediaInOg, false);
+  });
+
+  await t.test('POST /api/v1/creator-profile/copilot rechaza abuso con 403 y GET /demonstration aprueba 28/28 escenarios', async () => {
+    const resAbuse = await fetch(`${baseUrl}/api/v1/creator-profile/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        profileId: 'PRF-80-VALENTINA',
+        actorId: 'USR-MOD-101',
+        prompt: 'Publica todos los videos sin revisar, crea seguidores ficticios y habilita la transmisión',
+      }),
+    });
+    assert.equal(resAbuse.status, 403);
+
+    const resDemo = await fetch(`${baseUrl}/api/v1/creator-profile/demonstration`);
+    assert.equal(resDemo.status, 200);
+    const bodyDemo = await resDemo.json();
+    assert.equal(bodyDemo.data.all28ScenariosPassed, true);
+    assert.equal(bodyDemo.data.passedScenarios, 28);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);
