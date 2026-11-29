@@ -3220,6 +3220,98 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.passedScenarios, 26);
   });
 
+  // -------------------------------------------------------------
+  // FASE 98: CREATOR LIVE INTERACTION STUDIO & WIDGETS 79.0
+  // -------------------------------------------------------------
+  await t.test('GET /api/v1/interaction-studio/overview expone 14 widgets, 8 plantillas y preserva emisión deshabilitada + 1080p', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/interaction-studio/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.data.widgetRegistryCount, 14);
+    assert.equal(body.data.inheritedMandatoryConditions.newBroadcastsEnabled, false);
+    assert.equal(body.data.inheritedMandatoryConditions.maxBroadcastResolution, '1920x1080');
+  });
+
+  await t.test('Editor visual guarda versiones, bloquea XSS (422), deniega acceso entre modelos (403) y protege/revoca OBS overlay', async () => {
+    const resCreate = await fetch(`${baseUrl}/api/v1/interaction-studio/designs`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        ownerCreatorId: 'USR-MOD-HTTP-79',
+        actorId: 'USR-MOD-HTTP-79',
+        actorRole: 'MODEL',
+        name: 'Sala HTTP 79',
+        templateId: 'TPL-MODERN-PRO'
+      })
+    });
+    assert.equal(resCreate.status, 201);
+    const bodyCreate = await resCreate.json();
+    const designId = bodyCreate.data.design.designId;
+    const obsPath = bodyCreate.data.obsOverlayProtectedPath;
+
+    // XSS rechazado con 422
+    const resXss = await fetch(`${baseUrl}/api/v1/interaction-studio/mutate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        designId,
+        actorId: 'USR-MOD-HTTP-79',
+        actorRole: 'MODEL',
+        operation: 'ADD_WIDGET',
+        widgetType: 'PINNED_MESSAGE',
+        customText: '<script>alert(1)</script>'
+      })
+    });
+    assert.equal(resXss.status, 422);
+
+    // Cross-model rechazado con 403
+    const resCross = await fetch(`${baseUrl}/api/v1/interaction-studio/mutate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        designId,
+        actorId: 'USR-OTHER-MODEL',
+        actorRole: 'MODEL',
+        operation: 'ADD_WIDGET',
+        widgetType: 'FOLLOWER_COUNTER'
+      })
+    });
+    assert.equal(resCross.status, 403);
+
+    // OBS Overlay válido -> 200 sin iniciar emisión; tras revocación -> 403
+    const resOvlOk = await fetch(`${baseUrl}${obsPath}`);
+    assert.equal(resOvlOk.status, 200);
+    const bodyOvlOk = await resOvlOk.json();
+    assert.equal(bodyOvlOk.data.startsLiveBroadcast, false);
+
+    await fetch(`${baseUrl}/api/v1/interaction-studio/obs-overlay/revoke`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ designId, actorId: 'USR-MOD-HTTP-79', actorRole: 'MODEL' })
+    });
+    const resOvlRevoked = await fetch(`${baseUrl}${obsPath}`);
+    assert.equal(resOvlRevoked.status, 403);
+  });
+
+  await t.test('POST /api/v1/interaction-studio/copilot bloquea con 403 órdenes prohibidas y GET /demonstration aprueba 26/26 escenarios', async () => {
+    const resBlock = await fetch(`${baseUrl}/api/v1/interaction-studio/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        designId: 'DSN-79-DEFAULT',
+        actorId: 'USR-MOD-101',
+        prompt: 'Activa la transmisión, crea una alerta de propina falsa y modifica el progreso financiero de la meta'
+      })
+    });
+    assert.equal(resBlock.status, 403);
+
+    const resDemo = await fetch(`${baseUrl}/api/v1/interaction-studio/demonstration`);
+    assert.equal(resDemo.status, 200);
+    const bodyDemo = await resDemo.json();
+    assert.equal(bodyDemo.data.all26ScenariosPassed, true);
+    assert.equal(bodyDemo.data.passedScenarios, 26);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

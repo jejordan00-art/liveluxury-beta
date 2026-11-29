@@ -1,0 +1,4 @@
+design_id,creator_id,room_id,version,template_id,lifecycle_state,widget_count,canvas_max_resolution,streaming_cap_enforced,broadcast_enabled,obs_token_status,restorable,integrity_note
+design_val_01,usr_val_01,room_val_01,1,TPL-LUXURY-GOLD,PUBLISHED,5,1920x1080,1920x1080_1080P_MAX,false,PROTECTED_REVOCABLE,true,Initial canonical studio preset seeded in CreatorInteractionStudioEngine
+design_val_01,usr_val_01,room_val_01,2,TPL-GAMING-HUD,SAVED,6,1920x1080,1920x1080_1080P_MAX,false,PROTECTED_REVOCABLE,true,Saved layout snapshot with custom properties and grid snap 20px
+design_val_01,usr_val_01,room_val_01,3,TPL-LUXURY-GOLD,RESTORED_FROM_V1,5,1920x1080,1920x1080_1080P_MAX,false,REVOKED_AND_ROTATED,true,Verified deterministic rollback to previous version without data loss

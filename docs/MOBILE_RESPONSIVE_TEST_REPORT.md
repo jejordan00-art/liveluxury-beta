@@ -1,23 +1,22 @@
-# Reporte de Pruebas Responsive en Móvil y Tablet
+# Reporte de Pruebas Responsivas Móviles (`390×844` / `412×915`) y Mini-Player Flotante
 **Archivo:** `MOBILE_RESPONSIVE_TEST_REPORT.md`  
-**Fase:** 96 — AI Platform Creator Broadcast Experience, Live Room Interface & Interactive Streaming Controls Center 77.0 (`D234`)  
-**Motor Canónico:** [live-room-experience-engine.ts](file:///d:/proyectos/webcams/apps/api/src/live-room-experience/live-room-experience-engine.ts) (`LiveRoomExperienceControlsEngine`)  
+**Fase:** 98 — AI Platform Creator Live Interaction Studio, Customizable Room Widgets & Real-Time Engagement Experience Center 79.0 (`D236`)  
+**Motor Canónico:** [interaction-studio-engine.ts](file:///d:/proyectos/webcams/apps/api/src/interaction-studio/interaction-studio-engine.ts) (`CreatorInteractionStudioEngine`)  
 
 ## 1. Propósito Ejecutivo
-Evidencia de los Escenarios 19 y 20 verificando usabilidad táctil de reproductor, chat y ventana flotante en viewport móvil `390×844`.
+Actualización Fase 98 certificando cero desbordamiento horizontal y convivencia limpia entre widgets, `#floating-pip-window` y `#room-commerce-drawer` (Escenarios 19 y 20).
 
-## 2. Garantías Técnicas y de Seguridad Verificadas en Código Real
-- **Cuatro condiciones preservadas al 100 %:** `newBroadcastsEnabled = false` (`HTTP 403` en backend), `maxBroadcastResolution = '1920x1080'` (`HTTP 422` si supera `1080p`), botón `LiveLuxury` redirigiendo a Inicio (`#view-discover` / `#view-landing`) y mini-reproductor flotante `#floating-pip-window` operativo entre vistas autorizadas.
-- **Cero controles decorativos ni salas duplicadas:** mejora directa sobre `#view-room` (`createsParallelLiveRoomPage = false`), reutilización de sesión al minimizar/maximizar (`duplicateConnectionsCreated = false`) y cierre inmediato ante pérdida de autorización (`floatingMiniPlayerTerminated = true`).
-- **Transparencia comercial y privacidad:** confirmación obligatoria en 2 pasos para membresía sandbox (`$0 USD` dinero real), traducción etiquetada como automática y protección estricta de PII civil y claves OBS.
+## 2. Garantías Técnicas, Financieras y de Seguridad Verificadas
+- **Cero mutación financiera ni de transmisión desde el editor:** ningún widget ni plantilla modifica saldos, ledger, comisiones (`80/20`), precios de catálogo ni el bloqueo operativo `broadcast_enabled = false` (`HTTP 403`) ni el tope `1920×1080` (`1080p`).
+- **Seguridad multicapa:** sandbox estricto anti-XSS (`HTTP 422`), aislamiento multi-tenant entre creadores (`HTTP 403`), overlay OBS revocable con `Cache-Control: no-store, private` y copiloto IA con rechazo `HTTP 403` ante órdenes inseguras.
+- **Experiencia responsive e inclusiva:** vista previa etiquetada como **`VISTA PREVIA — DATOS DE PRUEBA`**, reflujo móvil sin scroll horizontal (`390×844` / `412×915`) y compatibilidad total con `#floating-pip-window` y `#brand-home-btn-desktop`.
 
-## 3. Endpoints y Evidencia Automatizada
-- `GET /api/v1/live-room-experience/overview`
-- `GET /api/v1/live-room-experience/button-audit`
-- `POST /api/v1/live-room-experience/player-session`
-- `POST /api/v1/live-room-experience/display-mode`
-- `POST /api/v1/live-room-experience/revoke-access`
-- `POST /api/v1/live-room-experience/chat-message`
-- `POST /api/v1/live-room-experience/membership`
-- `POST /api/v1/live-room-experience/copilot`
-- `GET /api/v1/live-room-experience/demonstration` (`24/24` escenarios en verde)
+## 3. Endpoints Canónicos y Verificación Automatizada
+- `GET /api/v1/interaction-studio/overview`
+- `GET /api/v1/interaction-studio/designs` y `POST /api/v1/interaction-studio/designs`
+- `POST /api/v1/interaction-studio/mutate`
+- `POST /api/v1/interaction-studio/lifecycle`
+- `GET /api/v1/interaction-studio/preview`
+- `GET /api/v1/interaction-studio/obs-overlay` y `POST /api/v1/interaction-studio/obs-overlay/revoke`
+- `POST /api/v1/interaction-studio/copilot`
+- `GET /api/v1/interaction-studio/demonstration` (`26/26` escenarios en verde)

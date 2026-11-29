@@ -1,0 +1,27 @@
+scenario_number,scenario_code,domain,expected_outcome,observed_http_or_state,test_suite,status
+1,ADD_WIDGET_TO_CANVAS,Visual Editor Canvas,Widget agregado dentro de limites seguros,HTTP 200 widgetCount incremented,interaction-studio-engine.test.ts,PASS
+2,DRAG_AND_SNAP_WIDGET_WITHIN_BOUNDS,Drag & Grid Snap 20px,Coordenadas ajustadas a rejilla sin salir del lienzo,HTTP 200 x/y snapped to 20px grid,interaction-studio-engine.test.ts,PASS
+3,RESIZE_WIDGET_MIN_MAX_ENFORCED,Widget Resize Engine,Respeta tamano minimo y maximo del contrato,HTTP 200 clamped to minW/maxW minH/maxH,interaction-studio-engine.test.ts,PASS
+4,INSPECTOR_UPDATES_TEXT_COLOR_FONT,Property Inspector,Actualiza titulo texto color HEX y fuente permitida,HTTP 200 properties persisted,interaction-studio-engine.test.ts,PASS
+5,SAVE_AND_RELOAD_PERSISTENCE,Persistence Engine,Mantiene diseno intacto al recargar sesion,HTTP 200 persisted across reload,main.test.ts,PASS
+6,UNDO_AND_REDO_DETERMINISTIC,Undo Redo Stack,Revierte y rehace cambios exactos en pila acotada,HTTP 200 undo/redo state exact,interaction-studio-engine.test.ts,PASS
+7,APPLY_TEMPLATE_EDITABLE_PRESET,Room Design Templates,Aplica cualquiera de las 8 plantillas editables,HTTP 200 template applied,main.test.ts,PASS
+8,RESTORE_PREVIOUS_VERSION,Version History,Restaura version previa integra desde historial,HTTP 200 restored from snapshot,interaction-studio-engine.test.ts,PASS
+9,CROSS_CREATOR_EDIT_DENIED_403,Multi-Tenant RBAC,Modelo ajeno no puede leer ni editar sala de otro,HTTP 403 ACCESS_DENIED_CROSS_CREATOR,main.test.ts,PASS
+10,UNPUBLISHED_DRAFT_HIDDEN_FROM_PUBLIC,Publication Governance,Borrador no afecta vista publica publicada,DRAFT isolated from PUBLISHED,interaction-studio-engine.test.ts,PASS
+11,VERIFIED_SANDBOX_ALERT_ENQUEUED,Verified Alerts Queue,Propina/regalo confirmado genera alerta unica,enqueued=true deduplicated=true,interaction-studio-engine.test.ts,PASS
+12,FAILED_TRANSACTION_ZERO_FALSE_ALERT,Financial Alert Integrity,Fallo de debito jamas dispara alerta falsa,enqueued=false on failed debit,interaction-studio-engine.test.ts,PASS
+13,SUPPORT_GOAL_READS_CANONICAL_PROGRESS,Support Goal Widget,Refleja progreso real de RoomCommerceMonetizationEngine,canonicalGoalSynced=true,interaction-studio-engine.test.ts,PASS
+14,PAUSED_GOAL_SHOWS_PAUSED_AND_BLOCKS_409,Paused Goal Sync,Muestra estado PAUSADA y rechaza aportes con 409,HTTP 409 PAUSED respected,interaction-studio-engine.test.ts,PASS
+15,MODERATED_CHAT_HIDES_BLOCKED_MESSAGES,Chat Display Widget,Oculta mensajes bloqueados por moderacion,blockedMessagesHidden=true,interaction-studio-engine.test.ts,PASS
+16,SYNTHETIC_PREVIEW_LABELED_TEST_DATA,Synthetic Room Preview,Etiqueta explicita VISTA PREVIA DATOS DE PRUEBA,label=VISTA PREVIA — DATOS DE PRUEBA,main.test.ts,PASS
+17,AUTHORIZED_OBS_OVERLAY_NO_SECRETS,OBS Browser Source,Renderiza overlay limpio con Cache-Control no-store,HTTP 200 secretsExposed=false,main.test.ts,PASS
+18,REVOKED_OR_INVALID_OBS_TOKEN_DENIED_403,OBS Token Revocation,Token revocado o invalido bloqueado de inmediato,HTTP 403 OBS_TOKEN_REVOKED_OR_INVALID,main.test.ts,PASS
+19,RESPONSIVE_MOBILE_IPHONE_ANDROID_SAFE,Responsive Layout,Reorganiza en 390x844 y 412x915 sin overflow,zeroHorizontalOverflow=true,interaction-studio-engine.test.ts,PASS
+20,COMPATIBLE_WITH_MINI_PLAYER_AND_DRAWER,Floating Player & Drawer,Convive con #floating-pip-window y #room-commerce-drawer,compatibleWithMiniPlayer=true,interaction-studio-engine.test.ts,PASS
+21,XSS_SCRIPT_IFRAME_ONERROR_REJECTED_422,XSS Content Sandbox,Rechaza <script> javascript: onerror= e iframe arbitrario,HTTP 422 UNSAFE_WIDGET_CONTENT_REJECTED,main.test.ts,PASS
+22,MAX_1080P_STREAMING_CAP_PRESERVED,Phase 95 Resolution Cap,Ningun lienzo ni widget habilita >1920x1080,maxStreamingResolution=1920x1080,interaction-studio-engine.test.ts,PASS
+23,PUBLISHING_DOES_NOT_ENABLE_STREAMING_403,Phase 95 Broadcast Policy,Publicar diseno mantiene broadcast_enabled=false,broadcastEnabled=false HTTP 403,interaction-studio-engine.test.ts,PASS
+24,LIVE_LUY_HOME_NAVIGATION_INTACT,Phase 95 Brand Navigation,Boton LiveLuxury sigue llevando a Inicio,targetView=view-discover,interaction-studio-engine.test.ts,PASS
+25,AI_DESIGN_COPILOT_SAFE_AND_REJECTS_ABUSE_403,AI Design Copilot 79.0,Sugiere mejoras legibles y rechaza XSS/tokens/streaming con 403,HTTP 200 safe / HTTP 403 forbidden,main.test.ts,PASS
+26,FINAL_INTERACTION_STUDIO_REPORT_COMPLETE,Final Certification,65 entregables sincronizados y 26/26 escenarios PASS,all26ScenariosPassed=true,interaction-studio-engine.test.ts,PASS

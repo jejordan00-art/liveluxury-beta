@@ -150,6 +150,7 @@ import { LiveOperationsRecoveryEngine } from './live-operations/live-operations-
 import { CreatorStudioBroadcastSupportEngine } from './creator-studio-ops/creator-studio-ops-engine.ts';
 import { LiveRoomExperienceControlsEngine } from './live-room-experience/live-room-experience-engine.ts';
 import { RoomCommerceMonetizationEngine } from './room-commerce/room-commerce-engine.ts';
+import { CreatorInteractionStudioEngine } from './interaction-studio/interaction-studio-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -197,6 +198,7 @@ const liveOperationsEngine = LiveOperationsRecoveryEngine.getInstance();
 const creatorStudioOpsEngine = CreatorStudioBroadcastSupportEngine.getInstance();
 const liveRoomExperienceEngine = LiveRoomExperienceControlsEngine.getInstance();
 const roomCommerceEngine = RoomCommerceMonetizationEngine.getInstance();
+const interactionStudioEngine = CreatorInteractionStudioEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -10113,6 +10115,128 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/room-commerce/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: roomCommerceEngine.runRoomCommerceDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 100. FASE 98: AI CREATOR LIVE INTERACTION STUDIO & WIDGETS 79.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/interaction-studio/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: interactionStudioEngine.getInteractionStudioOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction-studio/designs' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const designId = urlObj.searchParams.get('designId') || 'DSN-79-DEFAULT';
+        const actorId = urlObj.searchParams.get('actorId') || 'USR-MOD-101';
+        const actorRole = (urlObj.searchParams.get('actorRole') || 'MODEL') as any;
+        const resGet = interactionStudioEngine.getDesignForOwner(designId, actorId, actorRole);
+        sendJson(resGet.httpStatus, { status: resGet.ok ? 'ok' : 'error', data: resGet });
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction-studio/designs' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const resCreate = interactionStudioEngine.createRoomDesign({
+          ownerCreatorId: body.ownerCreatorId || 'USR-MOD-101',
+          actorId: body.actorId || body.ownerCreatorId || 'USR-MOD-101',
+          actorRole: body.actorRole || 'MODEL',
+          name: body.name || 'Sala Personalizada',
+          templateId: body.templateId
+        });
+        sendJson(resCreate.httpStatus, { status: resCreate.created ? 'ok' : 'error', data: resCreate });
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction-studio/mutate' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const resMut = interactionStudioEngine.mutateDesignInEditor({
+          designId: body.designId || 'DSN-79-DEFAULT',
+          actorId: body.actorId || 'USR-MOD-101',
+          actorRole: body.actorRole || 'MODEL',
+          operation: body.operation || 'MOVE_WIDGET',
+          widgetType: body.widgetType,
+          instanceId: body.instanceId,
+          x: body.x !== undefined ? Number(body.x) : undefined,
+          y: body.y !== undefined ? Number(body.y) : undefined,
+          width: body.width !== undefined ? Number(body.width) : undefined,
+          height: body.height !== undefined ? Number(body.height) : undefined,
+          titleText: body.titleText,
+          customText: body.customText,
+          accentColorHex: body.accentColorHex,
+          fontFamily: body.fontFamily,
+          layerDelta: body.layerDelta !== undefined ? Number(body.layerDelta) : undefined,
+          templateId: body.templateId
+        });
+        sendJson(resMut.httpStatus, { status: resMut.ok ? 'ok' : 'error', data: resMut });
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction-studio/lifecycle' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const resLife = interactionStudioEngine.saveOrRestoreOrPublishDesign({
+          designId: body.designId || 'DSN-79-DEFAULT',
+          actorId: body.actorId || 'USR-MOD-101',
+          actorRole: body.actorRole || 'MODEL',
+          action: body.action || 'SAVE_VERSION',
+          targetVersionToRestore: body.targetVersionToRestore !== undefined ? Number(body.targetVersionToRestore) : undefined,
+          changeSummaryEs: body.changeSummaryEs
+        });
+        sendJson(resLife.httpStatus, { status: resLife.ok ? 'ok' : 'error', data: resLife });
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction-studio/preview' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const resPrev = interactionStudioEngine.buildResponsiveRoomPreview({
+          designId: body.designId || 'DSN-79-DEFAULT',
+          actorId: body.actorId || 'USR-MOD-101',
+          actorRole: body.actorRole || 'MODEL',
+          viewportPreset: body.viewportPreset || 'DESKTOP_1280x720'
+        });
+        sendJson(resPrev.httpStatus, { status: resPrev.ok ? 'ok' : 'error', data: resPrev });
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction-studio/obs-overlay' && req.method === 'GET') {
+        res.setHeader('Cache-Control', 'no-store, private');
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const resOvl = interactionStudioEngine.resolveObsBrowserSourceOverlay({
+          designId: urlObj.searchParams.get('designId') || '',
+          token: urlObj.searchParams.get('token') || ''
+        });
+        sendJson(resOvl.httpStatus, { status: resOvl.authorized ? 'ok' : 'error', data: resOvl });
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction-studio/obs-overlay/revoke' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const resRev = interactionStudioEngine.revokeObsBrowserSourceOverlay(
+          body.designId || 'DSN-79-DEFAULT',
+          body.actorId || 'USR-MOD-101',
+          body.actorRole || 'MODEL'
+        );
+        sendJson(resRev.httpStatus, { status: resRev.ok ? 'ok' : 'error', data: resRev });
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction-studio/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const resCopilot = interactionStudioEngine.consultRoomDesignCopilot({
+          designId: body.designId || 'DSN-79-DEFAULT',
+          actorId: body.actorId || 'USR-MOD-101',
+          prompt:
+            body.prompt ||
+            'Organiza los widgets para mejorar la legibilidad, el espacio del video y el diseño móvil. Identifica superposiciones',
+          untrustedWidgetPayload: body.untrustedWidgetPayload
+        });
+        sendJson(resCopilot.httpStatus, { status: resCopilot.actionBlocked ? 'error' : 'ok', data: resCopilot });
+        return;
+      }
+
+      if (pathname === '/api/v1/interaction-studio/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: interactionStudioEngine.runInteractionStudioDemonstration() });
         return;
       }
 
