@@ -1,14 +1,23 @@
-# Integración de Moderación de Chat en Servidor con Silenciamiento, Bloqueo y Reporte
+# Controles de Moderación Integrados con Trust & Safety por Rol
+**Archivo:** `CHAT_MODERATION_INTEGRATION.md`  
+**Fase:** 96 — AI Platform Creator Broadcast Experience, Live Room Interface & Interactive Streaming Controls Center 77.0 (`D234`)  
+**Motor Canónico:** [live-room-experience-engine.ts](file:///d:/proyectos/webcams/apps/api/src/live-room-experience/live-room-experience-engine.ts) (`LiveRoomExperienceControlsEngine`)  
 
-- **Fase:** 84 — AI Platform Creator–Viewer Trust, Community Reputation & Relationship Safety Center 65.0
-- **Motor Canónico:** `CreatorViewerTrustSafetyEngine` (`apps/api/src/trust-safety/creator-viewer-trust-engine.ts`)
-- **Reutilización Verificada:** Amplía `TrustAndSafetyEngine` (Fase 13) e integra Fases 63, 64, 71 y 79 (`duplicatesTrustAndSafetyFromScratch = false`)
-- **Commit Base:** `4b176e3`
-- **Rutas API:** `/api/v1/trust-relationship/*`
-- **Interfaz UI:** `#view-trust-relationship-safety` (Atajo `Alt+Shift+2`)
+## 1. Propósito Ejecutivo
+Separación estricta RBAC (`evaluateRoomModerationAction`): espectadores pueden reportar o bloquear personalmente, pero reciben `HTTP 403` si intentan silenciar/eliminar mensajes de sala.
 
-## Garantías de Confianza, Equidad y Seguridad Comunitaria
-- `tokenSpendOrFollowersGrantTrust = false` y `highSpendersImmuneToModeration = false` — El dinero o la popularidad jamás compran confiabilidad ni inmunidad.
-- `unverifiedReportCausesPublicCondemnation = false` — Ninguna denuncia no verificada genera condena pública ni pérdida de reputación.
-- `severeSanctionsAppliedByAiAlone = false` — Toda sanción grave requiere evidencia verificada y revisión humana; apelaciones exigen un segundo revisor independiente.
-- `promptInjectionExecutedFromReports = false` — Mensajes y denuncias se procesan estrictamente como datos no confiables.
+## 2. Garantías Técnicas y de Seguridad Verificadas en Código Real
+- **Cuatro condiciones preservadas al 100 %:** `newBroadcastsEnabled = false` (`HTTP 403` en backend), `maxBroadcastResolution = '1920x1080'` (`HTTP 422` si supera `1080p`), botón `LiveLuxury` redirigiendo a Inicio (`#view-discover` / `#view-landing`) y mini-reproductor flotante `#floating-pip-window` operativo entre vistas autorizadas.
+- **Cero controles decorativos ni salas duplicadas:** mejora directa sobre `#view-room` (`createsParallelLiveRoomPage = false`), reutilización de sesión al minimizar/maximizar (`duplicateConnectionsCreated = false`) y cierre inmediato ante pérdida de autorización (`floatingMiniPlayerTerminated = true`).
+- **Transparencia comercial y privacidad:** confirmación obligatoria en 2 pasos para membresía sandbox (`$0 USD` dinero real), traducción etiquetada como automática y protección estricta de PII civil y claves OBS.
+
+## 3. Endpoints y Evidencia Automatizada
+- `GET /api/v1/live-room-experience/overview`
+- `GET /api/v1/live-room-experience/button-audit`
+- `POST /api/v1/live-room-experience/player-session`
+- `POST /api/v1/live-room-experience/display-mode`
+- `POST /api/v1/live-room-experience/revoke-access`
+- `POST /api/v1/live-room-experience/chat-message`
+- `POST /api/v1/live-room-experience/membership`
+- `POST /api/v1/live-room-experience/copilot`
+- `GET /api/v1/live-room-experience/demonstration` (`24/24` escenarios en verde)

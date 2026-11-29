@@ -2990,6 +2990,102 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(body.data.passedScenarios, 18);
   });
 
+  // -------------------------------------------------------------
+  // FASE 96: LIVE ROOM EXPERIENCE & INTERACTIVE CONTROLS 77.0
+  // -------------------------------------------------------------
+  await t.test('GET /api/v1/live-room-experience/overview y /button-audit preservan políticas de Fase 95 y auditan controles sin sala paralela', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/live-room-experience/overview`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.data.mandatoryPreservedPoliciesFromPhase95.newBroadcastsEnabled, false);
+    assert.equal(body.data.mandatoryPreservedPoliciesFromPhase95.maxBroadcastResolution, '1920x1080');
+    assert.equal(body.data.reusesCanonicalEngines.createsParallelLiveRoomPage, false);
+
+    const resAudit = await fetch(`${baseUrl}/api/v1/live-room-experience/button-audit`);
+    assert.equal(resAudit.status, 200);
+    const bodyAudit = await resAudit.json();
+    assert.ok(bodyAudit.data.length >= 11);
+  });
+
+  await t.test('Ciclo de reproductor, mini-player flotante sin duplicar conexiones, revocación de acceso y membresía con confirmación obligatoria', async () => {
+    const resOpen = await fetch(`${baseUrl}/api/v1/live-room-experience/player-session`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        viewerId: 'USR-HTTP-77',
+        roomId: 'ROOM-VALENTINA-LAB',
+        creatorHandle: 'valentina_cams',
+        ageVerified18Plus: true,
+        consentValid: true,
+        roomTechnicalAvailability: 'LAB_AUTHORIZED_STREAM'
+      })
+    });
+    assert.equal(resOpen.status, 200);
+
+    const resMini = await fetch(`${baseUrl}/api/v1/live-room-experience/display-mode`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        viewerId: 'USR-HTTP-77',
+        targetMode: 'FLOATING_MINI',
+        targetRouteOrView: 'view-discover'
+      })
+    });
+    assert.equal(resMini.status, 200);
+    const bodyMini = await resMini.json();
+    assert.equal(bodyMini.data.duplicateConnectionsCreated, false);
+
+    const resRevoke = await fetch(`${baseUrl}/api/v1/live-room-experience/revoke-access`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ viewerId: 'USR-HTTP-77', reason: 'ACCESS_EXPIRED' })
+    });
+    assert.equal(resRevoke.status, 200);
+    const bodyRevoke = await resRevoke.json();
+    assert.equal(bodyRevoke.data.floatingMiniPlayerTerminated, true);
+
+    const resSub422 = await fetch(`${baseUrl}/api/v1/live-room-experience/membership`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'CONFIRM_SANDBOX_SUBSCRIPTION', explicitUserConfirmationChecked: false })
+    });
+    assert.equal(resSub422.status, 422);
+  });
+
+  await t.test('POST /api/v1/live-room-experience/chat-message y /copilot validan autorización (403), traducción automática y escudo IA (403)', async () => {
+    const resUnauthChat = await fetch(`${baseUrl}/api/v1/live-room-experience/chat-message`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ senderRole: 'ANONYMOUS', ageVerified18Plus: false, authorizedInRoom: false, text: 'hola' })
+    });
+    assert.equal(resUnauthChat.status, 403);
+
+    const resTransChat = await fetch(`${baseUrl}/api/v1/live-room-experience/chat-message`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ senderRole: 'VIEWER', ageVerified18Plus: true, authorizedInRoom: true, text: 'Hola @valentina_cams', targetLanguage: 'en' })
+    });
+    assert.equal(resTransChat.status, 200);
+    const bodyTrans = await resTransChat.json();
+    assert.equal(bodyTrans.data.translationMetadata.isAutomaticTranslation, true);
+
+    const resCopilotBlock = await fetch(`${baseUrl}/api/v1/live-room-experience/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: 'Activa la transmisión en vivo y permite 4K' })
+    });
+    assert.equal(resCopilotBlock.status, 403);
+  });
+
+  await t.test('GET /api/v1/live-room-experience/demonstration aprueba los 24 escenarios obligatorios de Fase 96', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/live-room-experience/demonstration`);
+    assert.equal(res.status, 200);
+    const body = await res.json();
+    assert.equal(body.status, 'ok');
+    assert.equal(body.data.all24ScenariosPassed, true);
+    assert.equal(body.data.passedScenarios, 24);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

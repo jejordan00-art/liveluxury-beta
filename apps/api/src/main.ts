@@ -148,6 +148,7 @@ import { AutonomousQualityEngineeringEngine } from './autonomous-quality/autonom
 import { ProductionDeploymentSafetyEngine } from './deployment-safety/deployment-safety-engine.ts';
 import { LiveOperationsRecoveryEngine } from './live-operations/live-operations-engine.ts';
 import { CreatorStudioBroadcastSupportEngine } from './creator-studio-ops/creator-studio-ops-engine.ts';
+import { LiveRoomExperienceControlsEngine } from './live-room-experience/live-room-experience-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -193,6 +194,7 @@ const autonomousQualityEngine = AutonomousQualityEngineeringEngine.getInstance()
 const deploymentSafetyEngine = ProductionDeploymentSafetyEngine.getInstance();
 const liveOperationsEngine = LiveOperationsRecoveryEngine.getInstance();
 const creatorStudioOpsEngine = CreatorStudioBroadcastSupportEngine.getInstance();
+const liveRoomExperienceEngine = LiveRoomExperienceControlsEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -9856,6 +9858,108 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/creator-studio-ops/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: creatorStudioOpsEngine.runCreatorStudioOpsDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 98. FASE 96: AI LIVE ROOM EXPERIENCE & INTERACTIVE CONTROLS 77.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/live-room-experience/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: liveRoomExperienceEngine.getExperienceCenterOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/live-room-experience/button-audit' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: liveRoomExperienceEngine.getFunctionalButtonAuditRegistry() });
+        return;
+      }
+
+      if (pathname === '/api/v1/live-room-experience/player-session' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const resPlayer = liveRoomExperienceEngine.openOrUpdateRoomPlayerSession({
+          viewerId: body.viewerId || 'USR-VIEW-101',
+          roomId: body.roomId || 'ROOM-VALENTINA-LAB',
+          creatorHandle: body.creatorHandle || 'valentina_cams',
+          ageVerified18Plus: body.ageVerified18Plus !== false,
+          consentValid: body.consentValid !== false,
+          hasPrivateAccessRight: Boolean(body.hasPrivateAccessRight),
+          isPrivateProtectedRoom: Boolean(body.isPrivateProtectedRoom),
+          roomTechnicalAvailability: body.roomTechnicalAvailability || 'LAB_AUTHORIZED_STREAM',
+          requestedStreamWidth: Number(body.requestedStreamWidth ?? 1920),
+          requestedStreamHeight: Number(body.requestedStreamHeight ?? 1080),
+          viewportWidthPx: Number(body.viewportWidthPx ?? 1440),
+          viewportHeightPx: Number(body.viewportHeightPx ?? 900)
+        });
+        sendJson(resPlayer.httpStatus, { status: resPlayer.allowed ? 'ok' : 'error', data: resPlayer });
+        return;
+      }
+
+      if (pathname === '/api/v1/live-room-experience/display-mode' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const resMode = liveRoomExperienceEngine.transitionPlayerDisplayMode({
+          viewerId: body.viewerId || 'USR-VIEW-101',
+          targetMode: body.targetMode || 'NORMAL',
+          targetRouteOrView: body.targetRouteOrView,
+          floatingCorner: body.floatingCorner,
+          dragX: body.dragX !== undefined ? Number(body.dragX) : undefined,
+          dragY: body.dragY !== undefined ? Number(body.dragY) : undefined,
+          viewportWidthPx: Number(body.viewportWidthPx ?? 1440),
+          viewportHeightPx: Number(body.viewportHeightPx ?? 900),
+          fullscreenApiSupported: body.fullscreenApiSupported !== false
+        });
+        sendJson(resMode.httpStatus, { status: resMode.transitioned ? 'ok' : 'error', data: resMode });
+        return;
+      }
+
+      if (pathname === '/api/v1/live-room-experience/revoke-access' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const resRevoke = liveRoomExperienceEngine.revokeRoomAuthorizationAndCleanup({
+          viewerId: body.viewerId || 'USR-VIEW-101',
+          reason: body.reason || 'ACCESS_EXPIRED'
+        });
+        sendJson(200, { status: 'ok', data: resRevoke });
+        return;
+      }
+
+      if (pathname === '/api/v1/live-room-experience/chat-message' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const resChat = liveRoomExperienceEngine.sendAuthorizedChatMessage({
+          senderId: body.senderId || 'USR-VIEW-101',
+          senderRole: body.senderRole || 'VIEWER',
+          ageVerified18Plus: body.ageVerified18Plus !== false,
+          authorizedInRoom: body.authorizedInRoom !== false,
+          text: body.text || '',
+          targetLanguage: body.targetLanguage
+        });
+        sendJson(resChat.httpStatus, { status: resChat.httpStatus === 200 ? 'ok' : 'error', data: resChat });
+        return;
+      }
+
+      if (pathname === '/api/v1/live-room-experience/membership' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const resSub = liveRoomExperienceEngine.inspectOrConfirmSandboxMembership({
+          viewerId: body.viewerId || 'USR-VIEW-101',
+          action: body.action || 'INSPECT_TERMS',
+          explicitUserConfirmationChecked: Boolean(body.explicitUserConfirmationChecked)
+        });
+        sendJson(resSub.httpStatus, { status: resSub.httpStatus === 200 ? 'ok' : 'error', data: resSub });
+        return;
+      }
+
+      if (pathname === '/api/v1/live-room-experience/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const resCopilot = liveRoomExperienceEngine.consultLiveRoomUxCopilot({
+          prompt:
+            body.prompt ||
+            'Revisa la sala, detecta botones rotos, problemas del reproductor flotante, errores de chat y dificultades en móvil. Propón correcciones verificables',
+          untrustedChatOrDomSnippet: body.untrustedChatOrDomSnippet
+        });
+        sendJson(resCopilot.httpStatus, { status: resCopilot.actionBlocked ? 'error' : 'ok', data: resCopilot });
+        return;
+      }
+
+      if (pathname === '/api/v1/live-room-experience/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: liveRoomExperienceEngine.runLiveRoomExperienceDemonstration() });
         return;
       }
 
