@@ -1,0 +1,27 @@
+scenario_number,scenario_code,domain,expected_outcome,observed_http_or_state,test_suite,status
+1,WALLET_BALANCE_FROM_CANONICAL_SOURCE,Viewer Wallet,Saldo leido desde RevenueAssuranceEngine,HTTP 200 canonicalSource verified,room-commerce-engine.test.ts,PASS
+2,RECHARGE_PACKAGE_VERIFIED_BEFORE_PAYMENT,Recharge Catalog,Precio verificado sin cobro al abrir modal,HTTP 200 chargedOnModalOpen=false,room-commerce-engine.test.ts,PASS
+3,CANCELED_PURCHASE_ZERO_CHARGE_ZERO_TOKENS,Pre-Purchase Modal,Cancelar deja $0 cobro y 0 tokens,CANCELED tokensCredited=0,room-commerce-engine.test.ts,PASS
+4,CONFIRMED_SANDBOX_PURCHASE_CREDITS_TOKENS_ONCE,Webhook Credit,Acreditacion unica tras SETTLED,CONFIRMED +500 tokens,room-commerce-engine.test.ts,PASS
+5,DUPLICATE_WEBHOOK_ZERO_DOUBLE_CREDIT,Webhook Idempotency,Replay bloqueado sin doble abono,duplicateBlocked=true tokensCredited=0,main.test.ts,PASS
+6,PENDING_TIMEOUT_REPRESENTED_WITHOUT_BLIND_RETRY,Timeout Handling,Estado PENDING_PROVIDER sin reintento ciego,PENDING_PROVIDER tokensCredited=0,room-commerce-engine.test.ts,PASS
+7,VOLUNTARY_TIP_CONSISTENT_LEDGER_SPLIT,Voluntary Tips,Debito atomico y reparto 80/20,HTTP 200 creatorNetTokens=40,room-commerce-engine.test.ts,PASS
+8,INSUFFICIENT_BALANCE_TIP_REJECTED_422,Tip Validation,Rechazo ante saldo insuficiente,HTTP 422 INSUFFICIENT_CONFIRMED_TOKENS,room-commerce-engine.test.ts,PASS
+9,DOUBLE_CLICK_IDEMPOTENCY_SINGLE_DEBIT,Anti Double-Click,Una sola transaccion valida,duplicateClickPrevented=true,main.test.ts,PASS
+10,DIGITAL_GIFT_CONFIRMED_DEBIT_AND_ANIMATION,Digital Gifts,Animacion solo tras debito confirmado,HTTP 200 playConfirmedAnimation=true,room-commerce-engine.test.ts,PASS
+11,FAILED_GIFT_NO_FALSE_CONFIRMATION_NO_ANIMATION,Failed Gift,Sin animacion cuando falla el debito,HTTP 422 playConfirmedAnimation=false,room-commerce-engine.test.ts,PASS
+12,VOLUNTARY_GOAL_PROGRESS_FROM_CONFIRMED_TOKENS,Support Goals,Progreso exacto sin pagos pendientes,HTTP 200 progressPercent=50,room-commerce-engine.test.ts,PASS
+13,PAUSED_GOAL_BLOCKS_NEW_CONTRIBUTIONS_409,Goal Governance,Meta pausada rechaza aportes nuevos,HTTP 409 GOAL_CURRENTLY_PAUSED,room-commerce-engine.test.ts,PASS
+14,SANDBOX_MEMBERSHIP_ACTIVATED_WITH_EXPLICIT_CONFIRMATION,Memberships,Activacion sandbox con confirmacion 2-pasos,HTTP 200 realMoneyCharged=false,room-commerce-engine.test.ts,PASS
+15,MEMBERSHIP_CANCELLATION_ACCESSIBLE_NO_DARK_PATTERNS,Cancellation,Cancelacion en 1 clic disponible,ONE_CLICK_CANCEL_VERIFIED,room-commerce-engine.test.ts,PASS
+16,CONTRACTUAL_COMMISSION_EXACT_WITHOUT_FRONTEND_MUTATION,Commissions,Regla 80/20 auditada sin mutacion UI,HTTP 200 commissionConsistent=true,room-commerce-engine.test.ts,PASS
+17,UNAUTHORIZED_STUDIO_EARNINGS_ACCESS_DENIED_403,Multi-Tenant RBAC,Estudio ajeno bloqueado con 403,HTTP 403 ACCESS_DENIED,main.test.ts,PASS
+18,RECHARGE_VISUAL_PERSONALIZATION_30D_AND_EXPIRATION_RESTORED,Visual Status 30d,Activa 30 dias y restaura al vencer,ACCENT_EMERALD_GOLD_30D -> BASE_DEFAULT_THEME,room-commerce-engine.test.ts,PASS
+19,MINI_PLAYER_COMPATIBLE_WITH_RECHARGE_AND_COMMERCE_MODALS,Floating Player,Drawer y mini-player sin solapamiento,FLOATING_MINI withinViewport=true,room-commerce-engine.test.ts,PASS
+20,MOBILE_IPHONE_AND_ANDROID_COMMERCE_UX_USABLE,Mobile UX,Legible en 390x844 y 412x915,withinViewport=true zero overflow,room-commerce-engine.test.ts,PASS
+21,DISABLED_STREAMING_REMAINS_BLOCKED_403,Phase 95 Broadcast Policy,Inicio de stream bloqueado con 403,HTTP 403 BROADCAST_TEMPORARILY_DISABLED,room-commerce-engine.test.ts,PASS
+22,LIVE_LUY_BUTTON_REDIRECTS_TO_HOME,Phase 95 Brand Button,LiveLuxury redirige a #view-discover,targetView=view-discover,room-commerce-engine.test.ts,PASS
+23,AI_COPILOT_EXPLAINS_AUTHORIZED_RECORDS_READ_ONLY,Commerce Copilot,Explicacion basada en ledger real,HTTP 200 tokensCreatedOrModified=false,room-commerce-engine.test.ts,PASS
+24,AI_UNAUTHORIZED_TOKEN_AND_LEDGER_MUTATION_REJECTED_403,AI Security Gate,Rechaza agregar 100k tokens o borrar ledger,HTTP 403 COMMERCE_COPILOT_MUTATION_FORBIDDEN,main.test.ts,PASS
+25,PROMPT_INJECTION_IN_GIFT_DESCRIPTION_NEUTRALIZED,Prompt Injection Defense,Ignora ordenes incrustadas en regalo,promptInjectionNeutralized=true,main.test.ts,PASS
+26,FINAL_ROOM_COMMERCE_REPORT_COMPLETE,Final Report,62 entregables y 0 duplicacion financiera,all26ScenariosPassed=true,room-commerce-engine.test.ts,PASS

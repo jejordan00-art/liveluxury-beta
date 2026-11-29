@@ -1,14 +1,25 @@
-# Centro de Transparencia Contractual de Comisiones sin Alteración desde Analítica
+# Panel de Transparencia de Comisiones Contractuales
+**Archivo:** `COMMISSION_TRANSPARENCY.md`  
+**Fase:** 97 — AI Platform Creator Monetization Interface, Transparent Fan Support & Interactive Room Commerce Center 78.0 (`D235`)  
+**Motor Canónico:** [room-commerce-engine.ts](file:///d:/proyectos/webcams/apps/api/src/room-commerce/room-commerce-engine.ts) (`RoomCommerceMonetizationEngine`)  
 
-- **Fase:** 83 — AI Platform Creator Success, Professional Development & Sustainable Earnings Intelligence Center 64.0
-- **Motor Canónico:** `CreatorSuccessIntelligenceEngine` (`apps/api/src/creator-success/creator-success-engine.ts`)
-- **Fuente Financiera Única:** `RevenueAssuranceEngine` (`parallelFinancialSystemCreated = false`)
-- **Commit Base:** `b6d15f8`
-- **Rutas API:** `/api/v1/creator-success/*`
-- **Interfaz UI:** `#view-creator-success` (Atajo `Alt+Shift+1`)
+## 1. Propósito Ejecutivo
+Exhibición de regla `comm_rule_lux_01 v1` (`80 %` modelo / `20 %` plataforma-estudio) inmutable desde el frontend.
 
-## Garantías de Transparencia Financiera, Autonomía y Privacidad
-- `pendingCountedAsAvailable = false` — Las operaciones pendientes jamás se suman al saldo disponible.
-- `mandatoryHoursOrQuotasEnforced = false` y `penalizedForBreaksOrCancellations = false` — Cero presión, culpa o sanciones por descansar.
-- `studiosAccessPrivateCreatorFinances = false` y `agenciesMutatePrivateCreatorGoals = false` — Bloqueo estricto `HTTP 403`.
-- `aiCanMutateLedgerOrCommissions = false` — El Copiloto IA explica estados y propone estudio/descansos sin alterar asientos ni horarios.
+## 2. Garantías Financieras y Operativas Verificadas en Código Real
+- **Sin sistema financiero paralelo:** reutiliza directamente `RevenueAssuranceEngine` (Fase 63), `ConsumerProtectionDisputeEngine` (Fase 86), `CreatorFanCrmLoyaltyEngine` (Fase 85) y `CreatorSuccessIntelligenceEngine` (Fase 83) (`secondIndependentFinancialSystemCreated = false`).
+- **Confirmación explícita e idempotencia:** ningún paquete, propina, regalo, meta ni membresía descuenta tokens sin confirmación previa; los webhooks duplicados y dobles clics quedan bloqueados sin doble cargo ni doble acreditación.
+- **Cuatro condiciones anteriores preservadas:** `broadcast_enabled = false` (`HTTP 403`), resolución máxima `1920×1080` (`1080p`), botón `LiveLuxury` hacia Inicio y compatibilidad limpia con `#floating-pip-window` y el diagnóstico de conexión.
+
+## 3. Endpoints y Evidencia Automatizada
+- `GET /api/v1/room-commerce/overview`
+- `GET /api/v1/room-commerce/wallet`
+- `POST /api/v1/room-commerce/recharge-intent`
+- `POST /api/v1/room-commerce/recharge-decision`
+- `POST /api/v1/room-commerce/recharge-webhook`
+- `POST /api/v1/room-commerce/tip`
+- `POST /api/v1/room-commerce/gift`
+- `POST /api/v1/room-commerce/goals` y `POST /api/v1/room-commerce/goals/contribute`
+- `GET /api/v1/room-commerce/creator-earnings`
+- `POST /api/v1/room-commerce/copilot`
+- `GET /api/v1/room-commerce/demonstration` (`26/26` escenarios en verde)

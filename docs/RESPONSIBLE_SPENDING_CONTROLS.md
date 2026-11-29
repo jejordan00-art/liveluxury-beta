@@ -1,14 +1,25 @@
-# Controles Voluntarios de Gasto, Límite Diario, Pausa Comercial y Cero Recarga Automática No Autorizada
+# Controles de Gasto Responsable y Límites Voluntarios
+**Archivo:** `RESPONSIBLE_SPENDING_CONTROLS.md`  
+**Fase:** 97 — AI Platform Creator Monetization Interface, Transparent Fan Support & Interactive Room Commerce Center 78.0 (`D235`)  
+**Motor Canónico:** [room-commerce-engine.ts](file:///d:/proyectos/webcams/apps/api/src/room-commerce/room-commerce-engine.ts) (`RoomCommerceMonetizationEngine`)  
 
-- **Fase:** 81 — AI Platform Viewer Acquisition, Responsible Audience Growth & Conversion Experience Center 62.0
-- **Motor Canónico:** `ViewerAcquisitionConversionEngine` (`apps/api/src/viewer-acquisition/viewer-acquisition-engine.ts`)
-- **Commit Base:** `404ef23`
-- **Rutas API:** `/api/v1/viewer-acquisition/*`
-- **Interfaz UI:** `#view-viewer-acquisition` (Atajo `Alt+9`)
+## 1. Propósito Ejecutivo
+Soporte de límite voluntario por operación (`setVoluntarySpendingLimit`), historial transparente y ausencia total de mecánicas compulsivas.
 
-## Garantías Éticas, Técnicas y Regulatorias Verificadas
-- `fakeViewersOrBotsGenerated = false` y `concurrentViewersInflated = false` — Cero bots, granjas de clics o espectadores simulados.
-- `syntheticCountedAsProductionTraffic = false` — Separación estricta entre `productionVerifiedViewers: 0` y `syntheticLabViewers`.
-- `wealthProfilingOrDynamicMarkupAllowed = false` — Bloqueo `403` ante intentos de inferir solvencia o subir precios con datos privados.
-- `darkPatternsOrHiddenChargesAllowed = false` — Cerrar el modal de compra no genera cargos ni bloquea navegación; membresías cancelables en 1 acción.
-- `realMoneyPaymentsExecuted = false` — Cumplimiento estricto de Regla 7 y bloqueo `NO_GO` comercial público de Fase 79.
+## 2. Garantías Financieras y Operativas Verificadas en Código Real
+- **Sin sistema financiero paralelo:** reutiliza directamente `RevenueAssuranceEngine` (Fase 63), `ConsumerProtectionDisputeEngine` (Fase 86), `CreatorFanCrmLoyaltyEngine` (Fase 85) y `CreatorSuccessIntelligenceEngine` (Fase 83) (`secondIndependentFinancialSystemCreated = false`).
+- **Confirmación explícita e idempotencia:** ningún paquete, propina, regalo, meta ni membresía descuenta tokens sin confirmación previa; los webhooks duplicados y dobles clics quedan bloqueados sin doble cargo ni doble acreditación.
+- **Cuatro condiciones anteriores preservadas:** `broadcast_enabled = false` (`HTTP 403`), resolución máxima `1920×1080` (`1080p`), botón `LiveLuxury` hacia Inicio y compatibilidad limpia con `#floating-pip-window` y el diagnóstico de conexión.
+
+## 3. Endpoints y Evidencia Automatizada
+- `GET /api/v1/room-commerce/overview`
+- `GET /api/v1/room-commerce/wallet`
+- `POST /api/v1/room-commerce/recharge-intent`
+- `POST /api/v1/room-commerce/recharge-decision`
+- `POST /api/v1/room-commerce/recharge-webhook`
+- `POST /api/v1/room-commerce/tip`
+- `POST /api/v1/room-commerce/gift`
+- `POST /api/v1/room-commerce/goals` y `POST /api/v1/room-commerce/goals/contribute`
+- `GET /api/v1/room-commerce/creator-earnings`
+- `POST /api/v1/room-commerce/copilot`
+- `GET /api/v1/room-commerce/demonstration` (`26/26` escenarios en verde)

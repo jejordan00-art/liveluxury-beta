@@ -149,6 +149,7 @@ import { ProductionDeploymentSafetyEngine } from './deployment-safety/deployment
 import { LiveOperationsRecoveryEngine } from './live-operations/live-operations-engine.ts';
 import { CreatorStudioBroadcastSupportEngine } from './creator-studio-ops/creator-studio-ops-engine.ts';
 import { LiveRoomExperienceControlsEngine } from './live-room-experience/live-room-experience-engine.ts';
+import { RoomCommerceMonetizationEngine } from './room-commerce/room-commerce-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -195,6 +196,7 @@ const deploymentSafetyEngine = ProductionDeploymentSafetyEngine.getInstance();
 const liveOperationsEngine = LiveOperationsRecoveryEngine.getInstance();
 const creatorStudioOpsEngine = CreatorStudioBroadcastSupportEngine.getInstance();
 const liveRoomExperienceEngine = LiveRoomExperienceControlsEngine.getInstance();
+const roomCommerceEngine = RoomCommerceMonetizationEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -9960,6 +9962,157 @@ export async function bootstrap(customPort?: number) {
 
       if (pathname === '/api/v1/live-room-experience/demonstration' && req.method === 'GET') {
         sendJson(200, { status: 'ok', data: liveRoomExperienceEngine.runLiveRoomExperienceDemonstration() });
+        return;
+      }
+
+      // -------------------------------------------------------------
+      // 99. FASE 97: AI CREATOR MONETIZATION & ROOM COMMERCE 78.0
+      // -------------------------------------------------------------
+      if (pathname === '/api/v1/room-commerce/overview' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: roomCommerceEngine.getRoomCommerceOverview() });
+        return;
+      }
+
+      if (pathname === '/api/v1/room-commerce/wallet' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const targetViewerId = urlObj.searchParams.get('targetViewerId') || 'USR-VIEW-101';
+        const requesterId = urlObj.searchParams.get('requesterId') || targetViewerId;
+        const requesterRole = (urlObj.searchParams.get('requesterRole') || 'VIEWER') as any;
+        const tamperParam = urlObj.searchParams.get('attemptedClientBalanceOverride');
+        const walletRes = roomCommerceEngine.getAuthorizedViewerWallet({
+          targetViewerId,
+          requesterId,
+          requesterRole,
+          attemptedClientBalanceOverride: tamperParam !== null ? Number(tamperParam) : undefined
+        });
+        sendJson(walletRes.httpStatus, { status: walletRes.allowed ? 'ok' : 'error', data: walletRes });
+        return;
+      }
+
+      if (pathname === '/api/v1/room-commerce/recharge-intent' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const resIntent = roomCommerceEngine.openRechargePrePurchaseModal({
+          buyerId: body.buyerId || 'USR-VIEW-101',
+          ageVerified18Plus: body.ageVerified18Plus !== false,
+          eligibleRegion: body.eligibleRegion !== false,
+          packageId: body.packageId || 'PKG-SANDBOX-250',
+          clientSubmittedPriceTamperCents:
+            body.clientSubmittedPriceTamperCents !== undefined ? Number(body.clientSubmittedPriceTamperCents) : undefined
+        });
+        sendJson(resIntent.httpStatus, { status: resIntent.allowed ? 'ok' : 'error', data: resIntent });
+        return;
+      }
+
+      if (pathname === '/api/v1/room-commerce/recharge-decision' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const resDec = roomCommerceEngine.resolveRechargeConfirmationModal({
+          intentId: body.intentId || '',
+          buyerId: body.buyerId || 'USR-VIEW-101',
+          decision: body.decision || 'CONFIRM_SANDBOX_PAYMENT'
+        });
+        sendJson(resDec.httpStatus, { status: resDec.httpStatus === 200 ? 'ok' : 'error', data: resDec });
+        return;
+      }
+
+      if (pathname === '/api/v1/room-commerce/recharge-webhook' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const resWh = roomCommerceEngine.processSandboxRechargeWebhook({
+          intentId: body.intentId || '',
+          webhookEventId: body.webhookEventId || `wh_78_${Date.now()}`,
+          providerState: body.providerState || 'SETTLED',
+          rechargeTimestampMs: body.rechargeTimestampMs ? Number(body.rechargeTimestampMs) : undefined
+        });
+        sendJson(resWh.httpStatus, { status: resWh.httpStatus === 200 ? 'ok' : 'error', data: resWh });
+        return;
+      }
+
+      if (pathname === '/api/v1/room-commerce/tip' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const resTip = roomCommerceEngine.executeVoluntaryTip({
+          senderId: body.senderId || 'USR-VIEW-101',
+          recipientCreatorId: body.recipientCreatorId || 'USR-MOD-101',
+          ageVerified18Plus: body.ageVerified18Plus !== false,
+          amountTokens: Number(body.amountTokens ?? 0),
+          explicitConfirmation: Boolean(body.explicitConfirmation),
+          idempotencyKey: body.idempotencyKey || `tip_${Date.now()}`,
+          publicChatAnnouncementAllowed: body.publicChatAnnouncementAllowed !== false
+        });
+        sendJson(resTip.httpStatus, { status: resTip.executed ? 'ok' : 'error', data: resTip });
+        return;
+      }
+
+      if (pathname === '/api/v1/room-commerce/gift' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const resGift = roomCommerceEngine.sendAuthorizedDigitalGift({
+          senderId: body.senderId || 'USR-VIEW-101',
+          recipientCreatorId: body.recipientCreatorId || 'USR-MOD-101',
+          ageVerified18Plus: body.ageVerified18Plus !== false,
+          giftId: body.giftId || 'GFT-ROSE-10',
+          explicitConfirmation: Boolean(body.explicitConfirmation),
+          idempotencyKey: body.idempotencyKey || `gift_${Date.now()}`,
+          untrustedCustomNote: body.untrustedCustomNote
+        });
+        sendJson(resGift.httpStatus, { status: resGift.executed ? 'ok' : 'error', data: resGift });
+        return;
+      }
+
+      if (pathname === '/api/v1/room-commerce/goals' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const resGoal = roomCommerceEngine.manageVoluntarySupportGoal({
+          creatorId: body.creatorId || 'USR-MOD-101',
+          actorRole: body.actorRole || 'MODEL',
+          action: body.action || 'CREATE',
+          goalId: body.goalId,
+          titleEs: body.titleEs,
+          descriptionEs: body.descriptionEs,
+          targetTokens: body.targetTokens !== undefined ? Number(body.targetTokens) : undefined,
+          publicVisible: body.publicVisible
+        });
+        sendJson(resGoal.httpStatus, { status: resGoal.allowed ? 'ok' : 'error', data: resGoal });
+        return;
+      }
+
+      if (pathname === '/api/v1/room-commerce/goals/contribute' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const resContrib = roomCommerceEngine.contributeToSupportGoal({
+          viewerId: body.viewerId || 'USR-VIEW-101',
+          ageVerified18Plus: body.ageVerified18Plus !== false,
+          goalId: body.goalId || 'GOAL-78-DEFAULT',
+          amountTokens: Number(body.amountTokens ?? 0),
+          explicitConfirmation: Boolean(body.explicitConfirmation),
+          privateContribution: body.privateContribution !== false,
+          idempotencyKey: body.idempotencyKey || `goal_${Date.now()}`
+        });
+        sendJson(resContrib.httpStatus, { status: resContrib.contributed ? 'ok' : 'error', data: resContrib });
+        return;
+      }
+
+      if (pathname === '/api/v1/room-commerce/creator-earnings' && req.method === 'GET') {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const resEarn = roomCommerceEngine.getCreatorMonetizationOverview({
+          targetCreatorId: urlObj.searchParams.get('targetCreatorId') || 'USR-MOD-101',
+          requesterId: urlObj.searchParams.get('requesterId') || 'USR-MOD-101',
+          requesterRole: (urlObj.searchParams.get('requesterRole') || 'CREATOR_OWNER') as any,
+          requesterStudioId: urlObj.searchParams.get('requesterStudioId') || undefined,
+          creatorLinkedStudioId: urlObj.searchParams.get('creatorLinkedStudioId') || undefined
+        });
+        sendJson(resEarn.httpStatus, { status: resEarn.allowed ? 'ok' : 'error', data: resEarn });
+        return;
+      }
+
+      if (pathname === '/api/v1/room-commerce/copilot' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const resCopilot = roomCommerceEngine.consultRoomCommerceCopilot({
+          viewerOrCreatorId: body.viewerOrCreatorId || 'USR-VIEW-101',
+          prompt: body.prompt || 'Explícame el saldo, las recargas sandbox y las propinas de mi cuenta de prueba',
+          untrustedGiftDescription: body.untrustedGiftDescription
+        });
+        sendJson(resCopilot.httpStatus, { status: resCopilot.actionBlocked ? 'error' : 'ok', data: resCopilot });
+        return;
+      }
+
+      if (pathname === '/api/v1/room-commerce/demonstration' && req.method === 'GET') {
+        sendJson(200, { status: 'ok', data: roomCommerceEngine.runRoomCommerceDemonstration() });
         return;
       }
 

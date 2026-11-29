@@ -1,21 +1,25 @@
-# Centro de Confirmación Explícita Precompra y Cancelación Sin Cargo
+# Modal Obligatorio de Confirmación Previa a la Compra
+**Archivo:** `PRE_PURCHASE_CONFIRMATION.md`  
+**Fase:** 97 — AI Platform Creator Monetization Interface, Transparent Fan Support & Interactive Room Commerce Center 78.0 (`D235`)  
+**Motor Canónico:** [room-commerce-engine.ts](file:///d:/proyectos/webcams/apps/api/src/room-commerce/room-commerce-engine.ts) (`RoomCommerceMonetizationEngine`)  
 
-- **Archivo:** `PRE_PURCHASE_CONFIRMATION.md`
-- **Fase:** 86 — AI Platform Consumer Protection, Subscription Transparency & Payment Dispute Resolution Center 67.0 (`D224`)
-- **Motor Canónico:** `apps/api/src/consumer-protection/consumer-protection-engine.ts` (`ConsumerProtectionDisputeEngine`)
-- **Fuentes Financieras Reutilizadas:** `RevenueAssuranceEngine` (Fase 63), `CreatorFanCrmLoyaltyEngine` (Fase 85), `CreatorSuccessIntelligenceEngine` (Fase 83) y `ControlledGoLiveCenterEngine` (Fase 79)
-- **Entorno Verificado:** `SANDBOX_STAGING_ONLY` (`realMoneyExecutedInTests: false`, `publicCommercialGoNoGo: 'NO_GO'`)
+## 1. Propósito Ejecutivo
+Apertura en estado `AWAITING_CONFIRMATION` con `$0` cobrados al abrir y opción `Cancelar` que cierra en `CANCELED` con `0` tokens emitidos.
 
-## 1. Propósito y Alcance
-Ningún resumen ejecuta cobros automáticos; cancelar antes de confirmar (`cancelPrePurchaseConfirmation`) garantiza `amountChargedCents: 0` y `0` asientos.
+## 2. Garantías Financieras y Operativas Verificadas en Código Real
+- **Sin sistema financiero paralelo:** reutiliza directamente `RevenueAssuranceEngine` (Fase 63), `ConsumerProtectionDisputeEngine` (Fase 86), `CreatorFanCrmLoyaltyEngine` (Fase 85) y `CreatorSuccessIntelligenceEngine` (Fase 83) (`secondIndependentFinancialSystemCreated = false`).
+- **Confirmación explícita e idempotencia:** ningún paquete, propina, regalo, meta ni membresía descuenta tokens sin confirmación previa; los webhooks duplicados y dobles clics quedan bloqueados sin doble cargo ni doble acreditación.
+- **Cuatro condiciones anteriores preservadas:** `broadcast_enabled = false` (`HTTP 403`), resolución máxima `1920×1080` (`1080p`), botón `LiveLuxury` hacia Inicio y compatibilidad limpia con `#floating-pip-window` y el diagnóstico de conexión.
 
-## 2. Controles Obligatorios Verificados en Código
-1. **Unicidad del Ledger y Servicios Canónicos:** `replacesCanonicalLedger: false`, `secondLedgerCreated: false`, `secondTokenEngineCreated: false` y `secondSubscriptionEngineCreated: false`.
-2. **Claridad Precontractual y Anti-Dark-Patterns:** precio total, moneda e impuestos configurados visibles antes de pagar (`chargedOnPreview: false`), cancelación pre-pago con `$0` cargos y rechazo `422` de planes con cancelación oculta.
-3. **Trazabilidad de Reembolsos, Contracargos y Ganancias:** ningún reembolso se declara `COMPLETED` sin confirmación del proveedor; los reembolsos crean asientos compensatorios sin borrar la compra original; los contracargos filtran datos íntimos/civiles sin asumir fraude automático; las ganancias ya liquidadas de modelos permanecen protegidas.
-4. **IA Supervisada e Inmune a Manipulación:** el Copiloto 67.0 opera en solo lectura (`balancesMutated: false`), rechaza con `403` solicitudes de alterar saldos o borrar asientos, y neutraliza ataques de prompt injection en reclamaciones.
-
-## 3. Evidencia de Verificación Automatizada
-- Suite unitaria: `apps/api/src/consumer-protection/consumer-protection-engine.test.ts` (`5/5 PASS`, `22/22` escenarios del laboratorio aprobados).
-- Suite HTTP integrada: `apps/api/src/main.test.ts` (`171/171 PASS`, endpoints `/api/v1/consumer-protection/*`).
-- Interfaz unificada: `#view-consumer-protection` (`Alt+Shift+4`) en `platform_showcase.html` e `index.html`.
+## 3. Endpoints y Evidencia Automatizada
+- `GET /api/v1/room-commerce/overview`
+- `GET /api/v1/room-commerce/wallet`
+- `POST /api/v1/room-commerce/recharge-intent`
+- `POST /api/v1/room-commerce/recharge-decision`
+- `POST /api/v1/room-commerce/recharge-webhook`
+- `POST /api/v1/room-commerce/tip`
+- `POST /api/v1/room-commerce/gift`
+- `POST /api/v1/room-commerce/goals` y `POST /api/v1/room-commerce/goals/contribute`
+- `GET /api/v1/room-commerce/creator-earnings`
+- `POST /api/v1/room-commerce/copilot`
+- `GET /api/v1/room-commerce/demonstration` (`26/26` escenarios en verde)
