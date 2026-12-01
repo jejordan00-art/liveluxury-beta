@@ -155,6 +155,13 @@ import {
   CreatorPublicProfileCenterEngine,
   CreatorPublicProfileHttpError,
 } from './creator-profile/creator-profile-engine.ts';
+import { UltimateSystemIntegrationEngine } from './ultimate-integration/ultimate-integration-engine.ts';
+import {
+  ProductionHardeningSuperAdminEngine,
+  ProductionHardeningHttpError,
+  type CanonicalRole82,
+  type RoleActorContext82,
+} from './production-hardening/production-hardening-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -204,6 +211,8 @@ const liveRoomExperienceEngine = LiveRoomExperienceControlsEngine.getInstance();
 const roomCommerceEngine = RoomCommerceMonetizationEngine.getInstance();
 const interactionStudioEngine = CreatorInteractionStudioEngine.getInstance();
 const creatorProfileEngine = CreatorPublicProfileCenterEngine.getInstance();
+const ultimateIntegrationEngine = new UltimateSystemIntegrationEngine();
+const productionHardeningEngine = ProductionHardeningSuperAdminEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -10544,6 +10553,222 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           throw err;
+        }
+      }
+
+      // -------------------------------------------------------------
+      // 59.20 FASE 100 — AI Platform Ultimate System Integration & Enterprise Launch Validation Center 81.0
+      // -------------------------------------------------------------
+      if (pathname.startsWith('/api/v1/ultimate-integration/')) {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        try {
+          if (pathname === '/api/v1/ultimate-integration/overview' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: ultimateIntegrationEngine.getOverview() });
+            return;
+          }
+
+          if (pathname === '/api/v1/ultimate-integration/audit/modules' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: ultimateIntegrationEngine.getModulesAudit() });
+            return;
+          }
+
+          if (pathname === '/api/v1/ultimate-integration/audit/buttons' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: ultimateIntegrationEngine.getButtonAudits() });
+            return;
+          }
+
+          if (pathname === '/api/v1/ultimate-integration/audit/forms' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: ultimateIntegrationEngine.getFormAudits() });
+            return;
+          }
+
+          if (pathname === '/api/v1/ultimate-integration/audit/apis' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: ultimateIntegrationEngine.getApiAudits() });
+            return;
+          }
+
+          if (pathname === '/api/v1/ultimate-integration/audit/defects' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: ultimateIntegrationEngine.getDefects() });
+            return;
+          }
+
+          if (pathname === '/api/v1/ultimate-integration/remediation' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const defectId = body.defectId || 'DEF-100-001';
+            const authorizedBy = body.authorizedBy || 'AdminUser';
+            const res = ultimateIntegrationEngine.remediateDefect(defectId, authorizedBy);
+            if (!res.success) {
+              sendJson(403, {
+                status: 'error',
+                code: 'POLICY_REMEDIATION_BLOCKED',
+                message: res.message,
+                data: res,
+              });
+              return;
+            }
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+
+          if (pathname === '/api/v1/ultimate-integration/copilot' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const query = body.query || body.prompt || '';
+            const userId = body.userId || 'USR-ANON-100';
+            const copilotRes = ultimateIntegrationEngine.processCopilotQuery(query, userId);
+            if (!copilotRes.success) {
+              sendJson(403, {
+                status: 'error',
+                code: 'SECURITY_POLICY_VIOLATION',
+                message: copilotRes.response,
+                data: copilotRes,
+              });
+              return;
+            }
+            sendJson(200, { status: 'ok', data: copilotRes });
+            return;
+          }
+
+          if (pathname === '/api/v1/ultimate-integration/go-no-go' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: ultimateIntegrationEngine.getGoNoGoDecision() });
+            return;
+          }
+
+          if (pathname === '/api/v1/ultimate-integration/demonstration' && (req.method === 'GET' || req.method === 'POST')) {
+            const labResults = ultimateIntegrationEngine.runAll35Scenarios();
+            sendJson(200, { status: 'ok', data: labResults });
+            return;
+          }
+        } catch (err: unknown) {
+          sendJson(500, {
+            status: 'error',
+            code: 'ULTIMATE_INTEGRATION_ERROR',
+            message: err instanceof Error ? err.message : 'Error interno en Ultimate System Integration Engine',
+          });
+          return;
+        }
+      }
+
+      // -------------------------------------------------------------
+      // 59.21 FASE 101 — Production Hardening, Super Admin Governance & Role Validation 82.0
+      // -------------------------------------------------------------
+      if (pathname.startsWith('/api/v1/production-hardening/')) {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        try {
+          if (pathname === '/api/v1/production-hardening/overview' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: productionHardeningEngine.getOverview() });
+            return;
+          }
+
+          if (pathname === '/api/v1/production-hardening/roles/matrix' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: productionHardeningEngine.getPermissionMatrix() });
+            return;
+          }
+
+          if (pathname === '/api/v1/production-hardening/broadcast-flags' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: productionHardeningEngine.getBroadcastFlags() });
+            return;
+          }
+
+          if (pathname === '/api/v1/production-hardening/admin/modules' && req.method === 'GET') {
+            const role = (urlObj.searchParams.get('role') || 'VIEWER') as CanonicalRole82;
+            sendJson(200, { status: 'ok', data: productionHardeningEngine.getAdminModulesRegistry(role) });
+            return;
+          }
+
+          if (pathname === '/api/v1/production-hardening/admin/entities' && req.method === 'GET') {
+            const actor: RoleActorContext82 = {
+              actorId: urlObj.searchParams.get('actorId') || 'ANON',
+              role: (urlObj.searchParams.get('role') || 'VIEWER') as CanonicalRole82,
+              tenantId: urlObj.searchParams.get('tenantId') || undefined,
+              isAgeVerified18: true,
+              kycApproved: true,
+            };
+            const entityType = urlObj.searchParams.get('entityType') as any;
+            sendJson(200, { status: 'ok', data: productionHardeningEngine.listManagedEntities(actor, entityType || undefined) });
+            return;
+          }
+
+          if (pathname === '/api/v1/production-hardening/admin/entities' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor: RoleActorContext82 = body.actor || {
+              actorId: body.actorId || 'ANON',
+              role: (body.role || 'VIEWER') as CanonicalRole82,
+              tenantId: body.tenantId,
+              isAgeVerified18: true,
+              kycApproved: true,
+            };
+            const res = productionHardeningEngine.manageEntity({
+              actor,
+              operation: body.operation || 'UPDATE',
+              entity: body.entity,
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+
+          if (pathname === '/api/v1/production-hardening/super-admin/broadcast-governance' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor: RoleActorContext82 = body.actor || {
+              actorId: body.actorId || 'ANON',
+              role: (body.role || 'VIEWER') as CanonicalRole82,
+              isAgeVerified18: true,
+              kycApproved: true,
+              mfaVerified: Boolean(body.mfaVerified),
+              reauthenticated: Boolean(body.reauthenticated),
+            };
+            const res = productionHardeningEngine.executeSuperAdminBroadcastGovernance({
+              actor,
+              action: body.action,
+              resolutions: body.resolutions,
+              confirmationToken: body.confirmationToken,
+              justification: body.justification,
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+
+          if (pathname === '/api/v1/production-hardening/audit-trail' && req.method === 'GET') {
+            const role = (urlObj.searchParams.get('role') || 'VIEWER') as CanonicalRole82;
+            sendJson(200, { status: 'ok', data: productionHardeningEngine.getAuditTrail(role) });
+            return;
+          }
+
+          if (pathname === '/api/v1/production-hardening/copilot' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor: RoleActorContext82 = body.actor || {
+              actorId: body.actorId || 'USR-82',
+              role: (body.role || 'ADMIN') as CanonicalRole82,
+              isAgeVerified18: true,
+              kycApproved: true,
+            };
+            const copilotRes = productionHardeningEngine.consultCopilot(body.query || '', actor);
+            sendJson(copilotRes.httpStatus, {
+              status: copilotRes.success ? 'ok' : 'error',
+              data: copilotRes,
+              message: copilotRes.response,
+            });
+            return;
+          }
+
+          if (pathname === '/api/v1/production-hardening/demonstration' && (req.method === 'GET' || req.method === 'POST')) {
+            sendJson(200, { status: 'ok', data: productionHardeningEngine.runAll32Scenarios() });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof ProductionHardeningHttpError) {
+            sendJson(err.statusCode, {
+              status: 'error',
+              code: err.errorCode,
+              message: err.message,
+            });
+            return;
+          }
+          sendJson(500, {
+            status: 'error',
+            code: 'PRODUCTION_HARDENING_ERROR',
+            message: err instanceof Error ? err.message : 'Error interno en Fase 101',
+          });
+          return;
         }
       }
 

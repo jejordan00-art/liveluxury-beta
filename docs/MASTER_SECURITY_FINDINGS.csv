@@ -1,0 +1,7 @@
+FindingID,RiskCategory,Severity,Description,AffectedComponent,RemediationMechanism,Status,VerifiedInLab
+SEC-001,Anti-XSS,CRITICAL,Inyección potencial en atributos o títulos de widgets de sala,Editor Visual Fase 98,Regex estricta y escape contextual rechazo 422,REMEDIATED,YES
+SEC-002,Access Control,HIGH,Posible visualización de perfil restringido por menores,Perfil Creador Fase 99,Bloqueo 403 y metadatos noindex de servidor,REMEDIATED,YES
+SEC-003,Financial,CRITICAL,Riesgo de doble gasto por latencia en debito de propina,Room Commerce Fase 97,Clave de idempotencia HMAC-SHA256 y bloqueo UI,REMEDIATED,YES
+SEC-004,Data Privacy,HIGH,Fuga de coordenadas GPS en fotografías de galería,Media DAM Fase 67/99,Eliminación binaria de metadatos EXIF en servidor,REMEDIATED,YES
+SEC-005,Governance,CRITICAL,Intento de activación no autorizada de pagos en vivo,Motor de Lanzamiento Fase 79,Bloqueo inmutable por Regla 7 (BLK-79-001),PROTECTED,YES
+SEC-006,Streaming,HIGH,Solicitud de configuración de streaming superior a 1080p,Configurador OBS Fase 95,Rechazo estricto HTTP 422 si resolución > 1080p,PROTECTED,YES

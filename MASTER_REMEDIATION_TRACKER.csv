@@ -1,0 +1,9 @@
+TrackerID,TargetIssue,InitialState,RemediationApplied,VerificationEvidence,Status,ReviewerSignOff
+REM-01,Botón LiveLuxury,Navegación inconsistente,Enrutado a #view-discover / #view-landing en desktop/móvil/footer,3 botones probados en navegador,REMEDIATED,Architect Lead
+REM-02,Streaming Resolution,Perfiles 4K en UI,Tope máximo 1080p forzado en backend (422) y UI limpia,Validado en creator-studio-ops-engine.test.ts,REMEDIATED,Streaming Lead
+REM-03,Broadcast Safeguard,Emisión iniciable por API,broadcast_enabled = false fijado en backend (HTTP 403),Validado en main.test.ts HTTP 403,REMEDIATED,SecOps Lead
+REM-04,Mini-Player Floating,Audio sonaba tras revocar sesión,Destrucción de contenedor al expirar sesión,Validado en live-room-experience-engine.test.ts,REMEDIATED,Frontend Lead
+REM-05,Tip Double-Click,Riesgo de doble débito,Clave de idempotencia SHA-256 cliente-servidor,Validado en room-commerce-engine.test.ts,REMEDIATED,Financial Lead
+REM-06,Widget XSS Injection,Aceptaba etiquetas <script>,Sanitización y validación regex rechazo 422,Validado en interaction-studio-engine.test.ts,REMEDIATED,SecOps Lead
+REM-07,Mobile Horizontal Scroll,Desbordamiento en 390x844,Aplicado overflow-x hidden y flex-wrap responsivo,Validado con 0px overflow en móvil real,REMEDIATED,Mobile QA Lead
+REM-08,Commercial Payment Blocker,Infracción Regla 7,Bloqueo inmutable BLK-79-001 y decisión NO-GO activa,Validado en ultimate-integration-engine.test.ts,POLICY_ENFORCED,CTO SignOff

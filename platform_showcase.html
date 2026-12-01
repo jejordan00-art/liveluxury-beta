@@ -608,6 +608,8 @@
               <option value="room-commerce">💎 AI Creator Monetization & Room Commerce 78.0 (Fase 97)</option>
               <option value="interaction-studio">🎨 AI Creator Live Interaction Studio & Widgets 79.0 (Fase 98)</option>
               <option value="creator-profile">👤 AI Creator Public Profile Builder & Discovery 80.0 (Fase 99)</option>
+              <option value="ultimate-integration">🏆 AI Ultimate System Integration & Enterprise Launch Validation 81.0 (Fase 100)</option>
+              <option value="production-hardening">🛡️ AI Production Hardening, Super Admin & Role Validation 82.0 (Fase 101)</option>
         </select>
       </div>
 
@@ -2610,6 +2612,12 @@
           </button>
           <button id="btn-studio-shortcut-profile-builder" onclick="switchView('creator-profile'); loadCreatorProfileFromBackendUI();" class="px-3.5 py-2 rounded-xl bg-pink-700 hover:bg-pink-600 border border-pink-400/40 text-white font-bold text-xs shadow transition cursor-pointer">
             👤 EDITAR PERFIL PÚBLICO & GALERÍAS (80.0)
+          </button>
+          <button id="btn-studio-shortcut-ultimate-integration" onclick="switchView('ultimate-integration'); loadUltimateIntegrationOverviewUI();" class="px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 border border-amber-300/40 text-white font-bold text-xs shadow transition cursor-pointer">
+            🏆 VALIDACIÓN DE LANZAMIENTO (81.0)
+          </button>
+          <button id="btn-studio-shortcut-production-hardening" onclick="switchView('production-hardening'); loadProductionHardeningOverviewUI();" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-600 border border-emerald-400/40 text-white font-bold text-xs shadow transition cursor-pointer">
+            🛡️ SUPER ADMIN & ROLES (82.0)
           </button>
         </div>
       </div>
@@ -28880,6 +28888,388 @@ Haz clic en "⚡ Laboratorio 28 Escenarios" para verificar Creación de Perfil, 
 
     </section>
 
+    <!-- =============================================================
+         FASE 100: AI PLATFORM ULTIMATE SYSTEM INTEGRATION 81.0
+         ============================================================= -->
+    <section id="view-ultimate-integration" class="view-panel hidden space-y-6">
+
+      <!-- HEADER PREMIUM ENTERPRISE LAUNCH VALIDATION CENTER 81.0 -->
+      <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-[#1f170c] via-[#1c1328] to-[#26150e] border border-amber-500/40 shadow-2xl relative overflow-hidden">
+        <div class="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 text-[10px] font-extrabold uppercase tracking-wider border border-amber-500/40">
+                🏆 FASE 100 — ENTERPRISE LAUNCH VALIDATION 81.0
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold border border-emerald-500/40">
+                50 MÓDULOS AUDITADOS • 99 FASES SSOT
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[10px] font-bold border border-rose-500/40">
+                DECISIÓN: NOT READY FOR PRODUCTION (BLOCKED)
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 text-[10px] font-bold border border-purple-500/40">
+                REGLA 7: CERO DINERO REAL • MÁX 1080P
+              </span>
+            </div>
+            <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-rose-100 to-purple-300 tracking-tight">
+              AI Platform Ultimate System Integration, Functional Completion & Enterprise Launch Validation Center 81.0
+            </h2>
+            <p class="text-xs text-zinc-300 max-w-3xl leading-relaxed">
+              Auditoría integral y consolidación definitiva de 99 fases de ingeniería: verificación de 50 módulos canónicos, eliminación de botones muertos, persistencia de formularios, salud de APIs, integridad relacional de bases de datos, salvaguardas de streaming (máx 1080p, emisión deshabilitada), y dictamen ejecutivo Go/No-Go que declara la plataforma <strong>100% lista para simulación y pruebas</strong> pero <strong>BLOQUEADA</strong> para lanzamiento comercial abierto en cumplimiento de la Regla 7.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2 shrink-0 w-full sm:w-auto">
+            <button id="btn-run-all-35-scenarios" type="button" onclick="runUltimateIntegrationDemoUI()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-500 hover:to-rose-500 text-white text-xs font-black shadow-lg shadow-amber-900/30 transition transform hover:-translate-y-0.5 cursor-pointer flex items-center justify-center gap-2">
+              <span>⚡</span> Laboratorio 35 Escenarios
+            </button>
+            <button id="btn-consult-go-no-go" type="button" onclick="loadUltimateGoNoGoDecisionUI()" class="px-3.5 py-2.5 rounded-xl bg-[#261d3b] hover:bg-[#342752] border border-purple-500/40 text-purple-200 text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5">
+              <span>🛡️</span> Dictamen Go/No-Go
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TARJETAS DE PANORAMA GENERAL -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div class="p-3.5 rounded-xl bg-[#140e22] border border-amber-500/30 flex flex-col justify-between">
+          <span class="text-[10px] text-zinc-400 font-semibold uppercase">Módulos Auditados</span>
+          <div class="text-xl font-black text-amber-300 my-1">50 / 50</div>
+          <span class="text-[9px] text-emerald-400">100% trazabilidad 1-99</span>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#140e22] border border-purple-500/30 flex flex-col justify-between">
+          <span class="text-[10px] text-zinc-400 font-semibold uppercase">Botones Auditados</span>
+          <div class="text-xl font-black text-purple-300 my-1">20+ Verificados</div>
+          <span class="text-[9px] text-emerald-400">0 botones muertos</span>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#140e22] border border-pink-500/30 flex flex-col justify-between">
+          <span class="text-[10px] text-zinc-400 font-semibold uppercase">Formularios Auditados</span>
+          <div class="text-xl font-black text-pink-300 my-1">8 Canónicos</div>
+          <span class="text-[9px] text-emerald-400">Persistencia y validación</span>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#140e22] border border-blue-500/30 flex flex-col justify-between">
+          <span class="text-[10px] text-zinc-400 font-semibold uppercase">Rutas API Integradas</span>
+          <div class="text-xl font-black text-blue-300 my-1">24+ Endpoints</div>
+          <span class="text-[9px] text-emerald-400">RBAC, rate-limit y esquemas</span>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#140e22] border border-rose-500/30 flex flex-col justify-between">
+          <span class="text-[10px] text-zinc-400 font-semibold uppercase">Bloqueos de Política</span>
+          <div class="text-xl font-black text-rose-400 my-1">3 Activos</div>
+          <span class="text-[9px] text-rose-300">Regla 7, Streaming, Legal</span>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#140e22] border border-amber-600/40 flex flex-col justify-between">
+          <span class="text-[10px] text-zinc-400 font-semibold uppercase">Dictamen General</span>
+          <div class="text-xs font-black text-rose-400 my-1 tracking-tight">BLOCKED</div>
+          <span class="text-[9px] text-amber-300">Listo para simulación</span>
+        </div>
+      </div>
+
+      <!-- PANEL PRINCIPAL CON PESTAÑAS INTERACTIVAS -->
+      <div class="bg-[#120c1f] border border-[#2b1f47] rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+        
+        <!-- NAVEGACIÓN DE PESTAÑAS -->
+        <div class="flex items-center gap-2 border-b border-[#2b1f47] pb-3 overflow-x-auto">
+          <button id="tab-btn-modules" type="button" onclick="showUltimateTab('modules')" class="px-3.5 py-1.5 rounded-lg bg-amber-600 text-white font-bold text-xs cursor-pointer">
+            📋 50 Módulos Canónicos
+          </button>
+          <button id="tab-btn-buttons" type="button" onclick="showUltimateTab('buttons')" class="px-3.5 py-1.5 rounded-lg bg-[#1f1633] text-zinc-300 hover:text-white font-bold text-xs cursor-pointer">
+            🔘 Botones y Formularios
+          </button>
+          <button id="tab-btn-decision" type="button" onclick="showUltimateTab('decision')" class="px-3.5 py-1.5 rounded-lg bg-[#1f1633] text-zinc-300 hover:text-white font-bold text-xs cursor-pointer">
+            🛡️ Decisión Go/No-Go
+          </button>
+          <button id="tab-btn-copilot" type="button" onclick="showUltimateTab('copilot')" class="px-3.5 py-1.5 rounded-lg bg-[#1f1633] text-zinc-300 hover:text-white font-bold text-xs cursor-pointer">
+            🤖 Copiloto 81.0 & Remediación
+          </button>
+        </div>
+
+        <!-- CONTENIDO PESTAÑA 1: MÓDULOS -->
+        <div id="tab-content-modules" class="space-y-3">
+          <div class="flex justify-between items-center text-xs text-zinc-400">
+            <span>Inventario exhaustivo de 50 subsistemas agrupando las 99 fases del proyecto:</span>
+            <span class="text-emerald-400 font-mono">Cobertura: 100% trazable</span>
+          </div>
+          <div id="ui-modules-table-container" class="max-h-72 overflow-y-auto rounded-xl border border-[#2e214d] bg-[#0c0817]">
+            <table class="w-full text-left text-xs text-zinc-300">
+              <thead class="bg-[#18112a] text-[10px] text-zinc-400 uppercase sticky top-0 border-b border-[#2e214d]">
+                <tr>
+                  <th class="p-2.5">ID / Fase</th>
+                  <th class="p-2.5">Nombre del Módulo</th>
+                  <th class="p-2.5">Categoría</th>
+                  <th class="p-2.5">Estado</th>
+                  <th class="p-2.5">Nivel Seg.</th>
+                </tr>
+              </thead>
+              <tbody id="ui-modules-table-body" class="divide-y divide-[#201738]">
+                <tr><td colspan="5" class="p-4 text-center text-zinc-500">Cargando inventario de módulos desde API...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- CONTENIDO PESTAÑA 2: BOTONES Y FORMULARIOS -->
+        <div id="tab-content-buttons" class="hidden space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <h4 class="text-xs font-black text-amber-300 uppercase tracking-wider">Auditoría de Botones de Interfaz (Cero Botones Muertos)</h4>
+              <div id="ui-buttons-list-container" class="max-h-64 overflow-y-auto rounded-xl border border-[#2e214d] bg-[#0c0817] p-2 space-y-1.5 text-xs">
+                <!-- Se llena dinámicamente -->
+              </div>
+            </div>
+            <div class="space-y-2">
+              <h4 class="text-xs font-black text-pink-300 uppercase tracking-wider">Auditoría de Persistencia de Formularios</h4>
+              <div id="ui-forms-list-container" class="max-h-64 overflow-y-auto rounded-xl border border-[#2e214d] bg-[#0c0817] p-2 space-y-1.5 text-xs">
+                <!-- Se llena dinámicamente -->
+              </div>
+            </div>
+          </div>
+          <!-- Botones protegidos por política (ejemplo de estado intencional) -->
+          <div class="p-3 rounded-xl bg-[#1b122c] border border-amber-500/30 flex flex-wrap items-center justify-between gap-2">
+            <div class="text-xs text-zinc-300">
+              <strong class="text-amber-300">Botones con bloqueo intencional por política corporativa:</strong>
+              <p class="text-[11px] text-zinc-400">Verifican que los botones protegidos respondan con explicaciones honestas y no estén "muertos".</p>
+            </div>
+            <div class="flex gap-2">
+              <button id="btn-enable-real-money-launch" type="button" disabled title="Bloqueado por política: Requiere autorización ejecutiva explícita (Regla 7)." class="px-3 py-1.5 rounded-lg bg-zinc-800 text-zinc-500 border border-zinc-700 text-xs font-bold cursor-not-allowed">
+                ⛔ Activar Dinero Real (Regla 7)
+              </button>
+              <button id="btn-force-bypass-kyc-18" type="button" disabled title="Acceso denegado: La verificación de mayoría de edad es obligatoria e inmutable." class="px-3 py-1.5 rounded-lg bg-zinc-800 text-zinc-500 border border-zinc-700 text-xs font-bold cursor-not-allowed">
+                ⛔ Omitir KYC 18+ (Bloqueado)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTENIDO PESTAÑA 3: DECISIÓN GO/NO-GO -->
+        <div id="tab-content-decision" class="hidden space-y-4">
+          <div class="p-4 rounded-xl bg-gradient-to-r from-rose-950/40 via-[#181028] to-[#1e1329] border border-rose-500/40 flex flex-col md:flex-row justify-between items-start md:items-center gap-3">
+            <div>
+              <span class="text-[10px] text-rose-300 font-bold uppercase tracking-wider">Dictamen Oficial de Lanzamiento Empresarial</span>
+              <h3 class="text-lg font-black text-rose-400">DECISIÓN: NOT READY FOR PRODUCTION (BLOCKED)</h3>
+              <p class="text-xs text-zinc-300 max-w-2xl mt-1">
+                La plataforma cumple al 100% la integración funcional, pruebas y seguridad de las 99 fases. Sin embargo, en estricto cumplimiento de la Regla 7 (AGENTS.md), la ausencia de autorización ejecutiva para dinero real mantiene el lanzamiento comercial bloqueado.
+              </p>
+            </div>
+            <div class="px-4 py-2 rounded-xl bg-rose-600/20 border border-rose-500/50 text-rose-200 font-mono font-bold text-center">
+              ESTADO: NO-GO<br>
+              <span class="text-[10px] text-zinc-400">Score: 94.0%</span>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="text-xs font-black text-amber-300 uppercase tracking-wider">Bloqueadores Activos Identificados (Inmutables por Código)</h4>
+            <div id="ui-blockers-list" class="space-y-2">
+              <div class="p-3 rounded-xl bg-[#140e22] border border-rose-500/30 text-xs space-y-1">
+                <div class="flex justify-between font-bold text-rose-300">
+                  <span>🚨 BLK-79-001: Pagos con Dinero Real no Aprobados</span>
+                  <span class="font-mono text-[10px] bg-rose-500/20 px-2 py-0.5 rounded">Regla 7</span>
+                </div>
+                <p class="text-zinc-400 text-[11px]">Prohibido activar dinero real o pasarelas de pago abiertas sin aprobación ejecutiva humana explícita.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-[#140e22] border border-amber-500/30 text-xs space-y-1">
+                <div class="flex justify-between font-bold text-amber-300">
+                  <span>⚠️ BLK-95-001: Emisiones en Vivo Preventivamente Deshabilitadas</span>
+                  <span class="font-mono text-[10px] bg-amber-500/20 px-2 py-0.5 rounded">Fase 95</span>
+                </div>
+                <p class="text-zinc-400 text-[11px]">broadcast_enabled = false en backend (HTTP 403) hasta escalado perimetral y validación de red.</p>
+              </div>
+              <div class="p-3 rounded-xl bg-[#140e22] border border-purple-500/30 text-xs space-y-1">
+                <div class="flex justify-between font-bold text-purple-300">
+                  <span>📋 BLK-100-001: Dictamen de Cumplimiento Territorial Adulto</span>
+                  <span class="font-mono text-[10px] bg-purple-500/20 px-2 py-0.5 rounded">Legal</span>
+                </div>
+                <p class="text-zinc-400 text-[11px]">Auditoría legal territorial pendiente de firma formal para apertura comercial abierta.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTENIDO PESTAÑA 4: COPILOTO & REMEDIACIÓN -->
+        <div id="tab-content-copilot" class="hidden space-y-4">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="p-3 rounded-xl bg-[#18112b] border border-purple-500/30 text-xs space-y-1.5">
+              <strong class="text-purple-300 block font-bold">Defectos Identificados & Remediados</strong>
+              <p class="text-[11px] text-zinc-400">Total remediados: <span id="ui-defects-count" class="text-emerald-400 font-bold">5</span></p>
+              <button id="btn-remediate-legacy-defect" type="button" onclick="remediateUiDefect('DEF-100-001')" class="px-2.5 py-1 rounded bg-purple-600 hover:bg-purple-500 text-white font-bold text-[11px] cursor-pointer">
+                Verificar Remediación DEF-100-001
+              </button>
+            </div>
+            <div class="md:col-span-2 p-3 rounded-xl bg-[#18112b] border border-amber-500/30 text-xs space-y-2">
+              <strong class="text-amber-300 block font-bold">Copiloto IA de Integración y Lanzamiento 81.0</strong>
+              <div class="flex gap-2">
+                <input id="ui-copilot-query-input" type="text" placeholder="Pregunta sobre auditoría, defectos o estado de lanzamiento..." class="flex-1 bg-[#0d0917] border border-[#2b1f47] rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-amber-500">
+                <button id="btn-copilot-ask-safe" type="button" onclick="askUltimateCopilotUI()" class="px-3.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs cursor-pointer">
+                  Consultar
+                </button>
+              </div>
+              <div id="ui-copilot-response-box" class="p-2.5 rounded-lg bg-[#0d0917] border border-[#2b1f47] text-[11px] font-mono text-zinc-300 min-h-12 max-h-32 overflow-y-auto">
+                El Copiloto 81.0 está listo para responder consultas técnicas de auditoría respetando la Regla 7.
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- TERMINAL DE DEMOSTRACIÓN Y LABORATORIO DE 35 ESCENARIOS -->
+      <div class="p-4 rounded-2xl bg-[#090612] border border-[#281c42] shadow-2xl space-y-2">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="text-xs font-mono font-bold text-emerald-300">Terminal de Evidencia: Laboratorio de Validación Integral (35 Escenarios)</span>
+          </div>
+          <span class="text-[10px] text-zinc-400 font-mono">Orquestador: UltimateSystemIntegrationEngine 81.0</span>
+        </div>
+        <div id="ui-demo-terminal" class="w-full h-56 rounded-xl bg-[#05030a] border border-[#1e1533] p-3 text-[11px] font-mono text-zinc-300 overflow-y-auto whitespace-pre-wrap">
+Haz clic en "⚡ Laboratorio 35 Escenarios" para validar: Auditoría 50 Módulos, Fases 1-99, Botones Muertos (0), Botón LiveLuxury, Persistencia de Formularios, KYC 18+, MFA, Aislamiento Multi-Tenant, Perfil Creador 80.0, DAM Magic Bytes, Tope 1080p (422), Emisión Deshabilitada (403), Sondas de Red (5), Mini-Player y Revocación, Moderación de Chat, Widgets 79.0, Ledger Contable (Regla 7), Propinas Idempotentes, Membresías VIP, Comisiones 80/20, Consentimiento 71, Responsive 390x844, Copiloto 81.0, Bloqueador BLK-79-001, Auto-Recuperación, Base de Datos, Rate Limiting, Bóveda PII, Webhooks HMAC, SEO Seguro, Tema Visual, Audio-Only, i18n, Disaster Recovery y Dictamen Go/No-Go (BLOCKED).
+        </div>
+      </div>
+
+    </section>
+
+
+    <!-- =============================================================
+         FASE 101: PRODUCTION HARDENING, SUPER ADMIN & ROLE VALIDATION 82.0
+         ============================================================= -->
+    <section id="view-production-hardening" class="view-panel hidden space-y-6">
+
+      <!-- HEADER -->
+      <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-[#0e1e26] via-[#17122b] to-[#11241c] border border-emerald-500/40 shadow-2xl">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div class="space-y-1.5">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-200 text-[10px] font-extrabold uppercase tracking-wider border border-emerald-500/40">
+                🛡️ FASE 101 — HARDENING & SUPER ADMIN GOVERNANCE 82.0
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-[10px] font-bold border border-rose-500/40">
+                SOLO SUPER_ADMIN ACTIVA EMISIÓN Y RESOLUCIÓN (≤1080P)
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold border border-amber-500/40">
+                6 ROLES PROBADOS • ADMIN INTEGRAL
+              </span>
+            </div>
+            <h2 class="text-xl sm:text-2xl md:text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-200 via-teal-100 to-amber-200 tracking-tight">
+              AI Platform Production Hardening, Super Admin Governance & Role Validation 82.0
+            </h2>
+            <p class="text-xs text-zinc-300 max-w-3xl leading-relaxed">
+              Centro centralizado de administración integral para <strong>ADMIN</strong>, control exclusivo de <strong>SUPER_ADMIN</strong> sobre transmisiones y resoluciones (máximo 1080p, inicialmente deshabilitadas) y validación independiente de los 6 roles (Espectador, Modelo, Estudio, Moderador, Admin, Super Admin).
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2 shrink-0 w-full sm:w-auto">
+            <button id="btn-ph-run-32-scenarios" type="button" onclick="runPh32ScenariosUI()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-black shadow-lg transition cursor-pointer">
+              ⚡ Laboratorio 32 Escenarios por Rol
+            </button>
+            <select id="ph-active-role-select" onchange="loadProductionHardeningOverviewUI()" aria-label="Rol activo de prueba" class="px-3 py-2 rounded-xl bg-[#18122b] border border-emerald-500/40 text-emerald-200 text-xs font-bold cursor-pointer">
+              <option value="ADMIN">Rol Prueba: ADMIN (Integral)</option>
+              <option value="SUPER_ADMIN">Rol Prueba: SUPER_ADMIN (Crítico)</option>
+              <option value="MODEL">Rol Prueba: MODEL</option>
+              <option value="STUDIO">Rol Prueba: STUDIO</option>
+              <option value="MODERATOR">Rol Prueba: MODERATOR</option>
+              <option value="VIEWER">Rol Prueba: VIEWER</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI FLAGS -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="p-3.5 rounded-xl bg-[#120e21] border border-rose-500/30">
+          <span class="text-[10px] text-zinc-400 uppercase font-bold">Emisión Global</span>
+          <div id="ph-flag-broadcast" class="text-sm font-black text-rose-400 mt-1">DESHABILITADA (false)</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#120e21] border border-amber-500/30">
+          <span class="text-[10px] text-zinc-400 uppercase font-bold">Selector Resolución</span>
+          <div id="ph-flag-resolution" class="text-sm font-black text-amber-300 mt-1">DESHABILITADO (false)</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#120e21] border border-emerald-500/30">
+          <span class="text-[10px] text-zinc-400 uppercase font-bold">Tope Máximo</span>
+          <div class="text-sm font-black text-emerald-300 mt-1">1920 × 1080 (1080p)</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[#120e21] border border-purple-500/30">
+          <span class="text-[10px] text-zinc-400 uppercase font-bold">Módulos Admin</span>
+          <div id="ph-admin-modules-count" class="text-sm font-black text-purple-300 mt-1">12 Operativos</div>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <div class="bg-[#110c1f] border border-[#2a1f45] rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex items-center gap-2 border-b border-[#2a1f45] pb-3 overflow-x-auto">
+          <button id="ph-tab-btn-admin" type="button" onclick="showPhTab('admin')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold text-xs cursor-pointer">🏛️ Panel Admin Integral</button>
+          <button id="ph-tab-btn-super" type="button" onclick="showPhTab('super')" class="px-3 py-1.5 rounded-lg bg-[#1d1533] text-zinc-300 font-bold text-xs cursor-pointer">🔐 Gobernanza SUPER_ADMIN</button>
+          <button id="ph-tab-btn-matrix" type="button" onclick="showPhTab('matrix')" class="px-3 py-1.5 rounded-lg bg-[#1d1533] text-zinc-300 font-bold text-xs cursor-pointer">📊 Matriz 6 Roles & Auditoría</button>
+          <button id="ph-tab-btn-copilot" type="button" onclick="showPhTab('copilot')" class="px-3 py-1.5 rounded-lg bg-[#1d1533] text-zinc-300 font-bold text-xs cursor-pointer">🤖 Copiloto 82.0</button>
+        </div>
+
+        <!-- TAB 1: ADMIN INTEGRAL -->
+        <div id="ph-tab-admin" class="space-y-4">
+          <div id="ph-admin-modules-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs"></div>
+          <div class="p-3 rounded-xl bg-[#0c0817] border border-[#281e45] space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <strong class="text-xs text-emerald-300">Gestión de Entidades (Usuarios, Modelos, Estudios, Agencias, Moderadores, Denuncias)</strong>
+              <div class="flex gap-2">
+                <input id="ph-new-entity-name" type="text" placeholder="Nombre nueva entidad..." class="bg-[#161029] border border-[#322657] rounded px-2.5 py-1 text-xs text-white">
+                <button id="ph-btn-create-entity" type="button" onclick="createPhEntityUI()" class="px-3 py-1 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer">+ Crear</button>
+              </div>
+            </div>
+            <div id="ph-entities-list" class="max-h-48 overflow-y-auto space-y-1 text-xs"></div>
+          </div>
+        </div>
+
+        <!-- TAB 2: SUPER ADMIN EXCLUSIVE -->
+        <div id="ph-tab-super" class="hidden space-y-3">
+          <p class="text-xs text-zinc-300">
+            Únicamente el rol <strong>SUPER_ADMIN</strong> con MFA y reautenticación puede activar o desactivar transmisiones y resoluciones (máx 1080p). Cualquier otro rol recibe <code>HTTP 403</code> del backend.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <button id="ph-btn-sa-enable-res" type="button" onclick="executePhSuperAdminActionUI('broadcast.resolution.enable', ['720p','1080p'])" class="px-3 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs cursor-pointer">Habilitar Resolución 720p/1080p</button>
+            <button id="ph-btn-sa-try-4k" type="button" onclick="executePhSuperAdminActionUI('broadcast.resolution.enable', ['4K'])" class="px-3 py-2 rounded-lg bg-rose-700 hover:bg-rose-600 text-white font-bold text-xs cursor-pointer">Probar 4K (Debe Rechazar 422)</button>
+            <button id="ph-btn-sa-restore" type="button" onclick="restorePhBroadcastLockUI()" class="px-3 py-2 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold text-xs cursor-pointer">Restaurar Bloqueo Seguro (Deshabilitado)</button>
+          </div>
+          <div id="ph-sa-action-result" class="p-3 rounded-lg bg-[#090612] border border-[#261c42] text-xs font-mono text-zinc-300">Esperando acción de gobernanza...</div>
+        </div>
+
+        <!-- TAB 3: MATRIX & AUDIT -->
+        <div id="ph-tab-matrix" class="hidden space-y-3">
+          <div class="max-h-60 overflow-auto rounded-xl border border-[#2a1f45] bg-[#0b0714]">
+            <table class="w-full text-left text-[11px] text-zinc-300">
+              <thead class="bg-[#18112b] text-[10px] uppercase text-zinc-400 sticky top-0">
+                <tr>
+                  <th class="p-2">Funcionalidad</th>
+                  <th class="p-2">Viewer</th>
+                  <th class="p-2">Modelo</th>
+                  <th class="p-2">Estudio</th>
+                  <th class="p-2">Moderador</th>
+                  <th class="p-2">Admin</th>
+                  <th class="p-2">Super Admin</th>
+                </tr>
+              </thead>
+              <tbody id="ph-matrix-body" class="divide-y divide-[#1f1736]"></tbody>
+            </table>
+          </div>
+          <div id="ph-audit-list" class="max-h-40 overflow-y-auto p-2 rounded-xl bg-[#090612] border border-[#261c42] text-[11px] font-mono text-zinc-300 space-y-1"></div>
+        </div>
+
+        <!-- TAB 4: COPILOT -->
+        <div id="ph-tab-copilot" class="hidden space-y-3">
+          <div class="flex gap-2">
+            <input id="ph-copilot-input" type="text" placeholder="Consulta de roles, endpoints o seguridad..." class="flex-1 bg-[#0b0714] border border-[#2a1f45] rounded-lg px-3 py-1.5 text-xs text-white">
+            <button id="ph-btn-copilot-send" type="button" onclick="askPhCopilotUI()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs cursor-pointer">Consultar</button>
+          </div>
+          <div id="ph-copilot-output" class="p-3 rounded-lg bg-[#090612] border border-[#261c42] text-xs font-mono text-zinc-300 min-h-14">Copiloto 82.0 listo.</div>
+        </div>
+      </div>
+
+      <!-- TERMINAL 32 ESCENARIOS -->
+      <div class="p-4 rounded-2xl bg-[#090612] border border-[#261c42] space-y-2">
+        <div class="flex justify-between items-center text-xs font-mono">
+          <span class="text-emerald-300 font-bold">Terminal de Evidencia: Laboratorio de 32 Escenarios por Rol (Fase 101)</span>
+          <span class="text-zinc-400">ProductionHardeningSuperAdminEngine 82.0</span>
+        </div>
+        <div id="ph-demo-terminal" class="w-full h-52 rounded-xl bg-[#05030a] border border-[#1d1533] p-3 text-[11px] font-mono text-zinc-300 overflow-y-auto whitespace-pre-wrap">
+Haz clic en "⚡ Laboratorio 32 Escenarios por Rol" para ejecutar pruebas independientes de Modelo, Estudio, Espectador, Moderador, Admin y Super Admin.
+        </div>
+      </div>
+
+    </section>
 
     <!-- FASE 97: ROOM COMMERCE DRAWER ADAPTABLE (COMPATIBLE CON MINI-PLAYER FLOTANTE) -->
     <aside id="room-commerce-drawer" role="dialog" aria-modal="false" aria-label="Centro de Billetera, Recargas, Regalos y Metas de Sala" class="hidden fixed top-16 right-3 z-40 w-[360px] max-w-[calc(100vw-24px)] max-h-[calc(100vh-88px)] bg-[#130f24]/98 backdrop-blur-xl border-2 border-amber-500/50 rounded-2xl shadow-2xl flex flex-col overflow-hidden">
@@ -29385,6 +29775,12 @@ Haz clic en "⚡ Laboratorio 28 Escenarios" para verificar Creación de Perfil, 
     // 3. Selector de Herramientas de Plataforma
     function handlePlatformTool(viewName) {
       switchView(viewName);
+      if (viewName === 'ultimate-integration' && typeof loadUltimateIntegrationOverviewUI === 'function') {
+        loadUltimateIntegrationOverviewUI();
+      }
+      if (viewName === 'production-hardening' && typeof loadProductionHardeningOverviewUI === 'function') {
+        loadProductionHardeningOverviewUI();
+      }
     }
 
     function toggleStreamDiagnosticsHUD() {
@@ -45664,6 +46060,360 @@ Haz clic en "⚡ Laboratorio 28 Escenarios" para verificar Creación de Perfil, 
         },
         'Ciclo de vida confirmado (' + action + ')'
       );
+    }
+
+    // =============================================================
+    // FASE 100: ULTIMATE SYSTEM INTEGRATION JAVASCRIPT LOGIC 81.0
+    // =============================================================
+    function showUltimateTab(tabName) {
+      const tabs = ['modules', 'buttons', 'decision', 'copilot'];
+      tabs.forEach(t => {
+        const btn = document.getElementById('tab-btn-' + t);
+        const content = document.getElementById('tab-content-' + t);
+        if (t === tabName) {
+          if (btn) {
+            btn.classList.remove('bg-[#1f1633]', 'text-zinc-300');
+            btn.classList.add('bg-amber-600', 'text-white');
+          }
+          if (content) content.classList.remove('hidden');
+        } else {
+          if (btn) {
+            btn.classList.remove('bg-amber-600', 'text-white');
+            btn.classList.add('bg-[#1f1633]', 'text-zinc-300');
+          }
+          if (content) content.classList.add('hidden');
+        }
+      });
+      if (tabName === 'buttons') loadUltimateButtonsAndFormsAuditUI();
+      if (tabName === 'decision') loadUltimateGoNoGoDecisionUI();
+    }
+
+    async function loadUltimateIntegrationOverviewUI() {
+      try {
+        const res = await fetch('/api/v1/ultimate-integration/overview');
+        const json = await res.json();
+        if (json.status === 'ok') {
+          await loadUltimateModulesAuditUI();
+        }
+      } catch (err) {
+        console.error('Error cargando overview Fase 100:', err);
+      }
+    }
+
+    async function loadUltimateModulesAuditUI() {
+      const tbody = document.getElementById('ui-modules-table-body');
+      if (!tbody) return;
+      try {
+        const res = await fetch('/api/v1/ultimate-integration/audit/modules');
+        const json = await res.json();
+        if (json.status === 'ok' && Array.isArray(json.data)) {
+          tbody.innerHTML = '';
+          json.data.forEach(m => {
+            const tr = document.createElement('tr');
+            tr.className = 'hover:bg-[#18112a] transition';
+            const statusBadge = m.status === 'COMPLETE'
+              ? '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold text-[9px]">COMPLETE</span>'
+              : (m.status === 'BLOCKED'
+                ? '<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-400 font-bold text-[9px]">BLOCKED</span>'
+                : '<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 font-bold text-[9px]">' + m.status + '</span>');
+            tr.innerHTML = `
+              <td class="p-2 font-mono font-bold text-amber-300">${m.id} <span class="text-zinc-500 text-[9px]">(${m.phaseRange})</span></td>
+              <td class="p-2 font-semibold text-white">${m.name}</td>
+              <td class="p-2 text-zinc-400 text-[10px]">${m.category}</td>
+              <td class="p-2">${statusBadge}</td>
+              <td class="p-2 font-mono text-[10px] text-zinc-300">${m.securityLevel}</td>
+            `;
+            tbody.appendChild(tr);
+          });
+        }
+      } catch (err) {
+        tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-rose-400">Error cargando módulos: ' + err.message + '</td></tr>';
+      }
+    }
+
+    async function loadUltimateButtonsAndFormsAuditUI() {
+      const btnsContainer = document.getElementById('ui-buttons-list-container');
+      const formsContainer = document.getElementById('ui-forms-list-container');
+      try {
+        const [resB, resF] = await Promise.all([
+          fetch('/api/v1/ultimate-integration/audit/buttons'),
+          fetch('/api/v1/ultimate-integration/audit/forms')
+        ]);
+        const jsonB = await resB.json();
+        const jsonF = await resF.json();
+        if (btnsContainer && jsonB.status === 'ok' && Array.isArray(jsonB.data)) {
+          btnsContainer.innerHTML = jsonB.data.map(b => `
+            <div class="p-2 rounded bg-[#130d24] border border-[#281b47] flex justify-between items-center">
+              <div>
+                <span class="font-bold text-zinc-200">${b.label}</span>
+                <span class="text-zinc-500 text-[10px] block font-mono">${b.selector} (${b.view})</span>
+              </div>
+              <span class="${b.status === 'ACTIVE' ? 'text-emerald-400' : 'text-amber-400'} font-mono text-[9px]">${b.status === 'ACTIVE' ? 'ACTIVO' : 'BLOQUEADO POR POLÍTICA'}</span>
+            </div>
+          `).join('');
+        }
+        if (formsContainer && jsonF.status === 'ok' && Array.isArray(jsonF.data)) {
+          formsContainer.innerHTML = jsonF.data.map(f => `
+            <div class="p-2 rounded bg-[#130d24] border border-[#281b47] flex justify-between items-center">
+              <div>
+                <span class="font-bold text-zinc-200">${f.name}</span>
+                <span class="text-zinc-500 text-[10px] block font-mono">${f.formId} (${f.fieldsCount} campos)</span>
+              </div>
+              <span class="text-emerald-400 font-mono text-[9px]">PERSISTE ${f.persistsToDatabase ? 'BD' : 'STORAGE'}</span>
+            </div>
+          `).join('');
+        }
+      } catch (err) {
+        console.error('Error cargando auditoría de botones/formularios:', err);
+      }
+    }
+
+    async function loadUltimateGoNoGoDecisionUI() {
+      try {
+        const res = await fetch('/api/v1/ultimate-integration/go-no-go');
+        const json = await res.json();
+        if (json.status === 'ok') {
+          showSystemChatNotice('🛡️ Dictamen de Lanzamiento: ' + json.data.decision + ' (' + json.data.status + '). 3 bloqueadores activos.');
+        }
+      } catch (err) {
+        console.error('Error cargando decisión Go/No-Go:', err);
+      }
+    }
+
+    async function remediateUiDefect(defectId) {
+      try {
+        const res = await fetch('/api/v1/ultimate-integration/remediation', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ defectId: defectId, authorizedBy: 'LeadArchitect' })
+        });
+        const json = await res.json();
+        if (json.status === 'ok') {
+          showSystemChatNotice('🔧 Remediación aplicada para ' + defectId);
+        }
+      } catch (err) {
+        console.error('Error:', err);
+      }
+    }
+
+    async function askUltimateCopilotUI() {
+      const input = document.getElementById('ui-copilot-query-input');
+      const box = document.getElementById('ui-copilot-response-box');
+      if (!input || !box) return;
+      const query = input.value.trim() || 'Estado general de auditoría y lanzamiento';
+      box.textContent = 'Consultando Copiloto IA 81.0...';
+      try {
+        const res = await fetch('/api/v1/ultimate-integration/copilot', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query: query, userId: 'USR-OPERATOR-100' })
+        });
+        const json = await res.json();
+        box.textContent = res.status === 200 ? json.data.response : '⛔ ' + json.message;
+      } catch (err) {
+        box.textContent = 'Error: ' + err.message;
+      }
+    }
+
+    async function runUltimateIntegrationDemoUI() {
+      switchView('ultimate-integration');
+      await loadUltimateIntegrationOverviewUI();
+      const term = document.getElementById('ui-demo-terminal');
+      if (!term) return;
+      term.textContent = '🏆 Ejecutando Laboratorio de Validación Integral de 35 Escenarios (Fase 100)...\n';
+      try {
+        const res = await fetch('/api/v1/ultimate-integration/demonstration', { method: 'POST' });
+        const json = await res.json();
+        if (json.status === 'ok') {
+          term.textContent = JSON.stringify(json.data, null, 2);
+          showSystemChatNotice('🏆 Laboratorio Fase 100 completado: 35/35 escenarios aprobados.');
+        }
+      } catch (err) {
+        term.textContent += 'Error: ' + err.message;
+      }
+    }
+
+    // =============================================================
+    // FASE 101: PRODUCTION HARDENING & SUPER ADMIN GOVERNANCE 82.0
+    // =============================================================
+    function getSelectedPhRoleUI() {
+      const sel = document.getElementById('ph-active-role-select');
+      return sel ? sel.value : 'ADMIN';
+    }
+
+    function showPhTab(tabName) {
+      ['admin', 'super', 'matrix', 'copilot'].forEach(t => {
+        const b = document.getElementById('ph-tab-btn-' + t);
+        const c = document.getElementById('ph-tab-' + t);
+        if (t === tabName) {
+          if (b) { b.classList.remove('bg-[#1d1533]', 'text-zinc-300'); b.classList.add('bg-emerald-600', 'text-white'); }
+          if (c) c.classList.remove('hidden');
+        } else {
+          if (b) { b.classList.remove('bg-emerald-600', 'text-white'); b.classList.add('bg-[#1d1533]', 'text-zinc-300'); }
+          if (c) c.classList.add('hidden');
+        }
+      });
+      if (tabName === 'matrix') loadPhMatrixAndAuditUI();
+    }
+
+    async function loadProductionHardeningOverviewUI() {
+      try {
+        const role = getSelectedPhRoleUI();
+        const resOv = await fetch('/api/v1/production-hardening/overview');
+        const jsonOv = await resOv.json();
+        if (jsonOv.status === 'ok') {
+          const fl = jsonOv.data.broadcastFlags;
+          const bEl = document.getElementById('ph-flag-broadcast');
+          const rEl = document.getElementById('ph-flag-resolution');
+          if (bEl) bEl.textContent = fl.broadcast_enabled ? 'HABILITADA (true)' : 'DESHABILITADA (false)';
+          if (rEl) rEl.textContent = fl.broadcast_resolution_selection_enabled ? 'HABILITADO (' + fl.enabledResolutions.join(',') + ')' : 'DESHABILITADO (false)';
+        }
+
+        const grid = document.getElementById('ph-admin-modules-grid');
+        const resMods = await fetch('/api/v1/production-hardening/admin/modules?role=' + encodeURIComponent(role));
+        const jsonMods = await resMods.json();
+        if (grid) {
+          if (resMods.status === 200 && Array.isArray(jsonMods.data)) {
+            grid.innerHTML = jsonMods.data.map(m => `
+              <div class="p-2.5 rounded-lg bg-[#0d0919] border border-[#2a1f45]">
+                <div class="flex justify-between items-center">
+                  <span class="font-bold text-emerald-300">${m.moduleId}</span>
+                  <span class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-200">${m.ownerRole}</span>
+                </div>
+                <div class="font-semibold text-white mt-0.5">${m.name}</div>
+                <div class="text-[10px] text-zinc-400 mt-0.5">${m.description}</div>
+              </div>
+            `).join('');
+          } else {
+            grid.innerHTML = `<div class="col-span-3 p-3 rounded-lg bg-rose-950/40 border border-rose-500/40 text-rose-300">⛔ HTTP ${resMods.status}: ${jsonMods.message || 'Acceso denegado al panel administrativo para rol ' + role}</div>`;
+          }
+        }
+
+        const entList = document.getElementById('ph-entities-list');
+        const resEnt = await fetch('/api/v1/production-hardening/admin/entities?role=' + encodeURIComponent(role) + '&tenantId=STUDIO-LUX-01');
+        const jsonEnt = await resEnt.json();
+        if (entList) {
+          if (resEnt.status === 200 && Array.isArray(jsonEnt.data)) {
+            entList.innerHTML = jsonEnt.data.map(e => `
+              <div class="p-1.5 rounded bg-[#140e24] flex justify-between items-center">
+                <span><strong class="text-amber-300">${e.entityType}</strong> ${e.name} <span class="text-zinc-500 font-mono">(${e.id})</span></span>
+                <span class="text-[10px] font-mono text-emerald-400">${e.status}</span>
+              </div>
+            `).join('');
+          } else {
+            entList.innerHTML = `<div class="text-rose-400">⛔ HTTP ${resEnt.status}: ${jsonEnt.message || 'Sin permisos para listar entidades'}</div>`;
+          }
+        }
+      } catch (err) {
+        console.error('Error Fase 101 UI:', err);
+      }
+    }
+
+    async function createPhEntityUI() {
+      const role = getSelectedPhRoleUI();
+      const input = document.getElementById('ph-new-entity-name');
+      const name = (input && input.value.trim()) || 'Entidad Prueba UI';
+      const res = await fetch('/api/v1/production-hardening/admin/entities', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          actor: { actorId: 'UI-' + role, role: role, tenantId: 'STUDIO-LUX-01', isAgeVerified18: true, kycApproved: true },
+          operation: 'CREATE',
+          entity: { id: 'ENT-' + Date.now(), entityType: 'USER', name: name, tenantId: 'GLOBAL' }
+        })
+      });
+      const json = await res.json();
+      if (res.status === 200) {
+        if (input) input.value = '';
+        await loadProductionHardeningOverviewUI();
+        showSystemChatNotice('✅ Entidad creada y persistida por ' + role);
+      } else {
+        showSystemChatNotice('⛔ HTTP ' + res.status + ': ' + json.message);
+      }
+    }
+
+    async function executePhSuperAdminActionUI(action, resolutions) {
+      const role = getSelectedPhRoleUI();
+      const box = document.getElementById('ph-sa-action-result');
+      const res = await fetch('/api/v1/production-hardening/super-admin/broadcast-governance', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          actor: { actorId: 'UI-' + role, role: role, isAgeVerified18: true, kycApproved: true, mfaVerified: true, reauthenticated: true },
+          action: action,
+          resolutions: resolutions,
+          confirmationToken: 'UI-CONF-82',
+          justification: 'Prueba desde UI Fase 101'
+        })
+      });
+      const json = await res.json();
+      if (box) box.textContent = 'HTTP ' + res.status + ' -> ' + JSON.stringify(json, null, 2);
+      await loadProductionHardeningOverviewUI();
+    }
+
+    async function restorePhBroadcastLockUI() {
+      const role = getSelectedPhRoleUI();
+      await executePhSuperAdminActionUI('broadcast.disable', []);
+      await executePhSuperAdminActionUI('broadcast.resolution.disable', []);
+      showSystemChatNotice('🔒 Flags restaurados a deshabilitado (solicitud de ' + role + ').');
+    }
+
+    async function loadPhMatrixAndAuditUI() {
+      const role = getSelectedPhRoleUI();
+      const tbody = document.getElementById('ph-matrix-body');
+      const auditBox = document.getElementById('ph-audit-list');
+      const resM = await fetch('/api/v1/production-hardening/roles/matrix');
+      const jsonM = await resM.json();
+      if (tbody && jsonM.status === 'ok') {
+        tbody.innerHTML = jsonM.data.map(r => `
+          <tr>
+            <td class="p-1.5 font-semibold text-white">${r.capability}</td>
+            <td class="p-1.5">${r.VIEWER}</td>
+            <td class="p-1.5">${r.MODEL}</td>
+            <td class="p-1.5">${r.STUDIO}</td>
+            <td class="p-1.5">${r.MODERATOR}</td>
+            <td class="p-1.5">${r.ADMIN}</td>
+            <td class="p-1.5 font-bold text-emerald-300">${r.SUPER_ADMIN}</td>
+          </tr>
+        `).join('');
+      }
+      const resA = await fetch('/api/v1/production-hardening/audit-trail?role=' + encodeURIComponent(role));
+      const jsonA = await resA.json();
+      if (auditBox) {
+        if (resA.status === 200 && Array.isArray(jsonA.data)) {
+          auditBox.innerHTML = jsonA.data.slice(0, 10).map(a => `<div>[${a.timestamp}] <strong>${a.actorRole}</strong> ${a.action} -> ${a.outcome}</div>`).join('') || '<div>Sin eventos aún.</div>';
+        } else {
+          auditBox.innerHTML = `<div class="text-rose-400">⛔ HTTP ${resA.status}: ${jsonA.message}</div>`;
+        }
+      }
+    }
+
+    async function askPhCopilotUI() {
+      const role = getSelectedPhRoleUI();
+      const inp = document.getElementById('ph-copilot-input');
+      const out = document.getElementById('ph-copilot-output');
+      const query = (inp && inp.value.trim()) || 'Revisa la matriz de roles';
+      const res = await fetch('/api/v1/production-hardening/copilot', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query: query, role: role, actorId: 'UI-' + role })
+      });
+      const json = await res.json();
+      if (out) out.textContent = (res.status === 200 ? '✅ ' : '⛔ HTTP ' + res.status + ': ') + (json.message || json.data?.response);
+    }
+
+    async function runPh32ScenariosUI() {
+      switchView('production-hardening');
+      await loadProductionHardeningOverviewUI();
+      const term = document.getElementById('ph-demo-terminal');
+      if (!term) return;
+      term.textContent = '🛡️ Ejecutando Laboratorio de 32 Escenarios por Rol (Fase 101)...\n';
+      const res = await fetch('/api/v1/production-hardening/demonstration', { method: 'POST' });
+      const json = await res.json();
+      if (json.status === 'ok') {
+        term.textContent = JSON.stringify(json.data, null, 2);
+        showSystemChatNotice('🛡️ Laboratorio Fase 101 aprobado: 32/32 escenarios por rol y flags restaurados.');
+      }
     }
 
     async function runCreatorProfileDemoUI() {

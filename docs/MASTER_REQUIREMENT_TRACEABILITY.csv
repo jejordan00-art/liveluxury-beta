@@ -1,0 +1,14 @@
+ReqID,Module,Category,RequirementDescription,ImplementationFile,TestReference,VerificationStatus,ComplianceRule
+REQ-001,Auth,Security,Verificación de edad 18+ obligatoria antes de acceder a contenido adulto,apps/api/src/auth/age-gate.ts,main.test.ts,PASSED,Adult Compliance
+REQ-002,Ledger,Finance,Inmutabilidad contable con firma SHA-256 e idempotencia estricta,apps/api/src/revenue-assurance/revenue-assurance-engine.ts,revenue-assurance-engine.test.ts,PASSED,Rule 7
+REQ-003,Streaming,Media,Tope máximo de resolución de transmisión fijado en 1920x1080 (1080p),apps/api/src/creator-studio-ops/creator-studio-ops-engine.ts,creator-studio-ops-engine.test.ts,PASSED,Max 1080p Policy
+REQ-004,Streaming,Safety,Emisión en vivo preventivamente deshabilitada en backend (HTTP 403),apps/api/src/creator-studio-ops/creator-studio-ops-engine.ts,creator-studio-ops-engine.test.ts,PASSED,Phase 95 Safety
+REQ-005,Studio,UX,Navegación limpia de marca LiveLuxury a Inicio (#view-discover o #view-landing),platform_showcase.html,browser_e2e,PASSED,P0 Usability
+REQ-006,Player,UX,Mini-player flotante minimizable con cierre automático ante revocación,platform_showcase.html,live-room-experience-engine.test.ts,PASSED,Phase 96 Controls
+REQ-007,Commerce,Finance,Prevención de doble clic en propinas y regalos con clave de idempotencia,apps/api/src/room-commerce/room-commerce-engine.ts,room-commerce-engine.test.ts,PASSED,Anti-Double-Debit
+REQ-008,Widgets,UI,Editor visual de sala drag-and-drop con rejilla de 20px y sanitización anti-XSS,apps/api/src/interaction-studio/interaction-studio-engine.ts,interaction-studio-engine.test.ts,PASSED,Anti-XSS Policy
+REQ-009,Profiles,Privacy,Separación criptográfica de identidad legal y perfil artístico @username,apps/api/src/creator-profile/creator-profile-engine.ts,creator-profile-engine.test.ts,PASSED,PII Vault Isolation
+REQ-010,DAM,Media,Inspección nativa de magic bytes y eliminación de metadatos GPS/EXIF,apps/api/src/creator-media-dam/creator-media-dam-engine.ts,creator-media-dam-engine.test.ts,PASSED,GDPR Privacy
+REQ-011,Legal,Consent,Consentimiento explícito de co-participantes con revocación instantánea en 1 clic,apps/api/src/identity-consent/identity-consent-engine.ts,identity-consent-engine.test.ts,PASSED,Co-Performer Rights
+REQ-012,Mobile,UX,Viewport responsive en 390x844 sin desbordamiento horizontal (0px overflow),platform_showcase.html,browser_e2e_mobile,PASSED,Mobile First AA
+REQ-013,Launch,Governance,Decisión ejecutiva Go/No-Go bloqueada (NOT READY FOR PRODUCTION) por Regla 7,apps/api/src/ultimate-integration/ultimate-integration-engine.ts,ultimate-integration-engine.test.ts,PASSED,Rule 7 SSOT

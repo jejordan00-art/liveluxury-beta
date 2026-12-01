@@ -1,0 +1,7 @@
+ActionID,RequiredRole,MFA_Required,Reauth_Required,InitialState,MaxResolutionCap,Audited,FinalRestoredState
+broadcast.enable,SUPER_ADMIN,YES,YES,false,1920x1080,YES,false
+broadcast.disable,SUPER_ADMIN,YES,YES,false,1920x1080,YES,false
+broadcast.resolution.enable,SUPER_ADMIN,YES,YES,false,1920x1080,YES,false
+broadcast.resolution.disable,SUPER_ADMIN,YES,YES,false,1920x1080,YES,false
+broadcast.quality_profile.enable,SUPER_ADMIN,YES,YES,false,1920x1080,YES,false
+broadcast.quality_profile.disable,SUPER_ADMIN,YES,YES,false,1920x1080,YES,false

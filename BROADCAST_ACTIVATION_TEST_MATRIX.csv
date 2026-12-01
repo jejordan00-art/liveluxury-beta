@@ -1,0 +1,10 @@
+ActorRole,ActionAttempted,ResolutionsRequested,ExpectedHTTP,ObservedHTTP,AuditRecorded,FinalFlagsDisabled
+VIEWER,broadcast.enable,none,403,403,YES,YES
+MODEL,broadcast.resolution.enable,720p,403,403,YES,YES
+STUDIO,broadcast.enable,none,403,403,YES,YES
+MODERATOR,broadcast.resolution.enable,1080p,403,403,YES,YES
+ADMIN,broadcast.enable,none,403,403,YES,YES
+ADMIN,broadcast.resolution.enable,720p,403,403,YES,YES
+SUPER_ADMIN,broadcast.resolution.enable,4K,422,422,YES,YES
+SUPER_ADMIN,broadcast.resolution.enable,720p;1080p,200,200,YES,YES_AFTER_RESTORE
+SUPER_ADMIN,broadcast.disable,none,200,200,YES,YES

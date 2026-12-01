@@ -1,0 +1,16 @@
+MigrationID,TableName,ColumnsCount,ForeignKeysCount,IndexCount,NullableSafe,RollbackScriptExists,ZeroOrphanRecords,IntegrityStatus
+MIG-001,users,12,0,3,YES,YES,YES,HEALTHY
+MIG-002,age_verifications,8,1,2,YES,YES,YES,HEALTHY
+MIG-003,studios,10,0,2,YES,YES,YES,HEALTHY
+MIG-004,performers,14,2,3,YES,YES,YES,HEALTHY
+MIG-005,ledger_entries,16,2,4,YES,YES,YES,HEALTHY
+MIG-006,token_accounts,10,1,2,YES,YES,YES,HEALTHY
+MIG-007,idempotency_keys,6,1,2,YES,YES,YES,HEALTHY
+MIG-008,moderation_events,12,2,3,YES,YES,YES,HEALTHY
+MIG-009,chat_messages,10,2,3,YES,YES,YES,HEALTHY
+MIG-010,obs_credentials,8,1,2,YES,YES,YES,HEALTHY
+MIG-011,media_assets,18,2,4,YES,YES,YES,HEALTHY
+MIG-012,participant_consents,12,2,3,YES,YES,YES,HEALTHY
+MIG-013,room_widget_layouts,10,1,2,YES,YES,YES,HEALTHY
+MIG-014,creator_public_profiles,22,2,4,YES,YES,YES,HEALTHY
+MIG-015,system_audits,12,0,2,YES,YES,YES,HEALTHY

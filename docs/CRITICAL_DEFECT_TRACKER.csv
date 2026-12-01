@@ -1,0 +1,5 @@
+DefectID,Severity,Category,Description,Remediation,Status
+DEF-101-001,CRITICAL,RBAC,Falta de separacion explicita entre ADMIN y SUPER_ADMIN para activacion de emision/resolucion,Implementado ProductionHardeningSuperAdminEngine 82.0 con bloqueo 403 para ADMIN,IMPLEMENTADO_Y_VERIFICADO
+DEF-101-002,HIGH,ADMIN_UI,Panel administrativo fragmentado sin vista unificada de los 12 modulos,Creada vista #view-production-hardening con registro centralizado y CRUD real,IMPLEMENTADO_Y_VERIFICADO
+BLK-79-001,CRITICAL,FINANCE,Pagos comerciales reales no aprobados (Regla 7),Mantenido bloqueo Sandbox estricto,BLOQUEADO
+BLK-95-001,HIGH,STREAMING,Emisiones en vivo deshabilitadas preventivamente,Mantenido broadcast_enabled=false al cierre,DESHABILITADO_INTENCIONALMENTE

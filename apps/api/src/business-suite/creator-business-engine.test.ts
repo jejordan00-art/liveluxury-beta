@@ -93,6 +93,7 @@ describe('Fase 35: AI Creator Business Suite 16.0', () => {
       concept: 'Mantenimiento preventivo de softbox',
       amountUsd: 20.0,
       category: 'ILUMINACION_ESTUDIO',
+      date: '2026-11-20',
     });
 
     assert.strictEqual(res.success, true);

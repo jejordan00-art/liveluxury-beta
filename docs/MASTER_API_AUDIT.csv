@@ -1,0 +1,21 @@
+EndpointPath,HttpMethod,PhaseOwner,AuthRequired,RbacRole,RateLimitTier,InputSchemaValidation,DocumentedCodes,SecurityStatus
+/api/v1/ultimate-integration/overview,GET,Fase 100,NO,NONE,STANDARD,YES,200;401;500,SECURED
+/api/v1/ultimate-integration/audit/modules,GET,Fase 100,NO,NONE,STANDARD,YES,200;401;500,SECURED
+/api/v1/ultimate-integration/audit/buttons,GET,Fase 100,NO,NONE,STANDARD,YES,200;401;500,SECURED
+/api/v1/ultimate-integration/audit/forms,GET,Fase 100,NO,NONE,STANDARD,YES,200;401;500,SECURED
+/api/v1/ultimate-integration/audit/apis,GET,Fase 100,NO,NONE,STANDARD,YES,200;401;500,SECURED
+/api/v1/ultimate-integration/audit/defects,GET,Fase 100,NO,NONE,STANDARD,YES,200;401;500,SECURED
+/api/v1/ultimate-integration/remediation,POST,Fase 100,YES,ADMIN,HIGH_STRICT,YES,200;400;401;403;500,SECURED
+/api/v1/ultimate-integration/copilot,POST,Fase 100,YES,USER,STANDARD,YES,200;400;401;403;500,SECURED
+/api/v1/ultimate-integration/go-no-go,GET,Fase 100,NO,NONE,STANDARD,YES,200;401;500,SECURED
+/api/v1/ultimate-integration/demonstration,POST,Fase 100,NO,NONE,STANDARD,YES,200;400;500,SECURED
+/api/v1/creator-profile/me,GET,Fase 99,YES,MODEL,STANDARD,YES,200;401;403;404,SECURED
+/api/v1/creator-profile/me,PATCH,Fase 99,YES,MODEL,HIGH_STRICT,YES,200;400;401;403;409;422,SECURED
+/api/v1/creator-profile/public,GET,Fase 99,NO,NONE,STANDARD,YES,200;403;404,SECURED
+/api/v1/interaction-studio/layouts,GET,Fase 98,YES,MODEL,STANDARD,YES,200;401;500,SECURED
+/api/v1/interaction-studio/layouts,POST,Fase 98,YES,MODEL,HIGH_STRICT,YES,200;400;401;422,SECURED
+/api/v1/room-commerce/wallet,GET,Fase 97,YES,USER,HIGH_STRICT,YES,200;401;403,SECURED
+/api/v1/room-commerce/tips,POST,Fase 97,YES,USER,FINANCIAL_IDEMPOTENT,YES,200;400;401;402;409,SECURED
+/api/v1/live-room-experience/session,GET,Fase 96,YES,USER,STANDARD,YES,200;401;403,SECURED
+/api/v1/creator-studio-ops/probes,GET,Fase 95,YES,MODEL,STANDARD,YES,200;401;500,SECURED
+/api/v1/creator-studio-ops/broadcast/start,POST,Fase 95,YES,MODEL,HIGH_STRICT,YES,403,BLOCKED_INTENTIONAL

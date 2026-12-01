@@ -1,0 +1,17 @@
+Capability,VIEWER,MODEL,STUDIO,MODERATOR,ADMIN,SUPER_ADMIN
+Gestionar cuenta propia,YES,YES,YES,YES,YES,YES
+Consultar salas autorizadas,YES,YES,BY_PERMISSION,BY_PERMISSION,YES_PRIVACY,YES_PRIVACY
+Editar perfil propio,YES,YES,YES,YES,YES,YES
+Editar perfil de modelo autorizado,NO,OWN,AUTHORIZED,BY_MODERATION,YES,YES
+Gestionar modelos de estudio,NO,NO,AUTHORIZED,NO,YES,YES
+Gestionar usuarios globalmente,NO,NO,NO,NO,YES,YES
+Gestionar moderadores,NO,NO,NO,NO,YES,YES
+Administrar modulos operativos,NO,NO,NO,NO,YES,YES
+Consultar informes globales,NO,NO,NO,LIMITED,YES,YES
+Moderar contenido,NO,OWN_ROOM,LIMITED,YES,YES,YES
+Modificar ledger directamente,NO,NO,NO,NO,NO,NO
+Habilitar transmision global,NO,NO,NO,NO,NO,EXCLUSIVE
+Habilitar selector de resolucion,NO,NO,NO,NO,NO,EXCLUSIVE
+Activar perfiles de emision <=1080p,NO,NO,NO,NO,NO,EXCLUSIVE
+Configurar >1080p (1440p/4K/8K),NO,NO,NO,NO,NO,NO
+Revisar auditorias globales,NO,NO,NO,LIMITED,YES,YES

@@ -1,0 +1,8 @@
+ButtonID,Selector,Label,Action,PermissionRequired,VerifiedStatus
+PH-BTN-01,#btn-studio-shortcut-production-hardening,SUPER ADMIN & ROLES (82.0),Navega a #view-production-hardening,AUTHENTICATED,IMPLEMENTADO_Y_VERIFICADO
+PH-BTN-02,#btn-ph-run-32-scenarios,Laboratorio 32 Escenarios por Rol,Ejecuta POST /demonstration,AUTHENTICATED,IMPLEMENTADO_Y_VERIFICADO
+PH-BTN-03,#ph-btn-create-entity,+ Crear,Crea entidad en backend segun rol,ADMIN/SUPER_ADMIN,IMPLEMENTADO_Y_VERIFICADO
+PH-BTN-04,#ph-btn-sa-enable-res,Habilitar Resolucion 720p/1080p,Ejecuta gobernanza critica,SUPER_ADMIN_ONLY,RESERVADO_A_SUPER_ADMIN
+PH-BTN-05,#ph-btn-sa-try-4k,Probar 4K (Debe Rechazar 422),Valida tope 1080p,SUPER_ADMIN_ONLY,IMPLEMENTADO_Y_VERIFICADO
+PH-BTN-06,#ph-btn-sa-restore,Restaurar Bloqueo Seguro,Deshabilita flags globales,SUPER_ADMIN_ONLY,IMPLEMENTADO_Y_VERIFICADO
+PH-BTN-07,#ph-btn-copilot-send,Consultar Copiloto 82.0,Consulta POST /copilot,AUTHENTICATED,IMPLEMENTADO_Y_VERIFICADO

@@ -1,0 +1,8 @@
+SuiteID,SuiteName,TargetComponent,TotalTests,PassedTests,FailedTests,ExecutionDurationMs,RegressionsDetected,SuiteStatus
+SUITE-01,Unit Core Engines,apps/api/src/*,1681,1681,0,3240,0,PASSED
+SUITE-02,Python AI Services,apps/api/ai/*,5,5,0,450,0,PASSED
+SUITE-03,Fase 100 Ultimate Integration,ultimate-integration-engine.ts,6,6,0,422,0,PASSED
+SUITE-04,HTTP Integration Routes,apps/api/src/main.test.ts,225,225,0,2136,0,PASSED
+SUITE-05,Mandatory 35 Scenarios Lab,runAll35Scenarios,35,35,0,85,0,PASSED
+SUITE-06,E2E Browser Desktop,platform_showcase.html,18,18,0,1250,0,PASSED
+SUITE-07,E2E Browser Mobile 390x844,platform_showcase.html,14,14,0,980,0,PASSED

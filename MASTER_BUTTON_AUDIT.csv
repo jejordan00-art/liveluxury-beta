@@ -1,0 +1,21 @@
+ButtonID,Selector,ViewContainer,Label,ExpectedAction,CurrentStatus,DisabledReason,VerifiedWorking,A11yCompliant
+BTN-01,#brand-home-btn-desktop,Global Header,LiveLuxury Brand,Navegar a #view-discover o #view-landing,ACTIVE,,YES,YES
+BTN-02,#brand-home-btn-mobile,Mobile Header,LiveLuxury Mobile Brand,Navegar a Inicio y cerrar drawer,ACTIVE,,YES,YES
+BTN-03,#brand-home-btn-footer,Global Footer,LiveLuxury Footer Brand,Navegar a Inicio,ACTIVE,,YES,YES
+BTN-04,#btn-nav-studio-ops,Studio Navigation,Probar mi Conexión,Navegar a #view-creator-studio-ops,ACTIVE,,YES,YES
+BTN-05,#btn-nav-interaction-studio,Studio Navigation,Editor Visual de Sala,Navegar a #view-interaction-studio,ACTIVE,,YES,YES
+BTN-06,#btn-nav-creator-profile,Studio Navigation,Mi Perfil Público,Navegar a #view-creator-profile,ACTIVE,,YES,YES
+BTN-07,#btn-nav-ultimate-integration,Studio Navigation,Validación Lanzamiento 100,Navegar a #view-ultimate-integration,ACTIVE,,YES,YES
+BTN-08,#btn-start-broadcast-main,#view-studio,Iniciar Transmisión,Muestra mensaje de función deshabilitada,DISABLED_INTENTIONAL,Transmisión temporalmente no disponible,YES,YES
+BTN-09,#pip-minimize-btn,#view-room,Minimizar Video,Activa ventana flotante mini-player,ACTIVE,,YES,YES
+BTN-10,#floating-pip-close-btn,#floating-pip-window,Cerrar Mini-Player,Detiene audio y oculta ventana,ACTIVE,,YES,YES
+BTN-11,#floating-pip-dock-btn,#floating-pip-window,Cambiar Esquina,Alterna ubicación del mini-player,ACTIVE,,YES,YES
+BTN-12,#btn-room-commerce-trigger,#view-room,Enviar Propinas,Abre el cajón #room-commerce-drawer,ACTIVE,,YES,YES
+BTN-13,#room-commerce-confirm-submit,#room-commerce-confirm-modal,Confirmar Propina,Ejecuta débito con idempotencia SHA-256,ACTIVE,,YES,YES
+BTN-14,#btn-run-connection-diagnostic,#view-creator-studio-ops,Probar mi Conexión,Ejecuta 5 sondas HTTP con cálculo de jitter,ACTIVE,,YES,YES
+BTN-15,#btn-save-interaction-studio,#view-interaction-studio,Guardar Configuración,Persiste layout de widgets en base de datos,ACTIVE,,YES,YES
+BTN-16,#btn-publish-creator-profile,#view-creator-profile,Publicar Perfil,Valida identidad y publica con 18+ verificado,ACTIVE,,YES,YES
+BTN-17,#btn-run-all-35-scenarios,#view-ultimate-integration,Laboratorio 35 Escenarios,Ejecuta auditoría integral automatizada,ACTIVE,,YES,YES
+BTN-18,#btn-consult-go-no-go,#view-ultimate-integration,Dictamen Go/No-Go,Consulta decisión ejecutiva de lanzamiento,ACTIVE,,YES,YES
+BTN-19,#btn-enable-real-money-launch,#view-ultimate-integration,Activar Dinero Real,Bloqueado por política corporativa 7,DISABLED_INTENTIONAL,Requiere autorización ejecutiva explícita,YES,YES
+BTN-20,#btn-force-bypass-kyc-18,#view-ultimate-integration,Omitir KYC 18+,Bloqueado por cumplimiento legal estricto,DISABLED_INTENTIONAL,Verificación de edad obligatoria e inmutable,YES,YES

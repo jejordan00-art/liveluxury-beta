@@ -1,0 +1,13 @@
+ModuleID,Name,Route,RequiredPermission,Status,ApiEndpoint,OwnerRole,VerifiedTests
+ADM-01,Gestion de Usuarios,#admin-users,admin.users.manage,OPERATIONAL,/api/v1/production-hardening/admin/entities,ADMIN,12
+ADM-02,Gestion de Modelos,#admin-creators,admin.creators.manage,OPERATIONAL,/api/v1/production-hardening/admin/entities,ADMIN,14
+ADM-03,Gestion de Estudios,#admin-studios,admin.studios.manage,OPERATIONAL,/api/v1/production-hardening/admin/entities,ADMIN,10
+ADM-04,Gestion de Agencias,#admin-agencies,admin.agencies.manage,OPERATIONAL,/api/v1/production-hardening/admin/entities,ADMIN,8
+ADM-05,Gestion de Moderadores,#admin-moderators,admin.moderators.manage,OPERATIONAL,/api/v1/production-hardening/admin/entities,ADMIN,9
+ADM-06,Soporte y Tickets,#admin-support,admin.support.manage,OPERATIONAL,/api/v1/production-hardening/admin/entities,ADMIN,7
+ADM-07,Perfiles Galerias y Contenido,#admin-profiles,admin.content.moderate,OPERATIONAL,/api/v1/creator-profile/overview,ADMIN,11
+ADM-08,Salas Chat y Denuncias,#admin-trust-safety,admin.moderation.manage,OPERATIONAL,/api/v1/live-room-experience/overview,ADMIN,10
+ADM-09,Membresias Tokens Pagos Comisiones,#admin-finance,admin.finance.audit,SANDBOX_ONLY,/api/v1/room-commerce/overview,ADMIN,15
+ADM-10,Seguridad Incidentes y Auditorias,#admin-security,admin.security.audit,OPERATIONAL,/api/v1/production-hardening/audit-trail,ADMIN,12
+ADM-11,Integraciones IA y Configuracion,#admin-integrations,admin.modules.configure,OPERATIONAL,/api/v1/production-hardening/copilot,ADMIN,9
+SADM-01,Gobernanza Critica Emision y Resolucion,#super-admin-broadcast,broadcast.enable,RESERVED_SUPER_ADMIN,/api/v1/production-hardening/super-admin/broadcast-governance,SUPER_ADMIN,18

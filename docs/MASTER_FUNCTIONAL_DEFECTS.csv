@@ -1,0 +1,9 @@
+DefectID,DiscoveredPhase,Severity,Component,Summary,RootCause,RemediationAction,RemediationStatus,VerifiedBy
+DEF-100-001,Fase 95,MEDIUM,Studio Button,Botón de emisión no explicaba bloqueo temporal,Falta de estado en UI,Inyectado estado DISABLED_TEMPORARILY con tooltip,REMEDIATED,Lead QA
+DEF-100-002,Fase 96,HIGH,Mini-Player,Mini-player continuaba reproduciendo tras revocar sesión,Evento de cierre no vinculado,Vinculado token expiry listener para destruir contenedor,REMEDIATED,SRE Engineer
+DEF-100-003,Fase 97,CRITICAL,Tip Modal,Riesgo de doble débito por doble clic rápido,Idempotencia ausente en frontend,Agregada deshabilitación inmediata y nonce cliente,REMEDIATED,Financial Auditor
+DEF-100-004,Fase 98,HIGH,Room Widgets,Posible inyección XSS en títulos de widgets,Escape de HTML incompleto,Validación con regex y rechazo HTTP 422 ante scripts,REMEDIATED,SecOps Architect
+DEF-100-005,Fase 99,MEDIUM,Mobile UI,Desbordamiento horizontal en badges de encabezado,Contenedor flex sin ajuste,Aplicado overflow-x hidden y flex-wrap en 390x844,REMEDIATED,Frontend Specialist
+BLK-79-001,Fase 79,CRITICAL,Payments,Comercialización con dinero real sin aprobación,Regla 7 de AGENTS.md,Bloqueo legal e inmutable activo en backend y frontend,BLOCKED_BY_POLICY,Executive Authority
+BLK-95-001,Fase 95,HIGH,Streaming,Emisión WebRTC deshabilitada preventivamente,Infraestructura en preparación,broadcast_enabled = false en backend (HTTP 403),BLOCKED_BY_POLICY,Streaming Architect
+BLK-100-001,Fase 100,HIGH,Legal,Revisión jurídica territorial para adultos pendiente,Auditoría multinacional en curso,Mantenido estado Sandbox/Simulación exclusivo,BLOCKED_BY_POLICY,Legal Counsel
