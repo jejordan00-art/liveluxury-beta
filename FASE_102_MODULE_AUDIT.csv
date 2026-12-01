@@ -1,0 +1,6 @@
+ModuleID,Modulo,Ruta,Frontend,Backend,API,Database,AdminPermission,SuperAdminPermission,CriticalAction,CRUD,Audit,Test,Result,FinalStatus
+ADM-01,Gestion de Usuarios,#view-enterprise-admin,OK,OK,/api/v1/enterprise-admin/entities,In-Memory/SSOT,admin.users.manage,YES,NO,R/C/U,YES,enterprise-admin-engine.test.ts,PASS,IMPLEMENTADO_Y_VERIFICADO
+ADM-02..11,Modulos Operativos Integrales,#view-enterprise-admin,OK,OK,/api/v1/enterprise-admin/dashboard,In-Memory/SSOT,admin.modules.*,YES,NO,R/C/U,YES,main.test.ts,PASS,IMPLEMENTADO_Y_VERIFICADO
+ADM-12,Editor Permisos Ordinarios,#ea-tab-perms,OK,OK,/api/v1/enterprise-admin/permissions/*,In-Memory/SSOT,admin.permissions.manage,YES,NO,R/C/U,YES,enterprise-admin-engine.test.ts,PASS,IMPLEMENTADO_Y_VERIFICADO
+ADM-13,Acciones Masivas Seguras,#ea-tab-entities,OK,OK,/api/v1/enterprise-admin/bulk,In-Memory/SSOT,admin.bulk.safe,YES,NO,U,YES,enterprise-admin-engine.test.ts,PASS,IMPLEMENTADO_Y_VERIFICADO
+SADM-01,Broadcast Control <=1080p,#view-production-hardening,OK,OK,/api/v1/production-hardening/super-admin/broadcast-governance,In-Memory/SSOT,NO,broadcast.*,YES,R/U,YES,main.test.ts,PASS,RESERVADO_A_SUPER_ADMIN

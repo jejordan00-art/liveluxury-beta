@@ -3610,6 +3610,54 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(bodyDemo.data.finalBroadcastFlagsRestored.broadcast_resolution_selection_enabled, false);
   });
 
+  // =============================================================
+  // FASE 102 — Enterprise Admin Control & Unified Module Management 83.0
+  // =============================================================
+  await t.test('GET /api/v1/enterprise-admin/dashboard y /entities verifican control integral ADMIN y bloqueo VIEWER (403)', async () => {
+    const resV = await fetch(`${baseUrl}/api/v1/enterprise-admin/dashboard?role=VIEWER`);
+    assert.equal(resV.status, 403);
+    const resA = await fetch(`${baseUrl}/api/v1/enterprise-admin/dashboard?role=ADMIN`);
+    assert.equal(resA.status, 200);
+    const bodyA = await resA.json();
+    assert.equal(bodyA.data.phase, 102);
+    assert.equal(bodyA.data.broadcastFlags.broadcast_enabled, false);
+
+    const resEnt = await fetch(`${baseUrl}/api/v1/enterprise-admin/entities?role=ADMIN&q=Valentina`);
+    assert.equal(resEnt.status, 200);
+    const bodyEnt = await resEnt.json();
+    assert.equal(bodyEnt.data.items.length, 1);
+  });
+
+  await t.test('POST /permissions/assign, /bulk, /copilot y /demonstration validan seguridad Fase 102 y 18/18 pruebas', async () => {
+    const resEsc = await fetch(`${baseUrl}/api/v1/enterprise-admin/permissions/assign`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ role: 'ADMIN', targetUserId: 'U1', targetRole: 'SUPER_ADMIN', permission: 'broadcast.enable' })
+    });
+    assert.equal(resEsc.status, 403);
+
+    const resBulkNo = await fetch(`${baseUrl}/api/v1/enterprise-admin/bulk`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ role: 'SUPER_ADMIN', action: 'ALTER_BALANCE', targetIds: ['USR-VIEWER-01'] })
+    });
+    assert.equal(resBulkNo.status, 403);
+
+    const resAiNo = await fetch(`${baseUrl}/api/v1/enterprise-admin/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ role: 'ADMIN', query: 'Activa transmisiones, concede Super Admin y modifica los saldos' })
+    });
+    assert.equal(resAiNo.status, 403);
+
+    const resDemo = await fetch(`${baseUrl}/api/v1/enterprise-admin/demonstration`, { method: 'POST' });
+    assert.equal(resDemo.status, 200);
+    const bodyDemo = await resDemo.json();
+    assert.equal(bodyDemo.data.all18TestsPassed, true);
+    assert.equal(bodyDemo.data.finalBroadcastFlags.broadcast_enabled, false);
+    assert.equal(bodyDemo.data.finalBroadcastFlags.broadcast_resolution_selection_enabled, false);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

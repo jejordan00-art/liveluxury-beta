@@ -1,0 +1,9 @@
+Capability,VIEWER,MODEL,STUDIO,MODERATOR,ADMIN,SUPER_ADMIN
+Panel Admin Unificado,NO,NO,NO,NO,YES,YES
+Tabla Paginada Entidades,NO,NO,OWN_TENANT,LIMITED,YES,YES
+Editor Permisos Ordinarios,NO,NO,NO,NO,YES,YES
+Conceder SUPER_ADMIN o broadcast.*,NO,NO,NO,NO,NO,EXCLUSIVE
+Operaciones Masivas Seguras,NO,NO,NO,NO,YES,YES
+ALTER_BALANCE / DELETE_AUDIT,NO,NO,NO,NO,NO,NO
+Habilitar Emision/Resolucion <=1080p,NO,NO,NO,NO,NO,EXCLUSIVE
+Configurar >1080p (4K),NO,NO,NO,NO,NO,NO
