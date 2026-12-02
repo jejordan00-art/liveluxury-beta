@@ -168,6 +168,7 @@ import { SettlementSchedulingPayoutEngine, SettlementSchedulingHttpError } from 
 import { GlobalPaymentProvidersEngine, GlobalPaymentProvidersHttpError } from './global-payment-providers/global-payment-providers-engine.ts';
 import { IdentityOnboardingComplianceEngine, IdentityOnboardingHttpError } from './identity-onboarding/identity-onboarding-engine.ts';
 import { TrustSafetyModerationCenterEngine, TrustSafetyOpsHttpError, type TrustSafetyActorContext88 } from './trust-safety-ops/trust-safety-ops-engine.ts';
+import { RealtimeChatCommunicationEngine, CommunicationOpsHttpError, type CommunicationOpsActor89 } from './communication-ops/communication-ops-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -225,6 +226,7 @@ const settlementSchedulingEngine = SettlementSchedulingPayoutEngine.getInstance(
 const globalPaymentProvidersEngine = GlobalPaymentProvidersEngine.getInstance();
 const identityOnboardingEngine = IdentityOnboardingComplianceEngine.getInstance();
 const trustSafetyOpsEngine = TrustSafetyModerationCenterEngine.getInstance();
+const communicationOpsEngine = RealtimeChatCommunicationEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -11393,6 +11395,139 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
+      // 59.28 FASE 108 — Real-Time Chat & Communication Center 89.0
+      // -------------------------------------------------------------
+      if (pathname.startsWith('/api/v1/communication-ops/')) {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const actorFromReq = (bodyActor?: Partial<CommunicationOpsActor89>): CommunicationOpsActor89 => ({
+          userId: bodyActor?.userId || bodyActor?.actorId || (urlObj.searchParams.get('userId') || 'UI-ACTOR'),
+          role: (bodyActor?.role || (urlObj.searchParams.get('role') as any) || 'VIEWER'),
+          studioId: bodyActor?.studioId || bodyActor?.tenantId || urlObj.searchParams.get('studioId') || undefined,
+          roomId: bodyActor?.roomId || urlObj.searchParams.get('roomId') || undefined,
+          agencyId: bodyActor?.agencyId || urlObj.searchParams.get('agencyId') || undefined,
+          displayName: bodyActor?.displayName,
+          hasActiveMembership: bodyActor?.hasActiveMembership,
+          isAgeVerified18: true,
+          kycApproved: bodyActor?.kycApproved ?? true,
+        });
+        try {
+          if (pathname === '/api/v1/communication-ops/overview' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: communicationOpsEngine.getOverview(actorFromReq()) });
+            return;
+          }
+          if (pathname === '/api/v1/communication-ops/channels/open' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = communicationOpsEngine.openOrGetChannel(actorFromReq(body.actor || body), {
+              channelId: body.channelId,
+              kind: body.kind || 'PUBLIC_ROOM',
+              roomId: body.roomId,
+              targetUserId: body.targetUserId,
+              studioId: body.studioId,
+              agencyId: body.agencyId,
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/communication-ops/channels/respond' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = communicationOpsEngine.respondPrivateRequest(actorFromReq(body.actor || body), body.channelId, body.accept !== false);
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/communication-ops/messages' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = communicationOpsEngine.sendMessage(actorFromReq(body.actor || body), {
+              channelId: body.channelId,
+              content: body.content,
+              clientMsgId: body.clientMsgId,
+              replyToMessageId: body.replyToMessageId,
+              mentions: body.mentions,
+              targetLang: body.targetLang,
+              nowIso: body.nowIso,
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/communication-ops/history' && req.method === 'GET') {
+            const channelId = urlObj.searchParams.get('channelId') || 'pub-room-valeria';
+            const limit = Number(urlObj.searchParams.get('limit') || '50');
+            const offset = Number(urlObj.searchParams.get('offset') || '0');
+            sendJson(200, { status: 'ok', data: communicationOpsEngine.getHistory(actorFromReq(), channelId, { limit, offset }) });
+            return;
+          }
+          if (pathname === '/api/v1/communication-ops/reactions' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = communicationOpsEngine.addReaction(actorFromReq(body.actor || body), body.channelId, body.messageId, body.emoji || '❤️');
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/communication-ops/pin' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = communicationOpsEngine.pinMessage(actorFromReq(body.actor || body), body.channelId, body.messageId);
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/communication-ops/report' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = communicationOpsEngine.reportMessage(actorFromReq(body.actor || body), body.channelId, body.messageId, body.reason || '');
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/communication-ops/block-private' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = communicationOpsEngine.blockPrivateUser(actorFromReq(body.actor || body), body.targetUserId);
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/communication-ops/recharges/sandbox' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = communicationOpsEngine.recordSandboxRecharge(body.userId || 'UI-VIEWER', Number(body.tokens || 0), body.status || 'CONFIRMED', body.nowIso);
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/communication-ops/recharges/tiers' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = communicationOpsEngine.upsertRechargeTier(actorFromReq(body.actor || body), body.tier);
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/communication-ops/preferences' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = communicationOpsEngine.setAppearancePreferences(actorFromReq(body.actor || body), body.prefs || {});
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/communication-ops/notifications' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: communicationOpsEngine.getNotifications(actorFromReq()) });
+            return;
+          }
+          if (pathname === '/api/v1/communication-ops/presence' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = communicationOpsEngine.setPresenceAndTyping(actorFromReq(body.actor || body), body);
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/communication-ops/copilot' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = communicationOpsEngine.runCopilot(actorFromReq(body.actor || body), body.command || '');
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/communication-ops/demonstration' && req.method === 'POST') {
+            sendJson(200, { status: 'ok', data: communicationOpsEngine.runDemonstrationLab() });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof CommunicationOpsHttpError) {
+            sendJson(err.status, { status: 'error', code: err.code, message: err.message });
+            return;
+          }
+          sendJson(500, { status: 'error', code: 'COMMUNICATION_OPS_ERROR', message: err instanceof Error ? err.message : 'Error' });
+          return;
+        }
+      }
+
+      // -------------------------------------------------------------
       // 60. 404 No Encontrado
       // -------------------------------------------------------------
       // -------------------------------------------------------------
@@ -11411,6 +11546,49 @@ export async function bootstrap(customPort?: number) {
         code: 'INTERNAL_SERVER_ERROR',
         message: 'Ocurrió un error inesperado al procesar la solicitud.',
       });
+    }
+  });
+
+  server.on('upgrade', (req, socket) => {
+    try {
+      const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+      if (urlObj.pathname !== '/ws/chat-ops') {
+        socket.destroy();
+        return;
+      }
+      const userId = urlObj.searchParams.get('userId') || '';
+      const role = (urlObj.searchParams.get('role') || 'ANONYMOUS') as any;
+      const channelId = urlObj.searchParams.get('channelId') || 'pub-room-valeria';
+      const studioId = urlObj.searchParams.get('studioId') || undefined;
+      if (!userId || role === 'ANONYMOUS') {
+        socket.write('HTTP/1.1 403 Forbidden\r\n\r\n');
+        socket.destroy();
+        return;
+      }
+      const actor: CommunicationOpsActor89 = { userId, role, studioId, isAgeVerified18: true, kycApproved: true };
+      communicationOpsEngine.openOrGetChannel(actor, {
+        channelId,
+        kind: channelId.startsWith('sm-') ? 'STUDIO_MODEL' : channelId.startsWith('pm-') ? 'PRIVATE_MODEL_VIEWER' : 'PUBLIC_ROOM',
+        studioId,
+      });
+      communicationOpsEngine.wsBroker.acceptUpgrade(req, socket, userId, role, channelId, (_client, rawText) => {
+        try {
+          const parsed = JSON.parse(rawText);
+          if (parsed && typeof parsed.content === 'string') {
+            communicationOpsEngine.sendMessage(actor, {
+              channelId,
+              content: parsed.content,
+              clientMsgId: parsed.clientMsgId,
+              targetLang: parsed.targetLang,
+            });
+          }
+        } catch {
+          // Ignore malformed frame payload or send error ack if needed
+        }
+      });
+    } catch {
+      socket.write('HTTP/1.1 403 Forbidden\r\n\r\n');
+      socket.destroy();
     }
   });
 

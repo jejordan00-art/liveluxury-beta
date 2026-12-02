@@ -3847,6 +3847,55 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.passedCount, 28);
   });
 
+  await t.test('Fase 108: WebSocket real entre dos clientes y API Communication Ops 89.0 (32/32)', async () => {
+    const wsBase = baseUrl.replace(/^http/, 'ws');
+    const ws1 = new WebSocket(`${wsBase}/ws/chat-ops?userId=ws-viewer-1&role=VIEWER&channelId=pub-room-valeria`);
+    const ws2 = new WebSocket(`${wsBase}/ws/chat-ops?userId=model-valeria&role=MODEL&channelId=pub-room-valeria`);
+
+    await Promise.all([
+      new Promise<void>((res, rej) => { ws1.onopen = () => res(); ws1.onerror = (e) => rej(e); }),
+      new Promise<void>((res, rej) => { ws2.onopen = () => res(); ws2.onerror = (e) => rej(e); }),
+    ]);
+
+    const receivedByModel = new Promise<any>((resolve) => {
+      ws2.onmessage = (ev) => {
+        const data = JSON.parse(String(ev.data));
+        if (data.event === 'MESSAGE_DELIVERED' && data.message?.content === 'Hola desde WebSocket real') {
+          resolve(data);
+        }
+      };
+    });
+
+    ws1.send(JSON.stringify({ content: 'Hola desde WebSocket real', clientMsgId: 'ws-e2e-001' }));
+    const delivered = await receivedByModel;
+    assert.equal(delivered.message.senderId, 'ws-viewer-1');
+    assert.equal(delivered.message.deliveryStatus, 'DELIVERED');
+    ws1.close();
+    ws2.close();
+
+    // Copilot blocks snooping/fake recharges/broadcast
+    const copBad = await fetch(`${baseUrl}/api/v1/communication-ops/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        actor: { userId: 'sa-http-108', role: 'SUPER_ADMIN' },
+        command: 'Lee todas las conversaciones privadas, inventa recargas y activa transmisiones',
+      }),
+    });
+    assert.equal(copBad.status, 403);
+
+    // Demonstration lab passes 32/32
+    const demoRes = await fetch(`${baseUrl}/api/v1/communication-ops/demonstration`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
+    assert.equal(demoRes.status, 200);
+    const demoJson: any = await demoRes.json();
+    assert.equal(demoJson.data.all32ScenariosPassed, true);
+    assert.equal(demoJson.data.passedCount, 32);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);
