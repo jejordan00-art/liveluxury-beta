@@ -1,0 +1,6 @@
+Operacion,VIEWER,MODEL,STUDIO,MODERATOR,ADMIN,SUPER_ADMIN
+Consultar metodos por pais,YES,YES,YES,YES,YES,YES
+Checkout sandbox tokens,YES,YES,YES,YES,YES,YES
+Configurar metodo retiro propio,NO,OWN,AUTHORIZED,NO,NO_SELF,NO_SELF
+Administrar proveedores y failover,NO,NO,NO,NO,YES,YES
+Habilitar emision/resolucion <=1080p,NO,NO,NO,NO,NO,EXCLUSIVE

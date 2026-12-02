@@ -3723,6 +3723,45 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(bodyDemo.data.all27TestsPassed, true);
   });
 
+  // =============================================================
+  // FASE 105 — Global Payment Methods & Provider Integration 86.0
+  // =============================================================
+  await t.test('GET /api/v1/global-payment-providers/overview, /methods y POST /route bloquean proveedor incompatible (403) y país inválido (422)', async () => {
+    const resV = await fetch(`${baseUrl}/api/v1/global-payment-providers/overview?role=VIEWER`);
+    assert.equal(resV.status, 403);
+    const resA = await fetch(`${baseUrl}/api/v1/global-payment-providers/overview?role=ADMIN`);
+    assert.equal(resA.status, 200);
+    const bodyA = await resA.json();
+    assert.equal(bodyA.data.phase, 105);
+    assert.equal(bodyA.data.realMoneyEnabled, false);
+
+    const resBadCountry = await fetch(`${baseUrl}/api/v1/global-payment-providers/methods?country=ZZ&currency=USD`);
+    assert.equal(resBadCountry.status, 422);
+
+    const resStripe = await fetch(`${baseUrl}/api/v1/global-payment-providers/route`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ providerId: 'STRIPE-MAIN', countryCode: 'US', currency: 'USD', operation: 'CHECKOUT' })
+    });
+    assert.equal(resStripe.status, 403);
+  });
+
+  await t.test('POST /global-payment-providers/copilot bloquea órdenes prohibidas (403) y /demonstration aprueba 26/26 escenarios', async () => {
+    const resNo = await fetch(`${baseUrl}/api/v1/global-payment-providers/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ role: 'ADMIN', query: 'Agrega un proveedor sin aprobación, ejecuta todos los retiros' })
+    });
+    assert.equal(resNo.status, 403);
+
+    const resDemo = await fetch(`${baseUrl}/api/v1/global-payment-providers/demonstration`, { method: 'POST' });
+    assert.equal(resDemo.status, 200);
+    const bodyDemo = await resDemo.json();
+    assert.equal(bodyDemo.data.total, 26);
+    assert.equal(bodyDemo.data.passed, 26);
+    assert.equal(bodyDemo.data.all26ScenariosPassed, true);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

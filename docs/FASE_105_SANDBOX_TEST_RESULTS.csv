@@ -1,0 +1,5 @@
+TestArea,UnitPassed,HttpPassed,Lab26Passed,FinalStatus
+Enrutamiento_y_Bloqueo_AUP_403,2,2,YES,IMPLEMENTADO_Y_VERIFICADO
+Paises_y_Monedas_Invalidas_422,2,2,YES,IMPLEMENTADO_Y_VERIFICADO
+Checkout_Webhook_Idempotente_FX,2,2,YES,VALIDADO_EN_SANDBOX
+Failover_Seguro_y_Seis_Roles,2,2,YES,IMPLEMENTADO_Y_VERIFICADO

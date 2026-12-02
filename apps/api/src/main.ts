@@ -165,6 +165,7 @@ import {
 import { EnterpriseAdminControlEngine, EnterpriseAdminHttpError } from './enterprise-admin/enterprise-admin-engine.ts';
 import { FinancialAdminPayoutEngine, FinancialAdminHttpError } from './financial-admin/financial-admin-engine.ts';
 import { SettlementSchedulingPayoutEngine, SettlementSchedulingHttpError } from './settlement-scheduling/settlement-scheduling-engine.ts';
+import { GlobalPaymentProvidersEngine, GlobalPaymentProvidersHttpError } from './global-payment-providers/global-payment-providers-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -219,6 +220,7 @@ const productionHardeningEngine = ProductionHardeningSuperAdminEngine.getInstanc
 const enterpriseAdminEngine = EnterpriseAdminControlEngine.getInstance();
 const financialAdminEngine = FinancialAdminPayoutEngine.getInstance();
 const settlementSchedulingEngine = SettlementSchedulingPayoutEngine.getInstance();
+const globalPaymentProvidersEngine = GlobalPaymentProvidersEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -11053,6 +11055,74 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           sendJson(500, { status: 'error', code: 'SETTLEMENT_SCHEDULING_ERROR', message: err instanceof Error ? err.message : 'Error interno Fase 104' });
+          return;
+        }
+      }
+
+      // -------------------------------------------------------------
+      // 59.25 FASE 105 — Global Payment Methods & Provider Integration 86.0
+      // -------------------------------------------------------------
+      if (pathname.startsWith('/api/v1/global-payment-providers/')) {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        try {
+          if (pathname === '/api/v1/global-payment-providers/overview' && req.method === 'GET') {
+            const role = (urlObj.searchParams.get('role') || 'VIEWER') as CanonicalRole82;
+            sendJson(200, { status: 'ok', data: globalPaymentProvidersEngine.getOverview({ actorId: 'UI', role, isAgeVerified18: true, kycApproved: true }) });
+            return;
+          }
+
+          if (pathname === '/api/v1/global-payment-providers/methods' && req.method === 'GET') {
+            const country = urlObj.searchParams.get('country') || 'CO';
+            const currency = urlObj.searchParams.get('currency') || 'COP';
+            sendJson(200, { status: 'ok', data: globalPaymentProvidersEngine.getAvailableMethodsByCountry(country, currency) });
+            return;
+          }
+
+          if (pathname === '/api/v1/global-payment-providers/route' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = globalPaymentProvidersEngine.routePaymentOperation({
+              providerId: body.providerId,
+              countryCode: body.countryCode || 'CO',
+              currency: body.currency || 'COP',
+              operation: body.operation || 'CHECKOUT',
+              requireProductionApproval: Boolean(body.requireProductionApproval),
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+
+          if (pathname === '/api/v1/global-payment-providers/checkout-sandbox' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor: RoleActorContext82 = body.actor || { actorId: body.actorId || 'UI-VIEWER', role: body.role || 'VIEWER', isAgeVerified18: true, kycApproved: true };
+            const res = globalPaymentProvidersEngine.executeInternationalSandboxCheckout({
+              actor,
+              countryCode: body.countryCode || 'CO',
+              currency: body.currency || 'COP',
+              packageId: body.packageId || 'PKG-SANDBOX-100',
+              webhookEventId: body.webhookEventId || `WH-105-${Date.now()}`,
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+
+          if (pathname === '/api/v1/global-payment-providers/copilot' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor: RoleActorContext82 = body.actor || { actorId: 'UI', role: body.role || 'ADMIN', isAgeVerified18: true, kycApproved: true };
+            const res = globalPaymentProvidersEngine.consultGlobalPaymentsCopilot86(body.query || '', actor);
+            sendJson(res.httpStatus, { status: res.success ? 'ok' : 'error', data: res, message: res.response });
+            return;
+          }
+
+          if (pathname === '/api/v1/global-payment-providers/demonstration' && (req.method === 'GET' || req.method === 'POST')) {
+            sendJson(200, { status: 'ok', data: globalPaymentProvidersEngine.runMandatory26GlobalPaymentScenarios() });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof GlobalPaymentProvidersHttpError || err instanceof ProductionHardeningHttpError) {
+            sendJson(err.statusCode, { status: 'error', code: err.errorCode, message: err.message });
+            return;
+          }
+          sendJson(500, { status: 'error', code: 'GLOBAL_PAYMENT_PROVIDERS_ERROR', message: err instanceof Error ? err.message : 'Error interno Fase 105' });
           return;
         }
       }
