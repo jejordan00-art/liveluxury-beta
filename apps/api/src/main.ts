@@ -170,6 +170,7 @@ import { IdentityOnboardingComplianceEngine, IdentityOnboardingHttpError } from 
 import { TrustSafetyModerationCenterEngine, TrustSafetyOpsHttpError, type TrustSafetyActorContext88 } from './trust-safety-ops/trust-safety-ops-engine.ts';
 import { RealtimeChatCommunicationEngine, CommunicationOpsHttpError, type CommunicationOpsActor89 } from './communication-ops/communication-ops-engine.ts';
 import { BroadcastStudioQualityControlEngine, BroadcastStudioHttpError, type BroadcastStudioActor90 } from './broadcast-studio-control/broadcast-studio-control-engine.ts';
+import { CreatorStreamingWorkspaceEngine, CreatorWorkspaceHttpError, type WorkspaceActor110 } from './creator-streaming-workspace/creator-streaming-workspace-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -229,6 +230,7 @@ const identityOnboardingEngine = IdentityOnboardingComplianceEngine.getInstance(
 const trustSafetyOpsEngine = TrustSafetyModerationCenterEngine.getInstance();
 const communicationOpsEngine = RealtimeChatCommunicationEngine.getInstance();
 const broadcastStudioEngine = BroadcastStudioQualityControlEngine.getInstance();
+const creatorWorkspaceEngine = CreatorStreamingWorkspaceEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -11636,6 +11638,71 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           sendJson(500, { status: 'error', code: 'BROADCAST_STUDIO_ERROR', message: err instanceof Error ? err.message : 'Error' });
+          return;
+        }
+      }
+
+      // -------------------------------------------------------------
+      // 59.30 FASE 110 — Creator Streaming Workspace & Overlay Center 91.0
+      // -------------------------------------------------------------
+      if (pathname.startsWith('/api/v1/creator-workspace/')) {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const actorFromReq = (bodyActor?: Partial<WorkspaceActor110>): WorkspaceActor110 => ({
+          userId: bodyActor?.userId || bodyActor?.actorId || (urlObj.searchParams.get('userId') || 'UI-ACTOR'),
+          role: (bodyActor?.role || (urlObj.searchParams.get('role') as any) || 'VIEWER'),
+          studioId: bodyActor?.studioId || bodyActor?.tenantId || urlObj.searchParams.get('studioId') || undefined,
+          explicitPermissions: bodyActor?.explicitPermissions,
+          isAgeVerified18: bodyActor?.isAgeVerified18 ?? true,
+          kycApproved: bodyActor?.kycApproved ?? true,
+        });
+        try {
+          if (pathname === '/api/v1/creator-workspace/overview' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: creatorWorkspaceEngine.getOverview(actorFromReq()) });
+            return;
+          }
+          if (pathname === '/api/v1/creator-workspace/role-modules' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: creatorWorkspaceEngine.getRoleModules(actorFromReq()) });
+            return;
+          }
+          if (pathname === '/api/v1/creator-workspace/overlays' && req.method === 'GET') {
+            const modelId = urlObj.searchParams.get('modelId') || 'model-valeria';
+            sendJson(200, { status: 'ok', data: creatorWorkspaceEngine.listOverlays(actorFromReq(), modelId) });
+            return;
+          }
+          if (pathname === '/api/v1/creator-workspace/overlays' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = creatorWorkspaceEngine.upsertOverlay(actorFromReq(body.actor || body), body);
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/creator-workspace/broadcast/toggle-global' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = creatorWorkspaceEngine.setGlobalBroadcastToggle(actorFromReq(body.actor || body), Boolean(body.enable));
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/creator-workspace/broadcast/security-lock' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = creatorWorkspaceEngine.setSecurityLock(actorFromReq(body.actor || body), Boolean(body.lock));
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/creator-workspace/broadcast/start-own' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = creatorWorkspaceEngine.attemptStartOwnBroadcast(actorFromReq(body.actor || body));
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/creator-workspace/demonstration' && req.method === 'POST') {
+            sendJson(200, { status: 'ok', data: creatorWorkspaceEngine.runDemonstrationLab() });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof CreatorWorkspaceHttpError) {
+            sendJson(err.status, { status: 'error', code: err.code, message: err.message });
+            return;
+          }
+          sendJson(500, { status: 'error', code: 'CREATOR_WORKSPACE_ERROR', message: err instanceof Error ? err.message : 'Error' });
           return;
         }
       }

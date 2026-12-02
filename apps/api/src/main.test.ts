@@ -3939,6 +3939,34 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.passedCount, 30);
   });
 
+  await t.test('Fase 110: Creator Streaming Workspace, separación por rol y política broadcast.manage_global / security_lock (12/12)', async () => {
+    const ov = await fetch(`${baseUrl}/api/v1/creator-workspace/overview?role=SUPER_ADMIN&userId=sa-110`);
+    assert.equal(ov.status, 200);
+    const ovJson: any = await ov.json();
+    assert.equal(ovJson.data.phase, 110);
+    assert.equal(ovJson.data.policy.broadcastEnabled, false);
+    assert.equal(ovJson.data.policy.maxResolution, '1920x1080');
+
+    // Admin without broadcast.manage_global denied (403)
+    const noPerm = await fetch(`${baseUrl}/api/v1/creator-workspace/broadcast/toggle-global`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ actor: { userId: 'adm-1', role: 'ADMIN', explicitPermissions: [] }, enable: true }),
+    });
+    assert.equal(noPerm.status, 403);
+
+    // Demonstration lab passes 12/12
+    const demoRes = await fetch(`${baseUrl}/api/v1/creator-workspace/demonstration`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
+    assert.equal(demoRes.status, 200);
+    const demoJson: any = await demoRes.json();
+    assert.equal(demoJson.data.all12ScenariosPassed, true);
+    assert.equal(demoJson.data.passedCount, 12);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);
