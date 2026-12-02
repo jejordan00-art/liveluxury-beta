@@ -3967,6 +3967,33 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.passedCount, 16);
   });
 
+  await t.test('Fase 111: Creator Social, Suscripciones, PPV y Seguridad Backend (12/12)', async () => {
+    const ov = await fetch(`${baseUrl}/api/v1/creator-social/overview?role=SUPER_ADMIN&userId=sa-111`);
+    assert.equal(ov.status, 200);
+    const ovJson: any = await ov.json();
+    assert.equal(ovJson.data.phase, 111);
+    assert.equal(ovJson.data.broadcastGovernance.broadcastEnabled, false);
+
+    // Non-subscriber does NOT receive signedMediaUrl for SUBSCRIBERS post
+    const feedRes = await fetch(`${baseUrl}/api/v1/creator-social/feed?creatorId=model-valeria&userId=anon-sub-test&role=VIEWER`);
+    assert.equal(feedRes.status, 200);
+    const feedJson: any = await feedRes.json();
+    const subPost = feedJson.data.items.find((i: any) => i.postId === 'post-111-sub');
+    assert.equal(subPost.unlocked, false);
+    assert.equal(subPost.mediaPreviews[0].signedMediaUrl, null);
+
+    // Demonstration lab passes 12/12
+    const demoRes = await fetch(`${baseUrl}/api/v1/creator-social/demonstration`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
+    assert.equal(demoRes.status, 200);
+    const demoJson: any = await demoRes.json();
+    assert.equal(demoJson.data.all12ScenariosPassed, true);
+    assert.equal(demoJson.data.passedCount, 12);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

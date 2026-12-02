@@ -1,0 +1,13 @@
+scenario_id,role,title,passed
+CS-01,VIEWER,"Following creator does NOT unlock SUBSCRIBERS content",true
+CS-02,VIEWER,"Insufficient sandbox tokens blocks subscription with 402",true
+CS-03,VIEWER,"Confirmed sandbox subscription unlocks SUBSCRIBERS post & credits creator",true
+CS-04,VIEWER,"PPV unlock with idempotency charges once and releases signed URL",true
+CS-05,VIEWER,"Cancel subscription updates status to CANCELED",true
+CS-06,MODEL,"Model publishes post, configures plan & checks net earnings",true
+CS-07,MODEL,"Cross-creator post/earnings/XSS rejected (403/422)",true
+CS-08,STUDIO,"Linked studio with delegation prepares DRAFT only; external studio denied (403)",true
+CS-09,MODERATOR,"Moderator comments/reviews but cannot inspect creator earnings or flags (403)",true
+CS-10,ADMIN,"Admin toggles creator social feature flag & preserves broadcast disabled",true
+CS-11,SUPER_ADMIN,"AI Assistant blocks forbidden bypass commands (403)",true
+CS-12,SUPER_ADMIN,"Final state preserves broadcastEnabled=false, resolutionSelectionEnabled=false, max 1080p",true

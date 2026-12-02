@@ -171,6 +171,7 @@ import { TrustSafetyModerationCenterEngine, TrustSafetyOpsHttpError, type TrustS
 import { RealtimeChatCommunicationEngine, CommunicationOpsHttpError, type CommunicationOpsActor89 } from './communication-ops/communication-ops-engine.ts';
 import { BroadcastStudioQualityControlEngine, BroadcastStudioHttpError, type BroadcastStudioActor90 } from './broadcast-studio-control/broadcast-studio-control-engine.ts';
 import { CreatorStreamingWorkspaceEngine, CreatorWorkspaceHttpError, type WorkspaceActor110 } from './creator-streaming-workspace/creator-streaming-workspace-engine.ts';
+import { CreatorSocialSubscriptionEngine, CreatorSocialHttpError, type CreatorSocialActor111 } from './creator-social/creator-social-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -231,6 +232,7 @@ const trustSafetyOpsEngine = TrustSafetyModerationCenterEngine.getInstance();
 const communicationOpsEngine = RealtimeChatCommunicationEngine.getInstance();
 const broadcastStudioEngine = BroadcastStudioQualityControlEngine.getInstance();
 const creatorWorkspaceEngine = CreatorStreamingWorkspaceEngine.getInstance();
+const creatorSocialEngine = CreatorSocialSubscriptionEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -11736,6 +11738,110 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           sendJson(500, { status: 'error', code: 'CREATOR_WORKSPACE_ERROR', message: err instanceof Error ? err.message : 'Error' });
+          return;
+        }
+      }
+
+      // -------------------------------------------------------------
+      // 59.31 FASE 111 — Creator Subscription, Social Feed & Exclusive Content 92.0
+      // -------------------------------------------------------------
+      if (pathname.startsWith('/api/v1/creator-social/')) {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const actorFromReq = (bodyActor?: Partial<CreatorSocialActor111>): CreatorSocialActor111 => ({
+          userId: bodyActor?.userId || bodyActor?.actorId || (urlObj.searchParams.get('userId') || 'UI-ACTOR'),
+          role: (bodyActor?.role || (urlObj.searchParams.get('role') as any) || 'VIEWER'),
+          studioId: bodyActor?.studioId || bodyActor?.tenantId || urlObj.searchParams.get('studioId') || undefined,
+          delegatedModels: bodyActor?.delegatedModels,
+          isAgeVerified18: bodyActor?.isAgeVerified18 ?? true,
+          kycApproved: bodyActor?.kycApproved ?? true,
+        });
+        try {
+          if (pathname === '/api/v1/creator-social/overview' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: creatorSocialEngine.getOverview(actorFromReq()) });
+            return;
+          }
+          if (pathname === '/api/v1/creator-social/profile' && req.method === 'GET') {
+            const creatorId = urlObj.searchParams.get('creatorId') || 'model-valeria';
+            sendJson(200, { status: 'ok', data: creatorSocialEngine.getCreatorProfile(creatorId) });
+            return;
+          }
+          if (pathname === '/api/v1/creator-social/feed' && req.method === 'GET') {
+            const creatorId = urlObj.searchParams.get('creatorId') || 'model-valeria';
+            const limit = Number(urlObj.searchParams.get('limit') || '20');
+            const offset = Number(urlObj.searchParams.get('offset') || '0');
+            sendJson(200, { status: 'ok', data: creatorSocialEngine.getCreatorFeed(actorFromReq(), creatorId, { limit, offset }) });
+            return;
+          }
+          if (pathname === '/api/v1/creator-social/follow' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: creatorSocialEngine.followCreator(actorFromReq(body.actor || body), body.creatorId || 'model-valeria', body.follow !== false) });
+            return;
+          }
+          if (pathname === '/api/v1/creator-social/plans' && req.method === 'GET') {
+            const creatorId = urlObj.searchParams.get('creatorId') || 'model-valeria';
+            sendJson(200, { status: 'ok', data: creatorSocialEngine.listPlans(creatorId) });
+            return;
+          }
+          if (pathname === '/api/v1/creator-social/plans' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: creatorSocialEngine.upsertPlan(actorFromReq(body.actor || body), body) });
+            return;
+          }
+          if (pathname === '/api/v1/creator-social/wallet/sandbox-credit' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: creatorSocialEngine.creditSandboxWallet(body.viewerId || 'UI-VIEWER', Number(body.tokens || 500)) });
+            return;
+          }
+          if (pathname === '/api/v1/creator-social/subscribe' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: creatorSocialEngine.subscribeSandbox(actorFromReq(body.actor || body), body) });
+            return;
+          }
+          if (pathname === '/api/v1/creator-social/subscribe/cancel' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: creatorSocialEngine.cancelSubscription(actorFromReq(body.actor || body), body.creatorId || 'model-valeria') });
+            return;
+          }
+          if (pathname === '/api/v1/creator-social/ppv/unlock' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: creatorSocialEngine.unlockPpvPost(actorFromReq(body.actor || body), body) });
+            return;
+          }
+          if (pathname === '/api/v1/creator-social/posts' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: creatorSocialEngine.createPost(actorFromReq(body.actor || body), body) });
+            return;
+          }
+          if (pathname === '/api/v1/creator-social/comments' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: creatorSocialEngine.addComment(actorFromReq(body.actor || body), body.postId, body.text || '') });
+            return;
+          }
+          if (pathname === '/api/v1/creator-social/earnings' && req.method === 'GET') {
+            const creatorId = urlObj.searchParams.get('creatorId') || 'model-valeria';
+            sendJson(200, { status: 'ok', data: creatorSocialEngine.getCreatorEarnings(actorFromReq(), creatorId) });
+            return;
+          }
+          if (pathname === '/api/v1/creator-social/flags' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: creatorSocialEngine.setFeatureFlag(actorFromReq(body.actor || body), body.flag, Boolean(body.enabled)) });
+            return;
+          }
+          if (pathname === '/api/v1/creator-social/assistant' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: creatorSocialEngine.runAiAssistant(actorFromReq(body.actor || body), body.command || '') });
+            return;
+          }
+          if (pathname === '/api/v1/creator-social/demonstration' && req.method === 'POST') {
+            sendJson(200, { status: 'ok', data: creatorSocialEngine.runDemonstrationLab() });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof CreatorSocialHttpError) {
+            sendJson(err.status, { status: 'error', code: err.code, message: err.message });
+            return;
+          }
+          sendJson(500, { status: 'error', code: 'CREATOR_SOCIAL_ERROR', message: err instanceof Error ? err.message : 'Error' });
           return;
         }
       }
