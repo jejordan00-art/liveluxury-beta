@@ -169,6 +169,7 @@ import { GlobalPaymentProvidersEngine, GlobalPaymentProvidersHttpError } from '.
 import { IdentityOnboardingComplianceEngine, IdentityOnboardingHttpError } from './identity-onboarding/identity-onboarding-engine.ts';
 import { TrustSafetyModerationCenterEngine, TrustSafetyOpsHttpError, type TrustSafetyActorContext88 } from './trust-safety-ops/trust-safety-ops-engine.ts';
 import { RealtimeChatCommunicationEngine, CommunicationOpsHttpError, type CommunicationOpsActor89 } from './communication-ops/communication-ops-engine.ts';
+import { BroadcastStudioQualityControlEngine, BroadcastStudioHttpError, type BroadcastStudioActor90 } from './broadcast-studio-control/broadcast-studio-control-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -227,6 +228,7 @@ const globalPaymentProvidersEngine = GlobalPaymentProvidersEngine.getInstance();
 const identityOnboardingEngine = IdentityOnboardingComplianceEngine.getInstance();
 const trustSafetyOpsEngine = TrustSafetyModerationCenterEngine.getInstance();
 const communicationOpsEngine = RealtimeChatCommunicationEngine.getInstance();
+const broadcastStudioEngine = BroadcastStudioQualityControlEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -11523,6 +11525,117 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           sendJson(500, { status: 'error', code: 'COMMUNICATION_OPS_ERROR', message: err instanceof Error ? err.message : 'Error' });
+          return;
+        }
+      }
+
+      // -------------------------------------------------------------
+      // 59.29 FASE 109 — Broadcast Studio, OBS & Quality Control 90.0
+      // -------------------------------------------------------------
+      if (pathname.startsWith('/api/v1/broadcast-studio/')) {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const actorFromReq = (bodyActor?: Partial<BroadcastStudioActor90>): BroadcastStudioActor90 => ({
+          userId: bodyActor?.userId || bodyActor?.actorId || (urlObj.searchParams.get('userId') || 'UI-ACTOR'),
+          role: (bodyActor?.role || (urlObj.searchParams.get('role') as any) || 'VIEWER'),
+          studioId: bodyActor?.studioId || bodyActor?.tenantId || urlObj.searchParams.get('studioId') || undefined,
+          isAgeVerified18: true,
+          kycApproved: bodyActor?.kycApproved ?? true,
+        });
+        try {
+          if (pathname === '/api/v1/broadcast-studio/overview' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: broadcastStudioEngine.getOverview(actorFromReq()) });
+            return;
+          }
+          if (pathname === '/api/v1/broadcast-studio/preview/start' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = broadcastStudioEngine.startLocalPreview(actorFromReq(body.actor || body), {
+              modelId: body.modelId,
+              cameraId: body.cameraId,
+              micId: body.micId,
+              permissionStatus: body.permissionStatus,
+              measuredAudioLevelDb: body.measuredAudioLevelDb,
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/broadcast-studio/preview/update' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = broadcastStudioEngine.updateLocalPreview(actorFromReq(body.actor || body), body.sessionId, {
+              micMuted: body.micMuted,
+              stop: body.stop,
+              disconnected: body.disconnected,
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/broadcast-studio/preferences' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = broadcastStudioEngine.saveDevicePreferences(actorFromReq(body.actor || body), body.prefs || {});
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/broadcast-studio/obs/guide' && req.method === 'GET') {
+            const installed = urlObj.searchParams.get('obsInstalled') === 'true';
+            sendJson(200, { status: 'ok', data: broadcastStudioEngine.getObsConnectionGuide(actorFromReq(), installed) });
+            return;
+          }
+          if (pathname === '/api/v1/broadcast-studio/obs/key' && req.method === 'GET') {
+            const targetModelId = urlObj.searchParams.get('modelId') || 'model-valeria';
+            sendJson(200, { status: 'ok', data: broadcastStudioEngine.getObsKeyMetadata(actorFromReq(), targetModelId) });
+            return;
+          }
+          if (pathname === '/api/v1/broadcast-studio/obs/key/rotate' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = broadcastStudioEngine.issueOrRotateObsKey(actorFromReq(body.actor || body), body.modelId || 'model-valeria');
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/broadcast-studio/quality/validate' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = broadcastStudioEngine.validateQualityProfile(actorFromReq(body.actor || body), {
+              width: Number(body.width || 1280),
+              height: Number(body.height || 720),
+              fps: Number(body.fps || 30),
+              videoBitrateKbps: Number(body.videoBitrateKbps || 2500),
+              requestStartBroadcast: Boolean(body.requestStartBroadcast),
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/broadcast-studio/studio-oversight' && req.method === 'GET') {
+            const studioId = urlObj.searchParams.get('studioId') || 'studio-aura';
+            const reqCam = urlObj.searchParams.get('requestCameraAccess') === 'true';
+            sendJson(200, { status: 'ok', data: broadcastStudioEngine.getStudioTechnicalOversight(actorFromReq(), studioId, reqCam) });
+            return;
+          }
+          if (pathname === '/api/v1/broadcast-studio/player/state' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = broadcastStudioEngine.updatePlayerState(actorFromReq(body.actor || body), body.state || {});
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/broadcast-studio/diagnostic' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = broadcastStudioEngine.runConnectionDiagnostic(actorFromReq(body.actor || body), body.measuredRttMs);
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/broadcast-studio/copilot' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = broadcastStudioEngine.runCopilot(actorFromReq(body.actor || body), body.command || '');
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/broadcast-studio/demonstration' && req.method === 'POST') {
+            sendJson(200, { status: 'ok', data: broadcastStudioEngine.runDemonstrationLab() });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof BroadcastStudioHttpError) {
+            sendJson(err.status, { status: 'error', code: err.code, message: err.message });
+            return;
+          }
+          sendJson(500, { status: 'error', code: 'BROADCAST_STUDIO_ERROR', message: err instanceof Error ? err.message : 'Error' });
           return;
         }
       }
