@@ -3963,8 +3963,8 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     });
     assert.equal(demoRes.status, 200);
     const demoJson: any = await demoRes.json();
-    assert.equal(demoJson.data.all12ScenariosPassed, true);
-    assert.equal(demoJson.data.passedCount, 12);
+    assert.equal(demoJson.data.all16ScenariosPassed, true);
+    assert.equal(demoJson.data.passedCount, 16);
   });
 
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {

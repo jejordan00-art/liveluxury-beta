@@ -11693,6 +11693,39 @@ export async function bootstrap(customPort?: number) {
             sendJson(200, { status: 'ok', data: res });
             return;
           }
+          if (pathname === '/api/v1/creator-workspace/scenes' && req.method === 'GET') {
+            const modelId = urlObj.searchParams.get('modelId') || 'model-valeria';
+            sendJson(200, { status: 'ok', data: creatorWorkspaceEngine.listScenes(actorFromReq(), modelId) });
+            return;
+          }
+          if (pathname === '/api/v1/creator-workspace/scenes/create' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = creatorWorkspaceEngine.createScene(actorFromReq(body.actor || body), body);
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/creator-workspace/scenes/duplicate' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = creatorWorkspaceEngine.duplicateScene(actorFromReq(body.actor || body), body.sceneId);
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/creator-workspace/templates' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: creatorWorkspaceEngine.listTemplates() });
+            return;
+          }
+          if (pathname === '/api/v1/creator-workspace/browser-source' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = creatorWorkspaceEngine.generateBrowserSource(actorFromReq(body.actor || body), body.modelId || 'model-valeria');
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/creator-workspace/snapshots' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = creatorWorkspaceEngine.saveSnapshot(actorFromReq(body.actor || body), body.modelId || 'model-valeria', body.note);
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
           if (pathname === '/api/v1/creator-workspace/demonstration' && req.method === 'POST') {
             sendJson(200, { status: 'ok', data: creatorWorkspaceEngine.runDemonstrationLab() });
             return;

@@ -1,0 +1,17 @@
+scenario_id,role,title,passed
+WS-01,MODEL,"Model creates, renames and duplicates persistent scene",true
+WS-02,MODEL,"Layer editor supports add, lock (409), unlock, resize & opacity",true
+WS-03,MODEL,"XSS payload in layer/scene rejected with 422",true
+WS-04,MODEL,"Cross-model workspace edit rejected with 403",true
+WS-05,MODEL,"Protected OBS Browser Source generated & revocable",true
+WS-06,MODEL,"Snapshot save and restore works",true
+WS-07,MODEL,"Model start own broadcast blocked when disabled (403)",true
+WS-08,ADMIN,"Admin without broadcast.manage_global rejected (403)",true
+WS-09,ADMIN,"Admin with broadcast.manage_global toggles global flag & restores disabled",true
+WS-10,SUPER_ADMIN,"Super Admin security_lock blocks Admin from enabling broadcast (403)",true
+WS-11,ADMIN,"Admin cannot set broadcast.security_lock (403)",true
+WS-12,VIEWER,"Viewer receives only viewer modules and cannot edit workspace (403)",true
+WS-13,STUDIO,"Studio receives studio modules and cannot toggle global broadcast (403)",true
+WS-14,MODERATOR,"Moderator receives moderation modules and cannot edit workspace (403)",true
+WS-15,SUPER_ADMIN,"8 original templates and 2026 Design System tokens available",true
+WS-16,SUPER_ADMIN,"Final state preserves broadcastEnabled=false, resolutionSelectionEnabled=false, max 1080p",true
