@@ -1,0 +1,13 @@
+scenario_id,role,title,passed
+MM-01,MODEL,"Normal private message delivered & persisted",true
+MM-02,MODEL,"PPV message hides signedMediaUrl until paid",true
+MM-03,VIEWER,"Failed payment keeps PPV message locked (402)",true
+MM-04,VIEWER,"Sandbox PPV purchase + duplicate webhook idempotency unlocks once using canonical price",true
+MM-05,VIEWER,"Foreign user denied access to private conversation & purchased media (403)",true
+MM-06,VIEWER,"Blocked fan cannot send private message (403)",true
+MM-07,MODEL,"Quick reply & promo broadcast respect blocks",true
+MM-08,STUDIO,"Studio cannot read private creator-fan PPV conversation (403)",true
+MM-09,MODERATOR,"Moderator cannot unlock PPV or change flags (403)",true
+MM-10,ADMIN,"Admin configures PPV price limits & feature flags without reading private chats",true
+MM-11,SUPER_ADMIN,"AI Assistant blocks PPV bypass & fake earnings (403)",true
+MM-12,SUPER_ADMIN,"Final state preserves broadcastEnabled=false, resolutionSelectionEnabled=false, max 1080p",true

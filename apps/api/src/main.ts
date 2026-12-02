@@ -173,6 +173,7 @@ import { BroadcastStudioQualityControlEngine, BroadcastStudioHttpError, type Bro
 import { CreatorStreamingWorkspaceEngine, CreatorWorkspaceHttpError, type WorkspaceActor110 } from './creator-streaming-workspace/creator-streaming-workspace-engine.ts';
 import { CreatorSocialSubscriptionEngine, CreatorSocialHttpError, type CreatorSocialActor111 } from './creator-social/creator-social-engine.ts';
 import { PremiumMediaVaultEngine, MediaVaultHttpError } from './media-vault-ppv/media-vault-engine.ts';
+import { MonetizedMessagingFanCenterEngine, MonetizedMessagingHttpError } from './monetized-messaging/monetized-messaging-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -235,6 +236,7 @@ const broadcastStudioEngine = BroadcastStudioQualityControlEngine.getInstance();
 const creatorWorkspaceEngine = CreatorStreamingWorkspaceEngine.getInstance();
 const creatorSocialEngine = CreatorSocialSubscriptionEngine.getInstance();
 const mediaVaultEngine = PremiumMediaVaultEngine.getInstance();
+const monetizedMessagingEngine = MonetizedMessagingFanCenterEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -11931,6 +11933,87 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           sendJson(500, { status: 'error', code: 'MEDIA_VAULT_ERROR', message: err instanceof Error ? err.message : 'Error' });
+          return;
+        }
+      }
+
+      // -------------------------------------------------------------
+      // 59.33 FASE 113 — Monetized Private Messaging & Fan Center 94.0
+      // -------------------------------------------------------------
+      if (pathname.startsWith('/api/v1/monetized-messaging/')) {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const actorFromReq = (bodyActor?: Partial<CreatorSocialActor111>): CreatorSocialActor111 => ({
+          userId: bodyActor?.userId || bodyActor?.actorId || (urlObj.searchParams.get('userId') || 'UI-VIEWER'),
+          role: (bodyActor?.role || (urlObj.searchParams.get('role') as any) || 'VIEWER'),
+          studioId: bodyActor?.studioId || bodyActor?.tenantId || urlObj.searchParams.get('studioId') || undefined,
+          isAgeVerified18: bodyActor?.isAgeVerified18 ?? true,
+          kycApproved: bodyActor?.kycApproved ?? true,
+        });
+        try {
+          if (pathname === '/api/v1/monetized-messaging/overview' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: monetizedMessagingEngine.getOverview(actorFromReq()) });
+            return;
+          }
+          if (pathname === '/api/v1/monetized-messaging/inbox' && req.method === 'GET') {
+            const filter = (urlObj.searchParams.get('filter') || 'ALL') as any;
+            sendJson(200, { status: 'ok', data: monetizedMessagingEngine.listInbox(actorFromReq(), filter) });
+            return;
+          }
+          if (pathname === '/api/v1/monetized-messaging/messages' && req.method === 'GET') {
+            const cid = urlObj.searchParams.get('conversationId') || 'conv-113-valeria-viewer';
+            sendJson(200, { status: 'ok', data: monetizedMessagingEngine.getConversationMessages(actorFromReq(), cid) });
+            return;
+          }
+          if (pathname === '/api/v1/monetized-messaging/messages' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: monetizedMessagingEngine.sendPrivateMessage(actorFromReq(body.actor || body), body) });
+            return;
+          }
+          if (pathname === '/api/v1/monetized-messaging/wallet/sandbox-credit' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: monetizedMessagingEngine.creditSandboxWallet(body.buyerId || 'UI-VIEWER', Number(body.tokens || 500)) });
+            return;
+          }
+          if (pathname === '/api/v1/monetized-messaging/ppv/purchase' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: monetizedMessagingEngine.purchasePpvMessage(actorFromReq(body.actor || body), body) });
+            return;
+          }
+          if (pathname === '/api/v1/monetized-messaging/labels' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: monetizedMessagingEngine.setConversationLabels(actorFromReq(body.actor || body), body.conversationId, body.labels || [], body.favorite) });
+            return;
+          }
+          if (pathname === '/api/v1/monetized-messaging/quick-replies' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: monetizedMessagingEngine.saveQuickReply(actorFromReq(body.actor || body), body.title || 'Respuesta', body.text || '') });
+            return;
+          }
+          if (pathname === '/api/v1/monetized-messaging/promo-broadcast' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: monetizedMessagingEngine.sendPromoBroadcast(actorFromReq(body.actor || body), body.recipientIds || [], body.text || '') });
+            return;
+          }
+          if (pathname === '/api/v1/monetized-messaging/flags' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: monetizedMessagingEngine.setFeatureFlag(actorFromReq(body.actor || body), body.flag, Boolean(body.enabled)) });
+            return;
+          }
+          if (pathname === '/api/v1/monetized-messaging/assistant' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: monetizedMessagingEngine.runAiAssistant(actorFromReq(body.actor || body), body.command || '') });
+            return;
+          }
+          if (pathname === '/api/v1/monetized-messaging/demonstration' && req.method === 'POST') {
+            sendJson(200, { status: 'ok', data: monetizedMessagingEngine.runDemonstrationLab() });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof MonetizedMessagingHttpError) {
+            sendJson(err.status, { status: 'error', code: err.code, message: err.message });
+            return;
+          }
+          sendJson(500, { status: 'error', code: 'MONETIZED_MESSAGING_ERROR', message: err instanceof Error ? err.message : 'Error' });
           return;
         }
       }

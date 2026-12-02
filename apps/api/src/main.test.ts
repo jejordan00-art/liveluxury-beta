@@ -4020,6 +4020,33 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.passedCount, 12);
   });
 
+  await t.test('Fase 113: Monetized Private Messaging, PPV Chat & Fan Relationship 94.0 (12/12)', async () => {
+    const ov = await fetch(`${baseUrl}/api/v1/monetized-messaging/overview?role=SUPER_ADMIN&userId=sa-113`);
+    assert.equal(ov.status, 200);
+    const ovJson: any = await ov.json();
+    assert.equal(ovJson.data.phase, 113);
+    assert.equal(ovJson.data.broadcastGovernance.broadcastEnabled, false);
+
+    // Locked PPV message never leaks signedMediaUrl
+    const msgsRes = await fetch(`${baseUrl}/api/v1/monetized-messaging/messages?conversationId=conv-113-valeria-viewer&userId=UI-VIEWER&role=VIEWER`);
+    assert.equal(msgsRes.status, 200);
+    const msgsJson: any = await msgsRes.json();
+    const ppv = msgsJson.data.find((m: any) => m.messageId === 'pmsg-113-001');
+    assert.equal(ppv.unlocked, false);
+    assert.equal(ppv.signedMediaUrl, null);
+
+    // Demonstration lab passes 12/12
+    const demoRes = await fetch(`${baseUrl}/api/v1/monetized-messaging/demonstration`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
+    assert.equal(demoRes.status, 200);
+    const demoJson: any = await demoRes.json();
+    assert.equal(demoJson.data.all12ScenariosPassed, true);
+    assert.equal(demoJson.data.passedCount, 12);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

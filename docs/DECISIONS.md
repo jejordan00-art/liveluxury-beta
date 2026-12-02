@@ -284,3 +284,9 @@
 - Soportados subida segura de fotografías y videos con eliminación EXIF/GPS, rechazo de ejecutables disfrazados (`422`), ciclo `PROCESSING -> PUBLISHED`, gestión de álbumes, compras PPV sandbox idempotentes (`realMoneyEnabled: false`), revocación por reembolso, biblioteca de compras con anti-IDOR (`403`), URLs firmadas temporales solo tras verificar derechos, delegación de estudio solo `DRAFT`, moderación y feature flags administrativos.
 - Verificado con 1,747 pruebas totales (1,742 Node.js en 147 suites incluyendo 244 HTTP tests en `main.test.ts` + 5 Python IA), 12/12 escenarios de demostración y E2E en navegador desktop (`1440x900`) y móvil (`390x844`) sobre `#view-media-vault`.
 - Estado de producción: `NOT READY FOR PRODUCTION (BLOCKED)`. Detenido antes de Fase 113 según Regla 10.
+
+## D251: Fase 113 — AI Platform Monetized Private Messaging, PPV Chat & Fan Relationship Center 94.0
+- Implementado `MonetizedMessagingFanCenterEngine` (`apps/api/src/monetized-messaging/monetized-messaging-engine.ts`) reutilizando `RealtimeChatCommunicationEngine`, `CreatorStreamingWorkspaceEngine`, `CreatorSocialSubscriptionEngine`, `PremiumMediaVaultEngine` y `TrustSafetyModerationCenterEngine` (`duplicatesMessagingEngine: false`).
+- Soportados bandeja profesional por filtros, mensajes PPV con precio canónico en backend, compra sandbox idempotente (`realMoneyEnabled: false`), URLs firmadas solo tras desbloqueo, respuestas rápidas, promociones respetando bloqueos, etiquetas privadas de fans, privacidad estricta frente a `STUDIO`/`MODERATOR`/`ADMIN` (`403`) y feature flags administrativos.
+- Verificado con 1,750 pruebas totales (1,745 Node.js en 147 suites incluyendo 245 HTTP tests en `main.test.ts` + 5 Python IA), 12/12 escenarios de demostración y E2E en navegador desktop (`1440x900`) y móvil (`390x844`) sobre `#view-monetized-messaging`.
+- Estado de producción: `NOT READY FOR PRODUCTION (BLOCKED)`. Detenido antes de Fase 114 según Regla 10.
