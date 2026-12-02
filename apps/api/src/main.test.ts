@@ -3994,6 +3994,32 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.passedCount, 12);
   });
 
+  await t.test('Fase 112: Premium Media Vault, PPV, Anti-IDOR y Seguridad (12/12)', async () => {
+    const ov = await fetch(`${baseUrl}/api/v1/media-vault/overview?role=SUPER_ADMIN&userId=sa-112`);
+    assert.equal(ov.status, 200);
+    const ovJson: any = await ov.json();
+    assert.equal(ovJson.data.phase, 112);
+    assert.equal(ovJson.data.broadcastGovernance.broadcastEnabled, false);
+
+    // Locked PPV album never exposes signedDeliveryUrl
+    const lockedRes = await fetch(`${baseUrl}/api/v1/media-vault/album?albumId=alb-112-ppv&userId=viewer-locked-112&role=VIEWER`);
+    assert.equal(lockedRes.status, 200);
+    const lockedJson: any = await lockedRes.json();
+    assert.equal(lockedJson.data.unlocked, false);
+    assert.equal(lockedJson.data.items[0].signedDeliveryUrl, null);
+
+    // Demonstration lab passes 12/12
+    const demoRes = await fetch(`${baseUrl}/api/v1/media-vault/demonstration`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
+    assert.equal(demoRes.status, 200);
+    const demoJson: any = await demoRes.json();
+    assert.equal(demoJson.data.all12ScenariosPassed, true);
+    assert.equal(demoJson.data.passedCount, 12);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

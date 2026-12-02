@@ -172,6 +172,7 @@ import { RealtimeChatCommunicationEngine, CommunicationOpsHttpError, type Commun
 import { BroadcastStudioQualityControlEngine, BroadcastStudioHttpError, type BroadcastStudioActor90 } from './broadcast-studio-control/broadcast-studio-control-engine.ts';
 import { CreatorStreamingWorkspaceEngine, CreatorWorkspaceHttpError, type WorkspaceActor110 } from './creator-streaming-workspace/creator-streaming-workspace-engine.ts';
 import { CreatorSocialSubscriptionEngine, CreatorSocialHttpError, type CreatorSocialActor111 } from './creator-social/creator-social-engine.ts';
+import { PremiumMediaVaultEngine, MediaVaultHttpError } from './media-vault-ppv/media-vault-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -233,6 +234,7 @@ const communicationOpsEngine = RealtimeChatCommunicationEngine.getInstance();
 const broadcastStudioEngine = BroadcastStudioQualityControlEngine.getInstance();
 const creatorWorkspaceEngine = CreatorStreamingWorkspaceEngine.getInstance();
 const creatorSocialEngine = CreatorSocialSubscriptionEngine.getInstance();
+const mediaVaultEngine = PremiumMediaVaultEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -11842,6 +11844,93 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           sendJson(500, { status: 'error', code: 'CREATOR_SOCIAL_ERROR', message: err instanceof Error ? err.message : 'Error' });
+          return;
+        }
+      }
+
+      // -------------------------------------------------------------
+      // 59.32 FASE 112 — Premium Media Vault, PPV & Secure Delivery 93.0
+      // -------------------------------------------------------------
+      if (pathname.startsWith('/api/v1/media-vault/')) {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const actorFromReq = (bodyActor?: Partial<CreatorSocialActor111>): CreatorSocialActor111 => ({
+          userId: bodyActor?.userId || bodyActor?.actorId || (urlObj.searchParams.get('userId') || 'UI-ACTOR'),
+          role: (bodyActor?.role || (urlObj.searchParams.get('role') as any) || 'VIEWER'),
+          studioId: bodyActor?.studioId || bodyActor?.tenantId || urlObj.searchParams.get('studioId') || undefined,
+          delegatedModels: bodyActor?.delegatedModels,
+          isAgeVerified18: bodyActor?.isAgeVerified18 ?? true,
+          kycApproved: bodyActor?.kycApproved ?? true,
+        });
+        try {
+          if (pathname === '/api/v1/media-vault/overview' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: mediaVaultEngine.getOverview(actorFromReq()) });
+            return;
+          }
+          if (pathname === '/api/v1/media-vault/upload' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: mediaVaultEngine.uploadMediaAsset(actorFromReq(body.actor || body), body) });
+            return;
+          }
+          if (pathname === '/api/v1/media-vault/process-complete' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: mediaVaultEngine.completeVideoProcessing(actorFromReq(body.actor || body), body.assetId, body.publish !== false) });
+            return;
+          }
+          if (pathname === '/api/v1/media-vault/albums' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: mediaVaultEngine.createAlbum(actorFromReq(body.actor || body), body) });
+            return;
+          }
+          if (pathname === '/api/v1/media-vault/album' && req.method === 'GET') {
+            const albumId = urlObj.searchParams.get('albumId') || 'alb-112-ppv';
+            sendJson(200, { status: 'ok', data: mediaVaultEngine.getAlbumView(actorFromReq(), albumId) });
+            return;
+          }
+          if (pathname === '/api/v1/media-vault/wallet/sandbox-credit' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: mediaVaultEngine.creditSandboxTokens(body.buyerId || 'UI-VIEWER', Number(body.tokens || 500)) });
+            return;
+          }
+          if (pathname === '/api/v1/media-vault/ppv/purchase' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: mediaVaultEngine.purchasePpvAlbum(actorFromReq(body.actor || body), body) });
+            return;
+          }
+          if (pathname === '/api/v1/media-vault/ppv/refund' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: mediaVaultEngine.refundPpvPurchase(actorFromReq(body.actor || body), body.purchaseId) });
+            return;
+          }
+          if (pathname === '/api/v1/media-vault/purchased-library' && req.method === 'GET') {
+            const buyerId = urlObj.searchParams.get('buyerId') || 'UI-VIEWER';
+            sendJson(200, { status: 'ok', data: mediaVaultEngine.getPurchasedLibrary(actorFromReq(), buyerId) });
+            return;
+          }
+          if (pathname === '/api/v1/media-vault/moderate/restrict' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: mediaVaultEngine.restrictAssetByModeration(actorFromReq(body.actor || body), body.assetId, body.reason || 'Moderación') });
+            return;
+          }
+          if (pathname === '/api/v1/media-vault/flags' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: mediaVaultEngine.setFeatureFlag(actorFromReq(body.actor || body), body.flag, Boolean(body.enabled)) });
+            return;
+          }
+          if (pathname === '/api/v1/media-vault/copilot' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: mediaVaultEngine.runCopilot(actorFromReq(body.actor || body), body.command || '') });
+            return;
+          }
+          if (pathname === '/api/v1/media-vault/demonstration' && req.method === 'POST') {
+            sendJson(200, { status: 'ok', data: mediaVaultEngine.runDemonstrationLab() });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof MediaVaultHttpError) {
+            sendJson(err.status, { status: 'error', code: err.code, message: err.message });
+            return;
+          }
+          sendJson(500, { status: 'error', code: 'MEDIA_VAULT_ERROR', message: err instanceof Error ? err.message : 'Error' });
           return;
         }
       }

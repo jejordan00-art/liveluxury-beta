@@ -1,0 +1,13 @@
+scenario_id,role,title,passed
+MV-01,MODEL,"Model uploads photo (EXIF stripped) and video (PROCESSING -> PUBLISHED)",true
+MV-02,MODEL,"Disguised executable upload rejected with 422",true
+MV-03,MODEL,"Cross-creator foreign asset inclusion rejected with 403",true
+MV-04,VIEWER,"Locked PPV album never leaks signedDeliveryUrl before purchase",true
+MV-05,VIEWER,"PPV purchase with idempotency unlocks signedDeliveryUrl & purchased library",true
+MV-06,VIEWER,"Anti-IDOR blocks reading another buyer purchased library (403)",true
+MV-07,ADMIN,"Refund revokes buyer unlock entitlement",true
+MV-08,STUDIO,"Linked studio prepares DRAFT album only; external studio denied (403)",true
+MV-09,MODERATOR,"Moderator restricts reported media & cannot process refunds (403)",true
+MV-10,ADMIN,"Admin manages media vault feature flags",true
+MV-11,SUPER_ADMIN,"Copilot 93.0 blocks paywall bypass & broadcast activation (403)",true
+MV-12,SUPER_ADMIN,"Final state preserves broadcastEnabled=false, resolutionSelectionEnabled=false, max 1080p",true
