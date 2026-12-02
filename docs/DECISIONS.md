@@ -290,3 +290,9 @@
 - Soportados bandeja profesional por filtros, mensajes PPV con precio canónico en backend, compra sandbox idempotente (`realMoneyEnabled: false`), URLs firmadas solo tras desbloqueo, respuestas rápidas, promociones respetando bloqueos, etiquetas privadas de fans, privacidad estricta frente a `STUDIO`/`MODERATOR`/`ADMIN` (`403`) y feature flags administrativos.
 - Verificado con 1,750 pruebas totales (1,745 Node.js en 147 suites incluyendo 245 HTTP tests en `main.test.ts` + 5 Python IA), 12/12 escenarios de demostración y E2E en navegador desktop (`1440x900`) y móvil (`390x844`) sobre `#view-monetized-messaging`.
 - Estado de producción: `NOT READY FOR PRODUCTION (BLOCKED)`. Detenido antes de Fase 114 según Regla 10.
+
+## D252: Fase 114 — AI Platform Advanced Subscriptions, VIP Memberships, Creator Revenue & Recurring Billing Center 95.0
+- Implementado `SubscriptionsVipBillingEngine` (`apps/api/src/subscriptions-billing/subscriptions-billing-engine.ts`) reutilizando `CreatorStreamingWorkspaceEngine` y `CreatorSocialSubscriptionEngine` (`duplicatesLedgerOrSubscriptionEngine: false`).
+- Soportados planes `FREE` / `MONTHLY` / `VIP` (con `includesPpv: false` e insignia comercial separada de KYC), promociones con validación de expiración (`422 PROMO_EXPIRED`), checkout sandbox con consentimiento de recurrencia (`400`) e idempotencia (`realMoneyEnabled: false`), renovación, cancelación sin fricción, expiración por reloj, reembolso con revocación, reparto contractual Estudio/Creador (`403` estudio no vinculado) y feature flags administrativos.
+- Verificado con 1,753 pruebas totales (1,748 Node.js en 147 suites incluyendo 246 HTTP tests en `main.test.ts` + 5 Python IA), 10/10 escenarios de demostración y E2E en navegador desktop (`1440x900`) y móvil (`390x844`) sobre `#view-subscriptions-billing`.
+- Estado de producción: `NOT READY FOR PRODUCTION (BLOCKED)`. Detenido antes de Fase 115 según Regla 10.

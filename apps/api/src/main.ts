@@ -174,6 +174,7 @@ import { CreatorStreamingWorkspaceEngine, CreatorWorkspaceHttpError, type Worksp
 import { CreatorSocialSubscriptionEngine, CreatorSocialHttpError, type CreatorSocialActor111 } from './creator-social/creator-social-engine.ts';
 import { PremiumMediaVaultEngine, MediaVaultHttpError } from './media-vault-ppv/media-vault-engine.ts';
 import { MonetizedMessagingFanCenterEngine, MonetizedMessagingHttpError } from './monetized-messaging/monetized-messaging-engine.ts';
+import { SubscriptionsVipBillingEngine, SubscriptionsBillingHttpError } from './subscriptions-billing/subscriptions-billing-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -237,6 +238,7 @@ const creatorWorkspaceEngine = CreatorStreamingWorkspaceEngine.getInstance();
 const creatorSocialEngine = CreatorSocialSubscriptionEngine.getInstance();
 const mediaVaultEngine = PremiumMediaVaultEngine.getInstance();
 const monetizedMessagingEngine = MonetizedMessagingFanCenterEngine.getInstance();
+const subscriptionsBillingEngine = SubscriptionsVipBillingEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -12014,6 +12016,87 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           sendJson(500, { status: 'error', code: 'MONETIZED_MESSAGING_ERROR', message: err instanceof Error ? err.message : 'Error' });
+          return;
+        }
+      }
+
+      // -------------------------------------------------------------
+      // 59.34 FASE 114 — Subscriptions, VIP Memberships & Recurring Billing 95.0
+      // -------------------------------------------------------------
+      if (pathname.startsWith('/api/v1/subscriptions-billing/')) {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const actorFromReq = (bodyActor?: Partial<CreatorSocialActor111>): CreatorSocialActor111 => ({
+          userId: bodyActor?.userId || bodyActor?.actorId || (urlObj.searchParams.get('userId') || 'UI-VIEWER'),
+          role: (bodyActor?.role || (urlObj.searchParams.get('role') as any) || 'VIEWER'),
+          studioId: bodyActor?.studioId || bodyActor?.tenantId || urlObj.searchParams.get('studioId') || undefined,
+          isAgeVerified18: bodyActor?.isAgeVerified18 ?? true,
+          kycApproved: bodyActor?.kycApproved ?? true,
+        });
+        try {
+          if (pathname === '/api/v1/subscriptions-billing/overview' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: subscriptionsBillingEngine.getOverview(actorFromReq()) });
+            return;
+          }
+          if (pathname === '/api/v1/subscriptions-billing/plans' && req.method === 'GET') {
+            const creatorId = urlObj.searchParams.get('creatorId') || 'model-valeria';
+            sendJson(200, { status: 'ok', data: subscriptionsBillingEngine.listPlans(creatorId) });
+            return;
+          }
+          if (pathname === '/api/v1/subscriptions-billing/plans' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: subscriptionsBillingEngine.upsertPlan(actorFromReq(body.actor || body), body) });
+            return;
+          }
+          if (pathname === '/api/v1/subscriptions-billing/wallet/sandbox-credit' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: subscriptionsBillingEngine.creditSandboxWallet(body.viewerId || 'UI-VIEWER', Number(body.tokens || 1200)) });
+            return;
+          }
+          if (pathname === '/api/v1/subscriptions-billing/checkout' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: subscriptionsBillingEngine.checkoutSubscription(actorFromReq(body.actor || body), body) });
+            return;
+          }
+          if (pathname === '/api/v1/subscriptions-billing/renew' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: subscriptionsBillingEngine.renewSubscription(actorFromReq(body.actor || body), body.creatorId || 'model-valeria', body.idempotencyKey || `ren-${Date.now()}`) });
+            return;
+          }
+          if (pathname === '/api/v1/subscriptions-billing/cancel' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: subscriptionsBillingEngine.cancelSubscription(actorFromReq(body.actor || body), body.creatorId || 'model-valeria') });
+            return;
+          }
+          if (pathname === '/api/v1/subscriptions-billing/refund' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: subscriptionsBillingEngine.refundSubscription(actorFromReq(body.actor || body), body.viewerId, body.creatorId || 'model-valeria') });
+            return;
+          }
+          if (pathname === '/api/v1/subscriptions-billing/revenue' && req.method === 'GET') {
+            const creatorId = urlObj.searchParams.get('creatorId') || 'model-valeria';
+            sendJson(200, { status: 'ok', data: subscriptionsBillingEngine.getCreatorRevenueSummary(actorFromReq(), creatorId) });
+            return;
+          }
+          if (pathname === '/api/v1/subscriptions-billing/flags' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: subscriptionsBillingEngine.setFeatureFlag(actorFromReq(body.actor || body), body.flag, Boolean(body.enabled)) });
+            return;
+          }
+          if (pathname === '/api/v1/subscriptions-billing/copilot' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: subscriptionsBillingEngine.runCopilot(actorFromReq(body.actor || body), body.command || '') });
+            return;
+          }
+          if (pathname === '/api/v1/subscriptions-billing/demonstration' && req.method === 'POST') {
+            sendJson(200, { status: 'ok', data: subscriptionsBillingEngine.runDemonstrationLab() });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof SubscriptionsBillingHttpError) {
+            sendJson(err.status, { status: 'error', code: err.code, message: err.message });
+            return;
+          }
+          sendJson(500, { status: 'error', code: 'SUBSCRIPTIONS_BILLING_ERROR', message: err instanceof Error ? err.message : 'Error' });
           return;
         }
       }

@@ -1,0 +1,11 @@
+scenario_id,role,title,passed
+SB-01,MODEL,"Model creates custom subscription plan within policy",true
+SB-02,VIEWER,"Failed payment keeps subscription inactive (402)",true
+SB-03,VIEWER,"Expired promo code rejected with 422",true
+SB-04,VIEWER,"Valid VIP checkout with 20% promo + idempotent webhook charges once",true
+SB-05,VIEWER,"Authorized renewal extends expiration by 30 days",true
+SB-06,VIEWER,"Cancel & clock expiration revokes commercial badge",true
+SB-07,STUDIO,"Linked studio views contractual split; unlinked studio denied (403)",true
+SB-08,MODERATOR,"Moderator cannot access revenue or toggle flags (403)",true
+SB-09,ADMIN,"Admin processes refund & manages feature flags",true
+SB-10,SUPER_ADMIN,"Copilot blocks fake subscribers/earnings & final governance intact",true

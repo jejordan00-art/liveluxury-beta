@@ -4047,6 +4047,39 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.passedCount, 12);
   });
 
+  await t.test('Fase 114: Subscriptions, VIP Memberships & Recurring Billing 95.0 (10/10)', async () => {
+    const ov = await fetch(`${baseUrl}/api/v1/subscriptions-billing/overview?role=SUPER_ADMIN&userId=sa-114`);
+    assert.equal(ov.status, 200);
+    const ovJson: any = await ov.json();
+    assert.equal(ovJson.data.phase, 114);
+    assert.equal(ovJson.data.broadcastGovernance.broadcastEnabled, false);
+
+    // Expired promo rejected (422)
+    const expPromo = await fetch(`${baseUrl}/api/v1/subscriptions-billing/checkout`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        actor: { userId: 'v-exp-http', role: 'VIEWER', isAgeVerified18: true },
+        creatorId: 'model-valeria',
+        planId: 'tier-valeria-vip',
+        recurringConsent: true,
+        promoCode: 'EXPIRED50',
+      }),
+    });
+    assert.equal(expPromo.status, 422);
+
+    // Demonstration lab passes 10/10
+    const demoRes = await fetch(`${baseUrl}/api/v1/subscriptions-billing/demonstration`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
+    assert.equal(demoRes.status, 200);
+    const demoJson: any = await demoRes.json();
+    assert.equal(demoJson.data.all10ScenariosPassed, true);
+    assert.equal(demoJson.data.passedCount, 10);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);
