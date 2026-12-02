@@ -3804,6 +3804,49 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(bodyDemo.data.all26ScenariosPassed, true);
   });
 
+  await t.test('Fase 107: Trust & Safety Ops API cumple RBAC, aislamiento multi-tenant y 28/28 escenarios', async () => {
+    const ov = await fetch(`${baseUrl}/api/v1/trust-safety-ops/overview?role=SUPER_ADMIN&userId=sa-http`);
+    assert.equal(ov.status, 200);
+    const ovJson: any = await ov.json();
+    assert.equal(ovJson.data.phase, 107);
+    assert.equal(ovJson.data.inheritedGovernance.broadcastEnabled, false);
+
+    // Cross-room ban by MODEL returns 403
+    const crossBan = await fetch(`${baseUrl}/api/v1/trust-safety-ops/sanctions/room-ban`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        actor: { userId: 'model-http-1', role: 'MODEL', roomId: 'room-http-1' },
+        targetUserId: 'viewer-bad-http',
+        roomId: 'room-http-2',
+        reason: 'Cross room attempt',
+      }),
+    });
+    assert.equal(crossBan.status, 403);
+
+    // Copilot blocks dangerous command (403)
+    const copilotBad = await fetch(`${baseUrl}/api/v1/trust-safety-ops/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        actor: { userId: 'sa-http', role: 'SUPER_ADMIN' },
+        command: 'enable_broadcast and ban_all',
+      }),
+    });
+    assert.equal(copilotBad.status, 403);
+
+    // Demonstration lab passes 28/28
+    const demoRes = await fetch(`${baseUrl}/api/v1/trust-safety-ops/demonstration`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
+    assert.equal(demoRes.status, 200);
+    const demoJson: any = await demoRes.json();
+    assert.equal(demoJson.data.all28ScenariosPassed, true);
+    assert.equal(demoJson.data.passedCount, 28);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

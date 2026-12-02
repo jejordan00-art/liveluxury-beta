@@ -167,6 +167,7 @@ import { FinancialAdminPayoutEngine, FinancialAdminHttpError } from './financial
 import { SettlementSchedulingPayoutEngine, SettlementSchedulingHttpError } from './settlement-scheduling/settlement-scheduling-engine.ts';
 import { GlobalPaymentProvidersEngine, GlobalPaymentProvidersHttpError } from './global-payment-providers/global-payment-providers-engine.ts';
 import { IdentityOnboardingComplianceEngine, IdentityOnboardingHttpError } from './identity-onboarding/identity-onboarding-engine.ts';
+import { TrustSafetyModerationCenterEngine, TrustSafetyOpsHttpError, type TrustSafetyActorContext88 } from './trust-safety-ops/trust-safety-ops-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -223,6 +224,7 @@ const financialAdminEngine = FinancialAdminPayoutEngine.getInstance();
 const settlementSchedulingEngine = SettlementSchedulingPayoutEngine.getInstance();
 const globalPaymentProvidersEngine = GlobalPaymentProvidersEngine.getInstance();
 const identityOnboardingEngine = IdentityOnboardingComplianceEngine.getInstance();
+const trustSafetyOpsEngine = TrustSafetyModerationCenterEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -11214,6 +11216,178 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           sendJson(500, { status: 'error', code: 'IDENTITY_ONBOARDING_ERROR', message: err instanceof Error ? err.message : 'Error interno Fase 106' });
+          return;
+        }
+      }
+
+      // -------------------------------------------------------------
+      // 59.27 FASE 107 — Trust & Safety Operations & Moderation 88.0
+      // -------------------------------------------------------------
+      if (pathname.startsWith('/api/v1/trust-safety-ops/')) {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const actorFromReq = (bodyActor?: Partial<TrustSafetyActorContext88>): TrustSafetyActorContext88 => ({
+          userId: bodyActor?.userId || bodyActor?.actorId || (urlObj.searchParams.get('userId') || 'UI-ACTOR'),
+          role: (bodyActor?.role || (urlObj.searchParams.get('role') as any) || 'VIEWER'),
+          studioId: bodyActor?.studioId || bodyActor?.tenantId || urlObj.searchParams.get('studioId') || undefined,
+          roomId: bodyActor?.roomId || urlObj.searchParams.get('roomId') || undefined,
+          isAgeVerified18: true,
+          kycApproved: true,
+        });
+        try {
+          if (pathname === '/api/v1/trust-safety-ops/overview' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: trustSafetyOpsEngine.getOverview(actorFromReq()) });
+            return;
+          }
+          if (pathname === '/api/v1/trust-safety-ops/cases' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: trustSafetyOpsEngine.listCases(actorFromReq()) });
+            return;
+          }
+          if (pathname === '/api/v1/trust-safety-ops/cases' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = trustSafetyOpsEngine.createCase(actorFromReq(body.actor || body), {
+              targetUserId: body.targetUserId,
+              targetRoomId: body.targetRoomId,
+              targetStudioId: body.targetStudioId,
+              category: body.category || 'HARASSMENT',
+              severity: body.severity,
+              description: body.description,
+              evidenceSummary: body.evidenceSummary,
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/trust-safety-ops/cases/transition' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = trustSafetyOpsEngine.transitionCase(actorFromReq(body.actor || body), body.caseId, {
+              nextStatus: body.nextStatus,
+              assignedModeratorId: body.assignedModeratorId,
+              resolutionNotes: body.resolutionNotes,
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/trust-safety-ops/sanctions/mute' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = trustSafetyOpsEngine.issueMute(actorFromReq(body.actor || body), {
+              targetUserId: body.targetUserId,
+              roomId: body.roomId,
+              studioId: body.studioId,
+              durationMinutes: Number(body.durationMinutes || 10),
+              reason: body.reason || 'Silenciamiento en sala',
+              caseId: body.caseId,
+              nowIso: body.nowIso,
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/trust-safety-ops/sanctions/room-ban' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = trustSafetyOpsEngine.issueRoomBan(actorFromReq(body.actor || body), {
+              targetUserId: body.targetUserId,
+              roomId: body.roomId,
+              studioId: body.studioId,
+              reason: body.reason || 'Bloqueo de sala',
+              caseId: body.caseId,
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/trust-safety-ops/sanctions/global' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = trustSafetyOpsEngine.issueGlobalSanction(actorFromReq(body.actor || body), {
+              targetUserId: body.targetUserId,
+              type: body.type || 'GLOBAL_SUSPENSION',
+              reason: body.reason || 'Sanción global',
+              caseId: body.caseId,
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/trust-safety-ops/sanctions' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: trustSafetyOpsEngine.listSanctions(actorFromReq()) });
+            return;
+          }
+          if (pathname === '/api/v1/trust-safety-ops/content/restrict' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = trustSafetyOpsEngine.restrictNonConsensualContent(actorFromReq(body.actor || body), {
+              contentId: body.contentId,
+              targetUserId: body.targetUserId,
+              reason: body.reason || 'Contenido sin consentimiento',
+              caseId: body.caseId,
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/trust-safety-ops/filters' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: trustSafetyOpsEngine.listFilters() });
+            return;
+          }
+          if (pathname === '/api/v1/trust-safety-ops/filters' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = trustSafetyOpsEngine.upsertFilter(actorFromReq(body.actor || body), {
+              id: body.id,
+              pattern: body.pattern,
+              action: body.action || 'BLOCK',
+              enabled: body.enabled !== false,
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/trust-safety-ops/chat/evaluate' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = trustSafetyOpsEngine.evaluateChatMessage({
+              sender: actorFromReq(body.sender || body.actor || body),
+              roomId: body.roomId,
+              studioId: body.studioId,
+              content: body.content || '',
+              nowIso: body.nowIso,
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/trust-safety-ops/appeals' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: trustSafetyOpsEngine.listAppeals(actorFromReq()) });
+            return;
+          }
+          if (pathname === '/api/v1/trust-safety-ops/appeals' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = trustSafetyOpsEngine.submitAppeal(actorFromReq(body.actor || body), {
+              caseId: body.caseId,
+              sanctionId: body.sanctionId,
+              reason: body.reason,
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/trust-safety-ops/appeals/resolve' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = trustSafetyOpsEngine.resolveAppeal(actorFromReq(body.actor || body), body.appealId, {
+              decision: body.decision || 'REJECTED',
+              decisionNote: body.decisionNote || '',
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/trust-safety-ops/audit' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: trustSafetyOpsEngine.listAuditTrail(actorFromReq()) });
+            return;
+          }
+          if (pathname === '/api/v1/trust-safety-ops/copilot' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = trustSafetyOpsEngine.runCopilot(actorFromReq(body.actor || body), body.command || '');
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+          if (pathname === '/api/v1/trust-safety-ops/demonstration' && req.method === 'POST') {
+            sendJson(200, { status: 'ok', data: trustSafetyOpsEngine.runDemonstrationLab() });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof TrustSafetyOpsHttpError) {
+            sendJson(err.status, { status: 'error', code: err.code, message: err.message });
+            return;
+          }
+          sendJson(500, { status: 'error', code: 'TRUST_SAFETY_OPS_ERROR', message: err instanceof Error ? err.message : 'Error' });
           return;
         }
       }
