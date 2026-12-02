@@ -1,0 +1,8 @@
+Operacion,VIEWER,MODEL,STUDIO,MODERATOR,ADMIN,SUPER_ADMIN
+Consultar billetera propia,YES,YES,YES,YES,YES,YES
+Recargar tokens sandbox,YES,YES,YES,YES,YES,YES
+Consultar ganancias de modelo,NO,OWN,AUTHORIZED,NO,YES,YES
+Solicitar retiro sandbox,NO,OWN,AUTHORIZED,NO,NO_FOR_OTHERS,NO_FOR_OTHERS
+Revisar/Aprobar retiros sandbox,NO,NO,NO,NO,YES_NO_SELF,YES_NO_SELF
+Editar ledger directamente,NO,NO,NO,NO,NO,NO
+Habilitar emision/resolucion <=1080p,NO,NO,NO,NO,NO,EXCLUSIVE

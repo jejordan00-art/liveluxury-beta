@@ -163,6 +163,7 @@ import {
   type RoleActorContext82,
 } from './production-hardening/production-hardening-engine.ts';
 import { EnterpriseAdminControlEngine, EnterpriseAdminHttpError } from './enterprise-admin/enterprise-admin-engine.ts';
+import { FinancialAdminPayoutEngine, FinancialAdminHttpError } from './financial-admin/financial-admin-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -215,6 +216,7 @@ const creatorProfileEngine = CreatorPublicProfileCenterEngine.getInstance();
 const ultimateIntegrationEngine = new UltimateSystemIntegrationEngine();
 const productionHardeningEngine = ProductionHardeningSuperAdminEngine.getInstance();
 const enterpriseAdminEngine = EnterpriseAdminControlEngine.getInstance();
+const financialAdminEngine = FinancialAdminPayoutEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -10872,6 +10874,110 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           sendJson(500, { status: 'error', code: 'ENTERPRISE_ADMIN_ERROR', message: err instanceof Error ? err.message : 'Error interno Fase 102' });
+          return;
+        }
+      }
+
+      // -------------------------------------------------------------
+      // 59.23 FASE 103 — Financial Admin & Creator Payout Operations 84.0
+      // -------------------------------------------------------------
+      if (pathname.startsWith('/api/v1/financial-admin/')) {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        try {
+          if (pathname === '/api/v1/financial-admin/overview' && req.method === 'GET') {
+            const role = (urlObj.searchParams.get('role') || 'VIEWER') as CanonicalRole82;
+            const actor: RoleActorContext82 = { actorId: 'UI', role, isAgeVerified18: true, kycApproved: true };
+            sendJson(200, { status: 'ok', data: financialAdminEngine.getFinancialOverview(actor) });
+            return;
+          }
+
+          if (pathname === '/api/v1/financial-admin/earnings' && req.method === 'GET') {
+            const role = (urlObj.searchParams.get('role') || 'VIEWER') as CanonicalRole82;
+            const actorId = urlObj.searchParams.get('actorId') || 'USR-MOD-101';
+            const targetId = urlObj.searchParams.get('targetId') || 'USR-MOD-101';
+            const tenantId = urlObj.searchParams.get('tenantId') || undefined;
+            sendJson(200, {
+              status: 'ok',
+              data: financialAdminEngine.getEarningsSummary({ actorId, role, tenantId, isAgeVerified18: true, kycApproved: true }, targetId),
+            });
+            return;
+          }
+
+          if (pathname === '/api/v1/financial-admin/withdrawals' && req.method === 'GET') {
+            const role = (urlObj.searchParams.get('role') || 'VIEWER') as CanonicalRole82;
+            const actorId = urlObj.searchParams.get('actorId') || 'UI';
+            const tenantId = urlObj.searchParams.get('tenantId') || undefined;
+            sendJson(200, {
+              status: 'ok',
+              data: financialAdminEngine.listWithdrawals({ actorId, role, tenantId, isAgeVerified18: true, kycApproved: true }),
+            });
+            return;
+          }
+
+          if (pathname === '/api/v1/financial-admin/withdrawals/request' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor: RoleActorContext82 = body.actor || { actorId: body.beneficiaryId, role: body.role || 'MODEL', isAgeVerified18: true, kycApproved: true };
+            const res = financialAdminEngine.requestWithdrawal({
+              actor,
+              beneficiaryId: body.beneficiaryId,
+              amountCentsUsd: body.amountCentsUsd,
+              idempotencyKey: body.idempotencyKey || `WDR-${Date.now()}`,
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+
+          if (pathname === '/api/v1/financial-admin/withdrawals/review' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor: RoleActorContext82 = body.actor || { actorId: body.actorId || 'UI', role: body.role || 'VIEWER', isAgeVerified18: true, kycApproved: true };
+            const res = financialAdminEngine.reviewWithdrawal({
+              actor,
+              withdrawalId: body.withdrawalId,
+              decision: body.decision || 'APPROVE_SANDBOX',
+              reason: body.reason,
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+
+          if (pathname === '/api/v1/financial-admin/reconcile' && req.method === 'GET') {
+            const role = (urlObj.searchParams.get('role') || 'VIEWER') as CanonicalRole82;
+            sendJson(200, { status: 'ok', data: financialAdminEngine.runReconciliation({ actorId: 'UI', role, isAgeVerified18: true, kycApproved: true }) });
+            return;
+          }
+
+          if (pathname === '/api/v1/financial-admin/refund-chargeback' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor: RoleActorContext82 = body.actor || { actorId: 'UI', role: body.role || 'VIEWER', isAgeVerified18: true, kycApproved: true };
+            const res = financialAdminEngine.recordRefundOrChargeback({
+              actor,
+              type: body.type || 'REFUND',
+              originalRef: body.originalRef || 'EVT-LAB',
+              amountCentsUsd: body.amountCentsUsd || 500,
+              notes: body.notes || 'Sandbox',
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+
+          if (pathname === '/api/v1/financial-admin/copilot' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor: RoleActorContext82 = body.actor || { actorId: 'UI', role: body.role || 'ADMIN', isAgeVerified18: true, kycApproved: true };
+            const res = financialAdminEngine.consultFinancialCopilot84(body.query || '', actor);
+            sendJson(res.httpStatus, { status: res.success ? 'ok' : 'error', data: res, message: res.response });
+            return;
+          }
+
+          if (pathname === '/api/v1/financial-admin/demonstration' && (req.method === 'GET' || req.method === 'POST')) {
+            sendJson(200, { status: 'ok', data: financialAdminEngine.runMandatory32FinancialScenarios() });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof FinancialAdminHttpError || err instanceof ProductionHardeningHttpError) {
+            sendJson(err.statusCode, { status: 'error', code: err.errorCode, message: err.message });
+            return;
+          }
+          sendJson(500, { status: 'error', code: 'FINANCIAL_ADMIN_ERROR', message: err instanceof Error ? err.message : 'Error interno Fase 103' });
           return;
         }
       }

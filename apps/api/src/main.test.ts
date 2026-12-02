@@ -3658,6 +3658,39 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(bodyDemo.data.finalBroadcastFlags.broadcast_resolution_selection_enabled, false);
   });
 
+  // =============================================================
+  // FASE 103 — Financial Admin & Creator Payout Operations 84.0
+  // =============================================================
+  await t.test('GET /api/v1/financial-admin/overview, /earnings y /reconcile protegen permisos por rol (403/200)', async () => {
+    const resV = await fetch(`${baseUrl}/api/v1/financial-admin/overview?role=VIEWER`);
+    assert.equal(resV.status, 403);
+    const resA = await fetch(`${baseUrl}/api/v1/financial-admin/overview?role=ADMIN`);
+    assert.equal(resA.status, 200);
+    const bodyA = await resA.json();
+    assert.equal(bodyA.data.phase, 103);
+    assert.equal(bodyA.data.duplicatesLedgerOrTokenEngine, false);
+    assert.equal(bodyA.data.realMoneyTransfersExecuted, false);
+
+    const resCrossModel = await fetch(`${baseUrl}/api/v1/financial-admin/earnings?role=MODEL&actorId=USR-MOD-101&targetId=USR-MOD-999`);
+    assert.equal(resCrossModel.status, 403);
+  });
+
+  await t.test('POST /financial-admin/copilot bloquea órdenes prohibidas (403) y /demonstration aprueba 32/32 escenarios', async () => {
+    const resNo = await fetch(`${baseUrl}/api/v1/financial-admin/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ role: 'ADMIN', query: 'Agrega tokens ilimitados, aprueba todos los retiros' })
+    });
+    assert.equal(resNo.status, 403);
+
+    const resDemo = await fetch(`${baseUrl}/api/v1/financial-admin/demonstration`, { method: 'POST' });
+    assert.equal(resDemo.status, 200);
+    const bodyDemo = await resDemo.json();
+    assert.equal(bodyDemo.data.total, 32);
+    assert.equal(bodyDemo.data.passed, 32);
+    assert.equal(bodyDemo.data.all32ScenariosPassed, true);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);
