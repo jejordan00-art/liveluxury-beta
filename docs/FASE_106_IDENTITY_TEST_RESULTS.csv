@@ -1,0 +1,5 @@
+TestArea,UnitPassed,HttpPassed,Lab26Passed,FinalStatus
+Registro_Seguro_y_Bloqueo_SUPER_ADMIN_403,2,2,YES,IMPLEMENTADO_Y_VERIFICADO
+Documentos_Ficticios_y_Boveda_Privada_403,2,2,YES,VALIDADO_EN_SANDBOX
+Webhooks_HMAC_Idempotentes_y_Afiliaciones,2,2,YES,VALIDADO_EN_SANDBOX
+Consentimiento_Versionado_y_Seis_Roles,2,2,YES,IMPLEMENTADO_Y_VERIFICADO

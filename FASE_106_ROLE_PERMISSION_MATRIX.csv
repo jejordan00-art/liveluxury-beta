@@ -1,0 +1,7 @@
+Accion,VIEWER,MODEL,STUDIO,MODERATOR,ADMIN,SUPER_ADMIN
+Registro publico cuenta propia,YES,YES,YES,INVITE_ONLY,NO_403,NO_403
+Subir documento propio (PENDING_REVIEW),YES,YES,YES,NO,NO,NO
+Acceso directo URL documento privado,NO_403,NO_403,NO_403,NO_403,NO_403,NO_403
+Aprobar verificacion con evidencia,NO,NO,NO,NO,YES,YES
+Manipular verification_status frontend,NO_403,NO_403,NO_403,NO_403,NO_403,NO_403
+Habilitar emision/resolucion <=1080p,NO,NO,NO,NO,NO,EXCLUSIVE

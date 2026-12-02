@@ -166,6 +166,7 @@ import { EnterpriseAdminControlEngine, EnterpriseAdminHttpError } from './enterp
 import { FinancialAdminPayoutEngine, FinancialAdminHttpError } from './financial-admin/financial-admin-engine.ts';
 import { SettlementSchedulingPayoutEngine, SettlementSchedulingHttpError } from './settlement-scheduling/settlement-scheduling-engine.ts';
 import { GlobalPaymentProvidersEngine, GlobalPaymentProvidersHttpError } from './global-payment-providers/global-payment-providers-engine.ts';
+import { IdentityOnboardingComplianceEngine, IdentityOnboardingHttpError } from './identity-onboarding/identity-onboarding-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -221,6 +222,7 @@ const enterpriseAdminEngine = EnterpriseAdminControlEngine.getInstance();
 const financialAdminEngine = FinancialAdminPayoutEngine.getInstance();
 const settlementSchedulingEngine = SettlementSchedulingPayoutEngine.getInstance();
 const globalPaymentProvidersEngine = GlobalPaymentProvidersEngine.getInstance();
+const identityOnboardingEngine = IdentityOnboardingComplianceEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -11123,6 +11125,95 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           sendJson(500, { status: 'error', code: 'GLOBAL_PAYMENT_PROVIDERS_ERROR', message: err instanceof Error ? err.message : 'Error interno Fase 105' });
+          return;
+        }
+      }
+
+      // -------------------------------------------------------------
+      // 59.26 FASE 106 — Identity Verification & Secure Onboarding 87.0
+      // -------------------------------------------------------------
+      if (pathname.startsWith('/api/v1/identity-onboarding/')) {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        try {
+          if (pathname === '/api/v1/identity-onboarding/overview' && req.method === 'GET') {
+            const role = (urlObj.searchParams.get('role') || 'VIEWER') as CanonicalRole82;
+            sendJson(200, { status: 'ok', data: identityOnboardingEngine.getOverview({ actorId: 'UI', role, isAgeVerified18: true, kycApproved: true }) });
+            return;
+          }
+
+          if (pathname === '/api/v1/identity-onboarding/register' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = identityOnboardingEngine.registerAccount({
+              userId: body.userId || `USR-${Date.now()}`,
+              role: body.role || 'VIEWER',
+              email: body.email || 'user@example.invalid',
+              declaredAge18Plus: body.declaredAge18Plus !== false,
+              tenantId: body.tenantId,
+              invitationCode: body.invitationCode,
+              clientForcedStatus: body.verification_status,
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+
+          if (pathname === '/api/v1/identity-onboarding/upload-doc' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor: RoleActorContext82 = body.actor || { actorId: body.actorId || 'UI', role: body.role || 'MODEL', isAgeVerified18: true, kycApproved: false };
+            const res = identityOnboardingEngine.uploadDocumentForReview({
+              actor,
+              caseId: body.caseId,
+              mimeType: body.mimeType || 'image/jpeg',
+              fileSizeBytes: body.fileSizeBytes || 102400,
+              documentKind: body.documentKind || 'ID_FRONT',
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+
+          if (pathname === '/api/v1/identity-onboarding/webhook' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const res = identityOnboardingEngine.processIdentityWebhook({
+              webhookEventId: body.webhookEventId || `WH-${Date.now()}`,
+              caseId: body.caseId,
+              signature: body.signature || '',
+              providerOutcome: body.providerOutcome || 'PENDING_PROVIDER',
+              correctionNote: body.correctionNote,
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+
+          if (pathname === '/api/v1/identity-onboarding/review' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor: RoleActorContext82 = body.actor || { actorId: 'UI-ADM', role: body.role || 'VIEWER', isAgeVerified18: true, kycApproved: true };
+            const res = identityOnboardingEngine.reviewCaseAsAdmin({
+              actor,
+              caseId: body.caseId,
+              decision: body.decision || 'NEEDS_CORRECTION',
+              note: body.note,
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+
+          if (pathname === '/api/v1/identity-onboarding/copilot' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor: RoleActorContext82 = body.actor || { actorId: 'UI', role: body.role || 'ADMIN', isAgeVerified18: true, kycApproved: true };
+            const res = identityOnboardingEngine.consultIdentityCopilot87(body.query || '', actor);
+            sendJson(res.httpStatus, { status: res.success ? 'ok' : 'error', data: res, message: res.response });
+            return;
+          }
+
+          if (pathname === '/api/v1/identity-onboarding/demonstration' && (req.method === 'GET' || req.method === 'POST')) {
+            sendJson(200, { status: 'ok', data: identityOnboardingEngine.runMandatory26IdentityScenarios() });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof IdentityOnboardingHttpError || err instanceof ProductionHardeningHttpError) {
+            sendJson(err.statusCode, { status: 'error', code: err.errorCode, message: err.message });
+            return;
+          }
+          sendJson(500, { status: 'error', code: 'IDENTITY_ONBOARDING_ERROR', message: err instanceof Error ? err.message : 'Error interno Fase 106' });
           return;
         }
       }
