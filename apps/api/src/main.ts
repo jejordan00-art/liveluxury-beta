@@ -164,6 +164,7 @@ import {
 } from './production-hardening/production-hardening-engine.ts';
 import { EnterpriseAdminControlEngine, EnterpriseAdminHttpError } from './enterprise-admin/enterprise-admin-engine.ts';
 import { FinancialAdminPayoutEngine, FinancialAdminHttpError } from './financial-admin/financial-admin-engine.ts';
+import { SettlementSchedulingPayoutEngine, SettlementSchedulingHttpError } from './settlement-scheduling/settlement-scheduling-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -217,6 +218,7 @@ const ultimateIntegrationEngine = new UltimateSystemIntegrationEngine();
 const productionHardeningEngine = ProductionHardeningSuperAdminEngine.getInstance();
 const enterpriseAdminEngine = EnterpriseAdminControlEngine.getInstance();
 const financialAdminEngine = FinancialAdminPayoutEngine.getInstance();
+const settlementSchedulingEngine = SettlementSchedulingPayoutEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -10978,6 +10980,79 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           sendJson(500, { status: 'error', code: 'FINANCIAL_ADMIN_ERROR', message: err instanceof Error ? err.message : 'Error interno Fase 103' });
+          return;
+        }
+      }
+
+      // -------------------------------------------------------------
+      // 59.24 FASE 104 — Automated Settlement Scheduling & Payout Center 85.0
+      // -------------------------------------------------------------
+      if (pathname.startsWith('/api/v1/settlement-scheduling/')) {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        try {
+          if (pathname === '/api/v1/settlement-scheduling/overview' && req.method === 'GET') {
+            const role = (urlObj.searchParams.get('role') || 'VIEWER') as CanonicalRole82;
+            sendJson(200, { status: 'ok', data: settlementSchedulingEngine.getOverview({ actorId: 'UI', role, isAgeVerified18: true, kycApproved: true }) });
+            return;
+          }
+
+          if (pathname === '/api/v1/settlement-scheduling/settlements' && req.method === 'GET') {
+            const role = (urlObj.searchParams.get('role') || 'VIEWER') as CanonicalRole82;
+            const actorId = urlObj.searchParams.get('actorId') || 'USR-MOD-101';
+            const targetId = urlObj.searchParams.get('targetId') || 'USR-MOD-101';
+            const tenantId = urlObj.searchParams.get('tenantId') || 'STUDIO-LUX-01';
+            sendJson(200, {
+              status: 'ok',
+              data: settlementSchedulingEngine.getCreatorOrStudioSettlements({ actorId, role, tenantId, isAgeVerified18: true, kycApproved: true }, targetId),
+            });
+            return;
+          }
+
+          if (pathname === '/api/v1/settlement-scheduling/periods' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor: RoleActorContext82 = body.actor || { actorId: 'UI', role: body.role || 'VIEWER', isAgeVerified18: true, kycApproved: true };
+            const res = settlementSchedulingEngine.createSettlementPeriod({
+              actor,
+              scheduleType: body.scheduleType || 'WEEKLY',
+              beneficiaryId: body.beneficiaryId || 'USR-MOD-101',
+              tenantId: body.tenantId || 'STUDIO-LUX-01',
+              timezone: body.timezone || 'America/Bogota',
+              startIso: body.startIso || '2026-12-01T00:00:00-05:00',
+              cutoffIso: body.cutoffIso || '2026-12-07T23:59:59-05:00',
+              contractRuleId: body.contractRuleId || 'RULE-DIRECT-80-20',
+              grossCentsUsd: body.grossCentsUsd || 10000,
+              heldCentsUsd: body.heldCentsUsd || 0,
+            });
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+
+          if (pathname === '/api/v1/settlement-scheduling/periods/close' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor: RoleActorContext82 = body.actor || { actorId: 'UI-ADMIN', role: body.role || 'VIEWER', isAgeVerified18: true, kycApproved: true };
+            const res = settlementSchedulingEngine.approveAndClosePeriod(actor, body.periodId);
+            sendJson(200, { status: 'ok', data: res });
+            return;
+          }
+
+          if (pathname === '/api/v1/settlement-scheduling/copilot' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor: RoleActorContext82 = body.actor || { actorId: 'UI', role: body.role || 'ADMIN', isAgeVerified18: true, kycApproved: true };
+            const res = settlementSchedulingEngine.consultSettlementCopilot85(body.query || '', actor);
+            sendJson(res.httpStatus, { status: res.success ? 'ok' : 'error', data: res, message: res.response });
+            return;
+          }
+
+          if (pathname === '/api/v1/settlement-scheduling/demonstration' && (req.method === 'GET' || req.method === 'POST')) {
+            sendJson(200, { status: 'ok', data: settlementSchedulingEngine.runMandatory27SettlementTests() });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof SettlementSchedulingHttpError || err instanceof FinancialAdminHttpError || err instanceof ProductionHardeningHttpError) {
+            sendJson(err.statusCode, { status: 'error', code: err.errorCode, message: err.message });
+            return;
+          }
+          sendJson(500, { status: 'error', code: 'SETTLEMENT_SCHEDULING_ERROR', message: err instanceof Error ? err.message : 'Error interno Fase 104' });
           return;
         }
       }

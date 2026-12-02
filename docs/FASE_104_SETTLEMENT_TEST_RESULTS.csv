@@ -1,0 +1,5 @@
+TestCategory,UnitPassed,HttpPassed,Lab27Passed,IsolationVerified,FinalStatus
+Calendarios_Semanales_Mensuales_Bisiestos,2,2,YES,YES,IMPLEMENTADO_Y_VERIFICADO
+Contratos_Versionados_y_Cierre_409,2,2,YES,YES,IMPLEMENTADO_Y_VERIFICADO
+Lotes_Sandbox_Webhooks_y_Pago_Parcial,2,2,YES,YES,VALIDADO_EN_SANDBOX
+Seis_Roles_VIEWER_MODEL_STUDIO_MOD_ADMIN_SA,2,2,YES,YES,IMPLEMENTADO_Y_VERIFICADO

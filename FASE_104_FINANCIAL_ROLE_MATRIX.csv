@@ -1,0 +1,6 @@
+Accion,VIEWER,MODEL,STUDIO,MODERATOR,ADMIN,SUPER_ADMIN
+Consultar liquidaciones propias,NO,OWN,AUTHORIZED,NO,YES,YES
+Aprobar y cerrar periodos,NO,NO,NO,NO,YES_NO_SELF,YES_NO_SELF
+Preparar lotes de pago sandbox,NO,NO,NO,NO,YES,YES
+Modificar periodo CLOSED,NO,NO,NO,NO,NO,NO
+Habilitar emision/resolucion <=1080p,NO,NO,NO,NO,NO,EXCLUSIVE

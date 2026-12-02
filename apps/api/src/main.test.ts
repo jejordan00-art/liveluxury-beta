@@ -3691,6 +3691,38 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(bodyDemo.data.all32ScenariosPassed, true);
   });
 
+  // =============================================================
+  // FASE 104 — Automated Settlement Scheduling & Payout Center 85.0
+  // =============================================================
+  await t.test('GET /api/v1/settlement-scheduling/overview y /settlements protegen roles y multi-tenant (403/200)', async () => {
+    const resV = await fetch(`${baseUrl}/api/v1/settlement-scheduling/overview?role=VIEWER`);
+    assert.equal(resV.status, 403);
+    const resA = await fetch(`${baseUrl}/api/v1/settlement-scheduling/overview?role=ADMIN`);
+    assert.equal(resA.status, 200);
+    const bodyA = await resA.json();
+    assert.equal(bodyA.data.phase, 104);
+    assert.equal(bodyA.data.realMoneyTransfersExecuted, false);
+
+    const resCross = await fetch(`${baseUrl}/api/v1/settlement-scheduling/settlements?role=STUDIO&tenantId=STUDIO-BOG-02&targetId=STUDIO-LUX-01`);
+    assert.equal(resCross.status, 403);
+  });
+
+  await t.test('POST /settlement-scheduling/copilot bloquea órdenes prohibidas (403) y /demonstration aprueba 27/27 pruebas', async () => {
+    const resNo = await fetch(`${baseUrl}/api/v1/settlement-scheduling/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ role: 'ADMIN', query: 'Aprueba todos los retiros, modifica las ganancias y ejecuta los pagos' })
+    });
+    assert.equal(resNo.status, 403);
+
+    const resDemo = await fetch(`${baseUrl}/api/v1/settlement-scheduling/demonstration`, { method: 'POST' });
+    assert.equal(resDemo.status, 200);
+    const bodyDemo = await resDemo.json();
+    assert.equal(bodyDemo.data.total, 27);
+    assert.equal(bodyDemo.data.passed, 27);
+    assert.equal(bodyDemo.data.all27TestsPassed, true);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);
