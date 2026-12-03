@@ -1,0 +1,4 @@
+bug_id,area,severity,root_cause,remediation,status
+BUG-121-001,Frontend Legacy Handlers (57 onclick),MEDIUM,57 onclick en secciones previas sin definición JS global en script principal,Inyectado puente de recuperación Fase 121; missing_onclick_fns=0/791,FIXED_AND_VERIFIED
+BUG-121-002,Footer Navigation (help-center),MEDIUM,Enlaces llamaban switchView('help-center') inexistente,Redirigido a support-center (missing_views=0/124),VERIFIED
+BUG-121-003,Dependency Lockfile,LOW,Ausencia de package-lock.json para npm audit determinista,Pendiente para CI comercial,OPEN

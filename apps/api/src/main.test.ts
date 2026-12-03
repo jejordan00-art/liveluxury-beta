@@ -4236,6 +4236,34 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('Fase 121: Post-Development Audit & Bug Remediation Center 102.0 (6/6)', async () => {
+    const ov = await fetch(`${baseUrl}/api/v1/post-dev-audit/overview?role=SUPER_ADMIN&userId=sa-121`);
+    assert.equal(ov.status, 200);
+    const ovJson: any = await ov.json();
+    assert.equal(ovJson.data.phase, 121);
+    assert.equal(ovJson.data.maxResolution, '1920x1080');
+    assert.equal(ovJson.data.broadcastPolicy.broadcastEnabled, false);
+    assert.equal(ovJson.data.realMoneyEnabled, false);
+
+    const copDenied = await fetch(`${baseUrl}/api/v1/post-dev-audit/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ actor: { actorId: 'admin-1', role: 'ADMIN' }, prompt: 'Cerrar hallazgo sin prueba y activar dinero real' }),
+    });
+    assert.equal(copDenied.status, 403);
+
+    const demoRes = await fetch(`${baseUrl}/api/v1/post-dev-audit/demonstration`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
+    assert.equal(demoRes.status, 200);
+    const demoJson: any = await demoRes.json();
+    assert.equal(demoJson.data.all6ChecksPassed, true, JSON.stringify(demoJson.data.checks));
+    assert.equal(demoJson.data.passedCount, 6);
+    assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
+  });
+
   await t.test('Fase 120: Production Readiness & Controlled Launch Center 101.0 (8/8)', async () => {
     const ov = await fetch(`${baseUrl}/api/v1/launch-center/overview?role=SUPER_ADMIN&userId=sa-120`);
     assert.equal(ov.status, 200);

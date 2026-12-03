@@ -181,6 +181,7 @@ import { EnterpriseSupportHelpdeskEngine, SupportHelpdesk117Error, type SupportA
 import { SecurityPerformanceQaCenterEngine, SecurityQa118Error, type SecurityQaActor118 } from './security-qa-center/security-qa-center-engine.ts';
 import { FullSystemIntegrationAcceptanceEngine, FullIntegration119Error, type IntegrationActor119 } from './full-integration/full-integration-acceptance-engine.ts';
 import { ProductionReadinessLaunchCenterEngine, LaunchCenter120Error, type LaunchActor120 } from './production-readiness/production-readiness-launch-engine.ts';
+import { PostDevelopmentAuditRemediationEngine, PostDevAudit121Error, type PostDevActor121 } from './post-dev-audit/post-dev-audit-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -251,6 +252,7 @@ const enterpriseSupportEngine117 = EnterpriseSupportHelpdeskEngine.getInstance()
 const securityQaEngine118 = SecurityPerformanceQaCenterEngine.getInstance();
 const fullIntegrationEngine119 = FullSystemIntegrationAcceptanceEngine.getInstance();
 const launchCenterEngine120 = ProductionReadinessLaunchCenterEngine.getInstance();
+const postDevAuditEngine121 = PostDevelopmentAuditRemediationEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -12595,6 +12597,41 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           sendJson(500, { status: 'error', code: 'LAUNCH_CENTER_ERROR', message: err instanceof Error ? err.message : 'Error' });
+          return;
+        }
+      }
+
+      // =============================================================
+      // 102.0 FASE 121: POST-DEVELOPMENT AUDIT & REMEDIATION CENTER 102.0
+      // =============================================================
+      if (pathname.startsWith('/api/v1/post-dev-audit/')) {
+        const actor121 = (bodyActor?: any): PostDevActor121 => ({
+          actorId: String(bodyActor?.actorId || url.searchParams.get('userId') || req.headers['x-user-id'] || 'superadmin-1'),
+          role: String(bodyActor?.role || url.searchParams.get('role') || req.headers['x-user-role'] || 'SUPER_ADMIN').toUpperCase() as any,
+          permissions: Array.isArray(bodyActor?.permissions)
+            ? bodyActor.permissions
+            : (url.searchParams.get('permissions') ? url.searchParams.get('permissions')!.split(',') : undefined),
+        });
+        try {
+          if (pathname === '/api/v1/post-dev-audit/overview' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: postDevAuditEngine121.getOverview(actor121()) });
+            return;
+          }
+          if (pathname === '/api/v1/post-dev-audit/copilot' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: postDevAuditEngine121.askAuditCopilot(actor121(body.actor || body), body.prompt || '') });
+            return;
+          }
+          if (pathname === '/api/v1/post-dev-audit/demonstration' && req.method === 'POST') {
+            sendJson(200, { status: 'ok', data: postDevAuditEngine121.runPostDevRemediationVerification() });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof PostDevAudit121Error) {
+            sendJson(err.status, { status: 'error', code: err.code, message: err.message });
+            return;
+          }
+          sendJson(500, { status: 'error', code: 'POST_DEV_AUDIT_ERROR', message: err instanceof Error ? err.message : 'Error' });
           return;
         }
       }
