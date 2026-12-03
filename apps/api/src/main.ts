@@ -180,6 +180,7 @@ import { CreatorDiscoveryCenter116Engine, DiscoveryCenter116Error, type Discover
 import { EnterpriseSupportHelpdeskEngine, SupportHelpdesk117Error, type SupportActor117 } from './support-helpdesk/enterprise-support-engine.ts';
 import { SecurityPerformanceQaCenterEngine, SecurityQa118Error, type SecurityQaActor118 } from './security-qa-center/security-qa-center-engine.ts';
 import { FullSystemIntegrationAcceptanceEngine, FullIntegration119Error, type IntegrationActor119 } from './full-integration/full-integration-acceptance-engine.ts';
+import { ProductionReadinessLaunchCenterEngine, LaunchCenter120Error, type LaunchActor120 } from './production-readiness/production-readiness-launch-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -249,6 +250,7 @@ const creatorDiscoveryCenter116 = CreatorDiscoveryCenter116Engine.getInstance();
 const enterpriseSupportEngine117 = EnterpriseSupportHelpdeskEngine.getInstance();
 const securityQaEngine118 = SecurityPerformanceQaCenterEngine.getInstance();
 const fullIntegrationEngine119 = FullSystemIntegrationAcceptanceEngine.getInstance();
+const launchCenterEngine120 = ProductionReadinessLaunchCenterEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -12550,6 +12552,49 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           sendJson(500, { status: 'error', code: 'FULL_INTEGRATION_ERROR', message: err instanceof Error ? err.message : 'Error' });
+          return;
+        }
+      }
+
+      // =============================================================
+      // 101.0 FASE 120: PRODUCTION READINESS & CONTROLLED LAUNCH CENTER 101.0
+      // =============================================================
+      if (pathname.startsWith('/api/v1/launch-center/')) {
+        const actor120 = (bodyActor?: any): LaunchActor120 => ({
+          actorId: String(bodyActor?.actorId || url.searchParams.get('userId') || req.headers['x-user-id'] || 'superadmin-1'),
+          role: String(bodyActor?.role || url.searchParams.get('role') || req.headers['x-user-role'] || 'SUPER_ADMIN').toUpperCase() as any,
+          permissions: Array.isArray(bodyActor?.permissions)
+            ? bodyActor.permissions
+            : (url.searchParams.get('permissions') ? url.searchParams.get('permissions')!.split(',') : undefined),
+        });
+        try {
+          if (pathname === '/api/v1/launch-center/overview' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: launchCenterEngine120.getOverview(actor120()) });
+            return;
+          }
+          if (pathname === '/api/v1/launch-center/go-no-go' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: launchCenterEngine120.evaluateGoNoGo() });
+            return;
+          }
+          if (pathname === '/api/v1/launch-center/backup-drill' && req.method === 'POST') {
+            sendJson(200, { status: 'ok', data: launchCenterEngine120.runBackupRestoreDrill() });
+            return;
+          }
+          if (pathname === '/api/v1/launch-center/copilot' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: launchCenterEngine120.askLaunchCopilot(actor120(body.actor || body), body.prompt || '') });
+            return;
+          }
+          if (pathname === '/api/v1/launch-center/demonstration' && req.method === 'POST') {
+            sendJson(200, { status: 'ok', data: launchCenterEngine120.runDeploymentReadiness22() });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof LaunchCenter120Error) {
+            sendJson(err.status, { status: 'error', code: err.code, message: err.message });
+            return;
+          }
+          sendJson(500, { status: 'error', code: 'LAUNCH_CENTER_ERROR', message: err instanceof Error ? err.message : 'Error' });
           return;
         }
       }

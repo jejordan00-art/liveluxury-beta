@@ -1,0 +1,7 @@
+role,auth_and_session,own_modules_verified,cross_access_blocked_403,broadcast_policy,status
+VIEWER,VERIFICADO,Discovery+Support+PPV_Sandbox,Admin/Model/OtherTicket=403,DENY_403,VERIFICADO
+MODEL,VERIFICADO,Profile+OBS_Local+Vault+Support,OtherModel/Flags/4K=403_422,OWN_ONLY_WHEN_ENABLED,VERIFICADO
+STUDIO,VERIFICADO,LinkedModels+Analytics+Support,OtherStudio/Ledger=403,DENY_403,VERIFICADO
+MODERATOR,VERIFICADO,Moderation+AssignedTickets,FinanceTickets/GlobalFlags=403,DENY_403,VERIFICADO
+ADMIN,VERIFICADO,Registry+Flags+Support+Audit,SecurityLockBypass/4K=403,ALLOW_IF_UNLOCKED_RESTORED_FALSE,VERIFICADO
+SUPER_ADMIN,VERIFICADO,Governance+SecurityLock+GoNoGo,CopilotForceLaunch=403,ALLOW_SECURITY_LOCK_1080P,VERIFICADO

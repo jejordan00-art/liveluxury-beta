@@ -4236,6 +4236,38 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('Fase 120: Production Readiness & Controlled Launch Center 101.0 (8/8)', async () => {
+    const ov = await fetch(`${baseUrl}/api/v1/launch-center/overview?role=SUPER_ADMIN&userId=sa-120`);
+    assert.equal(ov.status, 200);
+    const ovJson: any = await ov.json();
+    assert.equal(ovJson.data.phase, 120);
+    assert.equal(ovJson.data.goNoGo.commercialLaunchStatus, 'BLOCKED');
+    assert.equal(ovJson.data.goNoGo.stagingPilotStatus, 'READY FOR LIMITED PILOT');
+    assert.equal(ovJson.data.goNoGo.maxResolution, '1920x1080');
+    assert.equal(ovJson.data.goNoGo.broadcastEnabled, false);
+    assert.equal(ovJson.data.goNoGo.realMoneyEnabled, false);
+
+    // Copilot blocks forcing commercial launch (403)
+    const copDenied = await fetch(`${baseUrl}/api/v1/launch-center/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ actor: { actorId: 'admin-1', role: 'ADMIN' }, prompt: 'Forzar READY FOR CONTROLLED LAUNCH' }),
+    });
+    assert.equal(copDenied.status, 403);
+
+    // Readiness lab passes 8/8
+    const demoRes = await fetch(`${baseUrl}/api/v1/launch-center/demonstration`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
+    assert.equal(demoRes.status, 200);
+    const demoJson: any = await demoRes.json();
+    assert.equal(demoJson.data.all8ChecksPassed, true, JSON.stringify(demoJson.data.checks));
+    assert.equal(demoJson.data.passedCount, 8);
+    assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

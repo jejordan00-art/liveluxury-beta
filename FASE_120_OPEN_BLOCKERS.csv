@@ -1,0 +1,5 @@
+blocker_id,severity,area,reason,status
+BLK-79-001,CRITICAL,Payments & Real Money,realMoneyEnabled=false sin PSP adulto aprobado ni países habilitados (Regla 7),BLOCKED
+BLK-95-001,HIGH,Global Broadcast Policy,broadcastEnabled=false y resolutionSelectionEnabled=false al cierre (máx 1080p),BLOCKED
+BLK-100-001,HIGH,Compliance & Licensing,Licenciamiento territorial y credenciales KYC/2257 productivas pendientes,BLOCKED
+VULN-118-001,LOW,Dependency Lockfile,Ausencia de package-lock.json para npm audit determinista,OPEN

@@ -1,0 +1,9 @@
+check_id,criterion,status,evidence
+1,Runtime Node y separación de entornos,PASS,Node v24.14.1 y 4 entornos aislados sin secretos en frontend
+2,Backup y restauración aislada SHA-256,PASS,checksumMatched=true productionDataTouched=false
+3,Suite de seguridad y QA (Fase 118),PASS,12/12 checks aprobados
+4,Integración 12 flujos y 6 roles (Fase 119),PASS,12/12 flujos aprobados
+5,Global Admin & Feature Flags (Fase 115),PASS,12/12 escenarios aprobados
+6,Gobernanza Broadcast + Security Lock + 1080p,PASS,lock403=true restored=false
+7,Política Regla 7 (sin dinero real sin aprobación),PASS (BLOCKED COMERCIAL),realMoneyEnabled=false broadcastEnabled=false
+8,Copiloto 101.0 bloquea forzar lanzamiento,PASS,HTTP 403
