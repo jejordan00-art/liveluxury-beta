@@ -1,0 +1,14 @@
+role,action,expected_http,verified
+MODEL,GET /overview & POST /preview/start (own),200,PASS
+MODEL,POST /framing (3840x2160 4K),422,PASS
+MODEL,POST /obs/token-alert (unconfirmed),422,PASS
+MODEL,POST /copilot (ENABLE_CAMERA),403,PASS
+STUDIO,POST /preview/start (without modelAuthorized),403,PASS
+STUDIO,POST /preview/start (with modelAuthorized),200,PASS
+VIEWER,GET /overview (sanitized public),200,PASS
+VIEWER,POST /obs/scene,403,PASS
+MODERATOR,POST /moderation/pause,200,PASS
+ADMIN,POST /policy (without broadcast.manage_global),403,PASS
+ADMIN,POST /policy (securityLock),403,PASS
+SUPER_ADMIN,POST /policy (broadcastEnabled=false & lock),200,PASS
+SUPER_ADMIN,POST /preview/start (private camera),403,PASS

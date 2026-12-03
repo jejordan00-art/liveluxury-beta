@@ -185,6 +185,12 @@ import { PostDevelopmentAuditRemediationEngine, PostDevAudit121Error, type PostD
 import { ContinuousQualitySelfHealingEngine, ContinuousQuality122Error, type QualityActor122 } from './continuous-quality/continuous-quality-engine.ts';
 import { EnterpriseOperationsObservabilityEngine, OpsObservability123Error, type OpsActor123 } from './ops-observability/ops-observability-engine.ts';
 import { InfrastructureStreamingOptimizationEngine, InfraStreaming124Error, type InfraActor124 } from './infra-streaming/infra-streaming-engine.ts';
+import {
+  CreatorBroadcastExperience125Engine,
+  CreatorBroadcast125Error,
+  type BroadcastActor125,
+  type BroadcastRole125,
+} from './creator-broadcast-125/creator-broadcast-125-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -259,6 +265,7 @@ const postDevAuditEngine121 = PostDevelopmentAuditRemediationEngine.getInstance(
 const continuousQualityEngine122 = ContinuousQualitySelfHealingEngine.getInstance();
 const opsObservabilityEngine123 = EnterpriseOperationsObservabilityEngine.getInstance();
 const infraStreamingEngine124 = InfrastructureStreamingOptimizationEngine.getInstance();
+const creatorBroadcast125Engine = CreatorBroadcastExperience125Engine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -12794,6 +12801,188 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           sendJson(500, { status: 'error', code: 'INFRA_STREAMING_ERROR', message: err instanceof Error ? err.message : 'Error' });
+          return;
+        }
+      }
+
+      // -------------------------------------------------------------
+      // 59D. FASE 125 - CREATOR STUDIO & BROADCASTING EXPERIENCE 106.0
+      // -------------------------------------------------------------
+      if (pathname.startsWith('/api/v1/creator-broadcast-125')) {
+        const parseActor125 = (raw?: Record<string, unknown>): BroadcastActor125 => {
+          const hdrRole = (req.headers['x-role'] as string | undefined)?.toUpperCase();
+          const hdrUser = req.headers['x-user-id'] as string | undefined;
+          const hdrPerms = (req.headers['x-permissions'] as string | undefined)
+            ?.split(',')
+            .map((s) => s.trim())
+            .filter(Boolean);
+          const role = ((raw?.role as string) || hdrRole || 'MODEL').toUpperCase() as BroadcastRole125;
+          const userId = (raw?.userId as string) || hdrUser || 'model-camila-125';
+          const modelId = (raw?.modelId as string) || (role === 'MODEL' ? userId : 'model-camila-125');
+          const assignedModelIds = Array.isArray(raw?.assignedModelIds)
+            ? (raw?.assignedModelIds as string[])
+            : role === 'STUDIO'
+              ? ['model-camila-125']
+              : undefined;
+          const explicitPermissions = Array.isArray(raw?.explicitPermissions)
+            ? (raw?.explicitPermissions as string[])
+            : hdrPerms;
+          return {
+            userId,
+            role,
+            modelId,
+            assignedModelIds,
+            explicitPermissions,
+            modelAuthorized: raw?.modelAuthorized === true,
+          };
+        };
+
+        try {
+          if (pathname === '/api/v1/creator-broadcast-125/overview' && req.method === 'GET') {
+            const qModel = url.searchParams.get('modelId') || 'model-camila-125';
+            const qRole = url.searchParams.get('role') || undefined;
+            const qUser = url.searchParams.get('userId') || undefined;
+            const actor = parseActor125({
+              ...(qRole ? { role: qRole } : {}),
+              ...(qUser ? { userId: qUser } : {}),
+              modelId: qModel,
+            });
+            sendJson(200, { status: 'ok', data: creatorBroadcast125Engine.getOverview(actor, qModel) });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-broadcast-125/devices/select' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor = parseActor125(body.actor || body);
+            const modelId = body.modelId || 'model-camila-125';
+            sendJson(200, { status: 'ok', data: creatorBroadcast125Engine.selectDevices(actor, modelId, body) });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-broadcast-125/devices/release' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor = parseActor125(body.actor || body);
+            const modelId = body.modelId || 'model-camila-125';
+            sendJson(200, { status: 'ok', data: creatorBroadcast125Engine.releaseDevices(actor, modelId) });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-broadcast-125/preview/start' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor = parseActor125(body.actor || body);
+            const modelId = body.modelId || 'model-camila-125';
+            sendJson(200, { status: 'ok', data: creatorBroadcast125Engine.startLocalPreview(actor, modelId) });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-broadcast-125/preview/stop' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor = parseActor125(body.actor || body);
+            const modelId = body.modelId || 'model-camila-125';
+            sendJson(200, { status: 'ok', data: creatorBroadcast125Engine.stopLocalPreview(actor, modelId) });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-broadcast-125/audio' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor = parseActor125(body.actor || body);
+            const modelId = body.modelId || 'model-camila-125';
+            sendJson(200, { status: 'ok', data: creatorBroadcast125Engine.updateAudioControls(actor, modelId, body) });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-broadcast-125/framing' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor = parseActor125(body.actor || body);
+            const modelId = body.modelId || 'model-camila-125';
+            sendJson(200, { status: 'ok', data: creatorBroadcast125Engine.updateVideoFraming(actor, modelId, body) });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-broadcast-125/obs/scene' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor = parseActor125(body.actor || body);
+            const modelId = body.modelId || 'model-camila-125';
+            sendJson(200, { status: 'ok', data: creatorBroadcast125Engine.switchObsScene(actor, modelId, body.sceneId || '') });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-broadcast-125/obs/token-alert' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor = parseActor125(body.actor || body);
+            const modelId = body.modelId || 'model-camila-125';
+            sendJson(200, { status: 'ok', data: creatorBroadcast125Engine.triggerTokenAlertWidget(actor, modelId, body) });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-broadcast-125/reconnect' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor = parseActor125(body.actor || body);
+            const modelId = body.modelId || 'model-camila-125';
+            sendJson(200, { status: 'ok', data: creatorBroadcast125Engine.evaluateReconnect(actor, modelId, body) });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-broadcast-125/diagnostics' && req.method === 'GET') {
+            const qModel = url.searchParams.get('modelId') || 'model-camila-125';
+            const qRole = url.searchParams.get('role') || undefined;
+            const actor = parseActor125({ ...(qRole ? { role: qRole } : {}), modelId: qModel });
+            sendJson(200, { status: 'ok', data: creatorBroadcast125Engine.runDeviceDiagnostics(actor, qModel) });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-broadcast-125/moderation/pause' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor = parseActor125(body.actor || body);
+            const modelId = body.modelId || 'model-camila-125';
+            sendJson(200, {
+              status: 'ok',
+              data: creatorBroadcast125Engine.moderateStreamSafety(actor, modelId, Boolean(body.pause), body.reason || 'Moderation review'),
+            });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-broadcast-125/policy' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor = parseActor125(body.actor || body);
+            sendJson(200, { status: 'ok', data: creatorBroadcast125Engine.setGlobalBroadcastPolicy(actor, body) });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-broadcast-125/copilot' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor = parseActor125(body.actor || body);
+            const modelId = body.modelId || 'model-camila-125';
+            sendJson(200, {
+              status: 'ok',
+              data: creatorBroadcast125Engine.runAiCopilot106(actor, modelId, body.action || 'RECOMMEND_SETUP'),
+            });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-broadcast-125/audit' && req.method === 'GET') {
+            const qRole = url.searchParams.get('role') || undefined;
+            const actor = parseActor125({ ...(qRole ? { role: qRole } : {}) });
+            sendJson(200, { status: 'ok', data: creatorBroadcast125Engine.getAuditLog(actor, 30) });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-broadcast-125/lab-18' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor = parseActor125(body.actor || body);
+            sendJson(200, { status: 'ok', data: creatorBroadcast125Engine.runAudiovisualLab18(actor) });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof CreatorBroadcast125Error) {
+            sendJson(err.statusCode, { status: 'error', code: err.code, message: err.message });
+            return;
+          }
+          sendJson(500, {
+            status: 'error',
+            code: 'CREATOR_BROADCAST_125_ERROR',
+            message: err instanceof Error ? err.message : 'Error',
+          });
           return;
         }
       }

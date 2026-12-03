@@ -1,0 +1,6 @@
+suite,case_name,result,notes
+unit,creator-broadcast-125-engine.test.ts (6 tests + 18 lab checks),PASS,6/6 unit + 18/18 lab
+http,main.test.ts Fase 125 HTTP integration,PASS,257/257 in main.test.ts
+ui,check_html_js.cjs & audit_fase_119_ui.py,PASS,129 views 0 missing fns
+parity,fc /b index.html platform_showcase.html,PASS,0 diffs
+security,seo-vuln-smoke-stress.test.ts,PASS,4/4

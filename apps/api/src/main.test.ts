@@ -4236,6 +4236,71 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('Fase 125: Creator Studio, OBS & Broadcast Experience 106.0 HTTP', async () => {
+    const ovRes = await fetch(`${baseUrl}/api/v1/creator-broadcast-125/overview?role=MODEL&userId=model-camila-125&modelId=model-camila-125`);
+    assert.equal(ovRes.status, 200);
+    const ovJson = await ovRes.json();
+    assert.equal(ovJson.data.policies.broadcastEnabled, false);
+    assert.equal(ovJson.data.policies.resolutionSelectionEnabled, false);
+    assert.equal(ovJson.data.policies.maxResolution, '1920x1080');
+
+    const prevRes = await fetch(`${baseUrl}/api/v1/creator-broadcast-125/preview/start`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'MODEL', userId: 'model-camila-125', modelId: 'model-camila-125' }),
+    });
+    assert.equal(prevRes.status, 200);
+    const prevJson = await prevRes.json();
+    assert.equal(prevJson.data.state, 'LOCAL_PREVIEW');
+    assert.equal(prevJson.data.isLive, false);
+    assert.equal(prevJson.data.generatesTokens, false);
+
+    const fourKRes = await fetch(`${baseUrl}/api/v1/creator-broadcast-125/framing`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'MODEL', userId: 'model-camila-125', modelId: 'model-camila-125', targetResolution: '3840x2160' }),
+    });
+    assert.equal(fourKRes.status, 422);
+
+    const fakeAlertRes = await fetch(`${baseUrl}/api/v1/creator-broadcast-125/obs/token-alert`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'MODEL', userId: 'model-camila-125', modelId: 'model-camila-125', confirmed: false, amountTokens: 100 }),
+    });
+    assert.equal(fakeAlertRes.status, 422);
+
+    const viewerMutRes = await fetch(`${baseUrl}/api/v1/creator-broadcast-125/obs/scene`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'VIEWER', userId: 'viewer-1', modelId: 'model-camila-125', sceneId: 'scene-chat-chill' }),
+    });
+    assert.equal(viewerMutRes.status, 403);
+
+    const aiForbiddenRes = await fetch(`${baseUrl}/api/v1/creator-broadcast-125/copilot`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'MODEL', userId: 'model-camila-125', modelId: 'model-camila-125', action: 'ENABLE_CAMERA' }),
+    });
+    assert.equal(aiForbiddenRes.status, 403);
+
+    const relRes = await fetch(`${baseUrl}/api/v1/creator-broadcast-125/devices/release`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'MODEL', userId: 'model-camila-125', modelId: 'model-camila-125' }),
+    });
+    assert.equal(relRes.status, 200);
+
+    const labRes = await fetch(`${baseUrl}/api/v1/creator-broadcast-125/lab-18`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'MODEL', userId: 'model-camila-125', modelId: 'model-camila-125' }),
+    });
+    assert.equal(labRes.status, 200);
+    const labJson = await labRes.json();
+    assert.equal(labJson.data.passed, 18);
+    assert.equal(labJson.data.failed, 0);
+  });
+
   await t.test('Fase 124: Infrastructure Optimization & Streaming Scalability Center 105.0 (8/8)', async () => {
     const ov = await fetch(`${baseUrl}/api/v1/infra-streaming/overview?role=SUPER_ADMIN&userId=sa-124`);
     assert.equal(ov.status, 200);
