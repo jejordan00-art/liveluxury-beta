@@ -4137,6 +4137,45 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('Fase 117: Enterprise Support, Helpdesk & Incident Resolution 98.0 (20/20)', async () => {
+    const ov = await fetch(`${baseUrl}/api/v1/support-center/overview?role=VIEWER&userId=viewer-1`);
+    assert.equal(ov.status, 200);
+    const ovJson: any = await ov.json();
+    assert.equal(ovJson.data.maxResolution, '1920x1080');
+    assert.equal(ovJson.data.broadcastPolicy.broadcastEnabled, false);
+
+    // Create ticket as viewer
+    const tktRes = await fetch(`${baseUrl}/api/v1/support-center/tickets`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        actor: { actorId: 'viewer-1', role: 'VIEWER' },
+        category: 'SUSCRIPCIONES',
+        subject: 'Consulta HTTP de suscripción',
+        description: 'Prueba de creación persistente desde HTTP.',
+      }),
+    });
+    assert.equal(tktRes.status, 201);
+    const tktJson: any = await tktRes.json();
+    assert.ok(tktJson.data.ticketId.startsWith('TKT-117-'));
+
+    // Cross-user ticket access denied (403)
+    const crossRes = await fetch(`${baseUrl}/api/v1/support-center/tickets/get?ticketId=${encodeURIComponent(tktJson.data.ticketId)}&role=VIEWER&userId=viewer-other`);
+    assert.equal(crossRes.status, 403);
+
+    // Demonstration lab passes 20/20
+    const demoRes = await fetch(`${baseUrl}/api/v1/support-center/demonstration`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
+    assert.equal(demoRes.status, 200);
+    const demoJson: any = await demoRes.json();
+    assert.equal(demoJson.data.all20ScenariosPassed, true);
+    assert.equal(demoJson.data.passedCount, 20);
+    assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);

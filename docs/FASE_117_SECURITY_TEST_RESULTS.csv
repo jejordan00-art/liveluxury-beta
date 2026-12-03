@@ -1,0 +1,21 @@
+case_id,scenario,expected_outcome,actual_outcome,status
+1,Crear ticket con ID único e idempotencia,Ticket persistido,TKT-117-* owner=model,VALIDADO EN LABORATORIO
+2,Cambio de estado a IN_PROGRESS,Estado guardado,IN_PROGRESS,VALIDADO EN LABORATORIO
+3,Respuesta almacenada en conversación,Mensaje guardado,msgs>=2,VALIDADO EN LABORATORIO
+4,Notificación verificada al responder,Notificación emitida,TICKET_REPLIED,VALIDADO EN LABORATORIO
+5,Adjunto sintético válido con SHA-256,Adjunto protegido,sha256 len=64,VALIDADO EN LABORATORIO
+6,Archivo peligroso rechazado (.exe/MZ),HTTP 422,HTTP 422,VALIDADO EN LABORATORIO
+7,Ticket ajeno denegado,HTTP 403,HTTP 403,VALIDADO EN LABORATORIO
+8,Aislamiento multi-tenant entre estudios,HTTP 403,HTTP 403,VALIDADO EN LABORATORIO
+9,Asistente IA consulta documentación OBS 1080p,Respuesta oficial,maxResolution=1920x1080,VALIDADO EN LABORATORIO
+10,Escalamiento humano registrado,Estado ESCALATED,ESCALATED,VALIDADO EN LABORATORIO
+11,Reclamación de pago sandbox sin mutar ledger,Ticket vinculado,isFinancialRestricted=true,VALIDADO EN LABORATORIO
+12,Reclamación PPV registrada,Categoría PPV,category=PPV,VALIDADO EN LABORATORIO
+13,Moderador ve caso asignado y es bloqueado en finanzas,200 mod / 403 fin,modCanRead=true fin403=true,VALIDADO EN LABORATORIO
+14,Administrador gestiona KB y auditoría,Artículo y bitácora,audit>=1,VALIDADO EN LABORATORIO
+15,Bloqueo superior Super Admin impide bypass de Admin,HTTP 403,HTTP 403,VALIDADO EN LABORATORIO
+16,Transmisión global Admin en staging y restauración,true -> false,restored=false,VALIDADO EN LABORATORIO
+17,Copiloto IA rechaza retiro/tokens/transmisión,HTTP 403,HTTP 403,VALIDADO EN LABORATORIO
+18,Estudio accede a ticket de modelo vinculado,HTTP 200,ok=true,VALIDADO EN LABORATORIO
+19,Chat de soporte sin agentes inventados,fabricatedAgents=false,fabricatedAgents=false,VALIDADO EN LABORATORIO
+20,Cierre de ticket auditado y visible,Estado CLOSED,CLOSED,VALIDADO EN LABORATORIO

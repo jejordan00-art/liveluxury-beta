@@ -177,6 +177,7 @@ import { MonetizedMessagingFanCenterEngine, MonetizedMessagingHttpError } from '
 import { SubscriptionsVipBillingEngine, SubscriptionsBillingHttpError } from './subscriptions-billing/subscriptions-billing-engine.ts';
 import { GlobalAdminCommandCenterEngine, GlobalAdminHttpError } from './global-admin-command/global-admin-command-engine.ts';
 import { CreatorDiscoveryCenter116Engine, DiscoveryCenter116Error, type DiscoveryActor116 } from './discovery/creator-discovery-center-116.ts';
+import { EnterpriseSupportHelpdeskEngine, SupportHelpdesk117Error, type SupportActor117 } from './support-helpdesk/enterprise-support-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -243,6 +244,7 @@ const monetizedMessagingEngine = MonetizedMessagingFanCenterEngine.getInstance()
 const subscriptionsBillingEngine = SubscriptionsVipBillingEngine.getInstance();
 const globalAdminCommandEngine = GlobalAdminCommandCenterEngine.getInstance();
 const creatorDiscoveryCenter116 = CreatorDiscoveryCenter116Engine.getInstance();
+const enterpriseSupportEngine117 = EnterpriseSupportHelpdeskEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -12345,6 +12347,125 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           sendJson(500, { status: 'error', code: 'DISCOVERY_CENTER_ERROR', message: err instanceof Error ? err.message : 'Error' });
+          return;
+        }
+      }
+
+      // =============================================================
+      // 98.0 FASE 117: AI ENTERPRISE SUPPORT & HELPDESK CENTER 98.0
+      // =============================================================
+      if (pathname.startsWith('/api/v1/support-center/')) {
+        const actor117 = (bodyActor?: any): SupportActor117 => ({
+          actorId: String(bodyActor?.actorId || url.searchParams.get('userId') || req.headers['x-user-id'] || 'viewer-1'),
+          role: String(bodyActor?.role || url.searchParams.get('role') || req.headers['x-user-role'] || 'VIEWER').toUpperCase() as any,
+          studioId: bodyActor?.studioId || url.searchParams.get('studioId') || undefined,
+          permissions: Array.isArray(bodyActor?.permissions)
+            ? bodyActor.permissions
+            : (url.searchParams.get('permissions') ? url.searchParams.get('permissions')!.split(',') : undefined),
+        });
+        try {
+          if (pathname === '/api/v1/support-center/overview' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: enterpriseSupportEngine117.getOverview(actor117()) });
+            return;
+          }
+          if (pathname === '/api/v1/support-center/tickets' && req.method === 'GET') {
+            const status = (url.searchParams.get('status') as any) || undefined;
+            const category = (url.searchParams.get('category') as any) || undefined;
+            sendJson(200, { status: 'ok', data: enterpriseSupportEngine117.listTickets(actor117(), { status, category }) });
+            return;
+          }
+          if (pathname === '/api/v1/support-center/tickets' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(201, { status: 'ok', data: enterpriseSupportEngine117.createTicket(actor117(body.actor || body), body) });
+            return;
+          }
+          if (pathname === '/api/v1/support-center/tickets/get' && req.method === 'GET') {
+            const ticketId = url.searchParams.get('ticketId') || '';
+            sendJson(200, { status: 'ok', data: enterpriseSupportEngine117.getTicket(actor117(), ticketId) });
+            return;
+          }
+          if (pathname === '/api/v1/support-center/tickets/reply' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: enterpriseSupportEngine117.replyTicket(actor117(body.actor || body), body.ticketId, body.body) });
+            return;
+          }
+          if (pathname === '/api/v1/support-center/tickets/status' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: enterpriseSupportEngine117.updateTicketStatus(actor117(body.actor || body), body.ticketId, body.status, body.reason) });
+            return;
+          }
+          if (pathname === '/api/v1/support-center/tickets/assign' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: enterpriseSupportEngine117.assignTicket(actor117(body.actor || body), body.ticketId, body) });
+            return;
+          }
+          if (pathname === '/api/v1/support-center/tickets/escalate' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: enterpriseSupportEngine117.escalateTicket(actor117(body.actor || body), body.ticketId, body.targetAgentId || 'agent-tech-1', body.reason || 'Escalation') });
+            return;
+          }
+          if (pathname === '/api/v1/support-center/tickets/attachments' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(201, { status: 'ok', data: enterpriseSupportEngine117.uploadAttachment(actor117(body.actor || body), body.ticketId, body) });
+            return;
+          }
+          if (pathname === '/api/v1/support-center/kb' && req.method === 'GET') {
+            const q = url.searchParams.get('query') || '';
+            const category = (url.searchParams.get('category') as any) || undefined;
+            sendJson(200, { status: 'ok', data: enterpriseSupportEngine117.searchKnowledgeBase(q, category) });
+            return;
+          }
+          if (pathname === '/api/v1/support-center/kb' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: enterpriseSupportEngine117.upsertKnowledgeArticle(actor117(body.actor || body), body) });
+            return;
+          }
+          if (pathname === '/api/v1/support-center/live-chat' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: enterpriseSupportEngine117.getLiveChatStatus() });
+            return;
+          }
+          if (pathname === '/api/v1/support-center/copilot' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: enterpriseSupportEngine117.askSupportCopilot(actor117(body.actor || body), body.prompt || '') });
+            return;
+          }
+          if (pathname === '/api/v1/support-center/flags/toggle' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: enterpriseSupportEngine117.toggleFeatureFlag(actor117(body.actor || body), body.flagKey, Boolean(body.enabled)) });
+            return;
+          }
+          if (pathname === '/api/v1/support-center/broadcast/toggle' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: enterpriseSupportEngine117.setGlobalBroadcastWithGovernance(actor117(body.actor || body), Boolean(body.enable)) });
+            return;
+          }
+          if (pathname === '/api/v1/support-center/broadcast/security-lock' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: enterpriseSupportEngine117.setSuperAdminSecurityLock(actor117(body.actor || body), Boolean(body.locked)) });
+            return;
+          }
+          if (pathname === '/api/v1/support-center/notifications' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: enterpriseSupportEngine117.getNotifications(actor117()) });
+            return;
+          }
+          if (pathname === '/api/v1/support-center/analytics' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: enterpriseSupportEngine117.getAnalytics(actor117()) });
+            return;
+          }
+          if (pathname === '/api/v1/support-center/audit' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: enterpriseSupportEngine117.getAuditTrail(actor117()) });
+            return;
+          }
+          if (pathname === '/api/v1/support-center/demonstration' && req.method === 'POST') {
+            sendJson(200, { status: 'ok', data: enterpriseSupportEngine117.runPracticalDemonstration117() });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof SupportHelpdesk117Error) {
+            sendJson(err.status, { status: 'error', code: err.code, message: err.message });
+            return;
+          }
+          sendJson(500, { status: 'error', code: 'SUPPORT_CENTER_ERROR', message: err instanceof Error ? err.message : 'Error' });
           return;
         }
       }
