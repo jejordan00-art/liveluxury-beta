@@ -1,0 +1,19 @@
+case_id,scenario,expected_outcome,actual_outcome,status
+1,Búsqueda por nombre artístico,Perfil encontrado,total>=1 creator_valentina,VALIDADO EN LABORATORIO
+2,Búsqueda por etiqueta,Resultados coherentes,total>=1 creator_camila,VALIDADO EN LABORATORIO
+3,Filtros combinados categoría + idioma,Coincidencia exacta,total>=1 creator_sofia_nova,VALIDADO EN LABORATORIO
+4,Exclusión de modelo suspendido,0 resultados,total=0,VALIDADO EN LABORATORIO
+5,Guardar y quitar favorito persistente,Persistencia real,add=2 remove=1,VALIDADO EN LABORATORIO
+6,Seguir creador sin desbloquear suscripción paga,unlocksPaidContent=false,unlocksPaidContent=false,VALIDADO EN LABORATORIO
+7,Recomendaciones explicables con consentimiento,personalized=true,personalized=true items>=1,VALIDADO EN LABORATORIO
+8,Personalización desactivada respetada,personalized=false,personalized=false,VALIDADO EN LABORATORIO
+9,Contenido PPV denegado sin derecho,HTTP 403,HTTP 403,VALIDADO EN LABORATORIO
+10,Aislamiento multi-tenant entre estudios,HTTP 403,HTTP 403,VALIDADO EN LABORATORIO
+11,Administrador gestiona categorías y auditoría,Persistencia y bitácora,active=false audit>=1,VALIDADO EN LABORATORIO
+12,Bloqueo superior Super Admin impide bypass de Admin,HTTP 403,HTTP 403,VALIDADO EN LABORATORIO
+13,Transmisión global Admin en staging y restauración,true -> false,restored=false,VALIDADO EN LABORATORIO
+14,Rechazo de resolución 4K (máximo 1080p),HTTP 422,HTTP 422,VALIDADO EN LABORATORIO
+15,Copiloto IA rechaza manipulación artificial,HTTP 403,HTTP 403,VALIDADO EN LABORATORIO
+16,RBAC negativo Modelo y Moderador,HTTP 403,model403=true mod403=true,VALIDADO EN LABORATORIO
+17,Rendimiento de 25 búsquedas concurrentes sintéticas,<1000ms,batchMs<50ms,VALIDADO EN LABORATORIO
+18,Autocompletado excluye cuentas suspendidas,0 matches,matches=0,VALIDADO EN LABORATORIO

@@ -4103,6 +4103,40 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.passedCount, 12);
   });
 
+  await t.test('Fase 116: Creator Discovery, Recommendation & Growth Center 97.0 (18/18)', async () => {
+    const ov = await fetch(`${baseUrl}/api/v1/discovery-center/overview?role=VIEWER&userId=viewer-1`);
+    assert.equal(ov.status, 200);
+    const ovJson: any = await ov.json();
+    assert.equal(ovJson.data.maxResolution, '1920x1080');
+    assert.equal(ovJson.data.broadcastPolicy.broadcastEnabled, false);
+
+    // Search by stage name
+    const searchRes = await fetch(`${baseUrl}/api/v1/discovery-center/search?query=Valentina&userId=viewer-1`);
+    assert.equal(searchRes.status, 200);
+    const searchJson: any = await searchRes.json();
+    assert.ok(searchJson.data.total >= 1);
+
+    // Viewer denied admin category creation (403)
+    const catDenied = await fetch(`${baseUrl}/api/v1/discovery-center/categories`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ actor: { actorId: 'viewer-1', role: 'VIEWER' }, slug: 'bad', name: 'Bad' }),
+    });
+    assert.equal(catDenied.status, 403);
+
+    // Demonstration lab passes 18/18
+    const demoRes = await fetch(`${baseUrl}/api/v1/discovery-center/demonstration`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
+    assert.equal(demoRes.status, 200);
+    const demoJson: any = await demoRes.json();
+    assert.equal(demoJson.data.all18ScenariosPassed, true);
+    assert.equal(demoJson.data.passedCount, 18);
+    assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);
