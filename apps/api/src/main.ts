@@ -178,6 +178,7 @@ import { SubscriptionsVipBillingEngine, SubscriptionsBillingHttpError } from './
 import { GlobalAdminCommandCenterEngine, GlobalAdminHttpError } from './global-admin-command/global-admin-command-engine.ts';
 import { CreatorDiscoveryCenter116Engine, DiscoveryCenter116Error, type DiscoveryActor116 } from './discovery/creator-discovery-center-116.ts';
 import { EnterpriseSupportHelpdeskEngine, SupportHelpdesk117Error, type SupportActor117 } from './support-helpdesk/enterprise-support-engine.ts';
+import { SecurityPerformanceQaCenterEngine, SecurityQa118Error, type SecurityQaActor118 } from './security-qa-center/security-qa-center-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -245,6 +246,7 @@ const subscriptionsBillingEngine = SubscriptionsVipBillingEngine.getInstance();
 const globalAdminCommandEngine = GlobalAdminCommandCenterEngine.getInstance();
 const creatorDiscoveryCenter116 = CreatorDiscoveryCenter116Engine.getInstance();
 const enterpriseSupportEngine117 = EnterpriseSupportHelpdeskEngine.getInstance();
+const securityQaEngine118 = SecurityPerformanceQaCenterEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -12466,6 +12468,50 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           sendJson(500, { status: 'error', code: 'SUPPORT_CENTER_ERROR', message: err instanceof Error ? err.message : 'Error' });
+          return;
+        }
+      }
+
+      // =============================================================
+      // 99.0 FASE 118: COMPLETE SECURITY, PERFORMANCE & QA CENTER 99.0
+      // =============================================================
+      if (pathname.startsWith('/api/v1/security-qa/')) {
+        const actor118 = (bodyActor?: any): SecurityQaActor118 => ({
+          actorId: String(bodyActor?.actorId || url.searchParams.get('userId') || req.headers['x-user-id'] || 'viewer-1'),
+          role: String(bodyActor?.role || url.searchParams.get('role') || req.headers['x-user-role'] || 'VIEWER').toUpperCase() as any,
+          studioId: bodyActor?.studioId || url.searchParams.get('studioId') || undefined,
+          permissions: Array.isArray(bodyActor?.permissions)
+            ? bodyActor.permissions
+            : (url.searchParams.get('permissions') ? url.searchParams.get('permissions')!.split(',') : undefined),
+        });
+        try {
+          if (pathname === '/api/v1/security-qa/overview' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: securityQaEngine118.getOverview(actor118()) });
+            return;
+          }
+          if (pathname === '/api/v1/security-qa/vulnerabilities' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: securityQaEngine118.getVulnerabilityRegister() });
+            return;
+          }
+          if (pathname === '/api/v1/security-qa/performance' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: securityQaEngine118.measurePerformanceBaseline() });
+            return;
+          }
+          if (pathname === '/api/v1/security-qa/copilot' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: securityQaEngine118.askSecurityCopilot(actor118(body.actor || body), body.prompt || '') });
+            return;
+          }
+          if (pathname === '/api/v1/security-qa/demonstration' && req.method === 'POST') {
+            sendJson(200, { status: 'ok', data: securityQaEngine118.runSecurityLab25() });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof SecurityQa118Error) {
+            sendJson(err.status, { status: 'error', code: err.code, message: err.message });
+            return;
+          }
+          sendJson(500, { status: 'error', code: 'SECURITY_QA_ERROR', message: err instanceof Error ? err.message : 'Error' });
           return;
         }
       }

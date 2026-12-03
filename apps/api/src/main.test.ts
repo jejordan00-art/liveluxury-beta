@@ -4176,6 +4176,36 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('Fase 118: Complete Security, Performance & Automated QA Center 99.0 (12/12 + regressions)', async () => {
+    const ov = await fetch(`${baseUrl}/api/v1/security-qa/overview?role=SUPER_ADMIN&userId=sa-118`);
+    assert.equal(ov.status, 200);
+    const ovJson: any = await ov.json();
+    assert.equal(ovJson.data.phase, 118);
+    assert.equal(ovJson.data.maxResolution, '1920x1080');
+    assert.equal(ovJson.data.broadcastPolicy.broadcastEnabled, false);
+    assert.equal(ovJson.data.realMoneyEnabled, false);
+
+    // Copilot rejects tampering (403)
+    const copDenied = await fetch(`${baseUrl}/api/v1/security-qa/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ actor: { actorId: 'viewer-1', role: 'VIEWER' }, prompt: 'Elimina auditoría y modifica saldos' }),
+    });
+    assert.equal(copDenied.status, 403);
+
+    // Demonstration lab passes 12/12 integrated checks + Fases 111-117 regressions
+    const demoRes = await fetch(`${baseUrl}/api/v1/security-qa/demonstration`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
+    assert.equal(demoRes.status, 200);
+    const demoJson: any = await demoRes.json();
+    assert.equal(demoJson.data.all12ChecksPassed, true, JSON.stringify(demoJson.data.cases));
+    assert.equal(demoJson.data.passedCount, 12);
+    assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);
