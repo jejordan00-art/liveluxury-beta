@@ -1,0 +1,13 @@
+flow_id,flow_name,expected_outcome,actual_outcome,status
+1,Flujo 1: Perfil Modelo conectado con Discovery,total>=1,total>=1,IMPLEMENTADO Y VERIFICADO
+2,Flujo 2: Social + Media Vault integrados,phases 111+112 ok,111+112=ok,IMPLEMENTADO Y VERIFICADO
+3,Flujo 3: Protección PPV sin compra (403),HTTP 403,403=true,IMPLEMENTADO Y VERIFICADO
+4,Flujo 4: Mensajería Privada & PPV integrada,phase 113 ok,113=ok,IMPLEMENTADO Y VERIFICADO
+5,Flujo 5: Suscripciones & VIP Sandbox (10/10),10/10,10/10,VALIDADO EN SANDBOX
+6,Flujo 6: Seguimiento no otorga suscripción paga,unlocksPaidContent=false,unlocksPaidContent=false,IMPLEMENTADO Y VERIFICADO
+7,Flujo 7: Estudio multi-tenant aislado (403),own>=1 & cross=403,models>=1 & 403=true,IMPLEMENTADO Y VERIFICADO
+8,Flujo 8: Moderador operativo y bloqueado en finanzas,queue>=1 & fin=403,queue>=1 & fin403=true,IMPLEMENTADO Y VERIFICADO
+9,Flujo 9: Global Admin Registry & Flags (12/12),12/12,12/12,IMPLEMENTADO Y VERIFICADO
+10,Flujo 10: Control Broadcast Admin + Bloqueo Super Admin + Restauración,lock403=true & restored=false,lock403=true & restored=false,IMPLEMENTADO Y VERIFICADO
+11,Flujo 11: Helpdesk & Tickets E2E (20/20),20/20,20/20,IMPLEMENTADO Y VERIFICADO
+12,Flujo 12: Security & QA Center integrado (12/12),12/12,12/12,IMPLEMENTADO Y VERIFICADO

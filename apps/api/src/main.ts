@@ -179,6 +179,7 @@ import { GlobalAdminCommandCenterEngine, GlobalAdminHttpError } from './global-a
 import { CreatorDiscoveryCenter116Engine, DiscoveryCenter116Error, type DiscoveryActor116 } from './discovery/creator-discovery-center-116.ts';
 import { EnterpriseSupportHelpdeskEngine, SupportHelpdesk117Error, type SupportActor117 } from './support-helpdesk/enterprise-support-engine.ts';
 import { SecurityPerformanceQaCenterEngine, SecurityQa118Error, type SecurityQaActor118 } from './security-qa-center/security-qa-center-engine.ts';
+import { FullSystemIntegrationAcceptanceEngine, FullIntegration119Error, type IntegrationActor119 } from './full-integration/full-integration-acceptance-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -247,6 +248,7 @@ const globalAdminCommandEngine = GlobalAdminCommandCenterEngine.getInstance();
 const creatorDiscoveryCenter116 = CreatorDiscoveryCenter116Engine.getInstance();
 const enterpriseSupportEngine117 = EnterpriseSupportHelpdeskEngine.getInstance();
 const securityQaEngine118 = SecurityPerformanceQaCenterEngine.getInstance();
+const fullIntegrationEngine119 = FullSystemIntegrationAcceptanceEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -12512,6 +12514,42 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           sendJson(500, { status: 'error', code: 'SECURITY_QA_ERROR', message: err instanceof Error ? err.message : 'Error' });
+          return;
+        }
+      }
+
+      // =============================================================
+      // 100.0 FASE 119: FULL SYSTEM INTEGRATION & ACCEPTANCE CENTER 100.0
+      // =============================================================
+      if (pathname.startsWith('/api/v1/full-integration/')) {
+        const actor119 = (bodyActor?: any): IntegrationActor119 => ({
+          actorId: String(bodyActor?.actorId || url.searchParams.get('userId') || req.headers['x-user-id'] || 'viewer-1'),
+          role: String(bodyActor?.role || url.searchParams.get('role') || req.headers['x-user-role'] || 'VIEWER').toUpperCase() as any,
+          studioId: bodyActor?.studioId || url.searchParams.get('studioId') || undefined,
+          permissions: Array.isArray(bodyActor?.permissions)
+            ? bodyActor.permissions
+            : (url.searchParams.get('permissions') ? url.searchParams.get('permissions')!.split(',') : undefined),
+        });
+        try {
+          if (pathname === '/api/v1/full-integration/overview' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: fullIntegrationEngine119.getOverview(actor119()) });
+            return;
+          }
+          if (pathname === '/api/v1/full-integration/copilot' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: fullIntegrationEngine119.askIntegrationCopilot(actor119(body.actor || body), body.prompt || '') });
+            return;
+          }
+          if (pathname === '/api/v1/full-integration/demonstration' && req.method === 'POST') {
+            sendJson(200, { status: 'ok', data: fullIntegrationEngine119.runSixRoleAnd12FlowAcceptance() });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof FullIntegration119Error) {
+            sendJson(err.status, { status: 'error', code: err.code, message: err.message });
+            return;
+          }
+          sendJson(500, { status: 'error', code: 'FULL_INTEGRATION_ERROR', message: err instanceof Error ? err.message : 'Error' });
           return;
         }
       }

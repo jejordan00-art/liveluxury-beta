@@ -1,0 +1,7 @@
+role,dashboard_verified,positive_flows_passed,negative_403_enforced,broadcast_restriction,status
+VIEWER,true,Discovery+Follow+Support+Favorites,Admin/Model/PPV/OtherUser=403,DENY_403,IMPLEMENTADO Y VERIFICADO
+MODEL,true,Profile+Tags+OBS_Local+Support+Vault,OtherModel/AdminFlags/4K=403_422,OWN_ONLY_WHEN_ENABLED,IMPLEMENTADO Y VERIFICADO
+STUDIO,true,LinkedModels+Analytics+Support,OtherStudio/Ledger=403,DENY_403,IMPLEMENTADO Y VERIFICADO
+MODERATOR,true,ModerationQueue+AssignedTickets,FinanceTickets/GlobalFlags=403,DENY_403,IMPLEMENTADO Y VERIFICADO
+ADMIN,true,Registry+Flags+Categories+KB+Audit,SecurityLockBypass/4K=403,ALLOW_IF_UNLOCKED_RESTORED_FALSE,IMPLEMENTADO Y VERIFICADO
+SUPER_ADMIN,true,Governance+SecurityLock+Audit+Max1080p,CopilotBypass=403,ALLOW_SECURITY_LOCK_1080P,IMPLEMENTADO Y VERIFICADO

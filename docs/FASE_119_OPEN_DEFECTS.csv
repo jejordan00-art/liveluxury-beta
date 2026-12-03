@@ -1,0 +1,4 @@
+defect_id,area,severity,description,status
+DEF-119-001,Footer Links (help-center),MEDIUM,Dos enlaces del footer llamaban switchView('help-center') inexistente,CORREGIDO Y VERIFICADO (apunta a support-center)
+DEF-119-002,Legacy Inline Onclick Handlers (Fases <95),LOW,57 handlers onclick antiguos en secciones previas sin función JS global homónima en script principal,DOCUMENTADO / PARCIAL (no afecta Fases 95-119)
+DEF-119-003,Dependency Lockfile,LOW,Ausencia de package-lock.json para npm audit determinista,ABIERTO PARA FASE 120

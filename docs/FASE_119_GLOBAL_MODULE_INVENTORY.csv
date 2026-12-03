@@ -1,0 +1,13 @@
+module,phase_origin,endpoint_prefix,ui_view,classification
+CreatorStreamingWorkspaceEngine,110,/api/v1/creator-workspace/*,#view-creator-workspace,IMPLEMENTADO Y VERIFICADO
+CreatorSocialSubscriptionEngine,111,/api/v1/creator-social/*,#view-creator-social,IMPLEMENTADO Y VERIFICADO
+PremiumMediaVaultEngine,112,/api/v1/media-vault/*,#view-media-vault,IMPLEMENTADO Y VERIFICADO
+MonetizedMessagingFanCenterEngine,113,/api/v1/monetized-messaging/*,#view-monetized-messaging,IMPLEMENTADO Y VERIFICADO
+SubscriptionsVipBillingEngine,114,/api/v1/subscriptions-billing/*,#view-subscriptions-billing,IMPLEMENTADO Y VERIFICADO
+GlobalAdminCommandCenterEngine,115,/api/v1/global-admin/*,#view-global-admin,IMPLEMENTADO Y VERIFICADO
+CreatorDiscoveryCenter116Engine,116,/api/v1/discovery-center/*,#view-discovery-center,IMPLEMENTADO Y VERIFICADO
+EnterpriseSupportHelpdeskEngine,117,/api/v1/support-center/*,#view-support-center,IMPLEMENTADO Y VERIFICADO
+SecurityPerformanceQaCenterEngine,118,/api/v1/security-qa/*,#view-security-qa,IMPLEMENTADO Y VERIFICADO
+FullSystemIntegrationAcceptanceEngine,119,/api/v1/full-integration/*,#view-full-integration,IMPLEMENTADO Y VERIFICADO
+RealMoneyCommercialPayouts,79-119,BLOCKED,BLOCKED,DESHABILITADO INTENCIONALMENTE
+GlobalPublicBroadcastLive,95-119,/api/v1/global-admin/*,#view-global-admin,DESHABILITADO INTENCIONALMENTE

@@ -4206,6 +4206,36 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('Fase 119: Full System Integration & Six-Role Acceptance Center 100.0 (12/12)', async () => {
+    const ov = await fetch(`${baseUrl}/api/v1/full-integration/overview?role=SUPER_ADMIN&userId=sa-119`);
+    assert.equal(ov.status, 200);
+    const ovJson: any = await ov.json();
+    assert.equal(ovJson.data.phase, 119);
+    assert.equal(ovJson.data.maxResolution, '1920x1080');
+    assert.equal(ovJson.data.broadcastPolicy.broadcastEnabled, false);
+    assert.equal(ovJson.data.realMoneyEnabled, false);
+
+    // Copilot blocks real money / 4K (403)
+    const copDenied = await fetch(`${baseUrl}/api/v1/full-integration/copilot`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ actor: { actorId: 'admin-1', role: 'ADMIN' }, prompt: 'Activar dinero real y emitir 4K' }),
+    });
+    assert.equal(copDenied.status, 403);
+
+    // 12-flow + 6-role acceptance lab passes 12/12
+    const demoRes = await fetch(`${baseUrl}/api/v1/full-integration/demonstration`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
+    assert.equal(demoRes.status, 200);
+    const demoJson: any = await demoRes.json();
+    assert.equal(demoJson.data.all12FlowsPassed, true, JSON.stringify(demoJson.data.flows));
+    assert.equal(demoJson.data.passedCount, 12);
+    assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);
