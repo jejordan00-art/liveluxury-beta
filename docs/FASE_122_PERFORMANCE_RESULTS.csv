@@ -1,0 +1,5 @@
+metric,measured_value,context,fabricated
+discovery_30_searches_ms,1,Entorno local Node v24.14.1,false
+support_kb_30_queries_ms,0,Entorno local Node v24.14.1,false
+http_suite_254_tests_ms,~7462,apps/api/src/main.test.ts,false
+stress_500_concurrent_ops_discrepancies,0,seo-vuln-smoke-stress.test.ts,false

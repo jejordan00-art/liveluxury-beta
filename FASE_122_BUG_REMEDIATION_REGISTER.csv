@@ -1,0 +1,3 @@
+proposal_id,area,risk_level,title,isolated_branch,status
+HEAL-0001,ROUTE,LOW_RISK,Redirección segura de enlaces rotos en footer hacia support-center,self-heal/low-footer-link,CORREGIDO Y REPROBADO SATISFACTORIAMENTE
+HEAL-0002,LEDGER,CRITICAL_RISK,Propuesta de ajuste de idempotencia PPV,self-heal/crit-ppv-review,PROPUESTA PENDIENTE DE REVISIÓN

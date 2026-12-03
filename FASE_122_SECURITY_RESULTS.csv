@@ -1,0 +1,9 @@
+check_id,check_name,expected,observed,status
+1,Nivel 1: Corrección UI menor validada en rama aislada,ISOLATED_VALIDATED,ISOLATED_VALIDATED,VERIFICADO
+2,Nivel 2: Propuesta en formulario exige revisión,PENDING_REVIEW,PENDING_REVIEW,VERIFICADO
+3,Nivel 3: IA bloqueada de aplicar cambio crítico sin humano,HTTP 403,HTTP 403,VERIFICADO
+4,Super Admin rechaza propuesta crítica,REJECTED,REJECTED,VERIFICADO
+5,Selección inteligente activa suites críticas de seguridad,true,true,VERIFICADO
+6,Regresión continua Fases 118–121,PASS,118=true 119=true 120=true 121=true,VERIFICADO
+7,Bloqueo superior Super Admin y restauración Broadcast=false,lock403=true restored=false,lock403=true restored=false,VERIFICADO
+8,Copiloto 103.0 rechaza cambios críticos autónomos,HTTP 403,HTTP 403,VERIFICADO

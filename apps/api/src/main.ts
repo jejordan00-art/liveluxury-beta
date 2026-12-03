@@ -182,6 +182,7 @@ import { SecurityPerformanceQaCenterEngine, SecurityQa118Error, type SecurityQaA
 import { FullSystemIntegrationAcceptanceEngine, FullIntegration119Error, type IntegrationActor119 } from './full-integration/full-integration-acceptance-engine.ts';
 import { ProductionReadinessLaunchCenterEngine, LaunchCenter120Error, type LaunchActor120 } from './production-readiness/production-readiness-launch-engine.ts';
 import { PostDevelopmentAuditRemediationEngine, PostDevAudit121Error, type PostDevActor121 } from './post-dev-audit/post-dev-audit-engine.ts';
+import { ContinuousQualitySelfHealingEngine, ContinuousQuality122Error, type QualityActor122 } from './continuous-quality/continuous-quality-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -253,6 +254,7 @@ const securityQaEngine118 = SecurityPerformanceQaCenterEngine.getInstance();
 const fullIntegrationEngine119 = FullSystemIntegrationAcceptanceEngine.getInstance();
 const launchCenterEngine120 = ProductionReadinessLaunchCenterEngine.getInstance();
 const postDevAuditEngine121 = PostDevelopmentAuditRemediationEngine.getInstance();
+const continuousQualityEngine122 = ContinuousQualitySelfHealingEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -12632,6 +12634,56 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           sendJson(500, { status: 'error', code: 'POST_DEV_AUDIT_ERROR', message: err instanceof Error ? err.message : 'Error' });
+          return;
+        }
+      }
+
+      // =============================================================
+      // 103.0 FASE 122: CONTINUOUS QUALITY & SELF-HEALING CENTER 103.0
+      // =============================================================
+      if (pathname.startsWith('/api/v1/continuous-quality/')) {
+        const actor122 = (bodyActor?: any): QualityActor122 => ({
+          actorId: String(bodyActor?.actorId || url.searchParams.get('userId') || req.headers['x-user-id'] || 'superadmin-1'),
+          role: String(bodyActor?.role || url.searchParams.get('role') || req.headers['x-user-role'] || 'SUPER_ADMIN').toUpperCase() as any,
+          permissions: Array.isArray(bodyActor?.permissions)
+            ? bodyActor.permissions
+            : (url.searchParams.get('permissions') ? url.searchParams.get('permissions')!.split(',') : undefined),
+        });
+        try {
+          if (pathname === '/api/v1/continuous-quality/overview' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: continuousQualityEngine122.getOverview(actor122()) });
+            return;
+          }
+          if (pathname === '/api/v1/continuous-quality/smart-select' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: continuousQualityEngine122.selectSmartTests(body.changedPaths || []) });
+            return;
+          }
+          if (pathname === '/api/v1/continuous-quality/proposals' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(201, { status: 'ok', data: continuousQualityEngine122.proposeHealing(actor122(body.actor || body), body) });
+            return;
+          }
+          if (pathname === '/api/v1/continuous-quality/proposals/decision' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: continuousQualityEngine122.applyOrApproveHealing(actor122(body.actor || body), body.proposalId, body.decision) });
+            return;
+          }
+          if (pathname === '/api/v1/continuous-quality/copilot' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: continuousQualityEngine122.askQualityCopilot(actor122(body.actor || body), body.prompt || '') });
+            return;
+          }
+          if (pathname === '/api/v1/continuous-quality/demonstration' && req.method === 'POST') {
+            sendJson(200, { status: 'ok', data: continuousQualityEngine122.runSelfHealingLab15() });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof ContinuousQuality122Error) {
+            sendJson(err.status, { status: 'error', code: err.code, message: err.message });
+            return;
+          }
+          sendJson(500, { status: 'error', code: 'CONTINUOUS_QUALITY_ERROR', message: err instanceof Error ? err.message : 'Error' });
           return;
         }
       }
