@@ -184,6 +184,7 @@ import { ProductionReadinessLaunchCenterEngine, LaunchCenter120Error, type Launc
 import { PostDevelopmentAuditRemediationEngine, PostDevAudit121Error, type PostDevActor121 } from './post-dev-audit/post-dev-audit-engine.ts';
 import { ContinuousQualitySelfHealingEngine, ContinuousQuality122Error, type QualityActor122 } from './continuous-quality/continuous-quality-engine.ts';
 import { EnterpriseOperationsObservabilityEngine, OpsObservability123Error, type OpsActor123 } from './ops-observability/ops-observability-engine.ts';
+import { InfrastructureStreamingOptimizationEngine, InfraStreaming124Error, type InfraActor124 } from './infra-streaming/infra-streaming-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -257,6 +258,7 @@ const launchCenterEngine120 = ProductionReadinessLaunchCenterEngine.getInstance(
 const postDevAuditEngine121 = PostDevelopmentAuditRemediationEngine.getInstance();
 const continuousQualityEngine122 = ContinuousQualitySelfHealingEngine.getInstance();
 const opsObservabilityEngine123 = EnterpriseOperationsObservabilityEngine.getInstance();
+const infraStreamingEngine124 = InfrastructureStreamingOptimizationEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -12735,6 +12737,63 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           sendJson(500, { status: 'error', code: 'OPS_OBSERVABILITY_ERROR', message: err instanceof Error ? err.message : 'Error' });
+          return;
+        }
+      }
+
+      // =============================================================
+      // 105.0 FASE 124: INFRASTRUCTURE & STREAMING SCALABILITY CENTER 105.0
+      // =============================================================
+      if (pathname.startsWith('/api/v1/infra-streaming/')) {
+        const actor124 = (bodyActor?: any): InfraActor124 => ({
+          actorId: String(bodyActor?.actorId || url.searchParams.get('userId') || req.headers['x-user-id'] || 'superadmin-1'),
+          role: String(bodyActor?.role || url.searchParams.get('role') || req.headers['x-user-role'] || 'SUPER_ADMIN').toUpperCase() as any,
+          studioId: bodyActor?.studioId || url.searchParams.get('studioId') || undefined,
+          permissions: Array.isArray(bodyActor?.permissions)
+            ? bodyActor.permissions
+            : (url.searchParams.get('permissions') ? url.searchParams.get('permissions')!.split(',') : undefined),
+        });
+        try {
+          if (pathname === '/api/v1/infra-streaming/overview' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: infraStreamingEngine124.getOverview(actor124()) });
+            return;
+          }
+          if (pathname === '/api/v1/infra-streaming/server-status' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: infraStreamingEngine124.getServerInfraStatus(actor124()) });
+            return;
+          }
+          if (pathname === '/api/v1/infra-streaming/cache' && req.method === 'GET') {
+            const key = url.searchParams.get('key') || 'categories-public';
+            sendJson(200, { status: 'ok', data: infraStreamingEngine124.getCachedPublicResource(key) });
+            return;
+          }
+          if (pathname === '/api/v1/infra-streaming/reconnect' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, {
+              status: 'ok',
+              data: infraStreamingEngine124.evaluateStreamReconnect({
+                actor: actor124(body.actor || body),
+                intentionallyStoppedByModel: Boolean(body.intentionallyStoppedByModel),
+                requestedResolution: body.requestedResolution,
+              }),
+            });
+            return;
+          }
+          if (pathname === '/api/v1/infra-streaming/copilot' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: infraStreamingEngine124.askInfraCopilot(actor124(body.actor || body), body.prompt || '') });
+            return;
+          }
+          if (pathname === '/api/v1/infra-streaming/demonstration' && req.method === 'POST') {
+            sendJson(200, { status: 'ok', data: infraStreamingEngine124.runStabilityLab18() });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof InfraStreaming124Error) {
+            sendJson(err.status, { status: 'error', code: err.code, message: err.message });
+            return;
+          }
+          sendJson(500, { status: 'error', code: 'INFRA_STREAMING_ERROR', message: err instanceof Error ? err.message : 'Error' });
           return;
         }
       }

@@ -1,0 +1,5 @@
+metric,measured_value,unit,fabricated
+cache_100_public_reads,0-2,ms,false
+discovery_30_searches,1,ms,false
+http_suite_256_tests,~6027,ms,false
+node_rss_memory,~80-160,MB,false

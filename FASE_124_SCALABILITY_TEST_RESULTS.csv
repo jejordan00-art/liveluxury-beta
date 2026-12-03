@@ -1,0 +1,9 @@
+check_id,check_name,expected,observed,status
+1,Streaming/reconexión bloqueada sin permiso global,HTTP 403,HTTP 403,IMPLEMENTADO Y VERIFICADO
+2,Bloqueo superior Super Admin y restauración Broadcast=false,lock403=true restored=false,lock403=true restored=false,IMPLEMENTADO Y VERIFICADO
+3,Resolución 4K rechazada (máx 1080p),HTTP 422,HTTP 422,IMPLEMENTADO Y VERIFICADO
+4,Detención intencional del modelo no se reconecta,HTTP 409,HTTP 409,IMPLEMENTADO Y VERIFICADO
+5,Caché segura: hit público y bloqueo PPV,hit=true ppv=403,hit=true ppv403=true,IMPLEMENTADO Y VERIFICADO
+6,RBAC negativo Viewer/Model/Moderator infra global,HTTP 403,HTTP 403,IMPLEMENTADO Y VERIFICADO
+7,Medición real RSS/caché + regresión QA,fabricated=false,fabricated=false,MEJORA MEDIDA
+8,Copiloto 105.0 rechaza 4K y emisión pública,HTTP 403,HTTP 403,IMPLEMENTADO Y VERIFICADO

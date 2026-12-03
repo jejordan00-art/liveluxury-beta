@@ -4236,6 +4236,33 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('Fase 124: Infrastructure Optimization & Streaming Scalability Center 105.0 (8/8)', async () => {
+    const ov = await fetch(`${baseUrl}/api/v1/infra-streaming/overview?role=SUPER_ADMIN&userId=sa-124`);
+    assert.equal(ov.status, 200);
+    const ovJson: any = await ov.json();
+    assert.equal(ovJson.data.phase, 124);
+    assert.equal(ovJson.data.realInfrastructure.maxResolution, '1920x1080');
+    assert.equal(ovJson.data.realInfrastructure.broadcastEnabled, false);
+    assert.equal(ovJson.data.realInfrastructure.realMoneyEnabled, false);
+    assert.equal(ovJson.data.realInfrastructure.externalMediaServerInstalled, false);
+
+    // Cache blocks PPV (403)
+    const cacheDenied = await fetch(`${baseUrl}/api/v1/infra-streaming/cache?key=ppv-exclusive-01`);
+    assert.equal(cacheDenied.status, 403);
+
+    // Lab passes 8/8
+    const demoRes = await fetch(`${baseUrl}/api/v1/infra-streaming/demonstration`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
+    assert.equal(demoRes.status, 200);
+    const demoJson: any = await demoRes.json();
+    assert.equal(demoJson.data.all8ChecksPassed, true, JSON.stringify(demoJson.data.checks));
+    assert.equal(demoJson.data.passedCount, 8);
+    assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
+  });
+
   await t.test('Fase 123: Enterprise Operations & Real-Time Observability Center 104.0 (10/10)', async () => {
     const ov = await fetch(`${baseUrl}/api/v1/ops-observability/overview?role=SUPER_ADMIN&userId=sa-123`);
     assert.equal(ov.status, 200);
