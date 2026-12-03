@@ -1,0 +1,13 @@
+scenario_id,role,title,passed
+GA-01,ADMIN,"Enterprise Module Registry lists real modules without duplicates",true
+GA-02,ADMIN,"Disable & re-enable module updates real engine state + rollback",true
+GA-03,ADMIN,"Missing dependency prevents enabling dependent module (409)",true
+GA-04,ADMIN,"Unapproved real-money PSP module blocked (409)",true
+GA-05,ADMIN,"Authorized Admin toggles global broadcast in staging & restores disabled",true
+GA-06,SUPER_ADMIN,"Super Admin security_lock blocks Admin from enabling global broadcast (403)",true
+GA-07,VIEWER,"Viewer denied module registry & toggle (403)",true
+GA-08,MODEL,"Model denied global admin registry (403)",true
+GA-09,STUDIO,"Studio denied global admin registry (403)",true
+GA-10,MODERATOR,"Moderator denied critical module toggle (403)",true
+GA-11,SUPER_ADMIN,"Copilot 96.0 blocks mass-enable, fake earnings & audit tamper (403)",true
+GA-12,SUPER_ADMIN,"Audit trail recorded & broadcast_enabled=false / max 1080p preserved",true

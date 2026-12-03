@@ -175,6 +175,7 @@ import { CreatorSocialSubscriptionEngine, CreatorSocialHttpError, type CreatorSo
 import { PremiumMediaVaultEngine, MediaVaultHttpError } from './media-vault-ppv/media-vault-engine.ts';
 import { MonetizedMessagingFanCenterEngine, MonetizedMessagingHttpError } from './monetized-messaging/monetized-messaging-engine.ts';
 import { SubscriptionsVipBillingEngine, SubscriptionsBillingHttpError } from './subscriptions-billing/subscriptions-billing-engine.ts';
+import { GlobalAdminCommandCenterEngine, GlobalAdminHttpError } from './global-admin-command/global-admin-command-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -239,6 +240,7 @@ const creatorSocialEngine = CreatorSocialSubscriptionEngine.getInstance();
 const mediaVaultEngine = PremiumMediaVaultEngine.getInstance();
 const monetizedMessagingEngine = MonetizedMessagingFanCenterEngine.getInstance();
 const subscriptionsBillingEngine = SubscriptionsVipBillingEngine.getInstance();
+const globalAdminCommandEngine = GlobalAdminCommandCenterEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -12097,6 +12099,62 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           sendJson(500, { status: 'error', code: 'SUBSCRIPTIONS_BILLING_ERROR', message: err instanceof Error ? err.message : 'Error' });
+          return;
+        }
+      }
+
+      // -------------------------------------------------------------
+      // 59.35 FASE 115 — Global Administrative Command Center 96.0
+      // -------------------------------------------------------------
+      if (pathname.startsWith('/api/v1/global-admin/')) {
+        const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
+        const actorFromReq = (bodyActor?: Partial<WorkspaceActor110>): WorkspaceActor110 => ({
+          userId: bodyActor?.userId || bodyActor?.actorId || (urlObj.searchParams.get('userId') || 'UI-ADMIN'),
+          role: (bodyActor?.role || (urlObj.searchParams.get('role') as any) || 'VIEWER'),
+          studioId: bodyActor?.studioId || bodyActor?.tenantId || urlObj.searchParams.get('studioId') || undefined,
+          explicitPermissions: bodyActor?.explicitPermissions,
+          isAgeVerified18: true,
+          kycApproved: true,
+        });
+        try {
+          if (pathname === '/api/v1/global-admin/overview' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: globalAdminCommandEngine.getOverview(actorFromReq()) });
+            return;
+          }
+          if (pathname === '/api/v1/global-admin/modules' && req.method === 'GET') {
+            const cat = urlObj.searchParams.get('category') || undefined;
+            sendJson(200, { status: 'ok', data: globalAdminCommandEngine.listModules(actorFromReq(), cat) });
+            return;
+          }
+          if (pathname === '/api/v1/global-admin/modules/toggle' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: globalAdminCommandEngine.toggleModule(actorFromReq(body.actor || body), body) });
+            return;
+          }
+          if (pathname === '/api/v1/global-admin/modules/rollback' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: globalAdminCommandEngine.rollbackModule(actorFromReq(body.actor || body), body.moduleId) });
+            return;
+          }
+          if (pathname === '/api/v1/global-admin/audit' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: globalAdminCommandEngine.listAuditTrail(actorFromReq()) });
+            return;
+          }
+          if (pathname === '/api/v1/global-admin/copilot' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: globalAdminCommandEngine.runCopilot(actorFromReq(body.actor || body), body.command || '') });
+            return;
+          }
+          if (pathname === '/api/v1/global-admin/demonstration' && req.method === 'POST') {
+            sendJson(200, { status: 'ok', data: globalAdminCommandEngine.runDemonstrationLab() });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof GlobalAdminHttpError) {
+            sendJson(err.status, { status: 'error', code: err.code, message: err.message });
+            return;
+          }
+          sendJson(500, { status: 'error', code: 'GLOBAL_ADMIN_ERROR', message: err instanceof Error ? err.message : 'Error' });
           return;
         }
       }

@@ -1,0 +1,10 @@
+module_id,name,category,initial_status,required_permission
+mod-broadcast-global,Global Broadcast Capability,STREAMING,DISABLED,broadcast.manage_global
+mod-obs-studio,OBS Studio & Broadcast Workspace,STREAMING,ENABLED,studio.manage
+mod-chat-ops,Real-Time Chat & WebSockets,COMMUNICATION,ENABLED,chat.manage
+mod-monetized-msg,Monetized Private Messaging & PPV Chat,COMMUNICATION,ENABLED,chat.manage
+mod-creator-social,Creator Social Feed & Profiles,CONTENT,ENABLED,content.manage
+mod-media-vault,Premium Media Vault & PPV Albums,CONTENT,ENABLED,content.manage
+mod-subscriptions-billing,Subscriptions VIP & Recurring Billing,MONETIZATION,ENABLED,subscriptions.manage
+mod-trust-safety,Trust & Safety Moderation Center,SAFETY,ENABLED,moderation.manage
+mod-real-payments-prod,Production Real-Money Payouts & Providers,FINANCE,BLOCKED,super_admin.only

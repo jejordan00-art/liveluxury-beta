@@ -4080,6 +4080,29 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.passedCount, 10);
   });
 
+  await t.test('Fase 115: Global Admin Command Center, Module Registry & Six-Role Governance 96.0 (12/12)', async () => {
+    const ov = await fetch(`${baseUrl}/api/v1/global-admin/overview?role=SUPER_ADMIN&userId=sa-115`);
+    assert.equal(ov.status, 200);
+    const ovJson: any = await ov.json();
+    assert.equal(ovJson.data.phase, 115);
+    assert.equal(ovJson.data.broadcastGovernance.broadcastEnabled, false);
+
+    // Viewer denied module registry (403)
+    const modDenied = await fetch(`${baseUrl}/api/v1/global-admin/modules?role=VIEWER&userId=v-115`);
+    assert.equal(modDenied.status, 403);
+
+    // Demonstration lab passes 12/12
+    const demoRes = await fetch(`${baseUrl}/api/v1/global-admin/demonstration`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
+    assert.equal(demoRes.status, 200);
+    const demoJson: any = await demoRes.json();
+    assert.equal(demoJson.data.all12ScenariosPassed, true);
+    assert.equal(demoJson.data.passedCount, 12);
+  });
+
   await t.test('Ruta inexistente retorna 404 ROUTE_NOT_FOUND', async () => {
     const res = await fetch(`${baseUrl}/api/v1/ruta-inexistente`);
     assert.equal(res.status, 404);
