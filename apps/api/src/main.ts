@@ -183,6 +183,7 @@ import { FullSystemIntegrationAcceptanceEngine, FullIntegration119Error, type In
 import { ProductionReadinessLaunchCenterEngine, LaunchCenter120Error, type LaunchActor120 } from './production-readiness/production-readiness-launch-engine.ts';
 import { PostDevelopmentAuditRemediationEngine, PostDevAudit121Error, type PostDevActor121 } from './post-dev-audit/post-dev-audit-engine.ts';
 import { ContinuousQualitySelfHealingEngine, ContinuousQuality122Error, type QualityActor122 } from './continuous-quality/continuous-quality-engine.ts';
+import { EnterpriseOperationsObservabilityEngine, OpsObservability123Error, type OpsActor123 } from './ops-observability/ops-observability-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
@@ -255,6 +256,7 @@ const fullIntegrationEngine119 = FullSystemIntegrationAcceptanceEngine.getInstan
 const launchCenterEngine120 = ProductionReadinessLaunchCenterEngine.getInstance();
 const postDevAuditEngine121 = PostDevelopmentAuditRemediationEngine.getInstance();
 const continuousQualityEngine122 = ContinuousQualitySelfHealingEngine.getInstance();
+const opsObservabilityEngine123 = EnterpriseOperationsObservabilityEngine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -12684,6 +12686,55 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           sendJson(500, { status: 'error', code: 'CONTINUOUS_QUALITY_ERROR', message: err instanceof Error ? err.message : 'Error' });
+          return;
+        }
+      }
+
+      // =============================================================
+      // 104.0 FASE 123: ENTERPRISE OPERATIONS & OBSERVABILITY CENTER 104.0
+      // =============================================================
+      if (pathname.startsWith('/api/v1/ops-observability/')) {
+        const actor123 = (bodyActor?: any): OpsActor123 => ({
+          actorId: String(bodyActor?.actorId || url.searchParams.get('userId') || req.headers['x-user-id'] || 'superadmin-1'),
+          role: String(bodyActor?.role || url.searchParams.get('role') || req.headers['x-user-role'] || 'SUPER_ADMIN').toUpperCase() as any,
+          studioId: bodyActor?.studioId || url.searchParams.get('studioId') || undefined,
+          permissions: Array.isArray(bodyActor?.permissions)
+            ? bodyActor.permissions
+            : (url.searchParams.get('permissions') ? url.searchParams.get('permissions')!.split(',') : undefined),
+        });
+        try {
+          if (pathname === '/api/v1/ops-observability/overview' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: opsObservabilityEngine123.getOverview(actor123()) });
+            return;
+          }
+          if (pathname === '/api/v1/ops-observability/services' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: opsObservabilityEngine123.getServiceRegistry() });
+            return;
+          }
+          if (pathname === '/api/v1/ops-observability/logs' && req.method === 'GET') {
+            sendJson(200, { status: 'ok', data: opsObservabilityEngine123.getGlobalLogs(actor123()) });
+            return;
+          }
+          if (pathname === '/api/v1/ops-observability/alerts' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(201, { status: 'ok', data: opsObservabilityEngine123.emitTelemetryAlert(body) });
+            return;
+          }
+          if (pathname === '/api/v1/ops-observability/copilot' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: opsObservabilityEngine123.askOpsCopilot(actor123(body.actor || body), body.prompt || '') });
+            return;
+          }
+          if (pathname === '/api/v1/ops-observability/demonstration' && req.method === 'POST') {
+            sendJson(200, { status: 'ok', data: opsObservabilityEngine123.runSyntheticIncidentLab18() });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof OpsObservability123Error) {
+            sendJson(err.status, { status: 'error', code: err.code, message: err.message });
+            return;
+          }
+          sendJson(500, { status: 'error', code: 'OPS_OBSERVABILITY_ERROR', message: err instanceof Error ? err.message : 'Error' });
           return;
         }
       }

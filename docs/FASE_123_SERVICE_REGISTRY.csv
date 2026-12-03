@@ -1,0 +1,11 @@
+service_id,name,state
+frontend-ui,Frontend Showcase & 2026 UI,HEALTHY
+backend-api,Backend HTTP API Core,HEALTHY
+database-store,Database & Persistence Layer,HEALTHY
+auth-rbac,Authentication & 6-Role RBAC,HEALTHY
+chat-ws,Real-Time Chat & WebSockets,HEALTHY
+streaming-broadcast,Global Public Broadcast & Ingest,DISABLED
+media-vault,Private Media Vault & PPV,HEALTHY
+financial-ledger,Tokens Subscriptions & SSOT Ledger,HEALTHY
+support-helpdesk,Enterprise Support & Notifications,HEALTHY
+external-psp-prod,Commercial Production PSP,UNKNOWN

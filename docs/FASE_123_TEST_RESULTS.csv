@@ -1,0 +1,11 @@
+scenario_id,name,expected,observed,status
+1,Service Registry honest states (DISABLED & UNKNOWN),b=DISABLED psp=UNKNOWN,b=DISABLED psp=UNKNOWN,VALIDADO EN LABORATORIO
+2,Alert grouping (no storm),count>=2 same incidentId,count>=2,VALIDADO EN LABORATORIO
+3,Financial alert never mutates ledger,autoAdjust=false,autoAdjust=false,VALIDADO EN LABORATORIO
+4,Sensitive data redacted in logs,REDACTED,REDACTED,VALIDADO EN LABORATORIO
+5,Viewer denied global logs,HTTP 403,HTTP 403,VALIDADO EN LABORATORIO
+6,Cross-studio metrics denied,HTTP 403,HTTP 403,VALIDADO EN LABORATORIO
+7,Moderator blocked from infra/flags,HTTP 403,HTTP 403,VALIDADO EN LABORATORIO
+8,Super Admin lock + Admin restore false,lock403=true,lock403=true,VALIDADO EN LABORATORIO
+9,Copilot 104.0 rejects tampering,HTTP 403,HTTP 403,VALIDADO EN LABORATORIO
+10,Ticket incident + QA regression,tkt+sec=true,tkt+sec=true,VALIDADO EN LABORATORIO

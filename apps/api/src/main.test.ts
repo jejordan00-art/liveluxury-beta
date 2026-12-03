@@ -4236,6 +4236,32 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('Fase 123: Enterprise Operations & Real-Time Observability Center 104.0 (10/10)', async () => {
+    const ov = await fetch(`${baseUrl}/api/v1/ops-observability/overview?role=SUPER_ADMIN&userId=sa-123`);
+    assert.equal(ov.status, 200);
+    const ovJson: any = await ov.json();
+    assert.equal(ovJson.data.phase, 123);
+    assert.equal(ovJson.data.maxResolution, '1920x1080');
+    assert.equal(ovJson.data.broadcastPolicy.broadcastEnabled, false);
+    assert.equal(ovJson.data.realMoneyEnabled, false);
+
+    // Viewer denied global logs (403)
+    const logsDenied = await fetch(`${baseUrl}/api/v1/ops-observability/logs?role=VIEWER&userId=viewer-1`);
+    assert.equal(logsDenied.status, 403);
+
+    // Lab passes 10/10
+    const demoRes = await fetch(`${baseUrl}/api/v1/ops-observability/demonstration`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
+    assert.equal(demoRes.status, 200);
+    const demoJson: any = await demoRes.json();
+    assert.equal(demoJson.data.all10ScenariosPassed, true, JSON.stringify(demoJson.data.scenarios));
+    assert.equal(demoJson.data.passedCount, 10);
+    assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
+  });
+
   await t.test('Fase 122: Continuous Quality & Controlled Self-Healing Center 103.0 (8/8)', async () => {
     const ov = await fetch(`${baseUrl}/api/v1/continuous-quality/overview?role=SUPER_ADMIN&userId=sa-122`);
     assert.equal(ov.status, 200);

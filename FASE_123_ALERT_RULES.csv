@@ -1,0 +1,5 @@
+rule_id,signal,severity,grouping_key,auto_financial_or_broadcast_action
+ALT-001,API latency or timeout spike,HIGH,fingerprint,false
+ALT-002,Synthetic ledger discrepancy,HIGH,fingerprint,false
+ALT-003,Unauthorized global broadcast attempt,CRITICAL,fingerprint,false
+ALT-004,Support ticket linked incident,LOW,fingerprint,false
