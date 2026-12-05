@@ -4236,6 +4236,39 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('Fase 128: External Beta Testing & Stability Center 109.0 HTTP', async () => {
+    const ovRes = await fetch(`${baseUrl}/api/v1/external-beta-128/overview?role=ADMIN`);
+    assert.equal(ovRes.status, 200);
+    const ovJson = await ovRes.json();
+    assert.equal(ovJson.data.publicUrl, null);
+    assert.equal(ovJson.data.publicUrlVerified, false);
+    assert.equal(ovJson.data.securityChecklist.realMoneyEnabled, false);
+
+    const denyReg = await fetch(`${baseUrl}/api/v1/external-beta-128/participants/register`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'VIEWER', alias: 'beta1', devicePlatform: 'Android' }),
+    });
+    assert.equal(denyReg.status, 403);
+
+    const okReg = await fetch(`${baseUrl}/api/v1/external-beta-128/participants/register`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'ADMIN', alias: 'BetaTester_CO', devicePlatform: 'iPhone' }),
+    });
+    assert.equal(okReg.status, 201);
+
+    const sixRes = await fetch(`${baseUrl}/api/v1/external-beta-128/six-role-check`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'ADMIN' }),
+    });
+    assert.equal(sixRes.status, 200);
+    const sixJson = await sixRes.json();
+    assert.equal(sixJson.data.passed, 6);
+    assert.equal(sixJson.data.executionEnv, 'LOCALHOST_EMULATED');
+  });
+
   await t.test('Fase 127: Smart Fan Engagement & Monetization 108.0 HTTP', async () => {
     const ovRes = await fetch(`${baseUrl}/api/v1/fan-engagement-127/overview?role=MODEL&modelId=model-camila-125`);
     assert.equal(ovRes.status, 200);

@@ -186,6 +186,7 @@ import { ContinuousQualitySelfHealingEngine, ContinuousQuality122Error, type Qua
 import { EnterpriseOperationsObservabilityEngine, OpsObservability123Error, type OpsActor123 } from './ops-observability/ops-observability-engine.ts';
 import { InfrastructureStreamingOptimizationEngine, InfraStreaming124Error, type InfraActor124 } from './infra-streaming/infra-streaming-engine.ts';
 import { FanEngagementMonetization127Engine, FanEngagement127Error } from './fan-engagement-127/fan-engagement-127-engine.ts';
+import { ExternalBetaCenter128Engine, ExternalBeta128Error } from './external-beta-128/external-beta-128-engine.ts';
 import {
   CreatorBroadcastExperience125Engine,
   CreatorBroadcast125Error,
@@ -268,6 +269,7 @@ const opsObservabilityEngine123 = EnterpriseOperationsObservabilityEngine.getIns
 const infraStreamingEngine124 = InfrastructureStreamingOptimizationEngine.getInstance();
 const creatorBroadcast125Engine = CreatorBroadcastExperience125Engine.getInstance();
 const fanEngagement127Engine = FanEngagementMonetization127Engine.getInstance();
+const externalBeta128Engine = ExternalBetaCenter128Engine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -13171,6 +13173,57 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           sendJson(500, { status: 'error', code: 'FAN_ENGAGEMENT_127_ERROR', message: err instanceof Error ? err.message : 'Error' });
+          return;
+        }
+      }
+
+      // -------------------------------------------------------------
+      // 59F. FASE 128 - EXTERNAL BETA TESTING & STABILITY CENTER 109.0
+      // -------------------------------------------------------------
+      if (pathname.startsWith('/api/v1/external-beta-128')) {
+        const parseActor128 = (raw?: Record<string, unknown>): BroadcastActor125 => {
+          const role = ((raw?.role as string) || (req.headers['x-role'] as string) || 'VIEWER').toUpperCase() as BroadcastRole125;
+          const userId = (raw?.userId as string) || (req.headers['x-user-id'] as string) || `user-${role.toLowerCase()}-128`;
+          return { userId, role };
+        };
+
+        try {
+          if (pathname === '/api/v1/external-beta-128/overview' && req.method === 'GET') {
+            const qRole = url.searchParams.get('role') || 'ADMIN';
+            sendJson(200, { status: 'ok', data: externalBeta128Engine.getOverview(parseActor128({ role: qRole })) });
+            return;
+          }
+          if (pathname === '/api/v1/external-beta-128/participants/register' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(201, { status: 'ok', data: externalBeta128Engine.registerParticipant(parseActor128(body.actor || body), body) });
+            return;
+          }
+          if (pathname === '/api/v1/external-beta-128/scenarios/record' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(201, { status: 'ok', data: externalBeta128Engine.recordScenarioRun(parseActor128(body.actor || body), body) });
+            return;
+          }
+          if (pathname === '/api/v1/external-beta-128/issues/report' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(201, { status: 'ok', data: externalBeta128Engine.reportIssue(parseActor128(body.actor || body), body) });
+            return;
+          }
+          if (pathname === '/api/v1/external-beta-128/issues/resolve' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: externalBeta128Engine.resolveIssue(parseActor128(body.actor || body), body.issueId || '', body) });
+            return;
+          }
+          if (pathname === '/api/v1/external-beta-128/six-role-check' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: externalBeta128Engine.runSixRoleBetaValidation(parseActor128(body.actor || body)) });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof ExternalBeta128Error) {
+            sendJson(err.statusCode, { status: 'error', code: err.code, message: err.message });
+            return;
+          }
+          sendJson(500, { status: 'error', code: 'EXTERNAL_BETA_128_ERROR', message: err instanceof Error ? err.message : 'Error' });
           return;
         }
       }

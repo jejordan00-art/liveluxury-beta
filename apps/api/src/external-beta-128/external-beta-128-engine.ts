@@ -1,0 +1,334 @@
+import { createHash } from 'node:crypto';
+import { ControlledBetaLaunchEngine } from '../controlled-beta/controlled-beta-engine.ts';
+import {
+  CreatorBroadcastExperience125Engine,
+  type BroadcastActor125,
+  type BroadcastRole125,
+} from '../creator-broadcast-125/creator-broadcast-125-engine.ts';
+import { FanEngagementMonetization127Engine } from '../fan-engagement-127/fan-engagement-127-engine.ts';
+
+export class ExternalBeta128Error extends Error {
+  public readonly statusCode: number;
+  public readonly code: string;
+
+  constructor(statusCode: number, code: string, message: string) {
+    super(message);
+    this.name = 'ExternalBeta128Error';
+    this.statusCode = statusCode;
+    this.code = code;
+  }
+}
+
+export type DevicePlatform128 = 'Windows' | 'Android' | 'iPhone' | 'Tablet';
+export type ExecutionEnv128 = 'LOCALHOST_EMULATED' | 'EXTERNAL_STAGING';
+
+export interface BetaParticipant128 {
+  participantId: string;
+  alias: string;
+  role: BroadcastRole125;
+  syntheticAccountId: string;
+  devicePlatform: DevicePlatform128;
+  labEnvironmentNoticeAccepted: true;
+  createdAt: string;
+}
+
+export interface BetaScenarioResult128 {
+  runId: string;
+  participantId: string;
+  role: BroadcastRole125;
+  scenarioName: string;
+  devicePlatform: DevicePlatform128;
+  executionEnv: ExecutionEnv128;
+  passed: boolean;
+  difficulty: 'EASY' | 'MEDIUM' | 'HARD';
+  errorDetail: string;
+  comment: string;
+  recordedAt: string;
+}
+
+export interface BetaIssue128 {
+  issueId: string;
+  title: string;
+  severity: 'LOW' | 'MEDIUM' | 'HIGH' | 'CRITICAL';
+  fileHint: string;
+  rootCause: string;
+  status: 'OPEN' | 'RESOLVED';
+  fixApplied: string;
+  retestPassed: boolean;
+  updatedAt: string;
+}
+
+export class ExternalBetaCenter128Engine {
+  private static instance: ExternalBetaCenter128Engine | null = null;
+
+  private readonly controlledBeta = new ControlledBetaLaunchEngine();
+  private readonly broadcast125 = CreatorBroadcastExperience125Engine.getInstance();
+  private readonly engagement127 = FanEngagementMonetization127Engine.getInstance();
+
+  private readonly participants = new Map<string, BetaParticipant128>();
+  private readonly scenarioRuns: BetaScenarioResult128[] = [];
+  private readonly issues = new Map<string, BetaIssue128>();
+
+  private constructor() {}
+
+  public static getInstance(): ExternalBetaCenter128Engine {
+    if (!ExternalBetaCenter128Engine.instance) {
+      ExternalBetaCenter128Engine.instance = new ExternalBetaCenter128Engine();
+    }
+    return ExternalBetaCenter128Engine.instance;
+  }
+
+  private nowIso(): string {
+    return new Date().toISOString();
+  }
+
+  private assertSafeText(val: string, field: string): void {
+    if (/<script|javascript:|onerror=|onload=|eval\(/i.test(val)) {
+      throw new ExternalBeta128Error(422, 'UNSAFE_INPUT', `Entrada insegura en ${field}.`);
+    }
+  }
+
+  public getOverview(actor: BroadcastActor125) {
+    if (!actor?.role) {
+      throw new ExternalBeta128Error(401, 'UNAUTHORIZED', 'Actor autenticado requerido.');
+    }
+    const hosting = this.broadcast125.getFreeHostingEvaluation(actor);
+    const isAdmin = actor.role === 'ADMIN' || actor.role === 'SUPER_ADMIN';
+    return {
+      phase: 128,
+      center: 'EXTERNAL_BETA_TESTING_CENTER_109_0',
+      role: actor.role,
+      publicUrl: null,
+      publicUrlVerified: false,
+      hostingEvaluation: hosting,
+      securityChecklist: {
+        httpsRequiredForExternal: true,
+        syntheticAccountsOnly: true,
+        realDocumentsForbidden: true,
+        realIntimateContentForbidden: true,
+        realMoneyEnabled: false,
+        broadcastEnabled: false,
+        maxResolution: '1920x1080',
+        adminToolsRestricted: true,
+      },
+      counts: {
+        participants: isAdmin ? this.participants.size : 0,
+        scenarioRuns: this.scenarioRuns.length,
+        openIssues: Array.from(this.issues.values()).filter((i) => i.status === 'OPEN').length,
+        resolvedIssues: Array.from(this.issues.values()).filter((i) => i.status === 'RESOLVED').length,
+      },
+      integrations: {
+        controlledBetaReady: Boolean(this.controlledBeta),
+        broadcast125Ready: Boolean(this.broadcast125),
+        engagement127Ready: Boolean(this.engagement127),
+      },
+    };
+  }
+
+  public registerParticipant(
+    actor: BroadcastActor125,
+    input: { alias: string; role: BroadcastRole125; devicePlatform: DevicePlatform128 },
+  ): BetaParticipant128 {
+    if (actor.role !== 'ADMIN' && actor.role !== 'SUPER_ADMIN') {
+      throw new ExternalBeta128Error(403, 'FORBIDDEN_BETA_ADMIN', 'Solo ADMIN/SUPER_ADMIN puede registrar participantes beta.');
+    }
+    const alias = (input.alias || '').trim();
+    if (!alias) {
+      throw new ExternalBeta128Error(422, 'ALIAS_REQUIRED', 'El alias sintético del participante es obligatorio.');
+    }
+    this.assertSafeText(alias, 'alias');
+    if (/@/.test(alias)) {
+      throw new ExternalBeta128Error(422, 'NO_PII_ALLOWED', 'No recolectar correos ni datos personales reales; usar alias sintético.');
+    }
+    const id = `beta-${createHash('sha256').update(`${alias}:${input.role}:${Date.now()}`).digest('hex').slice(0, 8)}`;
+    const entry: BetaParticipant128 = {
+      participantId: id,
+      alias,
+      role: input.role,
+      syntheticAccountId: `syn-${input.role.toLowerCase()}-${id.slice(-4)}`,
+      devicePlatform: input.devicePlatform,
+      labEnvironmentNoticeAccepted: true,
+      createdAt: this.nowIso(),
+    };
+    this.participants.set(id, entry);
+    return entry;
+  }
+
+  public recordScenarioRun(
+    actor: BroadcastActor125,
+    input: {
+      participantId: string;
+      role: BroadcastRole125;
+      scenarioName: string;
+      devicePlatform: DevicePlatform128;
+      executionEnv: ExecutionEnv128;
+      passed: boolean;
+      difficulty?: 'EASY' | 'MEDIUM' | 'HARD';
+      errorDetail?: string;
+      comment?: string;
+    },
+  ): BetaScenarioResult128 {
+    if (!actor?.userId) {
+      throw new ExternalBeta128Error(401, 'UNAUTHORIZED', 'Actor requerido.');
+    }
+    const scenarioName = (input.scenarioName || '').trim();
+    if (!scenarioName) {
+      throw new ExternalBeta128Error(422, 'SCENARIO_REQUIRED', 'El nombre del escenario es obligatorio.');
+    }
+    this.assertSafeText(scenarioName, 'scenarioName');
+    const run: BetaScenarioResult128 = {
+      runId: `run-${createHash('sha256').update(`${scenarioName}:${Date.now()}:${this.scenarioRuns.length}`).digest('hex').slice(0, 8)}`,
+      participantId: input.participantId || 'syn-local',
+      role: input.role,
+      scenarioName,
+      devicePlatform: input.devicePlatform,
+      executionEnv: input.executionEnv,
+      passed: Boolean(input.passed),
+      difficulty: input.difficulty ?? 'EASY',
+      errorDetail: input.errorDetail ?? '',
+      comment: input.comment ?? '',
+      recordedAt: this.nowIso(),
+    };
+    this.scenarioRuns.unshift(run);
+    if (this.scenarioRuns.length > 100) this.scenarioRuns.length = 100;
+    return run;
+  }
+
+  public reportIssue(
+    actor: BroadcastActor125,
+    input: { title: string; severity: BetaIssue128['severity']; fileHint?: string; rootCause?: string },
+  ): BetaIssue128 {
+    if (!actor?.userId) throw new ExternalBeta128Error(401, 'UNAUTHORIZED', 'Actor requerido.');
+    const title = (input.title || '').trim();
+    if (!title) throw new ExternalBeta128Error(422, 'ISSUE_TITLE_REQUIRED', 'Título del error obligatorio.');
+    this.assertSafeText(title, 'issue.title');
+    const issue: BetaIssue128 = {
+      issueId: `iss-${createHash('sha256').update(`${title}:${Date.now()}`).digest('hex').slice(0, 8)}`,
+      title,
+      severity: input.severity,
+      fileHint: input.fileHint ?? '',
+      rootCause: input.rootCause ?? '',
+      status: 'OPEN',
+      fixApplied: '',
+      retestPassed: false,
+      updatedAt: this.nowIso(),
+    };
+    this.issues.set(issue.issueId, issue);
+    return issue;
+  }
+
+  public resolveIssue(
+    actor: BroadcastActor125,
+    issueId: string,
+    input: { fixApplied: string; retestPassed: boolean },
+  ): BetaIssue128 {
+    if (actor.role !== 'ADMIN' && actor.role !== 'SUPER_ADMIN' && actor.role !== 'MODERATOR') {
+      throw new ExternalBeta128Error(403, 'FORBIDDEN_RESOLVE_ISSUE', 'Rol sin permiso para cerrar incidencias.');
+    }
+    const issue = this.issues.get(issueId);
+    if (!issue) throw new ExternalBeta128Error(404, 'ISSUE_NOT_FOUND', 'Incidencia no encontrada.');
+    if (!input.retestPassed) {
+      throw new ExternalBeta128Error(422, 'RETEST_REQUIRED_BEFORE_RESOLVE', 'No se puede cerrar un fallo sin retest aprobado.');
+    }
+    issue.fixApplied = input.fixApplied;
+    issue.retestPassed = true;
+    issue.status = 'RESOLVED';
+    issue.updatedAt = this.nowIso();
+    return issue;
+  }
+
+  public runSixRoleBetaValidation(actor: BroadcastActor125) {
+    if (!actor?.role) throw new ExternalBeta128Error(401, 'UNAUTHORIZED', 'Actor requerido.');
+    const modelId = 'model-camila-125';
+    const checks: Array<{ role: BroadcastRole125; passed: boolean; detail: string }> = [];
+
+    // 1. MODEL: local preview + goal overview
+    try {
+      const prev = this.broadcast125.startLocalPreview({ userId: modelId, role: 'MODEL', modelId }, modelId);
+      this.broadcast125.stopLocalPreview({ userId: modelId, role: 'MODEL', modelId }, modelId);
+      const ov = this.engagement127.getOverview({ userId: modelId, role: 'MODEL', modelId }, modelId);
+      checks.push({ role: 'MODEL', passed: prev.isLive === false && ov.financialRules.realMoneyEnabled === false, detail: 'Preview != live & sandbox goals' });
+    } catch {
+      checks.push({ role: 'MODEL', passed: false, detail: 'Model check failed' });
+    }
+
+    // 2. STUDIO: assigned analytics OK, unassigned 403
+    try {
+      const a = this.engagement127.getCreatorAnalytics({ userId: 'studio-beta', role: 'STUDIO', assignedModelIds: [modelId] }, modelId);
+      let isolated = false;
+      try {
+        this.engagement127.getCreatorAnalytics({ userId: 'studio-other', role: 'STUDIO', assignedModelIds: ['other'] }, modelId);
+      } catch {
+        isolated = true;
+      }
+      checks.push({ role: 'STUDIO', passed: a.inventedStats === false && isolated, detail: 'Assigned stats + multi-tenant 403' });
+    } catch {
+      checks.push({ role: 'STUDIO', passed: false, detail: 'Studio check failed' });
+    }
+
+    // 3. VIEWER: follow/favorite OK, unpurchased PPV 403, studio mutation 403
+    try {
+      const ff = this.engagement127.viewerToggleFollowFavorite({ userId: 'viewer-beta', role: 'VIEWER' }, modelId, { follow: true });
+      let ppvBlocked = false;
+      try {
+        this.engagement127.accessPpvItem({ userId: 'viewer-beta', role: 'VIEWER' }, 'ppv-beta-locked');
+      } catch {
+        ppvBlocked = true;
+      }
+      checks.push({ role: 'VIEWER', passed: ff.follows.includes(modelId) && ppvBlocked, detail: 'Follow + PPV 403 guard' });
+    } catch {
+      checks.push({ role: 'VIEWER', passed: false, detail: 'Viewer check failed' });
+    }
+
+    // 4. MODERATOR: safety pause OK, feature flags 403
+    try {
+      const mod = this.broadcast125.moderateStreamSafety({ userId: 'mod-beta', role: 'MODERATOR' }, modelId, true, 'Beta check');
+      this.broadcast125.moderateStreamSafety({ userId: 'mod-beta', role: 'MODERATOR' }, modelId, false, 'Beta reset');
+      let flagBlocked = false;
+      try {
+        this.engagement127.setFeatureFlags({ userId: 'mod-beta', role: 'MODERATOR' }, { campaignsEnabled: false });
+      } catch {
+        flagBlocked = true;
+      }
+      checks.push({ role: 'MODERATOR', passed: mod.moderationPaused && flagBlocked, detail: 'Safety pause + negative flag 403' });
+    } catch {
+      checks.push({ role: 'MODERATOR', passed: false, detail: 'Moderator check failed' });
+    }
+
+    // 5. ADMIN: feature flags OK, security_lock 403
+    try {
+      const fl = this.engagement127.setFeatureFlags({ userId: 'admin-beta', role: 'ADMIN' }, { tokenGoalsEnabled: true });
+      let lockBlocked = false;
+      try {
+        this.broadcast125.setGlobalBroadcastPolicy({ userId: 'admin-beta', role: 'ADMIN', explicitPermissions: ['broadcast.manage_global'] }, { securityLock: true });
+      } catch {
+        lockBlocked = true;
+      }
+      checks.push({ role: 'ADMIN', passed: fl.tokenGoalsEnabled && lockBlocked, detail: 'Feature flags + securityLock 403' });
+    } catch {
+      checks.push({ role: 'ADMIN', passed: false, detail: 'Admin check failed' });
+    }
+
+    // 6. SUPER_ADMIN: 1080p max + security_lock + broadcastEnabled=false at rest
+    try {
+      let fourKBlocked = false;
+      try {
+        this.broadcast125.updateVideoFraming({ userId: 'super-beta', role: 'SUPER_ADMIN', explicitPermissions: ['broadcast.security_lock'] }, modelId, { targetResolution: '3840x2160' });
+      } catch {
+        fourKBlocked = true;
+      }
+      const pol = this.broadcast125.setGlobalBroadcastPolicy({ userId: 'super-beta', role: 'SUPER_ADMIN', explicitPermissions: ['broadcast.manage_global', 'broadcast.security_lock'] }, { broadcastEnabled: false, securityLock: false });
+      checks.push({ role: 'SUPER_ADMIN', passed: fourKBlocked && pol.broadcastEnabled === false && pol.maxResolution === '1920x1080', detail: '4K blocked + safe defaults' });
+    } catch {
+      checks.push({ role: 'SUPER_ADMIN', passed: false, detail: 'SuperAdmin check failed' });
+    }
+
+    return {
+      executedAt: this.nowIso(),
+      executionEnv: 'LOCALHOST_EMULATED' as ExecutionEnv128,
+      total: checks.length,
+      passed: checks.filter((c) => c.passed).length,
+      checks,
+    };
+  }
+}
