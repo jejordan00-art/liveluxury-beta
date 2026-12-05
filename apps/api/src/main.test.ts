@@ -4236,6 +4236,51 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('Fase 127: Smart Fan Engagement & Monetization 108.0 HTTP', async () => {
+    const ovRes = await fetch(`${baseUrl}/api/v1/fan-engagement-127/overview?role=MODEL&modelId=model-camila-125`);
+    assert.equal(ovRes.status, 200);
+    const ovJson = await ovRes.json();
+    assert.equal(ovJson.data.financialRules.realMoneyEnabled, false);
+
+    const gRes = await fetch(`${baseUrl}/api/v1/fan-engagement-127/goals/create`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'MODEL', userId: 'model-camila-125', modelId: 'model-camila-125', title: 'Meta HTTP 108.0', targetTokens: 300 }),
+    });
+    assert.equal(gRes.status, 201);
+    const gJson = await gRes.json();
+
+    const fakeTipRes = await fetch(`${baseUrl}/api/v1/fan-engagement-127/tips/sandbox`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'VIEWER', userId: 'viewer-http-127', modelId: 'model-camila-125', txId: 'fake', confirmed: false, amountTokens: 50 }),
+    });
+    assert.equal(fakeTipRes.status, 422);
+
+    const okTipRes = await fetch(`${baseUrl}/api/v1/fan-engagement-127/tips/sandbox`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'VIEWER', userId: 'viewer-http-127', modelId: 'model-camila-125', txId: 'tx-http-127-1', confirmed: true, amountTokens: 150, goalId: gJson.data.goalId }),
+    });
+    assert.equal(okTipRes.status, 200);
+    const okTipJson = await okTipRes.json();
+    assert.equal(okTipJson.data.goal.currentTokens, 150);
+
+    const ppvDeny = await fetch(`${baseUrl}/api/v1/fan-engagement-127/viewer/ppv`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'VIEWER', userId: 'viewer-http-127', itemId: 'ppv-http-127' }),
+    });
+    assert.equal(ppvDeny.status, 403);
+
+    const flagDeny = await fetch(`${baseUrl}/api/v1/fan-engagement-127/feature-flags`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'MODEL', campaignsEnabled: false }),
+    });
+    assert.equal(flagDeny.status, 403);
+  });
+
   await t.test('Fase 126: Creator Studio Premium 107.0 (Panels, Scenes, Theme, Widgets & Free Hosting HTTP)', async () => {
     const wsRes = await fetch(`${baseUrl}/api/v1/creator-broadcast-125/studio-107?role=MODEL&userId=model-camila-125&modelId=model-camila-125`);
     assert.equal(wsRes.status, 200);

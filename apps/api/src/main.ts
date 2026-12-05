@@ -185,6 +185,7 @@ import { PostDevelopmentAuditRemediationEngine, PostDevAudit121Error, type PostD
 import { ContinuousQualitySelfHealingEngine, ContinuousQuality122Error, type QualityActor122 } from './continuous-quality/continuous-quality-engine.ts';
 import { EnterpriseOperationsObservabilityEngine, OpsObservability123Error, type OpsActor123 } from './ops-observability/ops-observability-engine.ts';
 import { InfrastructureStreamingOptimizationEngine, InfraStreaming124Error, type InfraActor124 } from './infra-streaming/infra-streaming-engine.ts';
+import { FanEngagementMonetization127Engine, FanEngagement127Error } from './fan-engagement-127/fan-engagement-127-engine.ts';
 import {
   CreatorBroadcastExperience125Engine,
   CreatorBroadcast125Error,
@@ -266,6 +267,7 @@ const continuousQualityEngine122 = ContinuousQualitySelfHealingEngine.getInstanc
 const opsObservabilityEngine123 = EnterpriseOperationsObservabilityEngine.getInstance();
 const infraStreamingEngine124 = InfrastructureStreamingOptimizationEngine.getInstance();
 const creatorBroadcast125Engine = CreatorBroadcastExperience125Engine.getInstance();
+const fanEngagement127Engine = FanEngagementMonetization127Engine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -13063,6 +13065,112 @@ export async function bootstrap(customPort?: number) {
             code: 'CREATOR_BROADCAST_125_ERROR',
             message: err instanceof Error ? err.message : 'Error',
           });
+          return;
+        }
+      }
+
+      // -------------------------------------------------------------
+      // 59E. FASE 127 - SMART FAN ENGAGEMENT & MONETIZATION 108.0
+      // -------------------------------------------------------------
+      if (pathname.startsWith('/api/v1/fan-engagement-127')) {
+        const parseActor127 = (raw?: Record<string, unknown>): BroadcastActor125 => {
+          const role = ((raw?.role as string) || (req.headers['x-role'] as string) || 'VIEWER').toUpperCase() as BroadcastRole125;
+          const userId = (raw?.userId as string) || (req.headers['x-user-id'] as string) || (role === 'MODEL' ? 'model-camila-125' : `user-${role.toLowerCase()}-127`);
+          const modelId = (raw?.modelId as string) || 'model-camila-125';
+          const assignedModelIds = Array.isArray(raw?.assignedModelIds)
+            ? (raw?.assignedModelIds as string[])
+            : role === 'STUDIO'
+              ? ['model-camila-125']
+              : undefined;
+          return { userId, role, modelId, assignedModelIds };
+        };
+
+        try {
+          if (pathname === '/api/v1/fan-engagement-127/overview' && req.method === 'GET') {
+            const qModel = url.searchParams.get('modelId') || 'model-camila-125';
+            const qRole = url.searchParams.get('role') || 'VIEWER';
+            const qUser = url.searchParams.get('userId') || undefined;
+            sendJson(200, { status: 'ok', data: fanEngagement127Engine.getOverview(parseActor127({ role: qRole, userId: qUser, modelId: qModel }), qModel) });
+            return;
+          }
+          if (pathname === '/api/v1/fan-engagement-127/goals/create' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(201, { status: 'ok', data: fanEngagement127Engine.createTokenGoal(parseActor127(body.actor || body), body.modelId || 'model-camila-125', body) });
+            return;
+          }
+          if (pathname === '/api/v1/fan-engagement-127/goals/state' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: fanEngagement127Engine.updateTokenGoalState(parseActor127(body.actor || body), body.modelId || 'model-camila-125', body.goalId || '', body) });
+            return;
+          }
+          if (pathname === '/api/v1/fan-engagement-127/tips/sandbox' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: fanEngagement127Engine.recordConfirmedSandboxTip(parseActor127(body.actor || body), body.modelId || 'model-camila-125', body) });
+            return;
+          }
+          if (pathname === '/api/v1/fan-engagement-127/benefits' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(201, { status: 'ok', data: fanEngagement127Engine.configureBenefit(parseActor127(body.actor || body), body.modelId || 'model-camila-125', body) });
+            return;
+          }
+          if (pathname === '/api/v1/fan-engagement-127/viewer/follow-favorite' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: fanEngagement127Engine.viewerToggleFollowFavorite(parseActor127(body.actor || body), body.modelId || 'model-camila-125', body) });
+            return;
+          }
+          if (pathname === '/api/v1/fan-engagement-127/viewer/ppv' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: fanEngagement127Engine.accessPpvItem(parseActor127(body.actor || body), body.itemId || '', body.grantPurchaseSandbox) });
+            return;
+          }
+          if (pathname === '/api/v1/fan-engagement-127/viewer/activity' && req.method === 'GET') {
+            const qUser = url.searchParams.get('userId') || 'viewer-127';
+            sendJson(200, { status: 'ok', data: fanEngagement127Engine.getViewerActivityCenter(parseActor127({ role: 'VIEWER', userId: qUser })) });
+            return;
+          }
+          if (pathname === '/api/v1/fan-engagement-127/viewer/notifications' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: fanEngagement127Engine.updateNotificationPreferences(parseActor127(body.actor || body), body) });
+            return;
+          }
+          if (pathname === '/api/v1/fan-engagement-127/analytics' && req.method === 'GET') {
+            const qModel = url.searchParams.get('modelId') || 'model-camila-125';
+            const qRole = url.searchParams.get('role') || 'MODEL';
+            const qUser = url.searchParams.get('userId') || undefined;
+            sendJson(200, { status: 'ok', data: fanEngagement127Engine.getCreatorAnalytics(parseActor127({ role: qRole, userId: qUser, modelId: qModel }), qModel) });
+            return;
+          }
+          if (pathname === '/api/v1/fan-engagement-127/campaigns/create' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(201, { status: 'ok', data: fanEngagement127Engine.createCampaign(parseActor127(body.actor || body), body.modelId || 'model-camila-125', body) });
+            return;
+          }
+          if (pathname === '/api/v1/fan-engagement-127/campaigns/admin' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: fanEngagement127Engine.adminManageCampaign(parseActor127(body.actor || body), body.campaignId || '', body) });
+            return;
+          }
+          if (pathname === '/api/v1/fan-engagement-127/moderation' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: fanEngagement127Engine.reportAndModerate(parseActor127(body.actor || body), body) });
+            return;
+          }
+          if (pathname === '/api/v1/fan-engagement-127/feature-flags' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: fanEngagement127Engine.setFeatureFlags(parseActor127(body.actor || body), body) });
+            return;
+          }
+          if (pathname === '/api/v1/fan-engagement-127/audit' && req.method === 'GET') {
+            const qRole = url.searchParams.get('role') || 'ADMIN';
+            sendJson(200, { status: 'ok', data: fanEngagement127Engine.getAuditAndAntiFraud(parseActor127({ role: qRole })) });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof FanEngagement127Error) {
+            sendJson(err.statusCode, { status: 'error', code: err.code, message: err.message });
+            return;
+          }
+          sendJson(500, { status: 'error', code: 'FAN_ENGAGEMENT_127_ERROR', message: err instanceof Error ? err.message : 'Error' });
           return;
         }
       }
