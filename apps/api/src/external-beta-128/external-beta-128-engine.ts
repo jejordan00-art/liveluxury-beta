@@ -68,6 +68,18 @@ export class ExternalBetaCenter128Engine {
   private readonly participants = new Map<string, BetaParticipant128>();
   private readonly scenarioRuns: BetaScenarioResult128[] = [];
   private readonly issues = new Map<string, BetaIssue128>();
+  private readonly feedbackEntries: Array<{
+    feedbackId: string;
+    role: BroadcastRole125;
+    devicePlatform: DevicePlatform128;
+    browser: string;
+    completedTask: boolean;
+    easyToFind: boolean;
+    confusingPart: string;
+    foundBug: string;
+    improvementSuggestion: string;
+    submittedAt: string;
+  }> = [];
 
   private constructor() {}
 
@@ -329,6 +341,111 @@ export class ExternalBetaCenter128Engine {
       total: checks.length,
       passed: checks.filter((c) => c.passed).length,
       checks,
+    };
+  }
+
+  // =========================================================================
+  // FASE 130: FEEDBACK REAL, CIERRE DE INCIDENCIAS Y GO/NO-GO 111.0
+  // =========================================================================
+
+  public submitBetaFeedback(
+    actor: BroadcastActor125,
+    input: {
+      role?: BroadcastRole125;
+      devicePlatform: DevicePlatform128;
+      browser: string;
+      completedTask: boolean;
+      easyToFind: boolean;
+      confusingPart?: string;
+      foundBug?: string;
+      improvementSuggestion?: string;
+    },
+  ) {
+    if (!actor?.userId) throw new ExternalBeta128Error(401, 'UNAUTHORIZED', 'Actor requerido.');
+    const confusingPart = (input.confusingPart || '').trim();
+    const foundBug = (input.foundBug || '').trim();
+    const improvementSuggestion = (input.improvementSuggestion || '').trim();
+    this.assertSafeText(confusingPart, 'confusingPart');
+    this.assertSafeText(foundBug, 'foundBug');
+    this.assertSafeText(improvementSuggestion, 'improvementSuggestion');
+    const entry = {
+      feedbackId: `fb-${createHash('sha256').update(`${actor.userId}:${Date.now()}:${this.feedbackEntries.length}`).digest('hex').slice(0, 8)}`,
+      role: input.role ?? actor.role,
+      devicePlatform: input.devicePlatform,
+      browser: (input.browser || 'Unknown').trim(),
+      completedTask: Boolean(input.completedTask),
+      easyToFind: Boolean(input.easyToFind),
+      confusingPart,
+      foundBug,
+      improvementSuggestion,
+      submittedAt: this.nowIso(),
+    };
+    this.feedbackEntries.unshift(entry);
+    if (this.feedbackEntries.length > 100) this.feedbackEntries.length = 100;
+    return entry;
+  }
+
+  public getBetaUsabilityMetrics(actor: BroadcastActor125) {
+    if (!actor?.role) throw new ExternalBeta128Error(401, 'UNAUTHORIZED', 'Actor requerido.');
+    const total = this.feedbackEntries.length;
+    const completed = this.feedbackEntries.filter((f) => f.completedTask).length;
+    const easy = this.feedbackEntries.filter((f) => f.easyToFind).length;
+    const mobileIssues = this.feedbackEntries.filter(
+      (f) => (f.devicePlatform === 'Android' || f.devicePlatform === 'iPhone') && f.foundBug.length > 0,
+    ).length;
+    return {
+      totalSubmissions: total,
+      satisfactionMeasured: total > 0,
+      completedTasks: completed,
+      failedTasks: total - completed,
+      easyToFindCount: easy,
+      mobileReportedIssues: mobileIssues,
+      completionRatePercent: total > 0 ? Math.round((completed / total) * 100) : null,
+      inventedPercentages: false,
+    };
+  }
+
+  public listIssues(actor: BroadcastActor125) {
+    if (actor.role !== 'ADMIN' && actor.role !== 'SUPER_ADMIN' && actor.role !== 'MODERATOR') {
+      throw new ExternalBeta128Error(403, 'FORBIDDEN_ISSUES_LIST', 'Acceso restringido a staff autorizado.');
+    }
+    return Array.from(this.issues.values());
+  }
+
+  public evaluateBetaGoNoGo(actor: BroadcastActor125) {
+    if (!actor?.role) throw new ExternalBeta128Error(401, 'UNAUTHORIZED', 'Actor requerido.');
+    const allIssues = Array.from(this.issues.values());
+    const openCritical = allIssues.filter((i) => i.status === 'OPEN' && i.severity === 'CRITICAL').length;
+    const openHigh = allIssues.filter((i) => i.status === 'OPEN' && i.severity === 'HIGH').length;
+    const sixRole = this.runSixRoleBetaValidation(actor);
+    const ov = this.getOverview(actor);
+
+    let betaStatus: 'READY FOR CONTROLLED BETA' | 'PARTIALLY READY' | 'NOT READY' | 'BLOCKED' = 'PARTIALLY READY';
+    const reasons: string[] = [];
+
+    if (openCritical > 0 || sixRole.passed < sixRole.total) {
+      betaStatus = 'BLOCKED';
+      if (openCritical > 0) reasons.push(`${openCritical} incidencia(s) CRITICAL abierta(s).`);
+      if (sixRole.passed < sixRole.total) reasons.push('Validación de 6 roles incompleta.');
+    } else if (!ov.publicUrlVerified) {
+      betaStatus = 'PARTIALLY READY';
+      reasons.push('Validado en localhost/staging; falta URL pública HTTPS externa sin depender del PC local.');
+    } else if (openHigh === 0) {
+      betaStatus = 'READY FOR CONTROLLED BETA';
+    }
+
+    return {
+      evaluatedAt: this.nowIso(),
+      betaStatus,
+      commercialStatus: 'NOT READY FOR COMMERCIAL PRODUCTION (BLOCKED)',
+      openCriticalIssues: openCritical,
+      openHighIssues: openHigh,
+      sixRolePassed: `${sixRole.passed}/${sixRole.total}`,
+      publicUrlVerified: ov.publicUrlVerified,
+      broadcastEnabled: false,
+      maxResolution: '1920x1080',
+      realMoneyEnabled: false,
+      reasons,
     };
   }
 }

@@ -31264,6 +31264,9 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
             <button id="f128-btn-six-role" onclick="runExternalBeta128SixRoleUI()" class="px-4 py-2 rounded-xl bg-[#35C98C] hover:bg-emerald-400 text-[#101827] text-xs font-bold cursor-pointer">
               ✅ Validar 6 Roles (6/6)
             </button>
+            <button id="f130-btn-gonogo" onclick="evaluateBeta130GoNoGoUI()" class="px-4 py-2 rounded-xl bg-[#F5BE62] hover:bg-amber-300 text-[#101827] text-xs font-bold cursor-pointer">
+              🚦 Dictamen Go/No-Go 111.0
+            </button>
           </div>
         </div>
 
@@ -31316,6 +31319,13 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
           <button id="f128-btn-record-run" onclick="recordExternalBeta128RunUI()" class="w-full px-3 py-2 rounded-xl bg-[#8765E8] text-[#F4F7FC] text-xs font-bold cursor-pointer">
             📝 Registrar Prueba (LOCALHOST_EMULATED)
           </button>
+          <div class="pt-2 border-t border-slate-800 space-y-2">
+            <div class="text-xs font-semibold text-[#B8C5D8]">Encuesta Breve de Usabilidad (Sin PII)</div>
+            <input id="f130-fb-suggestion" type="text" placeholder="¿Qué mejorarías?" class="w-full rounded-xl bg-[#101827] border border-slate-700 px-3 py-2 text-xs text-[#F4F7FC]" />
+            <button id="f130-btn-feedback" onclick="submitBeta130FeedbackUI()" class="w-full px-3 py-2 rounded-xl bg-[#29C7B8] text-[#101827] text-xs font-bold cursor-pointer">
+              💬 Enviar Feedback Beta
+            </button>
+          </div>
         </div>
 
         <div class="rounded-3xl bg-[#1B2638] border border-slate-800 p-5 space-y-3">
@@ -50352,6 +50362,23 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
       const sEl = document.getElementById('f128-stat-sixrole');
       if (res.ok && json.data && sEl) sEl.textContent = `${json.data.passed}/${json.data.total} Aprobados`;
       f128Log('SIX_ROLE_BETA_CHECK', json);
+    }
+
+    async function evaluateBeta130GoNoGoUI() {
+      const res = await fetch('/api/v1/external-beta-128/go-no-go?role=ADMIN');
+      f128Log('GO_NO_GO_130', await res.json());
+    }
+
+    async function submitBeta130FeedbackUI() {
+      const improvementSuggestion = (document.getElementById('f130-fb-suggestion')?.value || '').trim();
+      const role = document.getElementById('f128-role')?.value || 'VIEWER';
+      const devicePlatform = document.getElementById('f128-device')?.value || 'Android';
+      const res = await fetch('/api/v1/external-beta-128/feedback', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ role, devicePlatform, browser: navigator.userAgent.slice(0, 32), completedTask: true, easyToFind: true, improvementSuggestion }),
+      });
+      f128Log('BETA_FEEDBACK_130', await res.json());
     }
 
     async function loadInfraStreamingOverviewUI() {

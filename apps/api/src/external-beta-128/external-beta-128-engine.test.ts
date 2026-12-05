@@ -60,3 +60,34 @@ test('Fase 128: External Beta Center overview, no-PII participant registration, 
   assert.equal(sixRole.total, 6);
   assert.equal(sixRole.passed, 6);
 });
+
+test('Fase 130: Honest usability metrics (no invented percentages), feedback submission & Go/No-Go decision', () => {
+  const engine = ExternalBetaCenter128Engine.getInstance();
+
+  // Before any real submission, satisfactionMeasured must be false & completionRatePercent null
+  const before = engine.getBetaUsabilityMetrics(adminActor);
+  assert.equal(before.satisfactionMeasured, false);
+  assert.equal(before.completionRatePercent, null);
+  assert.equal(before.inventedPercentages, false);
+
+  const fb = engine.submitBetaFeedback(viewerActor, {
+    devicePlatform: 'Android',
+    browser: 'Chrome Mobile',
+    completedTask: true,
+    easyToFind: true,
+    improvementSuggestion: 'Botón de búsqueda muy claro',
+  });
+  assert.equal(fb.completedTask, true);
+
+  const after = engine.getBetaUsabilityMetrics(adminActor);
+  assert.equal(after.totalSubmissions, 1);
+  assert.equal(after.satisfactionMeasured, true);
+  assert.equal(after.completionRatePercent, 100);
+
+  const go = engine.evaluateBetaGoNoGo(adminActor);
+  assert.equal(go.betaStatus, 'PARTIALLY READY');
+  assert.equal(go.commercialStatus, 'NOT READY FOR COMMERCIAL PRODUCTION (BLOCKED)');
+  assert.equal(go.broadcastEnabled, false);
+  assert.equal(go.realMoneyEnabled, false);
+  assert.equal(go.maxResolution, '1920x1080');
+});
