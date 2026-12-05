@@ -4236,6 +4236,41 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('Fase 126: Creator Studio Premium 107.0 (Panels, Scenes, Theme, Widgets & Free Hosting HTTP)', async () => {
+    const wsRes = await fetch(`${baseUrl}/api/v1/creator-broadcast-125/studio-107?role=MODEL&userId=model-camila-125&modelId=model-camila-125`);
+    assert.equal(wsRes.status, 200);
+    const wsJson = await wsRes.json();
+    assert.equal(wsJson.data.panels.length, 4);
+    assert.equal(wsJson.data.theme.primaryColor, '#4385F5');
+
+    const badSceneRes = await fetch(`${baseUrl}/api/v1/creator-broadcast-125/obs/scene/create`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'MODEL', userId: 'model-camila-125', modelId: 'model-camila-125', name: '<script>xss()</script>' }),
+    });
+    assert.equal(badSceneRes.status, 422);
+
+    const okSceneRes = await fetch(`${baseUrl}/api/v1/creator-broadcast-125/obs/scene/create`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'MODEL', userId: 'model-camila-125', modelId: 'model-camila-125', name: 'Ocean Lounge 107' }),
+    });
+    assert.equal(okSceneRes.status, 201);
+
+    const viewerThemeRes = await fetch(`${baseUrl}/api/v1/creator-broadcast-125/theme`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'VIEWER', userId: 'viewer-1', modelId: 'model-camila-125', primaryColor: '#4385F5' }),
+    });
+    assert.equal(viewerThemeRes.status, 403);
+
+    const hostRes = await fetch(`${baseUrl}/api/v1/creator-broadcast-125/free-hosting?role=ADMIN`);
+    assert.equal(hostRes.status, 200);
+    const hostJson = await hostRes.json();
+    assert.equal(hostJson.data.publicUrlInvented, false);
+    assert.equal(hostJson.data.requiresZeroRecurringCost, true);
+  });
+
   await t.test('Fase 125: Creator Studio, OBS & Broadcast Experience 106.0 HTTP', async () => {
     const ovRes = await fetch(`${baseUrl}/api/v1/creator-broadcast-125/overview?role=MODEL&userId=model-camila-125&modelId=model-camila-125`);
     assert.equal(ovRes.status, 200);

@@ -165,6 +165,43 @@ export class CreatorBroadcastExperience125Engine {
   private readonly audioStates = new Map<string, AudioControlState125>();
   private readonly framingStates = new Map<string, VideoFramingState125>();
   private readonly obsStates = new Map<string, StudioObsState125>();
+  private readonly panelLayouts = new Map<string, Array<{
+    panelId: string;
+    title: string;
+    zone: 'left' | 'center' | 'right' | 'bottom';
+    order: number;
+    widthCols: number;
+    minimized: boolean;
+    maximized: boolean;
+  }>>();
+  private readonly themeConfigs = new Map<string, {
+    themeId: string;
+    primaryColor: string;
+    secondaryColor: string;
+    surfaceColor: string;
+    fontFamily: 'Inter' | 'Space Grotesk' | 'Manrope';
+    updatedAt: string;
+  }>();
+  private readonly widgetStates = new Map<string, {
+    tokenGoal: {
+      title: string;
+      targetTokens: number;
+      currentTokens: number;
+      enabled: boolean;
+      source: 'BACKEND_CONFIRMED_LEDGER_ONLY';
+    };
+    recentConfirmedTips: Array<{ txId: string; amountTokens: number; at: string }>;
+    highlightedMessage: string;
+    publicRoomInfo: { topic: string; category: string; ageGate: '18+' };
+    connectionStatus: { quality: 'GOOD' | 'FAIR' | 'OFFLINE_SAFE'; latencyMs: number | null };
+  }>();
+  private readonly studioPresets = new Map<string, Array<{
+    presetId: string;
+    name: string;
+    activeSceneId: string;
+    themeId: string;
+    savedAt: string;
+  }>>();
   private readonly auditLog: BroadcastAuditEvent125[] = [];
   private readonly moderationPausedModels = new Set<string>();
   private resolutionSelectionEnabled = false;
@@ -272,6 +309,50 @@ export class CreatorBroadcastExperience125Engine {
         obsProfileHealthy: true,
         updatedAt: now,
       });
+    }
+    if (!this.panelLayouts.has(modelId)) {
+      this.panelLayouts.set(modelId, [
+        { panelId: 'panel-scenes', title: 'Escenas & Capas OBS', zone: 'left', order: 1, widthCols: 3, minimized: false, maximized: false },
+        { panelId: 'panel-preview', title: 'Vista Previa & Encuadre', zone: 'center', order: 2, widthCols: 6, minimized: false, maximized: false },
+        { panelId: 'panel-widgets', title: 'Widgets, Chat & Copiloto', zone: 'right', order: 3, widthCols: 3, minimized: false, maximized: false },
+        { panelId: 'panel-devices', title: 'Cámara, Mic & Diagnóstico', zone: 'bottom', order: 4, widthCols: 12, minimized: false, maximized: false },
+      ]);
+    }
+    if (!this.themeConfigs.has(modelId)) {
+      this.themeConfigs.set(modelId, {
+        themeId: 'friendly-ocean-2026',
+        primaryColor: '#4385F5',
+        secondaryColor: '#29C7B8',
+        surfaceColor: '#1B2638',
+        fontFamily: 'Inter',
+        updatedAt: now,
+      });
+    }
+    if (!this.widgetStates.has(modelId)) {
+      this.widgetStates.set(modelId, {
+        tokenGoal: {
+          title: 'Meta de Sala Sandbox',
+          targetTokens: 500,
+          currentTokens: 0,
+          enabled: true,
+          source: 'BACKEND_CONFIRMED_LEDGER_ONLY',
+        },
+        recentConfirmedTips: [],
+        highlightedMessage: 'Bienvenidos al Creator Studio 107.0 (Modo Seguro)',
+        publicRoomInfo: { topic: 'Show Interactivo 18+', category: 'Glamour', ageGate: '18+' },
+        connectionStatus: { quality: 'OFFLINE_SAFE', latencyMs: null },
+      });
+    }
+    if (!this.studioPresets.has(modelId)) {
+      this.studioPresets.set(modelId, [
+        {
+          presetId: 'preset-default-107',
+          name: 'Studio Friendly 2026',
+          activeSceneId: 'scene-main-cam',
+          themeId: 'friendly-ocean-2026',
+          savedAt: now,
+        },
+      ]);
     }
   }
 
@@ -657,6 +738,12 @@ export class CreatorBroadcastExperience125Engine {
       updatedAt: this.nowIso(),
     };
     this.obsStates.set(modelId, updated);
+    const w = this.widgetStates.get(modelId);
+    if (w) {
+      w.tokenGoal.currentTokens += payload.amountTokens;
+      w.recentConfirmedTips.unshift({ txId, amountTokens: payload.amountTokens, at: updated.updatedAt });
+      if (w.recentConfirmedTips.length > 20) w.recentConfirmedTips.length = 20;
+    }
     this.recordAudit(actor, 'TRIGGER_TOKEN_ALERT', modelId, 'ALLOWED', `tx=${txId}, tokens=${payload.amountTokens}`);
     return updated;
   }
@@ -998,6 +1085,339 @@ export class CreatorBroadcastExperience125Engine {
       passed: passedCount,
       failed: checks.length - passedCount,
       checks,
+    };
+  }
+
+  // =========================================================================
+  // FASE 126: CREATOR STUDIO PREMIUM 107.0 (PERSONALIZACIÓN, WIDGETS Y HOSTING)
+  // =========================================================================
+
+  private assertSafeTemplateText(value: string, fieldName: string): void {
+    if (/<script|javascript:|onerror=|onload=|eval\(|Function\(/i.test(value)) {
+      throw new CreatorBroadcast125Error(
+        422,
+        'UNSAFE_TEMPLATE_CODE_FORBIDDEN',
+        `Plantilla o texto rechazado en ${fieldName}: no se permite ejecución de código arbitrario.`,
+      );
+    }
+  }
+
+  public getRoleNavigation126(role: BroadcastRole125) {
+    const map: Record<BroadcastRole125, Array<{ id: string; label: string; view: string }>> = {
+      MODEL: [
+        { id: 'nav-studio', label: 'Mi Creator Studio', view: 'creator-broadcast-125' },
+        { id: 'nav-scenes', label: 'Escenas y Widgets', view: 'creator-broadcast-125' },
+        { id: 'nav-support', label: 'Soporte', view: 'support-center' },
+      ],
+      STUDIO: [
+        { id: 'nav-models', label: 'Modelos Vinculados', view: 'creator-broadcast-125' },
+        { id: 'nav-stats', label: 'Estadísticas Delegadas', view: 'enterprise-admin' },
+        { id: 'nav-support', label: 'Soporte', view: 'support-center' },
+      ],
+      VIEWER: [
+        { id: 'nav-home', label: 'Inicio y Buscador', view: 'discovery-center' },
+        { id: 'nav-player', label: 'Reproductor Seguro', view: 'creator-broadcast-125' },
+        { id: 'nav-support', label: 'Soporte', view: 'support-center' },
+      ],
+      MODERATOR: [
+        { id: 'nav-reports', label: 'Denuncias y Casos', view: 'support-center' },
+        { id: 'nav-safety', label: 'Moderación Sala', view: 'creator-broadcast-125' },
+      ],
+      ADMIN: [
+        { id: 'nav-admin', label: 'Panel Integral Admin', view: 'enterprise-admin' },
+        { id: 'nav-studio-admin', label: 'Widgets y Plantillas', view: 'creator-broadcast-125' },
+        { id: 'nav-flags', label: 'Feature Flags', view: 'infra-streaming' },
+      ],
+      SUPER_ADMIN: [
+        { id: 'nav-gov', label: 'Gobierno y Bloqueos', view: 'production-hardening' },
+        { id: 'nav-res', label: 'Resoluciones Críticas', view: 'creator-broadcast-125' },
+        { id: 'nav-audit', label: 'Auditoría Global', view: 'ops-observability' },
+      ],
+    };
+    return map[role] ?? map.VIEWER;
+  }
+
+  public getStudio107Workspace(actor: BroadcastActor125, modelId: string = DEFAULT_MODEL_ID) {
+    this.ensureModelInitialized(modelId);
+    const overview = this.getOverview(actor, modelId);
+    if (actor.role === 'VIEWER') {
+      return {
+        ...overview,
+        roleNavigation: this.getRoleNavigation126(actor.role),
+        publicWidgets: {
+          publicRoomInfo: this.widgetStates.get(modelId)!.publicRoomInfo,
+          tokenGoal: this.widgetStates.get(modelId)!.tokenGoal,
+          connectionStatus: this.widgetStates.get(modelId)!.connectionStatus,
+        },
+      };
+    }
+    return {
+      ...overview,
+      roleNavigation: this.getRoleNavigation126(actor.role),
+      panels: this.panelLayouts.get(modelId)!,
+      theme: this.themeConfigs.get(modelId)!,
+      widgets: this.widgetStates.get(modelId)!,
+      presets: this.studioPresets.get(modelId)!,
+    };
+  }
+
+  public savePanelLayout(
+    actor: BroadcastActor125,
+    modelId: string,
+    panels: Array<{
+      panelId: string;
+      title?: string;
+      zone: 'left' | 'center' | 'right' | 'bottom';
+      order: number;
+      widthCols: number;
+      minimized: boolean;
+      maximized: boolean;
+    }>,
+  ) {
+    this.ensureModelInitialized(modelId);
+    this.assertModelAccess(actor, modelId, 'STUDIO_MUTATE');
+    if (!Array.isArray(panels) || panels.length === 0) {
+      throw new CreatorBroadcast125Error(422, 'INVALID_PANEL_LAYOUT', 'Debe enviar al menos un panel válido.');
+    }
+    const sanitized = panels.map((p, idx) => {
+      const title = (p.title || p.panelId).trim();
+      this.assertSafeTemplateText(title, 'panel.title');
+      return {
+        panelId: p.panelId,
+        title,
+        zone: p.zone,
+        order: Number.isFinite(p.order) ? p.order : idx + 1,
+        widthCols: Math.max(2, Math.min(12, p.widthCols || 4)),
+        minimized: Boolean(p.minimized),
+        maximized: Boolean(p.maximized) && !Boolean(p.minimized),
+      };
+    });
+    this.panelLayouts.set(modelId, sanitized);
+    this.recordAudit(actor, 'SAVE_PANEL_LAYOUT', modelId, 'ALLOWED', `panels=${sanitized.length}`);
+    return sanitized;
+  }
+
+  public restoreDefaultLayout(actor: BroadcastActor125, modelId: string) {
+    this.ensureModelInitialized(modelId);
+    this.assertModelAccess(actor, modelId, 'STUDIO_MUTATE');
+    this.panelLayouts.delete(modelId);
+    this.ensureModelInitialized(modelId);
+    this.recordAudit(actor, 'RESTORE_DEFAULT_LAYOUT', modelId, 'ALLOWED', 'Restored default Studio 107.0 layout');
+    return this.panelLayouts.get(modelId)!;
+  }
+
+  public createObsScene(
+    actor: BroadcastActor125,
+    modelId: string,
+    input: { name: string; layout?: StudioScene125['layout']; overlays?: string[]; widgets?: string[] },
+  ) {
+    this.ensureModelInitialized(modelId);
+    this.assertModelAccess(actor, modelId, 'STUDIO_MUTATE');
+    const name = (input.name || '').trim();
+    if (!name) {
+      throw new CreatorBroadcast125Error(422, 'SCENE_NAME_REQUIRED', 'El nombre de la escena es obligatorio.');
+    }
+    this.assertSafeTemplateText(name, 'scene.name');
+    const overlays = (input.overlays ?? ['overlay-brand-watermark']).map((o) => {
+      this.assertSafeTemplateText(o, 'overlay');
+      return o.trim();
+    });
+    const widgets = (input.widgets ?? ['widget-tip-goal']).map((w) => {
+      this.assertSafeTemplateText(w, 'widget');
+      return w.trim();
+    });
+    const current = this.obsStates.get(modelId)!;
+    const newScene: StudioScene125 = {
+      sceneId: `scene-${createHash('sha256').update(`${modelId}:${name}:${Date.now()}:${current.scenes.length}`).digest('hex').slice(0, 8)}`,
+      name,
+      layout: input.layout ?? 'FULL_CAM',
+      overlays,
+      widgets,
+    };
+    const updated: StudioObsState125 = {
+      ...current,
+      scenes: [...current.scenes, newScene],
+      updatedAt: this.nowIso(),
+    };
+    this.obsStates.set(modelId, updated);
+    this.recordAudit(actor, 'CREATE_OBS_SCENE', modelId, 'ALLOWED', `sceneId=${newScene.sceneId}`);
+    return updated;
+  }
+
+  public duplicateObsScene(actor: BroadcastActor125, modelId: string, sceneId: string) {
+    this.ensureModelInitialized(modelId);
+    this.assertModelAccess(actor, modelId, 'STUDIO_MUTATE');
+    const current = this.obsStates.get(modelId)!;
+    const source = current.scenes.find((s) => s.sceneId === sceneId);
+    if (!source) {
+      throw new CreatorBroadcast125Error(404, 'SCENE_NOT_FOUND', `Escena '${sceneId}' no encontrada.`);
+    }
+    const copy: StudioScene125 = {
+      ...source,
+      sceneId: `scene-copy-${createHash('sha256').update(`${sceneId}:${Date.now()}`).digest('hex').slice(0, 6)}`,
+      name: `${source.name} (Copia)`,
+      overlays: [...source.overlays],
+      widgets: [...source.widgets],
+    };
+    const updated: StudioObsState125 = {
+      ...current,
+      scenes: [...current.scenes, copy],
+      updatedAt: this.nowIso(),
+    };
+    this.obsStates.set(modelId, updated);
+    this.recordAudit(actor, 'DUPLICATE_OBS_SCENE', modelId, 'ALLOWED', `from=${sceneId}, to=${copy.sceneId}`);
+    return updated;
+  }
+
+  public reorderObsScenes(actor: BroadcastActor125, modelId: string, orderedSceneIds: string[]) {
+    this.ensureModelInitialized(modelId);
+    this.assertModelAccess(actor, modelId, 'STUDIO_MUTATE');
+    const current = this.obsStates.get(modelId)!;
+    const byId = new Map(current.scenes.map((s) => [s.sceneId, s]));
+    const reordered: StudioScene125[] = [];
+    for (const id of orderedSceneIds) {
+      const s = byId.get(id);
+      if (s && !reordered.includes(s)) reordered.push(s);
+    }
+    for (const s of current.scenes) {
+      if (!reordered.includes(s)) reordered.push(s);
+    }
+    const updated: StudioObsState125 = {
+      ...current,
+      scenes: reordered,
+      updatedAt: this.nowIso(),
+    };
+    this.obsStates.set(modelId, updated);
+    this.recordAudit(actor, 'REORDER_OBS_SCENES', modelId, 'ALLOWED', `count=${reordered.length}`);
+    return updated;
+  }
+
+  public updateStudioTheme(
+    actor: BroadcastActor125,
+    modelId: string,
+    input: {
+      themeId?: string;
+      primaryColor?: string;
+      secondaryColor?: string;
+      surfaceColor?: string;
+      fontFamily?: 'Inter' | 'Space Grotesk' | 'Manrope';
+    },
+  ) {
+    this.ensureModelInitialized(modelId);
+    this.assertModelAccess(actor, modelId, 'STUDIO_MUTATE');
+    const current = this.themeConfigs.get(modelId)!;
+    const hexRe = /^#[0-9A-Fa-f]{6}$/;
+    const primaryColor = input.primaryColor ?? current.primaryColor;
+    const secondaryColor = input.secondaryColor ?? current.secondaryColor;
+    const surfaceColor = input.surfaceColor ?? current.surfaceColor;
+    if (!hexRe.test(primaryColor) || !hexRe.test(secondaryColor) || !hexRe.test(surfaceColor)) {
+      throw new CreatorBroadcast125Error(422, 'INVALID_HEX_COLOR', 'Los colores del tema deben tener formato hexadecimal #RRGGBB.');
+    }
+    const updated = {
+      themeId: input.themeId ?? current.themeId,
+      primaryColor,
+      secondaryColor,
+      surfaceColor,
+      fontFamily: input.fontFamily ?? current.fontFamily,
+      updatedAt: this.nowIso(),
+    };
+    this.themeConfigs.set(modelId, updated);
+    this.recordAudit(actor, 'UPDATE_STUDIO_THEME', modelId, 'ALLOWED', `theme=${updated.themeId}`);
+    return updated;
+  }
+
+  public saveStudioPreset(actor: BroadcastActor125, modelId: string, presetName: string) {
+    this.ensureModelInitialized(modelId);
+    this.assertModelAccess(actor, modelId, 'STUDIO_MUTATE');
+    const name = (presetName || '').trim();
+    if (!name) {
+      throw new CreatorBroadcast125Error(422, 'PRESET_NAME_REQUIRED', 'El nombre del preset es obligatorio.');
+    }
+    this.assertSafeTemplateText(name, 'presetName');
+    const obs = this.obsStates.get(modelId)!;
+    const theme = this.themeConfigs.get(modelId)!;
+    const presets = this.studioPresets.get(modelId)!;
+    const entry = {
+      presetId: `preset-${createHash('sha256').update(`${modelId}:${name}:${Date.now()}`).digest('hex').slice(0, 8)}`,
+      name,
+      activeSceneId: obs.activeSceneId,
+      themeId: theme.themeId,
+      savedAt: this.nowIso(),
+    };
+    presets.push(entry);
+    this.recordAudit(actor, 'SAVE_STUDIO_PRESET', modelId, 'ALLOWED', `preset=${entry.presetId}`);
+    return entry;
+  }
+
+  public updateTokenGoalWidget(
+    actor: BroadcastActor125,
+    modelId: string,
+    input: { title?: string; targetTokens?: number; enabled?: boolean; highlightedMessage?: string },
+  ) {
+    this.ensureModelInitialized(modelId);
+    this.assertModelAccess(actor, modelId, 'STUDIO_MUTATE');
+    const w = this.widgetStates.get(modelId)!;
+    if (input.title !== undefined) {
+      this.assertSafeTemplateText(input.title, 'tokenGoal.title');
+      w.tokenGoal.title = input.title.trim() || w.tokenGoal.title;
+    }
+    if (input.targetTokens !== undefined) {
+      if (input.targetTokens < 10 || input.targetTokens > 100000) {
+        throw new CreatorBroadcast125Error(422, 'INVALID_TOKEN_GOAL', 'La meta debe estar entre 10 y 100,000 tokens.');
+      }
+      w.tokenGoal.targetTokens = input.targetTokens;
+    }
+    if (input.enabled !== undefined) {
+      w.tokenGoal.enabled = Boolean(input.enabled);
+    }
+    if (input.highlightedMessage !== undefined) {
+      this.assertSafeTemplateText(input.highlightedMessage, 'highlightedMessage');
+      w.highlightedMessage = input.highlightedMessage.trim();
+    }
+    this.recordAudit(actor, 'UPDATE_WIDGETS', modelId, 'ALLOWED', `goalTarget=${w.tokenGoal.targetTokens}`);
+    return w;
+  }
+
+  public getFreeHostingEvaluation(actor: BroadcastActor125) {
+    if (!actor?.role) {
+      throw new CreatorBroadcast125Error(401, 'UNAUTHORIZED', 'Actor requerido.');
+    }
+    return {
+      evaluatedAt: this.nowIso(),
+      requiresZeroRecurringCost: true,
+      publicUrlInvented: false,
+      recommendedMode: 'REDUCED_STAGING_PILOT_ONLY',
+      providers: [
+        {
+          provider: 'Oracle Cloud Always Free',
+          recurringCostUsd: 0,
+          cardVerificationRequired: true,
+          supportsDockerNodePostgres: true,
+          adultContentAndLiveWebRtcViable: 'RESTRICTED_CHECK_AUP_AND_CAPACITY',
+          notes: 'Hasta 4 OCPU ARM / 24GB RAM; disponibilidad ARM sujeta a región y verificación de tarjeta sin cobro.',
+        },
+        {
+          provider: 'Render / Fly.io / Railway Free Tiers',
+          recurringCostUsd: 0,
+          cardVerificationRequired: true,
+          supportsDockerNodePostgres: 'LIMITED_SLEEP_OR_CREDIT_CAP',
+          adultContentAndLiveWebRtcViable: 'BLOCKED_FOR_LIVE_WEBRTC_OR_ADULT_STREAMING',
+          notes: 'Útil solo para UI/API sintética de staging sin media real ni contenido adulto explícito.',
+        },
+        {
+          provider: 'Cloudflare Tunnel / Pages + Local/VPS Staging',
+          recurringCostUsd: 0,
+          cardVerificationRequired: false,
+          supportsDockerNodePostgres: false,
+          adultContentAndLiveWebRtcViable: 'HTTPS_PROXY_ONLY_DEPENDS_ON_ORIGIN',
+          notes: 'Permite HTTPS temporal sin costo para pruebas controladas si se tiene origen encendido; no reemplaza hosting 24/7.',
+        },
+      ],
+      blockersForFullFreeProduction: [
+        'Ningún proveedor gratuito ilimitado admite WebRTC/OBS multiusuario 24/7 ni contenido adulto comercial sin verificación/cumplimiento.',
+        'La plataforma mantiene realMoneyEnabled=false y broadcastEnabled=false por defecto.',
+      ],
+      externalTestRolesReady: ['MODEL', 'STUDIO', 'VIEWER', 'MODERATOR', 'ADMIN', 'SUPER_ADMIN'],
     };
   }
 }

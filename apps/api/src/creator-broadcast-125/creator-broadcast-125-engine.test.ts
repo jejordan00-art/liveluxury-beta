@@ -199,3 +199,72 @@ test('Fase 125: 6-Role RBAC + AI Copilot 106.0 (403 guardrails) + 18 Audiovisual
   assert.equal(lab.passed, 18);
   assert.equal(lab.failed, 0);
 });
+
+test('Fase 126: Studio 107.0 panels, scene CRUD/duplicate/reorder, themes, presets, authorized widgets, XSS guard & free hosting eval', () => {
+  const engine = CreatorBroadcastExperience125Engine.getInstance();
+
+  const ws = engine.getStudio107Workspace(modelActor, MODEL_ID);
+  assert.equal(ws.panels.length, 4);
+  assert.equal(ws.theme.primaryColor, '#4385F5');
+  assert.equal(ws.roleNavigation.length >= 3, true);
+
+  const savedPanels = engine.savePanelLayout(modelActor, MODEL_ID, [
+    { panelId: 'panel-preview', title: 'Vista Previa', zone: 'center', order: 1, widthCols: 8, minimized: false, maximized: true },
+    { panelId: 'panel-scenes', title: 'Escenas', zone: 'left', order: 2, widthCols: 4, minimized: false, maximized: false },
+  ]);
+  assert.equal(savedPanels.length, 2);
+  assert.equal(savedPanels[0].maximized, true);
+
+  const restored = engine.restoreDefaultLayout(modelActor, MODEL_ID);
+  assert.equal(restored.length, 4);
+
+  // Reject unsafe template code
+  assert.throws(
+    () => engine.createObsScene(modelActor, MODEL_ID, { name: '<script>alert(1)</script>' }),
+    (err: unknown) => err instanceof CreatorBroadcast125Error && err.statusCode === 422,
+  );
+
+  const created = engine.createObsScene(modelActor, MODEL_ID, {
+    name: 'VIP Lounge 107',
+    layout: 'GOAL_STAGE',
+    overlays: ['overlay-ocean'],
+    widgets: ['widget-tip-goal'],
+  });
+  const newSceneId = created.scenes[created.scenes.length - 1].sceneId;
+  const duplicated = engine.duplicateObsScene(modelActor, MODEL_ID, newSceneId);
+  assert.equal(duplicated.scenes.length, created.scenes.length + 1);
+
+  const reordered = engine.reorderObsScenes(modelActor, MODEL_ID, [newSceneId]);
+  assert.equal(reordered.scenes[0].sceneId, newSceneId);
+
+  const theme = engine.updateStudioTheme(modelActor, MODEL_ID, {
+    themeId: 'friendly-2026',
+    primaryColor: '#4385F5',
+    secondaryColor: '#29C7B8',
+    surfaceColor: '#1B2638',
+    fontFamily: 'Space Grotesk',
+  });
+  assert.equal(theme.fontFamily, 'Space Grotesk');
+
+  const preset = engine.saveStudioPreset(modelActor, MODEL_ID, 'Preset Nocturno');
+  assert.equal(preset.name, 'Preset Nocturno');
+
+  const widgets = engine.updateTokenGoalWidget(modelActor, MODEL_ID, {
+    title: 'Meta 107.0',
+    targetTokens: 1000,
+    highlightedMessage: 'Bienvenidos al show seguro',
+  });
+  assert.equal(widgets.tokenGoal.targetTokens, 1000);
+  assert.equal(widgets.tokenGoal.source, 'BACKEND_CONFIRMED_LEDGER_ONLY');
+
+  // Viewer cannot mutate panels or themes
+  assert.throws(
+    () => engine.updateStudioTheme(viewerActor, MODEL_ID, { primaryColor: '#4385F5' }),
+    (err: unknown) => err instanceof CreatorBroadcast125Error && err.statusCode === 403,
+  );
+
+  const hosting = engine.getFreeHostingEvaluation(adminWithPerm);
+  assert.equal(hosting.publicUrlInvented, false);
+  assert.equal(hosting.requiresZeroRecurringCost, true);
+  assert.equal(hosting.providers.length >= 3, true);
+});

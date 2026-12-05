@@ -12967,6 +12967,86 @@ export async function bootstrap(customPort?: number) {
             return;
           }
 
+          if (pathname === '/api/v1/creator-broadcast-125/studio-107' && req.method === 'GET') {
+            const qModel = url.searchParams.get('modelId') || 'model-camila-125';
+            const qRole = url.searchParams.get('role') || undefined;
+            const qUser = url.searchParams.get('userId') || undefined;
+            const actor = parseActor125({ ...(qRole ? { role: qRole } : {}), ...(qUser ? { userId: qUser } : {}), modelId: qModel });
+            sendJson(200, { status: 'ok', data: creatorBroadcast125Engine.getStudio107Workspace(actor, qModel) });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-broadcast-125/panels/save' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor = parseActor125(body.actor || body);
+            const modelId = body.modelId || 'model-camila-125';
+            sendJson(200, { status: 'ok', data: creatorBroadcast125Engine.savePanelLayout(actor, modelId, body.panels || []) });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-broadcast-125/panels/restore' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor = parseActor125(body.actor || body);
+            const modelId = body.modelId || 'model-camila-125';
+            sendJson(200, { status: 'ok', data: creatorBroadcast125Engine.restoreDefaultLayout(actor, modelId) });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-broadcast-125/obs/scene/create' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor = parseActor125(body.actor || body);
+            const modelId = body.modelId || 'model-camila-125';
+            sendJson(201, { status: 'ok', data: creatorBroadcast125Engine.createObsScene(actor, modelId, body) });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-broadcast-125/obs/scene/duplicate' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor = parseActor125(body.actor || body);
+            const modelId = body.modelId || 'model-camila-125';
+            sendJson(200, { status: 'ok', data: creatorBroadcast125Engine.duplicateObsScene(actor, modelId, body.sceneId || '') });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-broadcast-125/obs/scene/reorder' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor = parseActor125(body.actor || body);
+            const modelId = body.modelId || 'model-camila-125';
+            sendJson(200, { status: 'ok', data: creatorBroadcast125Engine.reorderObsScenes(actor, modelId, body.orderedSceneIds || []) });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-broadcast-125/theme' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor = parseActor125(body.actor || body);
+            const modelId = body.modelId || 'model-camila-125';
+            sendJson(200, { status: 'ok', data: creatorBroadcast125Engine.updateStudioTheme(actor, modelId, body) });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-broadcast-125/preset/save' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor = parseActor125(body.actor || body);
+            const modelId = body.modelId || 'model-camila-125';
+            sendJson(201, { status: 'ok', data: creatorBroadcast125Engine.saveStudioPreset(actor, modelId, body.name || '') });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-broadcast-125/widgets/goal' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const actor = parseActor125(body.actor || body);
+            const modelId = body.modelId || 'model-camila-125';
+            sendJson(200, { status: 'ok', data: creatorBroadcast125Engine.updateTokenGoalWidget(actor, modelId, body) });
+            return;
+          }
+
+          if (pathname === '/api/v1/creator-broadcast-125/free-hosting' && req.method === 'GET') {
+            const qRole = url.searchParams.get('role') || 'ADMIN';
+            const actor = parseActor125({ role: qRole });
+            sendJson(200, { status: 'ok', data: creatorBroadcast125Engine.getFreeHostingEvaluation(actor) });
+            return;
+          }
+
           if (pathname === '/api/v1/creator-broadcast-125/lab-18' && req.method === 'POST') {
             const body = await readJsonBody();
             const actor = parseActor125(body.actor || body);
