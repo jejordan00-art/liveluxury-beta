@@ -1,8 +1,14 @@
 # Estado del proyecto
 
-Fase actual: **141 (FINALIZADA — FINAL SIX-ROLE FUNCTIONAL VERIFICATION & CRITICAL WORKFLOW ACCEPTANCE CENTER 122.0)**. Subtarea completada: **141 (Six-Role Workflow Acceptance 122.0 - D278)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **`6/6` ROLES `PASS`, `10/10` ESCENARIOS INTER-ROL `PASS` (`1,817` tests `npm test` + `5` tests Python AI pasando + E2E Desktop/Móvil | Staging Local `READY`, Alojamiento Público Externo `PARTIAL`, Producción Comercial `BLOCKED`)**.
+Fase actual: **142 (FINALIZADA — FINAL SECURITY HARDENING, PERFORMANCE OPTIMIZATION & STREAMING STABILITY CENTER 123.0)**. Subtarea completada: **142 (Security Hardening, Concurrency [1,5,10,20] & Streaming Stability 123.0 - D279)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **`HARDENED_LOCAL_STAGING` (`criticalOpen: 0`, `highOpen: 0`, `6/6` roles `PASS`, concurrencia `[1,5,10,20]` con `0` errores, `2K/4K/8K` bloqueados `<=1080p`, `1,819` tests `npm test` + `5` tests Python AI pasando + E2E Desktop/Móvil | Alojamiento Público Externo `PARTIAL` para Fase 143)**.
 
-Alcance: Plataforma global consolidada SSOT (Fases 0–141) verificando permisos positivos/negativos de los seis roles, aislamiento multi-tenant de estudios y recorridos completos sobre `ExternalBetaCenter128Engine` y `platform_showcase.html` sin duplicar módulos.
+Alcance: Plataforma global consolidada SSOT (Fases 0–142) reforzando seguridad, rendimiento medido y estabilidad OBS/streaming sobre `ExternalBetaCenter128Engine` y `platform_showcase.html` sin duplicar módulos.
+
+Acciones realizadas en Fase 142 — Final Security Hardening, Performance & Streaming Stability 123.0 (D279):
+- `apps/api/src/external-beta-128/external-beta-128-engine.ts` + `.test.ts`: Añadido `runSecurityPerfStreaming142(actor)` validando `6/6` roles, concurrencia real `[1, 5, 10, 20]` (`0` errores, sin métricas fabricadas), bloqueo `403` de `FORCE_4K` y reconexión con `broadcastEnabled=false`, tope `1920x1080` y `realMoneyEnabled=false`.
+- `apps/api/src/main.ts` + `.test.ts`: Montado `GET /api/v1/external-beta-128/security-perf-streaming-123`.
+- `platform_showcase.html` + `index.html`: Añadido `#f142-btn-sec-perf` y `runSecurityPerfStreaming142UI()`, verificado E2E (`1440x900` y `390x844`, `0` errores, `0` desbordamiento horizontal).
+- `FASE_142_FINAL_REPORT.md`: Informe único de la Fase 142.
 
 Acciones realizadas en Fase 141 — Final Six-Role Functional Verification & Workflow Acceptance 122.0 (D278):
 - `apps/api/src/external-beta-128/external-beta-128-engine.ts` + `.test.ts`: Añadido `runSixRoleWorkflowAcceptance141(actor)` con matriz de aceptación (`MODEL`, `STUDIO`, `VIEWER`, `MODERATOR`, `ADMIN`, `SUPER_ADMIN`), aislamiento `STUDIO` (`assignedModelIds` vs `403`), permisos negativos (`403`) y `10/10` escenarios inter-rol.

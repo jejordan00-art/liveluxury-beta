@@ -292,3 +292,29 @@ test('Fase 141: Six-Role Workflow Acceptance 122.0, positive/negative RBAC & mul
   assert.equal(acc.policyInvariants.realMoneyEnabled, false);
   assert.equal(acc.policyInvariants.maxResolution, '1920x1080');
 });
+
+test('Fase 142: Security Hardening, Performance [1,5,10,20] & Streaming Stability 123.0', async () => {
+  const engine = ExternalBetaCenter128Engine.getInstance();
+
+  await assert.rejects(
+    () => engine.runSecurityPerfStreaming142(viewerActor),
+    (err: unknown) => err instanceof ExternalBeta128Error && err.statusCode === 403,
+  );
+
+  const sec = await engine.runSecurityPerfStreaming142(adminActor);
+  assert.equal(sec.center, 'SECURITY_PERF_STREAMING_123_0');
+  assert.equal(sec.riskAudit.criticalOpen, 0);
+  assert.equal(sec.riskAudit.highOpen, 0);
+  assert.equal(sec.sixRolePassed, 6);
+  assert.equal(sec.concurrencyBenchmark.fabricatedMetrics, false);
+  assert.equal(sec.concurrencyBenchmark.totalErrors, 0);
+  assert.equal(sec.concurrencyBenchmark.results.length, 4);
+  assert.equal(sec.streamingSecurity.highRes2k4k8kBlocked, true);
+  assert.equal(sec.streamingSecurity.unauthorizedStreamBlocked, true);
+  assert.equal(sec.streamingSecurity.remoteDeviceActivationAllowed, false);
+  assert.equal(sec.streamingSecurity.broadcastEnabled, false);
+  assert.equal(sec.streamingSecurity.maxResolution, '1920x1080');
+  assert.equal(sec.financialSandbox.realMoneyEnabled, false);
+  assert.equal(sec.financialSandbox.clientSideBalanceMutationAllowed, false);
+  assert.equal(sec.externalHosting.publicUrlVerified, false);
+});

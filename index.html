@@ -31329,6 +31329,9 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
             <button id="f141-btn-six-role" onclick="runSixRoleAcceptance141UI()" class="f136-touch-target px-4 py-2 rounded-xl bg-[#8765E8] hover:bg-violet-500 text-[#F4F7FC] text-xs font-bold cursor-pointer">
               👥 Aceptación 6 Roles 122.0
             </button>
+            <button id="f142-btn-sec-perf" onclick="runSecurityPerfStreaming142UI()" class="f136-touch-target px-4 py-2 rounded-xl bg-[#11B981] hover:bg-emerald-500 text-[#090B12] text-xs font-bold cursor-pointer">
+              🛡️ Seguridad & Perf 123.0
+            </button>
           </div>
         </div>
 
@@ -50567,6 +50570,16 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
         f128Log('SIX_ROLE_ACCEPTANCE_141', data);
       } catch (err) {
         f128Log('SIX_ROLE_ACCEPTANCE_141_ERR', { error: err.message });
+      }
+    }
+
+    async function runSecurityPerfStreaming142UI() {
+      try {
+        const res = await fetch('/api/v1/external-beta-128/security-perf-streaming-123?role=ADMIN');
+        const data = await res.json();
+        f128Log('SECURITY_PERF_STREAMING_142', data);
+      } catch (err) {
+        f128Log('SECURITY_PERF_STREAMING_142_ERR', { error: err.message });
       }
     }
 
