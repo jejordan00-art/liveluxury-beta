@@ -4236,6 +4236,15 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('Fase 136: Design System 117.0, Accessibility & Cross-Device HTTP', async () => {
+    const uxRes = await fetch(`${baseUrl}/api/v1/external-beta-128/ux-audit?role=VIEWER`);
+    assert.equal(uxRes.status, 200);
+    const uxJson = await uxRes.json();
+    assert.equal(uxJson.data.designSystemVersion, '117.0');
+    assert.equal(uxJson.data.accessibility.minTouchTargetPx, 44);
+    assert.equal(uxJson.data.policyInvariants.broadcastEnabled, false);
+  });
+
   await t.test('Fase 135: Smart Onboarding, 6-Role Tutorials & Progress Persistence 116.0 HTTP', async () => {
     const obRes = await fetch(`${baseUrl}/api/v1/external-beta-128/onboarding?role=MODEL&userId=model-ob-135`);
     assert.equal(obRes.status, 200);

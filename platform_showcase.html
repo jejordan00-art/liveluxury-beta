@@ -177,6 +177,13 @@
       overflow-x: hidden;
     }
 
+    button:focus-visible, select:focus-visible, input:focus-visible, a:focus-visible {
+      outline: 2px solid #29C7B8 !important;
+      outline-offset: 2px;
+    }
+    .f136-touch-target {
+      min-height: 44px;
+    }
     @media (prefers-reduced-motion: reduce) {
       *, ::before, ::after {
         animation-duration: 0.01ms !important;
@@ -189,6 +196,7 @@
   <style id="f110-design-system-2026">
     :root {
       --ds-bg-graphite: #101827;
+      --ds-bg-secondary: #162235;
       --ds-surface-elevated: #1B2638;
       --ds-surface-muted: #243149;
       --ds-accent-blue: #4385F5;
@@ -31303,6 +31311,9 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
             <button id="f135-btn-skip" onclick="onboarding135ActionUI('SKIP')" class="px-4 py-2 rounded-xl bg-[#243149] hover:bg-slate-700 text-[#B8C5D8] text-xs font-bold cursor-pointer">
               ⏭ Omitir Tutorial
             </button>
+            <button id="f136-btn-ux-audit" onclick="loadUx136AuditUI()" class="f136-touch-target px-4 py-2 rounded-xl bg-[#29C7B8] hover:bg-teal-400 text-[#101827] text-xs font-bold cursor-pointer">
+              ✨ Diseño &amp; A11y 117.0
+            </button>
           </div>
         </div>
 
@@ -50492,6 +50503,11 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
       });
       const json = await res.json();
       f128Log(`ONBOARDING_${action}_135`, json);
+    }
+
+    async function loadUx136AuditUI() {
+      const res = await fetch('/api/v1/external-beta-128/ux-audit?role=VIEWER');
+      f128Log('UX_A11Y_136', await res.json());
     }
 
     async function loadInfraStreamingOverviewUI() {

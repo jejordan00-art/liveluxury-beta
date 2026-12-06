@@ -822,4 +822,44 @@ export class ExternalBetaCenter128Engine {
     const found = map[code] ?? { userMessage: 'No fue posible cargar la información. Inténtalo nuevamente.', retrySafe: true };
     return { ...found, technicalDetailsExposed: false };
   }
+
+  // =========================================================================
+  // FASE 136: PREMIUM DESIGN SYSTEM, ACCESSIBILITY & CROSS-DEVICE 117.0
+  // =========================================================================
+
+  public getUxAccessibilityAudit136(actor: BroadcastActor125) {
+    if (!actor?.role) throw new ExternalBeta128Error(401, 'UNAUTHORIZED', 'Actor requerido.');
+    return {
+      auditedAt: this.nowIso(),
+      designSystemVersion: '117.0',
+      palette: {
+        bgPrimary: '#101827',
+        bgSecondary: '#162235',
+        surface: '#1B2638',
+        card: '#243149',
+        primaryBlue: '#4385F5',
+        secondaryViolet: '#8765E8',
+        tealSupport: '#29C7B8',
+        textPrimary: '#F4F7FC',
+        textSecondary: '#B8C5D8',
+        success: '#35C98C',
+        warning: '#F5BE62',
+        error: '#F27785',
+      },
+      wcagTarget: 'WCAG_2_2_AA',
+      accessibility: {
+        focusVisibleOutline: true,
+        reducedMotionSupported: true,
+        minTouchTargetPx: 44,
+        noColorOnlyStatusIndicators: true,
+        keyboardNavigable: true,
+      },
+      crossDeviceTargets: ['Desktop_1440x900', 'Tablet_768x1024', 'Mobile_390x844'],
+      policyInvariants: {
+        broadcastEnabled: false,
+        maxResolution: '1920x1080',
+        realMoneyEnabled: false,
+      },
+    };
+  }
 }

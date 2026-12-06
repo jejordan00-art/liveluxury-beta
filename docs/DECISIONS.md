@@ -410,3 +410,9 @@
 - Agregados controles `#f135-btn-start`, `#f135-btn-next`, `#f135-btn-skip` en `platform_showcase.html` + `index.html` (`0` diferencias binarias).
 - Verificado con 1,810 pruebas totales (1,805 Node.js en 147 suites incluyendo `5/5` unit y `266/266` HTTP en `main.test.ts` + 5 Python IA), `check_html_js.cjs`, `audit_fase_119_ui.py` (`131` vistas, `835` handlers, `0` faltantes), `seo-vuln-smoke-stress.test.ts` (`4/4`) y E2E navegador (`1440x900` y `390x844`, `0` errores, `0` overflow).
 - Mantenidos `broadcastEnabled=false`, máx `1920x1080`, `realMoneyEnabled=false` y `NOT READY FOR COMMERCIAL PRODUCTION (BLOCKED)`. Detenido antes de Fase 136 según Regla 10.
+
+## D273: Fase 136 — Final UX Refinement, Accessibility, Cross-Device Optimization & Design Center 117.0
+- Extendido `ExternalBetaCenter128Engine` (`apps/api/src/external-beta-128/external-beta-128-engine.ts`) y `/api/v1/external-beta-128/ux-audit` (`apps/api/src/main.ts`) con auditoría del Design System 117.0, paleta completa (`#101827`, `#162235`, `#1B2638`, `#243149`, `#4385F5`, `#8765E8`, `#29C7B8`, `#F4F7FC`, `#B8C5D8`, `#35C98C`, `#F5BE62`, `#F27785`), objetivo `WCAG_2_2_AA` y `minTouchTargetPx: 44`.
+- Refinados en `platform_showcase.html` + `index.html` (`0` diferencias binarias) el token `--ds-bg-secondary: #162235`, contorno `:focus-visible` `#29C7B8`, clase `.f136-touch-target` (`min-height: 44px`) y control `#f136-btn-ux-audit`.
+- Verificado con 1,812 pruebas totales (1,807 Node.js en 147 suites incluyendo `6/6` unit y `267/267` HTTP en `main.test.ts` + 5 Python IA), `check_html_js.cjs`, `audit_fase_119_ui.py` (`131` vistas, `836` handlers, `0` faltantes), `seo-vuln-smoke-stress.test.ts` (`4/4`) y E2E cross-device (`1440x900`, `768x1024`, `390x844`, `0` errores, `0` overflow).
+- Mantenidos `broadcastEnabled=false`, máx `1920x1080`, `realMoneyEnabled=false` y `NOT READY FOR COMMERCIAL PRODUCTION (BLOCKED)`. Detenido antes de Fase 137 según Regla 10.

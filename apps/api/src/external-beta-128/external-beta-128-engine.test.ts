@@ -177,3 +177,15 @@ test('Fase 135: Smart Onboarding 116.0 for 6 roles, progress persistence, cross-
   assert.equal(friendly.technicalDetailsExposed, false);
   assert.ok(friendly.userMessage.includes('permiso'));
 });
+
+test('Fase 136: Premium Design System 117.0, WCAG 2.2 AA accessibility & cross-device audit', () => {
+  const engine = ExternalBetaCenter128Engine.getInstance();
+  const ux = engine.getUxAccessibilityAudit136(viewerActor);
+  assert.equal(ux.designSystemVersion, '117.0');
+  assert.equal(ux.palette.bgPrimary, '#101827');
+  assert.equal(ux.palette.bgSecondary, '#162235');
+  assert.equal(ux.accessibility.focusVisibleOutline, true);
+  assert.equal(ux.accessibility.minTouchTargetPx, 44);
+  assert.equal(ux.policyInvariants.broadcastEnabled, false);
+  assert.equal(ux.policyInvariants.realMoneyEnabled, false);
+});
