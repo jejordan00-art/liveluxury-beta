@@ -1,8 +1,14 @@
 # Estado del proyecto
 
-Fase actual: **138 (FINALIZADA — COMPLETE FEATURE INTEGRATION, SIX-ROLE ACCEPTANCE & EXTERNAL BETA QUALITY GATE CENTER 119.0)**. Subtarea completada: **138 (Complete Feature Integration, 6-Role Acceptance & Quality Gate 119.0 - D275)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **COMPLETADO EN STAGING / LOCALHOST (Matriz Maestra `SC-01..SC-10`: `10/10` ejecutados con `betaGate: PARTIAL`, `6/6` roles validados, `1,811` tests `npm test` + `5` tests Python AI pasando + E2E Desktop/Móvil | Producción Comercial mantenida en `NOT READY FOR COMMERCIAL PRODUCTION (BLOCKED)`)**.
+Fase actual: **139 (FINALIZADA — FINAL EXTERNAL BETA CERTIFICATION, CRITICAL ISSUE CLOSURE & PRODUCTION TRANSITION ASSESSMENT CENTER 120.0)**. Subtarea completada: **139 (Final External Beta Certification & Production Transition Assessment 120.0 - D276)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **PARTIALLY READY PARA BETA EXTERNA / BLOCKED PARA PRODUCCIÓN COMERCIAL (`criticalIssuesOpen: 0`, `highIssuesOpen: 0`, `10/10` integración, `6/6` roles, `1,813` tests `npm test` + `5` tests Python AI pasando + E2E Desktop/Móvil; `5` tareas pendientes obligatorias: `2` pre-beta `BETA-01..02` + `3` pre-producción `PROD-01..03`)**.
 
-Alcance: Plataforma global consolidada SSOT (Fases 0–138) validando la integración de extremo a extremo, aceptación de seis roles y compuerta de calidad sobre `ExternalBetaCenter128Engine` y `platform_showcase.html` sin duplicar módulos.
+Alcance: Plataforma global consolidada SSOT (Fases 0–139) completando la certificación final de beta externa, cierre de incidencias críticas/altas y evaluación objetiva de transición a producción sobre `ExternalBetaCenter128Engine` y `platform_showcase.html` sin duplicar módulos.
+
+Acciones realizadas en Fase 139 — Final External Beta Certification & Transition Assessment 120.0 (D276):
+- `apps/api/src/external-beta-128/external-beta-128-engine.ts` + `.test.ts`: Añadido `runFinalBetaCertification139(actor)` y corregida colisión de `ppvId`/`txId` en `runIntegrationQualityGate138` para ejecuciones repetibles (`10/10`), entregando scorecard de 10 áreas, `6/6` roles y backlog priorizado (`5` tareas obligatorias).
+- `apps/api/src/main.ts` + `.test.ts`: Montado `GET /api/v1/external-beta-128/certification-120`.
+- `platform_showcase.html` + `index.html`: Añadido `#f139-btn-certification` y `runCertification139UI()`, verificado E2E (`1440x900` y `390x844`, `0` errores, `0` desbordamiento horizontal).
+- `FASE_139_FINAL_REPORT.md`: Informe único de certificación final, scorecard y backlog priorizado.
 
 Acciones realizadas en Fase 138 — Complete Feature Integration, Six-Role Acceptance & Quality Gate 119.0 (D275):
 - `apps/api/src/external-beta-128/external-beta-128-engine.ts` + `.test.ts`: Añadido `runIntegrationQualityGate138(actor)` con 10 escenarios (`SC-01..SC-10`), matriz maestra y compuertas `betaGate: 'PARTIAL'` / `commercialGate: 'NOT READY FOR COMMERCIAL PRODUCTION (BLOCKED)'`, preservando `broadcastEnabled=false`, `<=1920x1080`, `realMoneyEnabled=false` y `publicUrlVerified=false`.

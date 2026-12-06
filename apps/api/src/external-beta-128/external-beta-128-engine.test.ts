@@ -218,3 +218,26 @@ test('Fase 138: Complete 10-scenario integration & External Beta Quality Gate 11
   assert.equal(gate.policyInvariants.realMoneyEnabled, false);
   assert.equal(gate.policyInvariants.maxResolution, '1920x1080');
 });
+
+test('Fase 139: Final External Beta Certification, Critical Closure & Transition Assessment 120.0', () => {
+  const engine = ExternalBetaCenter128Engine.getInstance();
+
+  assert.throws(
+    () => engine.runFinalBetaCertification139(viewerActor),
+    (err: unknown) => err instanceof ExternalBeta128Error && err.statusCode === 403,
+  );
+
+  const cert = engine.runFinalBetaCertification139(adminActor);
+  assert.equal(cert.center, 'FINAL_EXTERNAL_BETA_CERTIFICATION_120_0');
+  assert.equal(cert.criticalIssuesOpen, 0);
+  assert.equal(cert.highIssuesOpen, 0);
+  assert.equal(cert.integrationGate.passedScenarios, 10);
+  assert.equal(cert.sixRoleCertification.passed, 6);
+  assert.equal(cert.finalDecision.externalBeta, 'PARTIALLY READY');
+  assert.equal(cert.finalDecision.commercialProduction, 'BLOCKED');
+  assert.equal(cert.pendingTasksCount, 5);
+  assert.equal(cert.policyInvariants.broadcastEnabled, false);
+  assert.equal(cert.policyInvariants.realMoneyEnabled, false);
+  assert.equal(cert.policyInvariants.maxResolution, '1920x1080');
+  assert.equal(cert.policyInvariants.publicUrlVerified, false);
+});

@@ -31320,6 +31320,9 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
             <button id="f138-btn-quality-gate" onclick="runQualityGate138UI()" class="f136-touch-target px-4 py-2 rounded-xl bg-[#11B981] hover:bg-emerald-500 text-[#090B12] text-xs font-bold cursor-pointer">
               ✅ Quality Gate 119.0
             </button>
+            <button id="f139-btn-certification" onclick="runCertification139UI()" class="f136-touch-target px-4 py-2 rounded-xl bg-[#29C7B8] hover:bg-teal-400 text-[#090B12] text-xs font-bold cursor-pointer">
+              🏆 Certificación 120.0
+            </button>
           </div>
         </div>
 
@@ -50528,6 +50531,16 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
         f128Log('QUALITY_GATE_138', data);
       } catch (err) {
         f128Log('QUALITY_GATE_138_ERR', { error: err.message });
+      }
+    }
+
+    async function runCertification139UI() {
+      try {
+        const res = await fetch('/api/v1/external-beta-128/certification-120?role=ADMIN');
+        const data = await res.json();
+        f128Log('CERTIFICATION_139', data);
+      } catch (err) {
+        f128Log('CERTIFICATION_139_ERR', { error: err.message });
       }
     }
 

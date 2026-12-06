@@ -4236,6 +4236,25 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('Fase 139: Final External Beta Certification & Transition Assessment 120.0 HTTP', async () => {
+    const denyRes = await fetch(`${baseUrl}/api/v1/external-beta-128/certification-120?role=VIEWER`);
+    assert.equal(denyRes.status, 403);
+
+    const res = await fetch(`${baseUrl}/api/v1/external-beta-128/certification-120?role=ADMIN`);
+    assert.equal(res.status, 200);
+    const json = await res.json();
+    assert.equal(json.data.center, 'FINAL_EXTERNAL_BETA_CERTIFICATION_120_0');
+    assert.equal(json.data.criticalIssuesOpen, 0);
+    assert.equal(json.data.highIssuesOpen, 0);
+    assert.equal(json.data.integrationGate.passedScenarios, 10);
+    assert.equal(json.data.sixRoleCertification.passed, 6);
+    assert.equal(json.data.finalDecision.externalBeta, 'PARTIALLY READY');
+    assert.equal(json.data.finalDecision.commercialProduction, 'BLOCKED');
+    assert.equal(json.data.pendingTasksCount, 5);
+    assert.equal(json.data.policyInvariants.broadcastEnabled, false);
+    assert.equal(json.data.policyInvariants.realMoneyEnabled, false);
+  });
+
   await t.test('Fase 138: Complete Feature Integration & Quality Gate 119.0 HTTP', async () => {
     const denyRes = await fetch(`${baseUrl}/api/v1/external-beta-128/quality-gate-119?role=VIEWER`);
     assert.equal(denyRes.status, 403);
