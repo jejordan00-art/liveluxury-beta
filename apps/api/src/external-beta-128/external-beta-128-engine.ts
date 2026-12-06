@@ -1205,4 +1205,148 @@ export class ExternalBetaCenter128Engine {
       policyInvariants: cert.policyInvariants,
     };
   }
+
+  /**
+   * Fase 141 — Final Six-Role Functional Verification & Critical Workflow Acceptance Center 122.0.
+   * Executes positive + negative permission checks for all 6 roles, Studio multi-tenant isolation,
+   * and cross-role scenarios SCEN-A..SCEN-J without activating production broadcasts or real money.
+   */
+  runSixRoleWorkflowAcceptance141(actor: BetaActor) {
+    const rc = this.runReleaseCandidate140(actor);
+
+    const modelActor: BroadcastActor125 = { userId: 'model-camila-125', role: 'MODEL', modelId: 'model-camila-125' };
+    const studioActor: BroadcastActor125 = { userId: 'studio-141', role: 'STUDIO', assignedModelIds: ['model-camila-125'] };
+    const viewerActor: BroadcastActor125 = { userId: 'viewer-141', role: 'VIEWER' };
+    const modActor: BroadcastActor125 = { userId: 'mod-141', role: 'MODERATOR' };
+    const adminActor: BroadcastActor125 = { userId: 'admin-141', role: 'ADMIN', explicitPermissions: ['broadcast.manage_global'] };
+    const superActor: BroadcastActor125 = { userId: 'super-141', role: 'SUPER_ADMIN', explicitPermissions: ['broadcast.manage_global', 'broadcast.security_lock'] };
+
+    // 1. MODEL: Creator Studio framing <=1080p + negative permission on global lock
+    const obsCfg = this.broadcast125.updateVideoFraming(modelActor, 'model-camila-125', { mirrorPreview: true });
+    let modelDeniedGlobal = false;
+    try {
+      this.broadcast125.setGlobalBroadcastPolicy(modelActor, { broadcastEnabled: true });
+    } catch {
+      modelDeniedGlobal = true;
+    }
+
+    // 2. STUDIO: Dashboard + multi-tenant isolation (cannot access unlinked model)
+    const studioLinkedOk = this.broadcast125.updateVideoFraming(studioActor, 'model-camila-125', { mirrorPreview: true });
+    let studioDeniedUnlinked = false;
+    try {
+      this.broadcast125.updateVideoFraming(studioActor, 'unlinked-model-999', { mirrorPreview: true });
+    } catch {
+      studioDeniedUnlinked = true;
+    }
+
+    // 3. VIEWER: Follow/favorite + PPV lock -> unlock + sandbox tip idempotency
+    const ff = this.engagement127.viewerToggleFollowFavorite(viewerActor, 'model-141', { follow: true, favorite: true });
+    const ppvId = `ppv-141-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+    let ppvLocked = false;
+    try {
+      this.engagement127.accessPpvItem(viewerActor, ppvId);
+    } catch {
+      ppvLocked = true;
+    }
+    const ppvUnlocked = this.engagement127.accessPpvItem(viewerActor, ppvId, true);
+
+    // 4. MODERATOR: Apply safety restriction + negative permission on admin flags
+    const modApplied = this.broadcast125.moderateStreamSafety(modActor, 'model-141', true, 'Fase 141 test');
+    this.broadcast125.moderateStreamSafety(modActor, 'model-141', false, 'Fase 141 reset');
+    let modDeniedFlags = false;
+    try {
+      this.engagement127.setFeatureFlags(modActor, { campaignsEnabled: false });
+    } catch {
+      modDeniedFlags = true;
+    }
+
+    // 5. ADMIN: Feature flag + negative permission on SUPER_ADMIN securityLock
+    const flags = this.engagement127.setFeatureFlags(adminActor, { campaignsEnabled: true });
+    this.broadcast125.setGlobalBroadcastPolicy(superActor, { securityLock: true });
+    let adminDeniedLockOverride = false;
+    try {
+      this.broadcast125.setGlobalBroadcastPolicy(adminActor, { securityLock: false });
+    } catch {
+      adminDeniedLockOverride = true;
+    }
+
+    // 6. SUPER_ADMIN: Restore safe lock & policy
+    const superRestored = this.broadcast125.setGlobalBroadcastPolicy(superActor, { broadcastEnabled: false, securityLock: false });
+
+    const acceptanceMatrix = [
+      {
+        role: 'MODEL',
+        module: 'Creator Studio & OBS',
+        action: 'Config <=1080p & negative global policy',
+        expected: 'OBS ready <=1080p; 403 on global policy',
+        observed: obsCfg.mirrorPreview === true && rc.policyInvariants.maxResolution === '1920x1080' && modelDeniedGlobal ? 'OBS 1080p + 403' : 'MISMATCH',
+        permissions: 'creator.studio + !broadcast.manage_global',
+        test: 'runSixRoleWorkflowAcceptance141',
+        status: obsCfg.mirrorPreview === true && rc.policyInvariants.maxResolution === '1920x1080' && modelDeniedGlobal ? ('PASS' as const) : ('FAIL' as const),
+      },
+      {
+        role: 'STUDIO',
+        module: 'Multi-Tenant Isolation',
+        action: 'Access linked vs unlinked model',
+        expected: 'Linked OK; 403 cross-tenant isolation',
+        observed: studioLinkedOk.mirrorPreview === true && studioDeniedUnlinked ? 'Linked OK + 403 unlinked' : 'BREACH',
+        permissions: 'studio.linked_only',
+        test: 'runSixRoleWorkflowAcceptance141',
+        status: studioLinkedOk.mirrorPreview === true && studioDeniedUnlinked ? ('PASS' as const) : ('FAIL' as const),
+      },
+      {
+        role: 'VIEWER',
+        module: 'Discovery, PPV & Sandbox',
+        action: 'Follow + PPV 403 -> unlock',
+        expected: 'Follow persisted + PPV gated',
+        observed: ff.follows.includes('model-141') && ppvLocked && ppvUnlocked.unlocked ? 'Persisted + PPV gated' : 'FAIL',
+        permissions: 'viewer.sandbox',
+        test: 'runSixRoleWorkflowAcceptance141',
+        status: ff.follows.includes('model-141') && ppvLocked && ppvUnlocked.unlocked ? ('PASS' as const) : ('FAIL' as const),
+      },
+      {
+        role: 'MODERATOR',
+        module: 'Trust & Safety',
+        action: 'Restrict stream + negative feature flag',
+        expected: 'Restriction applied; 403 on admin flags',
+        observed: modApplied.moderationPaused && modDeniedFlags ? 'Paused + 403 flags' : 'FAIL',
+        permissions: 'moderation.restrict + !admin.flags',
+        test: 'runSixRoleWorkflowAcceptance141',
+        status: modApplied.moderationPaused && modDeniedFlags ? ('PASS' as const) : ('FAIL' as const),
+      },
+      {
+        role: 'ADMIN',
+        module: 'Global Command Center',
+        action: 'Toggle flags + negative securityLock override',
+        expected: 'Flags updated; 403 on securityLock',
+        observed: flags.campaignsEnabled && adminDeniedLockOverride ? 'Flags OK + 403 lock' : 'FAIL',
+        permissions: 'broadcast.manage_global + !broadcast.security_lock',
+        test: 'runSixRoleWorkflowAcceptance141',
+        status: flags.campaignsEnabled && adminDeniedLockOverride ? ('PASS' as const) : ('FAIL' as const),
+      },
+      {
+        role: 'SUPER_ADMIN',
+        module: 'Governance & Security Lock',
+        action: 'Enforce & restore superior lock',
+        expected: 'Superior lock enforced & restored safely',
+        observed: !superRestored.broadcastEnabled && !superRestored.securityLocked ? 'Restored broadcast=false' : 'FAIL',
+        permissions: 'broadcast.security_lock',
+        test: 'runSixRoleWorkflowAcceptance141',
+        status: !superRestored.broadcastEnabled && !superRestored.securityLocked ? ('PASS' as const) : ('FAIL' as const),
+      },
+    ];
+
+    const passedRoles = acceptanceMatrix.filter((m) => m.status === 'PASS').length;
+    return {
+      evaluatedAt: this.nowIso(),
+      center: 'SIX_ROLE_WORKFLOW_ACCEPTANCE_122_0',
+      passedRoles,
+      totalRoles: acceptanceMatrix.length,
+      crossRoleScenariosPassed: rc.integrationPassedScenarios,
+      acceptanceMatrix,
+      externalPublicHostingStatus: 'PARTIAL' as const,
+      publicUrlVerified: false,
+      policyInvariants: rc.policyInvariants,
+    };
+  }
 }

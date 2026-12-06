@@ -1,8 +1,14 @@
 # Estado del proyecto
 
-Fase actual: **140 (FINALIZADA — FINAL COMPLETION SPRINT, VERIFIED DEFECT RESOLUTION & RELEASE CANDIDATE CENTER 121.0)**. Subtarea completada: **140 (Release Candidate `RC-140-STAGING` & Fases 141–145 Closure Plan - D277)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **RELEASE CANDIDATE `RC-140-STAGING` (`rcStatus: PARTIAL` — `READY` en Staging Local, `PARTIAL` para Beta Pública pendiente de `BETA-01..02`, `BLOCKED` para Producción Comercial pendiente de `PROD-01..03`; `1,815` tests `npm test` + `5` tests Python AI pasando + E2E Desktop/Móvil)**.
+Fase actual: **141 (FINALIZADA — FINAL SIX-ROLE FUNCTIONAL VERIFICATION & CRITICAL WORKFLOW ACCEPTANCE CENTER 122.0)**. Subtarea completada: **141 (Six-Role Workflow Acceptance 122.0 - D278)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **`6/6` ROLES `PASS`, `10/10` ESCENARIOS INTER-ROL `PASS` (`1,817` tests `npm test` + `5` tests Python AI pasando + E2E Desktop/Móvil | Staging Local `READY`, Alojamiento Público Externo `PARTIAL`, Producción Comercial `BLOCKED`)**.
 
-Alcance: Plataforma global consolidada SSOT (Fases 0–140) añadiendo blueprint reproducible gratuito (`render.yaml` + `Dockerfile`), `runReleaseCandidate140` y plan concreto de cierre Fases 141–145 (`5` tareas obligatorias) sin duplicar módulos.
+Alcance: Plataforma global consolidada SSOT (Fases 0–141) verificando permisos positivos/negativos de los seis roles, aislamiento multi-tenant de estudios y recorridos completos sobre `ExternalBetaCenter128Engine` y `platform_showcase.html` sin duplicar módulos.
+
+Acciones realizadas en Fase 141 — Final Six-Role Functional Verification & Workflow Acceptance 122.0 (D278):
+- `apps/api/src/external-beta-128/external-beta-128-engine.ts` + `.test.ts`: Añadido `runSixRoleWorkflowAcceptance141(actor)` con matriz de aceptación (`MODEL`, `STUDIO`, `VIEWER`, `MODERATOR`, `ADMIN`, `SUPER_ADMIN`), aislamiento `STUDIO` (`assignedModelIds` vs `403`), permisos negativos (`403`) y `10/10` escenarios inter-rol.
+- `apps/api/src/main.ts` + `.test.ts`: Montado `GET /api/v1/external-beta-128/six-role-acceptance-122`.
+- `platform_showcase.html` + `index.html`: Añadido `#f141-btn-six-role` y `runSixRoleAcceptance141UI()`, verificado E2E (`1440x900` y `390x844`, `0` errores, `0` desbordamiento horizontal).
+- `FASE_141_FINAL_REPORT.md`: Informe compacto único de la Fase 141.
 
 Acciones realizadas en Fase 140 — Final Completion Sprint & Release Candidate 121.0 (D277):
 - `render.yaml` + `Dockerfile`: Blueprint gratuito reproducible sin depender del PC local (`REAL_PAYMENTS_ENABLED=false`, `BROADCAST_ENABLED=false`, `MAX_STREAM_RESOLUTION=1920x1080`).

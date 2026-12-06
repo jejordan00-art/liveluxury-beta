@@ -13302,6 +13302,11 @@ export async function bootstrap(customPort?: number) {
             sendJson(200, { status: 'ok', data: externalBeta128Engine.runFunctionalControlAudit137(parseActor128({ role: qRole })) });
             return;
           }
+          if (pathname === '/api/v1/external-beta-128/six-role-acceptance-122' && req.method === 'GET') {
+            const qRole = url.searchParams.get('role') || 'ADMIN';
+            sendJson(200, { status: 'ok', data: externalBeta128Engine.runSixRoleWorkflowAcceptance141(parseActor128({ role: qRole })) });
+            return;
+          }
           if (pathname === '/api/v1/external-beta-128/release-candidate-121' && req.method === 'GET') {
             const qRole = url.searchParams.get('role') || 'ADMIN';
             sendJson(200, { status: 'ok', data: externalBeta128Engine.runReleaseCandidate140(parseActor128({ role: qRole })) });

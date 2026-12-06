@@ -4236,6 +4236,21 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('Fase 141: Six-Role Workflow Acceptance 122.0 HTTP', async () => {
+    const denyRes = await fetch(`${baseUrl}/api/v1/external-beta-128/six-role-acceptance-122?role=VIEWER`);
+    assert.equal(denyRes.status, 403);
+
+    const res = await fetch(`${baseUrl}/api/v1/external-beta-128/six-role-acceptance-122?role=ADMIN`);
+    assert.equal(res.status, 200);
+    const json = await res.json();
+    assert.equal(json.data.center, 'SIX_ROLE_WORKFLOW_ACCEPTANCE_122_0');
+    assert.equal(json.data.passedRoles, 6);
+    assert.equal(json.data.totalRoles, 6);
+    assert.equal(json.data.crossRoleScenariosPassed, 10);
+    assert.equal(json.data.policyInvariants.broadcastEnabled, false);
+    assert.equal(json.data.policyInvariants.realMoneyEnabled, false);
+  });
+
   await t.test('Fase 140: Release Candidate 121.0 & Fases 141-145 Closure HTTP', async () => {
     const denyRes = await fetch(`${baseUrl}/api/v1/external-beta-128/release-candidate-121?role=VIEWER`);
     assert.equal(denyRes.status, 403);

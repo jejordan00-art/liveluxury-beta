@@ -272,3 +272,23 @@ test('Fase 140: Release Candidate 121.0, reproducible deploy configs & Fases 141
   assert.equal(rc.policyInvariants.maxResolution, '1920x1080');
   assert.equal(rc.policyInvariants.publicUrlVerified, false);
 });
+
+test('Fase 141: Six-Role Workflow Acceptance 122.0, positive/negative RBAC & multi-tenant isolation', () => {
+  const engine = ExternalBetaCenter128Engine.getInstance();
+
+  assert.throws(
+    () => engine.runSixRoleWorkflowAcceptance141(viewerActor),
+    (err: unknown) => err instanceof ExternalBeta128Error && err.statusCode === 403,
+  );
+
+  const acc = engine.runSixRoleWorkflowAcceptance141(adminActor);
+  assert.equal(acc.center, 'SIX_ROLE_WORKFLOW_ACCEPTANCE_122_0');
+  assert.equal(acc.passedRoles, 6);
+  assert.equal(acc.totalRoles, 6);
+  assert.equal(acc.crossRoleScenariosPassed, 10);
+  assert.ok(acc.acceptanceMatrix.every((row) => row.status === 'PASS'));
+  assert.equal(acc.publicUrlVerified, false);
+  assert.equal(acc.policyInvariants.broadcastEnabled, false);
+  assert.equal(acc.policyInvariants.realMoneyEnabled, false);
+  assert.equal(acc.policyInvariants.maxResolution, '1920x1080');
+});
