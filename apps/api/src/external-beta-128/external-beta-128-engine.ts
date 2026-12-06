@@ -1422,4 +1422,64 @@ export class ExternalBetaCenter128Engine {
       policyInvariants: sixRole.policyInvariants,
     };
   }
+
+  /**
+   * Fase 143 — Free Cloud Deployment, External Beta Access & Public Testing Center 124.0.
+   * Evaluates real free-tier providers (Oracle Cloud Always Free, Render Free, Cloudflare Free)
+   * without inventing compatibility, public URLs, or activating billable resources.
+   */
+  async runFreeCloudDeploymentAssessment143(actor: BetaActor) {
+    const secPerf = await this.runSecurityPerfStreaming142(actor);
+
+    const providersEvaluated = [
+      {
+        provider: 'Oracle Cloud Always Free (Ampere A1 Flex)',
+        specs: '2 OCPUs, 12 GB RAM, 200 GB Block Storage, ARM64',
+        cardRequired: true,
+        billingRisk: 'LOW_IF_WITHIN_ALWAYS_FREE_LIMITS',
+        websocketsAndHttps: true,
+        webrtcAndObsMedia: 'BLOCKED_BY_AUP',
+        adultContentPolicy: 'PROHIBITED_BY_AUP (terminación de tenancy)',
+        verdict: 'DISCARDED_FOR_ADULT_CONTENT' as const,
+      },
+      {
+        provider: 'Render Free Web Service (render.yaml + Dockerfile)',
+        specs: '750 hrs/mes, HTTPS, disco efímero, spin-down 15 min (~1 min cold start), Postgres expira en 30 días',
+        cardRequired: false,
+        billingRisk: 'ZERO_ON_FREE_PLAN',
+        websocketsAndHttps: true,
+        webrtcAndObsMedia: 'NO_TURN_SFU_FREE',
+        adultContentPolicy: 'STANDARD_CLOUD_RESTRICTED (solo staging sintético sin material adulto explícito)',
+        verdict: 'PARTIAL_SYNTHETIC_STAGING_ONLY' as const,
+      },
+      {
+        provider: 'Cloudflare Pages / Workers Free',
+        specs: 'Sitio estático + edge functions sin servidor Node/WebRTC persistente',
+        cardRequired: false,
+        billingRisk: 'ZERO_ON_FREE_PLAN',
+        websocketsAndHttps: true,
+        webrtcAndObsMedia: 'NOT_SUPPORTED',
+        adultContentPolicy: 'RESTRICTED_ORIGIN_REQUIRED',
+        verdict: 'PARTIAL_FRONTEND_ONLY' as const,
+      },
+    ];
+
+    return {
+      evaluatedAt: this.nowIso(),
+      center: 'FREE_CLOUD_DEPLOYMENT_124_0',
+      providersEvaluated,
+      deploymentStatus: 'PARTIAL' as const,
+      adultAndWebrtcFreeHostingVerdict: 'BLOCKED' as const,
+      publicUrlVerified: false,
+      publicUrl: null,
+      dependsOnLocalPc: false,
+      billableResourcesActivated: false,
+      reproducibleConfigReady: existsSync('render.yaml') && existsSync('Dockerfile'),
+      sixRolePassed: secPerf.sixRolePassed,
+      streamingSecurity: secPerf.streamingSecurity,
+      financialSandbox: secPerf.financialSandbox,
+      nextFases: ['FASE_144_TURN_SFU_AND_GATEWAY_PREP', 'FASE_145_FINAL_SIGN_OFF_AND_ARCHIVE'],
+      policyInvariants: secPerf.policyInvariants,
+    };
+  }
 }

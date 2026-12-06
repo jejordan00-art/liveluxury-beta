@@ -318,3 +318,26 @@ test('Fase 142: Security Hardening, Performance [1,5,10,20] & Streaming Stabilit
   assert.equal(sec.financialSandbox.clientSideBalanceMutationAllowed, false);
   assert.equal(sec.externalHosting.publicUrlVerified, false);
 });
+
+test('Fase 143: Free Cloud Deployment Assessment 124.0, honest provider policy & no invented public URL', async () => {
+  const engine = ExternalBetaCenter128Engine.getInstance();
+
+  await assert.rejects(
+    () => engine.runFreeCloudDeploymentAssessment143(viewerActor),
+    (err: unknown) => err instanceof ExternalBeta128Error && err.statusCode === 403,
+  );
+
+  const dep = await engine.runFreeCloudDeploymentAssessment143(adminActor);
+  assert.equal(dep.center, 'FREE_CLOUD_DEPLOYMENT_124_0');
+  assert.equal(dep.providersEvaluated.length, 3);
+  assert.equal(dep.deploymentStatus, 'PARTIAL');
+  assert.equal(dep.adultAndWebrtcFreeHostingVerdict, 'BLOCKED');
+  assert.equal(dep.publicUrlVerified, false);
+  assert.equal(dep.publicUrl, null);
+  assert.equal(dep.dependsOnLocalPc, false);
+  assert.equal(dep.billableResourcesActivated, false);
+  assert.equal(dep.reproducibleConfigReady, true);
+  assert.equal(dep.sixRolePassed, 6);
+  assert.equal(dep.policyInvariants.broadcastEnabled, false);
+  assert.equal(dep.policyInvariants.realMoneyEnabled, false);
+});

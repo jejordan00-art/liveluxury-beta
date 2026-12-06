@@ -4236,6 +4236,23 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('Fase 143: Free Cloud Deployment & External Beta 124.0 HTTP', async () => {
+    const denyRes = await fetch(`${baseUrl}/api/v1/external-beta-128/free-cloud-deploy-124?role=VIEWER`);
+    assert.equal(denyRes.status, 403);
+
+    const res = await fetch(`${baseUrl}/api/v1/external-beta-128/free-cloud-deploy-124?role=ADMIN`);
+    assert.equal(res.status, 200);
+    const json = await res.json();
+    assert.equal(json.data.center, 'FREE_CLOUD_DEPLOYMENT_124_0');
+    assert.equal(json.data.providersEvaluated.length, 3);
+    assert.equal(json.data.deploymentStatus, 'PARTIAL');
+    assert.equal(json.data.adultAndWebrtcFreeHostingVerdict, 'BLOCKED');
+    assert.equal(json.data.publicUrlVerified, false);
+    assert.equal(json.data.billableResourcesActivated, false);
+    assert.equal(json.data.policyInvariants.broadcastEnabled, false);
+    assert.equal(json.data.policyInvariants.realMoneyEnabled, false);
+  });
+
   await t.test('Fase 142: Security Hardening, Perf & Streaming 123.0 HTTP', async () => {
     const denyRes = await fetch(`${baseUrl}/api/v1/external-beta-128/security-perf-streaming-123?role=VIEWER`);
     assert.equal(denyRes.status, 403);

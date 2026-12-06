@@ -1,8 +1,14 @@
 # Estado del proyecto
 
-Fase actual: **142 (FINALIZADA — FINAL SECURITY HARDENING, PERFORMANCE OPTIMIZATION & STREAMING STABILITY CENTER 123.0)**. Subtarea completada: **142 (Security Hardening, Concurrency [1,5,10,20] & Streaming Stability 123.0 - D279)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **`HARDENED_LOCAL_STAGING` (`criticalOpen: 0`, `highOpen: 0`, `6/6` roles `PASS`, concurrencia `[1,5,10,20]` con `0` errores, `2K/4K/8K` bloqueados `<=1080p`, `1,819` tests `npm test` + `5` tests Python AI pasando + E2E Desktop/Móvil | Alojamiento Público Externo `PARTIAL` para Fase 143)**.
+Fase actual: **143 (FINALIZADA — FREE CLOUD DEPLOYMENT, EXTERNAL BETA ACCESS, SIX-ROLE VALIDATION & PUBLIC TESTING CENTER 124.0)**. Subtarea completada: **143 (Free Cloud Deployment Assessment 124.0 - D280)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **`deploymentStatus: PARTIAL` (Staging sintético reproducible listo con `render.yaml`/`Dockerfile`; Alojamiento gratuito para contenido adulto + WebRTC 24/7: `BLOCKED`; `publicUrlVerified: false`; `billableResourcesActivated: false`; `1,821` tests `npm test` + `5` tests Python AI pasando + E2E Desktop/Móvil)**.
 
-Alcance: Plataforma global consolidada SSOT (Fases 0–142) reforzando seguridad, rendimiento medido y estabilidad OBS/streaming sobre `ExternalBetaCenter128Engine` y `platform_showcase.html` sin duplicar módulos.
+Alcance: Plataforma global consolidada SSOT (Fases 0–143) evaluando proveedores gratuitos reales (Oracle Cloud Always Free descartado por AUP adulto, Render Free parcial para staging sintético, Cloudflare Free solo frontend) sobre `ExternalBetaCenter128Engine` y `platform_showcase.html` sin duplicar módulos.
+
+Acciones realizadas en Fase 143 — Free Cloud Deployment & External Beta Access 124.0 (D280):
+- `apps/api/src/external-beta-128/external-beta-128-engine.ts` + `.test.ts`: Añadido `runFreeCloudDeploymentAssessment143(actor)` con matriz verificada de proveedores gratuitos, veredicto honesto (`PARTIAL` staging sintético / `BLOCKED` adulto + WebRTC 24/7), `publicUrlVerified: false`, `billableResourcesActivated: false` y `reproducibleConfigReady: true`.
+- `apps/api/src/main.ts` + `.test.ts`: Montado `GET /api/v1/external-beta-128/free-cloud-deploy-124`.
+- `platform_showcase.html` + `index.html`: Añadido `#f143-btn-free-cloud` y `runFreeCloudDeploy143UI()`, verificado E2E (`1440x900` y `390x844`, `0` errores, `0` desbordamiento horizontal).
+- `FASE_143_FINAL_REPORT.md`: Informe único de la Fase 143.
 
 Acciones realizadas en Fase 142 — Final Security Hardening, Performance & Streaming Stability 123.0 (D279):
 - `apps/api/src/external-beta-128/external-beta-128-engine.ts` + `.test.ts`: Añadido `runSecurityPerfStreaming142(actor)` validando `6/6` roles, concurrencia real `[1, 5, 10, 20]` (`0` errores, sin métricas fabricadas), bloqueo `403` de `FORCE_4K` y reconexión con `broadcastEnabled=false`, tope `1920x1080` y `realMoneyEnabled=false`.
