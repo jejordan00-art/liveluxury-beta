@@ -187,6 +187,7 @@ import { EnterpriseOperationsObservabilityEngine, OpsObservability123Error, type
 import { InfrastructureStreamingOptimizationEngine, InfraStreaming124Error, type InfraActor124 } from './infra-streaming/infra-streaming-engine.ts';
 import { FanEngagementMonetization127Engine, FanEngagement127Error } from './fan-engagement-127/fan-engagement-127-engine.ts';
 import { ExternalBetaCenter128Engine, ExternalBeta128Error } from './external-beta-128/external-beta-128-engine.ts';
+import { RealtimeOpsRecovery133Engine, RealtimeOps133Error } from './realtime-ops-133/realtime-ops-133-engine.ts';
 import {
   CreatorBroadcastExperience125Engine,
   CreatorBroadcast125Error,
@@ -270,6 +271,7 @@ const infraStreamingEngine124 = InfrastructureStreamingOptimizationEngine.getIns
 const creatorBroadcast125Engine = CreatorBroadcastExperience125Engine.getInstance();
 const fanEngagement127Engine = FanEngagementMonetization127Engine.getInstance();
 const externalBeta128Engine = ExternalBetaCenter128Engine.getInstance();
+const realtimeOps133Engine = RealtimeOpsRecovery133Engine.getInstance();
 
 const PORT = parseInt(process.env.PORT || '3000', 10);
 const HOST = process.env.HOST || '0.0.0.0';
@@ -13290,6 +13292,52 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           sendJson(500, { status: 'error', code: 'EXTERNAL_BETA_128_ERROR', message: err instanceof Error ? err.message : 'Error' });
+          return;
+        }
+      }
+
+      // -------------------------------------------------------------
+      // 59G. FASE 133 - REAL-TIME MONITORING & SAFE RECOVERY 114.0
+      // -------------------------------------------------------------
+      if (pathname.startsWith('/api/v1/realtime-ops-133')) {
+        const parseActor133 = (raw?: Record<string, unknown>): BroadcastActor125 => {
+          const role = ((raw?.role as string) || (req.headers['x-role'] as string) || 'VIEWER').toUpperCase() as BroadcastRole125;
+          const userId = (raw?.userId as string) || (req.headers['x-user-id'] as string) || `user-${role.toLowerCase()}-133`;
+          return { userId, role };
+        };
+
+        try {
+          if (pathname === '/api/v1/realtime-ops-133/health' && req.method === 'GET') {
+            const qRole = url.searchParams.get('role') || 'ADMIN';
+            sendJson(200, { status: 'ok', data: realtimeOps133Engine.getPlatformHealth(parseActor133({ role: qRole })) });
+            return;
+          }
+          if (pathname === '/api/v1/realtime-ops-133/errors' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(201, { status: 'ok', data: realtimeOps133Engine.recordErrorEvent(parseActor133(body.actor || body), body) });
+            return;
+          }
+          if (pathname === '/api/v1/realtime-ops-133/recover' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: realtimeOps133Engine.executeSafeRecovery(parseActor133(body.actor || body), body) });
+            return;
+          }
+          if (pathname === '/api/v1/realtime-ops-133/super-admin-security' && req.method === 'GET') {
+            const qRole = url.searchParams.get('role') || 'VIEWER';
+            sendJson(200, { status: 'ok', data: realtimeOps133Engine.getSuperAdminSecurityView(parseActor133({ role: qRole })) });
+            return;
+          }
+          if (pathname === '/api/v1/realtime-ops-133/simulate-10' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: realtimeOps133Engine.runIncidentSimulationLab10(parseActor133(body.actor || body)) });
+            return;
+          }
+        } catch (err: unknown) {
+          if (err instanceof RealtimeOps133Error) {
+            sendJson(err.statusCode, { status: 'error', code: err.code, message: err.message });
+            return;
+          }
+          sendJson(500, { status: 'error', code: 'REALTIME_OPS_133_ERROR', message: err instanceof Error ? err.message : 'Error' });
           return;
         }
       }

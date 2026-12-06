@@ -4236,6 +4236,34 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('Fase 133: Real-Time Monitoring, Safe Recovery & 10-Incident Lab 114.0 HTTP', async () => {
+    const hRes = await fetch(`${baseUrl}/api/v1/realtime-ops-133/health?role=ADMIN`);
+    assert.equal(hRes.status, 200);
+    const hJson = await hRes.json();
+    assert.equal(hJson.data.liveness, 'ALIVE');
+    assert.equal(hJson.data.obsStatus.connected, false);
+
+    const denySuper = await fetch(`${baseUrl}/api/v1/realtime-ops-133/super-admin-security?role=ADMIN`);
+    assert.equal(denySuper.status, 403);
+
+    const badRec = await fetch(`${baseUrl}/api/v1/realtime-ops-133/recover`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'ADMIN', action: 'DUPLICATE_TIP_TX' }),
+    });
+    assert.equal(badRec.status, 403);
+
+    const simRes = await fetch(`${baseUrl}/api/v1/realtime-ops-133/simulate-10`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'ADMIN' }),
+    });
+    assert.equal(simRes.status, 200);
+    const simJson = await simRes.json();
+    assert.equal(simJson.data.passed, 10);
+    assert.equal(simJson.data.productionTouched, false);
+  });
+
   await t.test('Fase 132: Regression, Concurrency Perf & Risk Hardening 113.0 HTTP', async () => {
     const denyReg = await fetch(`${baseUrl}/api/v1/external-beta-128/quality/regression`, {
       method: 'POST',
