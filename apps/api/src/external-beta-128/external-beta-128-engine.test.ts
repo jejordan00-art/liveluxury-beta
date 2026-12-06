@@ -144,3 +144,36 @@ test('Fase 132: Regression suite 113.0, real concurrency benchmark (1/5/10/20) &
   assert.equal(risks.summary.critical, 0);
   assert.equal(risks.summary.high, 0);
 });
+
+test('Fase 135: Smart Onboarding 116.0 for 6 roles, progress persistence, cross-user 403 & friendly errors', () => {
+  const engine = ExternalBetaCenter128Engine.getInstance();
+
+  const roles = ['MODEL', 'STUDIO', 'VIEWER', 'MODERATOR', 'ADMIN', 'SUPER_ADMIN'] as const;
+  for (const r of roles) {
+    const ob = engine.getOnboardingAndHelp135({ userId: `u-${r}`, role: r });
+    assert.ok(ob.steps.length >= 2);
+    assert.equal(ob.guardrails.grantsExtraPermissions, false);
+    assert.equal(ob.guardrails.autoStartsCameraOrMic, false);
+    assert.equal(ob.guardrails.autoStartsBroadcast, false);
+    assert.equal(ob.guardrails.realMoneyEnabled, false);
+  }
+
+  const s1 = engine.updateOnboardingProgress135(viewerActor, { action: 'START' });
+  assert.equal(s1.status, 'IN_PROGRESS');
+  const s2 = engine.updateOnboardingProgress135(viewerActor, { action: 'NEXT' });
+  assert.equal(s2.currentStepIndex, 1);
+  const s3 = engine.updateOnboardingProgress135(viewerActor, { action: 'COMPLETE' });
+  assert.equal(s3.status, 'COMPLETED');
+  assert.equal(s3.grantedExtraPermissions, false);
+  const s4 = engine.updateOnboardingProgress135(viewerActor, { action: 'RESET' });
+  assert.equal(s4.status, 'NOT_STARTED');
+
+  assert.throws(
+    () => engine.updateOnboardingProgress135(viewerActor, { targetUserId: 'other-user', action: 'SKIP' }),
+    (err: unknown) => err instanceof ExternalBeta128Error && err.statusCode === 403,
+  );
+
+  const friendly = engine.translateFriendlyError135('FORBIDDEN');
+  assert.equal(friendly.technicalDetailsExposed, false);
+  assert.ok(friendly.userMessage.includes('permiso'));
+});

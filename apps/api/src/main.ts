@@ -13281,6 +13281,17 @@ export async function bootstrap(customPort?: number) {
             sendJson(200, { status: 'ok', data });
             return;
           }
+          if (pathname === '/api/v1/external-beta-128/onboarding' && req.method === 'GET') {
+            const qRole = url.searchParams.get('role') || 'VIEWER';
+            const qUser = url.searchParams.get('userId') || undefined;
+            sendJson(200, { status: 'ok', data: externalBeta128Engine.getOnboardingAndHelp135(parseActor128({ role: qRole, userId: qUser })) });
+            return;
+          }
+          if (pathname === '/api/v1/external-beta-128/onboarding/action' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: externalBeta128Engine.updateOnboardingProgress135(parseActor128(body.actor || body), body) });
+            return;
+          }
           if (pathname === '/api/v1/external-beta-128/six-role-check' && req.method === 'POST') {
             const body = await readJsonBody();
             sendJson(200, { status: 'ok', data: externalBeta128Engine.runSixRoleBetaValidation(parseActor128(body.actor || body)) });

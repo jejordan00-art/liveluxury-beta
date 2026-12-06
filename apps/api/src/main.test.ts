@@ -4236,6 +4236,31 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('Fase 135: Smart Onboarding, 6-Role Tutorials & Progress Persistence 116.0 HTTP', async () => {
+    const obRes = await fetch(`${baseUrl}/api/v1/external-beta-128/onboarding?role=MODEL&userId=model-ob-135`);
+    assert.equal(obRes.status, 200);
+    const obJson = await obRes.json();
+    assert.equal(obJson.data.guardrails.grantsExtraPermissions, false);
+    assert.equal(obJson.data.guardrails.autoStartsCameraOrMic, false);
+
+    const nextRes = await fetch(`${baseUrl}/api/v1/external-beta-128/onboarding/action`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'MODEL', userId: 'model-ob-135', action: 'NEXT' }),
+    });
+    assert.equal(nextRes.status, 200);
+    const nextJson = await nextRes.json();
+    assert.equal(nextJson.data.status, 'IN_PROGRESS');
+    assert.equal(nextJson.data.currentStepIndex, 1);
+
+    const denyCross = await fetch(`${baseUrl}/api/v1/external-beta-128/onboarding/action`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'VIEWER', userId: 'v-1', targetUserId: 'v-2', action: 'SKIP' }),
+    });
+    assert.equal(denyCross.status, 403);
+  });
+
   await t.test('Fase 134: External Deployment Center, HTTPS Guard & Hosting Matrix 115.0 HTTP', async () => {
     const denyDep = await fetch(`${baseUrl}/api/v1/realtime-ops-133/deployment?role=VIEWER`);
     assert.equal(denyDep.status, 403);

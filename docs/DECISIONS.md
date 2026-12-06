@@ -403,3 +403,10 @@
 - Agregados controles `#f134-btn-deploy-status` y `#f134-btn-hosting-matrix` en `platform_showcase.html` + `index.html` (`0` diferencias binarias).
 - Verificado con 1,808 pruebas totales (1,803 Node.js en 147 suites incluyendo `3/3` unit y `265/265` HTTP en `main.test.ts` + 5 Python IA), `check_html_js.cjs`, `audit_fase_119_ui.py` (`131` vistas, `834` handlers, `0` faltantes), `seo-vuln-smoke-stress.test.ts` (`4/4`) y E2E navegador (`1440x900` y `390x844`, `0` errores, `0` overflow).
 - Mantenidos `broadcastEnabled=false`, máx `1920x1080`, `realMoneyEnabled=false` y `NOT READY FOR COMMERCIAL PRODUCTION (BLOCKED)`. Detenido antes de Fase 135 según Regla 10.
+
+## D272: Fase 135 — Public Beta User Onboarding, Interactive Help & Friendly UX Center 116.0
+- Extendido `ExternalBetaCenter128Engine` (`apps/api/src/external-beta-128/external-beta-128-engine.ts`) y `/api/v1/external-beta-128/onboarding*` (`apps/api/src/main.ts`) con recorridos de bienvenida independientes para los 6 roles, persistencia de progreso (`START`/`NEXT`/`PREV`/`SKIP`/`COMPLETE`/`RESET`), bloqueo `403` entre usuarios, ayuda contextual y traductor de errores amigables (`technicalDetailsExposed: false`).
+- Garantizado que completar u omitir tutoriales nunca otorga permisos adicionales (`grantedExtraPermissions: false`), nunca enciende cámara/micrófono ni inicia emisiones.
+- Agregados controles `#f135-btn-start`, `#f135-btn-next`, `#f135-btn-skip` en `platform_showcase.html` + `index.html` (`0` diferencias binarias).
+- Verificado con 1,810 pruebas totales (1,805 Node.js en 147 suites incluyendo `5/5` unit y `266/266` HTTP en `main.test.ts` + 5 Python IA), `check_html_js.cjs`, `audit_fase_119_ui.py` (`131` vistas, `835` handlers, `0` faltantes), `seo-vuln-smoke-stress.test.ts` (`4/4`) y E2E navegador (`1440x900` y `390x844`, `0` errores, `0` overflow).
+- Mantenidos `broadcastEnabled=false`, máx `1920x1080`, `realMoneyEnabled=false` y `NOT READY FOR COMMERCIAL PRODUCTION (BLOCKED)`. Detenido antes de Fase 136 según Regla 10.

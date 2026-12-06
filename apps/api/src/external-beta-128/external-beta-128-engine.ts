@@ -682,4 +682,144 @@ export class ExternalBetaCenter128Engine {
       },
     };
   }
+
+  // =========================================================================
+  // FASE 135: SMART ONBOARDING, INTERACTIVE HELP & FRIENDLY UX 116.0
+  // =========================================================================
+
+  private readonly onboardingProgress = new Map<string, {
+    userId: string;
+    role: BroadcastRole125;
+    currentStepIndex: number;
+    totalSteps: number;
+    status: 'NOT_STARTED' | 'IN_PROGRESS' | 'SKIPPED' | 'COMPLETED';
+    autoRepeatOnLogin: false;
+    grantedExtraPermissions: false;
+    updatedAt: string;
+  }>();
+
+  private getOnboardingStepsForRole(role: BroadcastRole125) {
+    const flows: Record<BroadcastRole125, Array<{ stepId: string; title: string; tip: string; targetView: string }>> = {
+      MODEL: [
+        { stepId: 'm1', title: 'Bienvenida y Perfil', tip: 'Configura tu nombre artístico sin exponer documentos privados.', targetView: 'creator-profile' },
+        { stepId: 'm2', title: 'Creator Studio y Escenas', tip: 'Organiza paneles, escenas OBS y vista previa local (sin emitir en vivo).', targetView: 'creator-broadcast-125' },
+        { stepId: 'm3', title: 'Metas, Ganancias Sandbox y Soporte', tip: 'Crea metas verificadas por ledger y pide ayuda en Soporte.', targetView: 'fan-engagement-127' },
+      ],
+      STUDIO: [
+        { stepId: 's1', title: 'Bienvenida de Estudio', tip: 'Consulta únicamente modelos vinculadas a tu estudio.', targetView: 'enterprise-admin' },
+        { stepId: 's2', title: 'Gestión Delegada y Estadísticas', tip: 'Supervisa campañas y comisiones sandbox autorizadas.', targetView: 'fan-engagement-127' },
+        { stepId: 's3', title: 'Soporte Técnico', tip: 'Reporta incidencias de estudio desde el Centro de Soporte.', targetView: 'support-center' },
+      ],
+      VIEWER: [
+        { stepId: 'v1', title: 'Inicio y Buscador', tip: 'Explora categorías y encuentra creadoras por etiquetas.', targetView: 'discovery-center' },
+        { stepId: 'v2', title: 'Favoritos, Chat y Reproductor', tip: 'Guarda favoritas y participa en salas con respeto.', targetView: 'fan-engagement-127' },
+        { stepId: 'v3', title: 'Tokens Sandbox y Privacidad', tip: 'Todas las compras son simuladas en laboratorio.', targetView: 'support-center' },
+      ],
+      MODERATOR: [
+        { stepId: 'mod1', title: 'Panel de Denuncias', tip: 'Revisa casos asignados y aplica restricciones autorizadas.', targetView: 'support-center' },
+        { stepId: 'mod2', title: 'Moderación y Escalamiento', tip: 'Escala incidencias críticas sin alterar ajustes globales.', targetView: 'external-beta-128' },
+      ],
+      ADMIN: [
+        { stepId: 'a1', title: 'Global Command Center', tip: 'Supervisa módulos, usuarios, widgets y reportes.', targetView: 'enterprise-admin' },
+        { stepId: 'a2', title: 'Feature Flags y Soporte', tip: 'Gestiona flags operativos respetando el bloqueo del Super Admin.', targetView: 'external-beta-128' },
+      ],
+      SUPER_ADMIN: [
+        { stepId: 'sa1', title: 'Gobierno y Bloqueos Superiores', tip: 'Tutorial informativo: broadcast.security_lock y tope 1080p.', targetView: 'production-hardening' },
+        { stepId: 'sa2', title: 'Auditoría Crítica', tip: 'Supervisa eventos sensibles sin cambios automáticos.', targetView: 'ops-observability' },
+      ],
+    };
+    return flows[role] ?? flows.VIEWER;
+  }
+
+  public getOnboardingAndHelp135(actor: BroadcastActor125) {
+    if (!actor?.userId || !actor?.role) {
+      throw new ExternalBeta128Error(401, 'UNAUTHORIZED', 'Actor autenticado requerido.');
+    }
+    const steps = this.getOnboardingStepsForRole(actor.role);
+    const key = `${actor.userId}:${actor.role}`;
+    if (!this.onboardingProgress.has(key)) {
+      this.onboardingProgress.set(key, {
+        userId: actor.userId,
+        role: actor.role,
+        currentStepIndex: 0,
+        totalSteps: steps.length,
+        status: 'NOT_STARTED',
+        autoRepeatOnLogin: false,
+        grantedExtraPermissions: false,
+        updatedAt: this.nowIso(),
+      });
+    }
+    const helpFaqs = [
+      { id: 'faq-scene', q: '¿Qué es una escena?', a: 'Una combinación guardada de cámara, overlays y widgets en Creator Studio.' },
+      { id: 'faq-goal', q: '¿Cómo funciona una meta de tokens?', a: 'Avanza únicamente con propinas confirmadas por el ledger sandbox.' },
+      { id: 'faq-fav', q: '¿Dónde encuentro mis favoritos?', a: 'En la sección Descubrir y en tu centro de actividad de espectador.' },
+      { id: 'faq-conn', q: '¿Qué significa una conexión fallida?', a: 'Fallo temporal de red; puedes reintentar sin perder tu formulario.' },
+      { id: 'faq-sup', q: '¿Cómo solicito soporte?', a: 'Abre el Centro de Soporte desde el menú superior para crear un ticket.' },
+    ];
+    return {
+      role: actor.role,
+      progress: this.onboardingProgress.get(key)!,
+      steps,
+      contextualHelp: helpFaqs,
+      emptyStateGuidance: {
+        favorites: 'Aún no tienes favoritos. Explora creadoras en Descubrir y pulsa Seguir.',
+        subscriptions: 'Sin suscripciones activas en sandbox.',
+        moderationCases: 'Sin casos pendientes en tu cola.',
+      },
+      guardrails: {
+        grantsExtraPermissions: false,
+        autoStartsCameraOrMic: false,
+        autoStartsBroadcast: false,
+        realMoneyEnabled: false,
+      },
+    };
+  }
+
+  public updateOnboardingProgress135(
+    actor: BroadcastActor125,
+    input: { targetUserId?: string; action: 'START' | 'NEXT' | 'PREV' | 'SKIP' | 'COMPLETE' | 'RESET' },
+  ) {
+    if (!actor?.userId || !actor?.role) {
+      throw new ExternalBeta128Error(401, 'UNAUTHORIZED', 'Actor requerido.');
+    }
+    const targetUser = input.targetUserId || actor.userId;
+    if (targetUser !== actor.userId && actor.role !== 'ADMIN' && actor.role !== 'SUPER_ADMIN') {
+      throw new ExternalBeta128Error(403, 'FORBIDDEN_CROSS_USER_ONBOARDING', 'No puedes modificar el progreso de otro usuario.');
+    }
+    const data = this.getOnboardingAndHelp135({ userId: targetUser, role: actor.role });
+    const prog = data.progress;
+    const maxIdx = Math.max(0, prog.totalSteps - 1);
+
+    if (input.action === 'START') {
+      prog.status = 'IN_PROGRESS';
+      prog.currentStepIndex = 0;
+    } else if (input.action === 'NEXT') {
+      prog.status = 'IN_PROGRESS';
+      prog.currentStepIndex = Math.min(maxIdx, prog.currentStepIndex + 1);
+    } else if (input.action === 'PREV') {
+      prog.status = 'IN_PROGRESS';
+      prog.currentStepIndex = Math.max(0, prog.currentStepIndex - 1);
+    } else if (input.action === 'SKIP') {
+      prog.status = 'SKIPPED';
+    } else if (input.action === 'COMPLETE') {
+      prog.status = 'COMPLETED';
+      prog.currentStepIndex = maxIdx;
+    } else if (input.action === 'RESET') {
+      prog.status = 'NOT_STARTED';
+      prog.currentStepIndex = 0;
+    }
+    prog.updatedAt = this.nowIso();
+    return prog;
+  }
+
+  public translateFriendlyError135(code: string): { userMessage: string; retrySafe: boolean; technicalDetailsExposed: false } {
+    const map: Record<string, { userMessage: string; retrySafe: boolean }> = {
+      FORBIDDEN: { userMessage: 'No tienes permiso para realizar esta acción.', retrySafe: false },
+      UNAUTHORIZED: { userMessage: 'Tu sesión expiró. Inicia sesión nuevamente.', retrySafe: false },
+      NETWORK_TIMEOUT: { userMessage: 'Revisa tu conexión e inténtalo nuevamente.', retrySafe: true },
+      SERVICE_UNAVAILABLE: { userMessage: 'El servicio está temporalmente indisponible.', retrySafe: true },
+    };
+    const found = map[code] ?? { userMessage: 'No fue posible cargar la información. Inténtalo nuevamente.', retrySafe: true };
+    return { ...found, technicalDetailsExposed: false };
+  }
 }
