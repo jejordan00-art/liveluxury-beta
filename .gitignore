@@ -8,3 +8,13 @@ dist/
 build/
 coverage/
 .system_generated/
+.env
+.env.local
+.env.*.local
+*.keystore
+*.jks
+*.p12
+android/.gradle/
+android/app/build/
+android/local.properties
+*.apk

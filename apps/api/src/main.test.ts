@@ -4236,6 +4236,17 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('App Release Info: honest Android APK availability & PWA/iOS guidance', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/app/release-info`);
+    assert.equal(res.status, 200);
+    const json = await res.json();
+    assert.equal(json.data.appId, 'com.liveluxury.beta');
+    assert.equal(json.data.version, '1.0.0-beta');
+    assert.equal(json.data.apkAvailable, false);
+    assert.equal(json.data.apkUrl, null);
+    assert.equal(json.data.pwaSupported, true);
+  });
+
   await t.test('Operational Closure: BETA-01..02 & PROD-01..03 Resolution HTTP', async () => {
     const denyRes = await fetch(`${baseUrl}/api/v1/external-beta-128/operational-closure?role=VIEWER`);
     assert.equal(denyRes.status, 403);

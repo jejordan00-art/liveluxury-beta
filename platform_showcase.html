@@ -437,6 +437,7 @@
           <button onclick="switchView('monitor'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-cyan-300 hover:text-white hover:bg-[#211A35] transition font-bold">🎧 Panel de Monitores (Soporte)</button>
           <button onclick="switchView('wallet'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-[#211A35] transition">💎 Billetera, 15/30 & Quiero ser Modelo</button>
           <button onclick="switchView('moderation'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-[#211A35] transition">⚖️ Consola Moderación HITL</button>
+          <button onclick="document.getElementById('app-download-section')?.scrollIntoView({ behavior: 'smooth' }); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-[#29C7B8] hover:text-white hover:bg-[#211A35] transition font-bold">📱 Descarga nuestra aplicación (Android / Web)</button>
           <button onclick="switchView('security'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-rose-300 hover:text-white hover:bg-[#211A35] transition font-bold">🛡️ Security Command Center & Antifraude (Fase 9)</button>
           <button onclick="switchView('health'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-zinc-300 hover:text-white hover:bg-[#202434] transition">🚀 Salud Rollout & Auto-Rollback</button>
           <button onclick="switchView('noc'); closeMobileDrawer()" class="w-full text-left px-3 py-2 rounded-lg text-purple-300 hover:text-white hover:bg-[#211A35] transition font-bold">🌐 NOC & Infraestructura SRE (Fase 6)</button>
@@ -22847,6 +22848,35 @@
         <footer class="mt-20 bg-gradient-to-b from-[#0b0819] via-[#06040f] to-[#020106] border-t border-purple-500/20 pt-14 pb-14 text-zinc-400 text-xs shadow-[0_-20px_40px_rgba(0,0,0,0.7)]">
       <div class="max-w-[1700px] mx-auto px-4 md:px-8 space-y-12">
         
+        <!-- SECCIÓN DESCARGA NUESTRA APLICACIÓN (Android APK / Web / PWA iOS) -->
+        <section id="app-download-section" aria-label="Descarga nuestra aplicación" class="rounded-2xl bg-[#1B2638] border border-[#243149] p-6 shadow-xl">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-2 max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#243149] text-[#29C7B8] text-[11px] font-bold tracking-wide uppercase">
+                <span>📱</span> DESCARGA NUESTRA APLICACIÓN
+              </div>
+              <h2 class="text-lg font-extrabold text-[#F4F7FC]">Lleva LiveLuxury contigo en celular o escritorio</h2>
+              <p class="text-xs text-[#B8C5D8] leading-relaxed">
+                Disfruta de nuestra plataforma desde tu celular. Descarga la aplicación para Android o continúa utilizando nuestra versión web.
+              </p>
+              <div id="app-release-meta" class="text-[11px] text-[#B8C5D8] font-mono">
+                Versión: v1.0.0-beta • Tamaño APK: N/D (pendiente de compilación JDK 17 + Android SDK) • iPhone/iPad: usar versión web / PWA (APK exclusivo Android).
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-3">
+              <button id="btn-download-android" type="button" onclick="handleAndroidApkDownload()" disabled aria-disabled="true" class="f136-touch-target px-4 py-2.5 rounded-xl bg-[#243149] text-[#B8C5D8] border border-[#4385F5]/40 text-xs font-bold cursor-not-allowed opacity-80">
+                🤖 Descargar para Android (Pendiente APK firmado)
+              </button>
+              <button id="btn-continue-web" type="button" onclick="switchMainTab('inicio'); window.scrollTo({ top: 0, behavior: 'smooth' });" class="f136-touch-target px-4 py-2.5 rounded-xl bg-[#4385F5] hover:bg-blue-500 text-[#F4F7FC] text-xs font-bold cursor-pointer">
+                🌐 Continuar en la web
+              </button>
+              <button id="btn-install-pwa" type="button" onclick="handleInstallWebPwa()" class="f136-touch-target px-4 py-2.5 rounded-xl bg-[#8765E8] hover:bg-violet-500 text-[#F4F7FC] text-xs font-bold cursor-pointer">
+                📲 Instalar versión web
+              </button>
+            </div>
+          </div>
+        </section>
+
         <!-- Header de Marca & Indicadores de Confianza Global -->
         <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 pb-10 border-b border-[#1f153a]">
           <div class="flex items-center gap-4">
@@ -50639,6 +50669,58 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
         f128Log('OPERATIONAL_CLOSURE_ERR', { error: err.message });
       }
     }
+
+    let deferredPwaPrompt = null;
+    let verifiedApkDownloadUrl = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPwaPrompt = e;
+    });
+
+    async function loadAppReleaseInfo() {
+      try {
+        const res = await fetch('/api/v1/app/release-info');
+        if (!res.ok) return;
+        const json = await res.json();
+        const info = json?.data;
+        if (!info) return;
+        const metaEl = document.getElementById('app-release-meta');
+        const btnAndroid = document.getElementById('btn-download-android');
+        if (info.apkAvailable && info.apkUrl) {
+          verifiedApkDownloadUrl = info.apkUrl;
+          const sizeMb = info.sizeBytes ? (info.sizeBytes / (1024 * 1024)).toFixed(2) + ' MB' : 'N/D';
+          if (metaEl) metaEl.textContent = `Versión: v${info.version} • Tamaño APK: ${sizeMb} • ${info.iosNote}`;
+          if (btnAndroid) {
+            btnAndroid.disabled = false;
+            btnAndroid.setAttribute('aria-disabled', 'false');
+            btnAndroid.className = 'f136-touch-target px-4 py-2.5 rounded-xl bg-[#29C7B8] hover:bg-teal-400 text-[#090B12] text-xs font-bold cursor-pointer';
+            btnAndroid.textContent = `🤖 Descargar para Android (v${info.version})`;
+          }
+        }
+      } catch (_) {}
+    }
+
+    function handleAndroidApkDownload() {
+      if (!verifiedApkDownloadUrl) return;
+      window.location.href = verifiedApkDownloadUrl;
+    }
+
+    async function handleInstallWebPwa() {
+      if (deferredPwaPrompt) {
+        deferredPwaPrompt.prompt();
+        await deferredPwaPrompt.userChoice;
+        deferredPwaPrompt = null;
+        return;
+      }
+      const metaEl = document.getElementById('app-release-meta');
+      if (metaEl) {
+        metaEl.textContent = 'PWA: En iPhone/Safari toca Compartir → "Añadir a pantalla de inicio". En Android/Chrome usa el menú → "Instalar aplicación".';
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAppReleaseInfo();
+    });
 
     async function loadInfraStreamingOverviewUI() {
       const res = await fetch('/api/v1/infra-streaming/overview?role=SUPER_ADMIN&userId=sa-124');

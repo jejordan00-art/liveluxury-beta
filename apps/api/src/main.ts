@@ -13180,6 +13180,26 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
+      if (pathname === '/api/v1/app/release-info' && req.method === 'GET') {
+        const apkPath = 'public/downloads/liveluxury-beta-v1.0.0.apk';
+        const apkAvailable = existsSync(apkPath);
+        const sizeBytes = apkAvailable ? statSync(apkPath).size : null;
+        sendJson(200, {
+          status: 'ok',
+          data: {
+            appId: 'com.liveluxury.beta',
+            version: '1.0.0-beta',
+            apkAvailable,
+            apkUrl: apkAvailable ? '/downloads/liveluxury-beta-v1.0.0.apk' : null,
+            sizeBytes,
+            pwaSupported: true,
+            iosNote: 'Para iPhone/iPad usa la versión web o PWA compatible (el archivo APK es exclusivo de Android).',
+            buildRequirements: ['JDK 17+', 'Android SDK (ANDROID_HOME)', 'Capacitor Android'],
+          },
+        });
+        return;
+      }
+
       // 59F. FASE 128 - EXTERNAL BETA TESTING & STABILITY CENTER 109.0
       // -------------------------------------------------------------
       if (pathname.startsWith('/api/v1/external-beta-128')) {
@@ -13300,6 +13320,25 @@ export async function bootstrap(customPort?: number) {
           if (pathname === '/api/v1/external-beta-128/button-audit' && req.method === 'GET') {
             const qRole = url.searchParams.get('role') || 'ADMIN';
             sendJson(200, { status: 'ok', data: externalBeta128Engine.runFunctionalControlAudit137(parseActor128({ role: qRole })) });
+            return;
+          }
+          if (pathname === '/api/v1/app/release-info' && req.method === 'GET') {
+            const apkPath = 'public/downloads/liveluxury-beta-v1.0.0.apk';
+            const apkAvailable = existsSync(apkPath);
+            const sizeBytes = apkAvailable ? statSync(apkPath).size : null;
+            sendJson(200, {
+              status: 'ok',
+              data: {
+                appId: 'com.liveluxury.beta',
+                version: '1.0.0-beta',
+                apkAvailable,
+                apkUrl: apkAvailable ? '/downloads/liveluxury-beta-v1.0.0.apk' : null,
+                sizeBytes,
+                pwaSupported: true,
+                iosNote: 'Para iPhone/iPad usa la versión web o PWA compatible (el archivo APK es exclusivo de Android).',
+                buildRequirements: ['JDK 17+', 'Android SDK (ANDROID_HOME)', 'Capacitor Android'],
+              },
+            });
             return;
           }
           if (pathname === '/api/v1/external-beta-128/operational-closure' && req.method === 'GET') {

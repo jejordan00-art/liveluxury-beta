@@ -1,8 +1,15 @@
 # Estado del proyecto
 
-Fase actual: **145 + CIERRE OPERATIVO DEFINITIVO (RESOLUCIÓN TÉCNICA BETA-01, BETA-02, PROD-01, PROD-02 Y PROD-03 SOBRE `RC-145-FINAL-CLOSURE`)**. Subtarea completada: **Cierre Operativo Definitivo (`D283`)**. Subtarea siguiente: **NINGUNA (Proyecto cerrado técnicamente; acciones pendientes pertenecen al propietario)**. Estado: **`BETA-01..02`: `PARTIAL` (blueprint `render.yaml`/`Dockerfile` + ciclo completo participante/invitación/revocación listos; pendiente conexión de cuenta Render del propietario y URL HTTPS pública) | `PROD-01..03`: `BLOCKED` (adaptadores `PAYMENT_MODE=sandbox`, LiveKit self-hosted, Sumsub/Veriff HMAC y matriz legal listos; pendiente underwriting CCBill/Segpay, VPS LiveKit 24/7 y revisión legal) | `1,827` tests `npm test` + `5` tests Python AI pasando + E2E Desktop/Móvil**.
+Fase actual: **145 + DESPLIEGUE EXTERNO GRATUITO + APK ANDROID + PRUEBAS REALES (`D284`)**. Subtarea completada: **Preparación GitHub, Capacitor Android (`com.liveluxury.beta`) y sección `#app-download-section` (`D284`)**. Subtarea siguiente: **NINGUNA (Pendientes externos pertenecen al propietario: push GitHub, despliegue Render Free y compilación APK en entorno con JDK 17+ / Android SDK)**. Estado: **GitHub/Render listos (`render.yaml`, `Dockerfile`, `.gitignore` seguro); APK `NOT_BUILT_MISSING_LOCAL_SDK` (Java `1.8.0_491`, `ANDROID_HOME` vacío; `#btn-download-android` bloqueado honestamente vía `/api/v1/app/release-info`); `1,828` tests `npm test` + `5` tests Python AI pasando + E2E Desktop/Móvil**.
 
-Alcance: Resolución técnica integral de los cinco pendientes de `FASE_145_FINAL_REPORT.md` sobre `ExternalBetaCenter128Engine`, `render.yaml`, `apps/api/src/main.ts` y `platform_showcase.html`/`index.html`, sin crear nuevas fases ni activar cobros reales o transmisiones productivas.
+Alcance: Preparación de publicación en GitHub/Render Free, proyecto Android Capacitor (`capacitor.config.json`, `AndroidManifest.xml`, `BUILD_INSTRUCTIONS.md`) y sección de descarga Web/PWA/Android en `platform_showcase.html`/`index.html` sin inventar URL pública ni APK.
+
+Acciones realizadas en Despliegue Externo + APK Android (D284):
+- `.gitignore`: Protegidos `.env*`, `*.keystore`, `*.jks`, `*.p12`, `android/.gradle/`, `android/app/build/`, `android/local.properties` y `*.apk`.
+- `capacitor.config.json`, `android/app/src/main/AndroidManifest.xml`, `android/BUILD_INSTRUCTIONS.md`: Proyecto Android `com.liveluxury.beta` listo para compilar con JDK 17+ y Android SDK.
+- `apps/api/src/main.ts` + `.test.ts`: Añadido `GET /api/v1/app/release-info` verificando existencia real de `public/downloads/liveluxury-beta-v1.0.0.apk` (`apkAvailable: false`).
+- `platform_showcase.html` + `index.html`: Añadida sección `#app-download-section` (**DESCARGA NUESTRA APLICACIÓN**) en pie de página y enlace en `#mobile-drawer`, con guard honesto de APK e instrucciones PWA/iOS, verificado E2E (`1440x900` y `390x844`).
+- `EXTERNAL_BETA_AND_ANDROID_RELEASE_REPORT.md`: Informe único de estado real y acciones del propietario.
 
 Acciones realizadas en Cierre Operativo Definitivo — Resolución BETA-01..02 y PROD-01..03 (D283):
 - `render.yaml`: Añadido `PAYMENT_MODE: "sandbox"` junto a `REAL_PAYMENTS_ENABLED: "false"`, `BROADCAST_ENABLED: "false"` y `MAX_STREAM_RESOLUTION: "1920x1080"`.
