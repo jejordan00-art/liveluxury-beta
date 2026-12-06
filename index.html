@@ -31335,6 +31335,9 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
             <button id="f143-btn-free-cloud" onclick="runFreeCloudDeploy143UI()" class="f136-touch-target px-4 py-2 rounded-xl bg-[#29C7B8] hover:bg-teal-400 text-[#090B12] text-xs font-bold cursor-pointer">
               ☁️ Free Cloud 124.0
             </button>
+            <button id="f144-btn-ux-rc" onclick="runUxRcPrep144UI()" class="f136-touch-target px-4 py-2 rounded-xl bg-[#4385F5] hover:bg-blue-500 text-[#F4F7FC] text-xs font-bold cursor-pointer">
+              ✨ UX &amp; RC Prep 125.0
+            </button>
           </div>
         </div>
 
@@ -32074,6 +32077,11 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
 
     // Inicialización de verificación de edad conforme a P0 (abre INICIO = grid de cámaras Chaturbate)
     window.addEventListener('DOMContentLoaded', () => {
+      const hashView = (window.location.hash || '').replace(/^#/, '').trim();
+      if (hashView && document.getElementById('view-' + hashView)) {
+        switchView(hashView);
+        return;
+      }
       let verified = false;
       try {
         verified = localStorage.getItem('liveluxury_age_verified') === 'true';
@@ -50593,6 +50601,16 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
         f128Log('FREE_CLOUD_DEPLOY_143', data);
       } catch (err) {
         f128Log('FREE_CLOUD_DEPLOY_143_ERR', { error: err.message });
+      }
+    }
+
+    async function runUxRcPrep144UI() {
+      try {
+        const res = await fetch('/api/v1/external-beta-128/ux-rc-prep-125?role=ADMIN');
+        const data = await res.json();
+        f128Log('UX_RC_PREP_144', data);
+      } catch (err) {
+        f128Log('UX_RC_PREP_144_ERR', { error: err.message });
       }
     }
 

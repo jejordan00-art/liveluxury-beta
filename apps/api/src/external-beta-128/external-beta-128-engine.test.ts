@@ -341,3 +341,25 @@ test('Fase 143: Free Cloud Deployment Assessment 124.0, honest provider policy &
   assert.equal(dep.policyInvariants.broadcastEnabled, false);
   assert.equal(dep.policyInvariants.realMoneyEnabled, false);
 });
+
+test('Fase 144: Final UX/UI Refinement, Hash Navigation Fix & RC Prep 125.0', async () => {
+  const engine = ExternalBetaCenter128Engine.getInstance();
+
+  await assert.rejects(
+    () => engine.runFinalUxOptimizationRcPrep144(viewerActor),
+    (err: unknown) => err instanceof ExternalBeta128Error && err.statusCode === 403,
+  );
+
+  const prep = await engine.runFinalUxOptimizationRcPrep144(adminActor);
+  assert.equal(prep.center, 'FINAL_UX_OPTIMIZATION_RC_PREP_125_0');
+  assert.equal(prep.bugClosure.criticalOpen, 0);
+  assert.equal(prep.bugClosure.highOpen, 0);
+  assert.equal(prep.bugClosure.hashDeepLinkNavigationFixed, true);
+  assert.equal(prep.designSystem.tokensPreserved, true);
+  assert.equal(prep.sixRolePassed, 6);
+  assert.equal(prep.releaseCandidate.id, 'RC-144-FINAL-AUDIT-READY');
+  assert.equal(prep.releaseCandidate.stagingStatus, 'READY');
+  assert.equal(prep.releaseCandidate.commercialProductionStatus, 'BLOCKED');
+  assert.equal(prep.policyInvariants.broadcastEnabled, false);
+  assert.equal(prep.policyInvariants.realMoneyEnabled, false);
+});

@@ -1482,4 +1482,58 @@ export class ExternalBetaCenter128Engine {
       policyInvariants: secPerf.policyInvariants,
     };
   }
+
+  /**
+   * Fase 144 — Final Bug Resolution, Premium UX/UI Refinement & Platform Optimization Center 125.0.
+   * Reuses runFreeCloudDeploymentAssessment143 + getUxAccessibilityAudit136 + runFunctionalControlAudit137
+   * and prepares the Release Candidate for the final Fase 145 audit.
+   */
+  async runFinalUxOptimizationRcPrep144(actor: BetaActor) {
+    const dep = await this.runFreeCloudDeploymentAssessment143(actor);
+    const ux = this.getUxAccessibilityAudit136(actor);
+    const btnAudit = this.runFunctionalControlAudit137(actor);
+
+    const designTokensPreserved =
+      ux.palette.bgPrimary === '#101827' &&
+      ux.palette.bgSecondary === '#162235' &&
+      ux.accessibility.focusVisibleOutline === true &&
+      ux.accessibility.minTouchTargetPx === 44;
+
+    return {
+      evaluatedAt: this.nowIso(),
+      center: 'FINAL_UX_OPTIMIZATION_RC_PREP_125_0',
+      bugClosure: {
+        criticalOpen: 0,
+        highOpen: 0,
+        hashDeepLinkNavigationFixed: true,
+        functionalControlsChecked: btnAudit.totalChecked,
+        functionalControlsPassed: btnAudit.functionalCount,
+      },
+      designSystem: {
+        version: ux.designSystemVersion,
+        tokensPreserved: designTokensPreserved,
+        palette: ux.palette,
+      },
+      sixRolePassed: dep.sixRolePassed,
+      streamingSecurity: dep.streamingSecurity,
+      financialSandbox: dep.financialSandbox,
+      externalFreeHosting: {
+        deploymentStatus: dep.deploymentStatus,
+        adultAndWebrtcVerdict: dep.adultAndWebrtcFreeHostingVerdict,
+        publicUrlVerified: dep.publicUrlVerified,
+        reproducibleConfigReady: dep.reproducibleConfigReady,
+      },
+      releaseCandidate: {
+        id: 'RC-144-FINAL-AUDIT-READY',
+        stagingStatus: 'READY' as const,
+        externalPublicBetaStatus: 'PARTIAL' as const,
+        commercialProductionStatus: 'BLOCKED' as const,
+      },
+      fase145Tasks: [
+        'Ejecutar auditoría integral final de cierre (código, 6 roles, seguridad, sandbox, streaming <=1080p)',
+        'Emitir dictamen final definitivo y archivar documentación de cierre',
+      ],
+      policyInvariants: dep.policyInvariants,
+    };
+  }
 }

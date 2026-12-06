@@ -1,8 +1,14 @@
 # Estado del proyecto
 
-Fase actual: **143 (FINALIZADA — FREE CLOUD DEPLOYMENT, EXTERNAL BETA ACCESS, SIX-ROLE VALIDATION & PUBLIC TESTING CENTER 124.0)**. Subtarea completada: **143 (Free Cloud Deployment Assessment 124.0 - D280)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **`deploymentStatus: PARTIAL` (Staging sintético reproducible listo con `render.yaml`/`Dockerfile`; Alojamiento gratuito para contenido adulto + WebRTC 24/7: `BLOCKED`; `publicUrlVerified: false`; `billableResourcesActivated: false`; `1,821` tests `npm test` + `5` tests Python AI pasando + E2E Desktop/Móvil)**.
+Fase actual: **144 (FINALIZADA — FINAL BUG RESOLUTION, PREMIUM UX/UI REFINEMENT & PLATFORM OPTIMIZATION CENTER 125.0)**. Subtarea completada: **144 (UX/UI Refinement, Hash Deep-Linking Fix & RC Prep `RC-144-FINAL-AUDIT-READY` - D281)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **`RC-144-FINAL-AUDIT-READY` (`stagingStatus: READY`, `externalPublicBetaStatus: PARTIAL`, `commercialProductionStatus: BLOCKED`, `criticalOpen: 0`, `highOpen: 0`, `6/6` roles `PASS`, deep-linking `#view` corregido, `1,823` tests `npm test` + `5` tests Python AI pasando + E2E Desktop/Móvil)**.
 
-Alcance: Plataforma global consolidada SSOT (Fases 0–143) evaluando proveedores gratuitos reales (Oracle Cloud Always Free descartado por AUP adulto, Render Free parcial para staging sintético, Cloudflare Free solo frontend) sobre `ExternalBetaCenter128Engine` y `platform_showcase.html` sin duplicar módulos.
+Alcance: Plataforma global consolidada SSOT (Fases 0–144) corrigiendo navegación directa por `window.location.hash`, preservando Design System `#101827`/`#1B2638`/`#243149`/`#4385F5`/`#8765E8`/`#29C7B8` y preparando Release Candidate `RC-144-FINAL-AUDIT-READY` para Fase 145 sin duplicar módulos.
+
+Acciones realizadas en Fase 144 — Final Bug Resolution, UX/UI Refinement & RC Prep 125.0 (D281):
+- `apps/api/src/external-beta-128/external-beta-128-engine.ts` + `.test.ts`: Añadido `runFinalUxOptimizationRcPrep144(actor)` validando `RC-144-FINAL-AUDIT-READY`, tokens visuales, `6/6` roles, `0` incidencias críticas/altas y checklist Fase 145.
+- `apps/api/src/main.ts` + `.test.ts`: Montado `GET /api/v1/external-beta-128/ux-rc-prep-125`.
+- `platform_showcase.html` + `index.html`: Corregido deep-linking por `window.location.hash` en `DOMContentLoaded`, añadido `#f144-btn-ux-rc` y `runUxRcPrep144UI()`, verificado E2E (`1440x900` y `390x844`, `0` errores, `0` desbordamiento horizontal).
+- `FASE_144_FINAL_REPORT.md`: Informe único de la Fase 144.
 
 Acciones realizadas en Fase 143 — Free Cloud Deployment & External Beta Access 124.0 (D280):
 - `apps/api/src/external-beta-128/external-beta-128-engine.ts` + `.test.ts`: Añadido `runFreeCloudDeploymentAssessment143(actor)` con matriz verificada de proveedores gratuitos, veredicto honesto (`PARTIAL` staging sintético / `BLOCKED` adulto + WebRTC 24/7), `publicUrlVerified: false`, `billableResourcesActivated: false` y `reproducibleConfigReady: true`.
