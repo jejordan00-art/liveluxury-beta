@@ -363,3 +363,29 @@ test('Fase 144: Final UX/UI Refinement, Hash Navigation Fix & RC Prep 125.0', as
   assert.equal(prep.policyInvariants.broadcastEnabled, false);
   assert.equal(prep.policyInvariants.realMoneyEnabled, false);
 });
+
+test('Fase 145: Final Platform Certification, Go/No-Go Scorecard & Project Closure 126.0', async () => {
+  const engine = ExternalBetaCenter128Engine.getInstance();
+
+  await assert.rejects(
+    () => engine.runFinalPlatformClosure145(viewerActor),
+    (err: unknown) => err instanceof ExternalBeta128Error && err.statusCode === 403,
+  );
+
+  const closure = await engine.runFinalPlatformClosure145(adminActor);
+  assert.equal(closure.center, 'FINAL_PLATFORM_CLOSURE_126_0');
+  assert.equal(closure.projectPlanCompleted, 'FASES_140_145');
+  assert.equal(closure.sixRolePassed, 6);
+  assert.equal(closure.criticalIssuesOpen, 0);
+  assert.equal(closure.highIssuesOpen, 0);
+  assert.equal(closure.designSystemTokensPreserved, true);
+  assert.equal(closure.goNoGoDecision.externalBeta, 'PARTIALLY READY');
+  assert.equal(closure.goNoGoDecision.commercialProduction, 'BLOCKED');
+  assert.equal(closure.releaseCandidate.version, 'RC-145-FINAL-CLOSURE');
+  assert.equal(closure.releaseCandidate.reproducibleConfigReady, true);
+  assert.equal(closure.residualBacklogCount, 5);
+  assert.equal(closure.policyInvariants.broadcastEnabled, false);
+  assert.equal(closure.policyInvariants.realMoneyEnabled, false);
+  assert.equal(closure.policyInvariants.maxResolution, '1920x1080');
+  assert.equal(closure.policyInvariants.publicUrlVerified, false);
+});

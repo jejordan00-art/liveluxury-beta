@@ -4236,6 +4236,23 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('Fase 145: Final Platform Closure & Release Candidate 126.0 HTTP', async () => {
+    const denyRes = await fetch(`${baseUrl}/api/v1/external-beta-128/final-closure-126?role=VIEWER`);
+    assert.equal(denyRes.status, 403);
+
+    const res = await fetch(`${baseUrl}/api/v1/external-beta-128/final-closure-126?role=ADMIN`);
+    assert.equal(res.status, 200);
+    const json = await res.json();
+    assert.equal(json.data.center, 'FINAL_PLATFORM_CLOSURE_126_0');
+    assert.equal(json.data.sixRolePassed, 6);
+    assert.equal(json.data.goNoGoDecision.externalBeta, 'PARTIALLY READY');
+    assert.equal(json.data.goNoGoDecision.commercialProduction, 'BLOCKED');
+    assert.equal(json.data.releaseCandidate.version, 'RC-145-FINAL-CLOSURE');
+    assert.equal(json.data.residualBacklogCount, 5);
+    assert.equal(json.data.policyInvariants.broadcastEnabled, false);
+    assert.equal(json.data.policyInvariants.realMoneyEnabled, false);
+  });
+
   await t.test('Fase 144: Final UX/UI Refinement & RC Prep 125.0 HTTP', async () => {
     const denyRes = await fetch(`${baseUrl}/api/v1/external-beta-128/ux-rc-prep-125?role=VIEWER`);
     assert.equal(denyRes.status, 403);

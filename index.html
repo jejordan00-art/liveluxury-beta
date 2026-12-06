@@ -31338,6 +31338,9 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
             <button id="f144-btn-ux-rc" onclick="runUxRcPrep144UI()" class="f136-touch-target px-4 py-2 rounded-xl bg-[#4385F5] hover:bg-blue-500 text-[#F4F7FC] text-xs font-bold cursor-pointer">
               ✨ UX &amp; RC Prep 125.0
             </button>
+            <button id="f145-btn-closure" onclick="runFinalClosure145UI()" class="f136-touch-target px-4 py-2 rounded-xl bg-[#29C7B8] hover:bg-teal-400 text-[#090B12] text-xs font-bold cursor-pointer">
+              🏁 Cierre Final 126.0
+            </button>
           </div>
         </div>
 
@@ -50611,6 +50614,16 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
         f128Log('UX_RC_PREP_144', data);
       } catch (err) {
         f128Log('UX_RC_PREP_144_ERR', { error: err.message });
+      }
+    }
+
+    async function runFinalClosure145UI() {
+      try {
+        const res = await fetch('/api/v1/external-beta-128/final-closure-126?role=ADMIN');
+        const data = await res.json();
+        f128Log('FINAL_CLOSURE_145', data);
+      } catch (err) {
+        f128Log('FINAL_CLOSURE_145_ERR', { error: err.message });
       }
     }
 

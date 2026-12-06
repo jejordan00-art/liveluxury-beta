@@ -1,8 +1,14 @@
 # Estado del proyecto
 
-Fase actual: **144 (FINALIZADA — FINAL BUG RESOLUTION, PREMIUM UX/UI REFINEMENT & PLATFORM OPTIMIZATION CENTER 125.0)**. Subtarea completada: **144 (UX/UI Refinement, Hash Deep-Linking Fix & RC Prep `RC-144-FINAL-AUDIT-READY` - D281)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **`RC-144-FINAL-AUDIT-READY` (`stagingStatus: READY`, `externalPublicBetaStatus: PARTIAL`, `commercialProductionStatus: BLOCKED`, `criticalOpen: 0`, `highOpen: 0`, `6/6` roles `PASS`, deep-linking `#view` corregido, `1,823` tests `npm test` + `5` tests Python AI pasando + E2E Desktop/Móvil)**.
+Fase actual: **145 (FINALIZADA — FINAL PLATFORM CERTIFICATION, VERIFIED RELEASE CANDIDATE, PRODUCTION READINESS & PROJECT CLOSURE CENTER 126.0)**. Subtarea completada: **145 (Project Closure `RC-145-FINAL-CLOSURE` - D282)**. Subtarea siguiente: **NINGUNA (Proyecto cerrado técnicamente en plan Fases 140–145)**. Estado: **`RC-145-FINAL-CLOSURE` (`criticalIssuesOpen: 0`, `highIssuesOpen: 0`, `6/6` roles `PASS`, `1,825` tests `npm test` + `5` tests Python AI pasando + E2E Desktop/Móvil | Go/No-Go Beta Externa: `PARTIALLY READY` [pendiente `BETA-01..02`], Go/No-Go Producción Comercial: `BLOCKED` [pendiente `PROD-01..03`])**.
 
-Alcance: Plataforma global consolidada SSOT (Fases 0–144) corrigiendo navegación directa por `window.location.hash`, preservando Design System `#101827`/`#1B2638`/`#243149`/`#4385F5`/`#8765E8`/`#29C7B8` y preparando Release Candidate `RC-144-FINAL-AUDIT-READY` para Fase 145 sin duplicar módulos.
+Alcance: Plataforma global consolidada SSOT (Fases 0–145) cerrando el plan Fases 140–145 sobre `ExternalBetaCenter128Engine`, `apps/api/src/main.ts`, `platform_showcase.html`/`index.html` y `apps/ai-service`, sin inventar URL pública ni activar dinero real o transmisiones productivas.
+
+Acciones realizadas en Fase 145 — Final Platform Certification & Project Closure 126.0 (D282):
+- `apps/api/src/external-beta-128/external-beta-128-engine.ts` + `.test.ts`: Añadido `runFinalPlatformClosure145(actor)` con `goNoGoScorecard` (10 áreas), `goNoGoDecision` (`externalBeta: PARTIALLY READY`, `commercialProduction: BLOCKED`), `RC-145-FINAL-CLOSURE` y backlog residual (`5`: `BETA-01..02`, `PROD-01..03`).
+- `apps/api/src/main.ts` + `.test.ts`: Montado `GET /api/v1/external-beta-128/final-closure-126`.
+- `platform_showcase.html` + `index.html`: Añadido `#f145-btn-closure` y `runFinalClosure145UI()`, verificado E2E (`1440x900` y `390x844`, `0` errores, `0` desbordamiento horizontal).
+- `FASE_145_FINAL_REPORT.md`: Informe definitivo de cierre del proyecto.
 
 Acciones realizadas en Fase 144 — Final Bug Resolution, UX/UI Refinement & RC Prep 125.0 (D281):
 - `apps/api/src/external-beta-128/external-beta-128-engine.ts` + `.test.ts`: Añadido `runFinalUxOptimizationRcPrep144(actor)` validando `RC-144-FINAL-AUDIT-READY`, tokens visuales, `6/6` roles, `0` incidencias críticas/altas y checklist Fase 145.

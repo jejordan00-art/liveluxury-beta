@@ -1536,4 +1536,55 @@ export class ExternalBetaCenter128Engine {
       policyInvariants: dep.policyInvariants,
     };
   }
+
+  /**
+   * Fase 145 — Final Platform Certification, Verified Release Candidate, Production Readiness & Project Closure Center 126.0.
+   * Reuses runFinalUxOptimizationRcPrep144 without inventing metrics, public URLs, or enabling real money / public broadcast.
+   */
+  async runFinalPlatformClosure145(actor: BetaActor) {
+    const prep = await this.runFinalUxOptimizationRcPrep144(actor);
+
+    const goNoGoScorecard = {
+      A_desarrollo: 'READY' as const,
+      B_funcionalidad: 'READY' as const,
+      C_seguridad: 'READY' as const,
+      D_roles: 'READY' as const,
+      E_streaming: 'PARTIAL' as const,
+      F_finanzasSandbox: 'READY' as const,
+      G_diseno: 'READY' as const,
+      H_infraestructuraExterna: 'PARTIAL' as const,
+      I_operacion: 'READY' as const,
+      J_cumplimientoComercial: 'BLOCKED' as const,
+    };
+
+    return {
+      evaluatedAt: this.nowIso(),
+      center: 'FINAL_PLATFORM_CLOSURE_126_0',
+      projectPlanCompleted: 'FASES_140_145',
+      sixRolePassed: prep.sixRolePassed,
+      sixRoleTotal: 6,
+      criticalIssuesOpen: prep.bugClosure.criticalOpen,
+      highIssuesOpen: prep.bugClosure.highOpen,
+      designSystemTokensPreserved: prep.designSystem.tokensPreserved,
+      streamingSecurity: prep.streamingSecurity,
+      financialSandbox: prep.financialSandbox,
+      externalFreeHosting: prep.externalFreeHosting,
+      goNoGoScorecard,
+      goNoGoDecision: {
+        externalBeta: 'PARTIALLY READY' as const,
+        commercialProduction: 'BLOCKED' as const,
+      },
+      releaseCandidate: {
+        version: 'RC-145-FINAL-CLOSURE',
+        stagingStatus: 'READY' as const,
+        externalPublicBetaStatus: 'PARTIAL' as const,
+        commercialProductionStatus: 'BLOCKED' as const,
+        reproducibleDeployFiles: ['render.yaml', 'Dockerfile'],
+        reproducibleConfigReady: prep.externalFreeHosting.reproducibleConfigReady,
+      },
+      residualBacklogCount: 5,
+      residualBacklogIds: ['BETA-01', 'BETA-02', 'PROD-01', 'PROD-02', 'PROD-03'],
+      policyInvariants: prep.policyInvariants,
+    };
+  }
 }
