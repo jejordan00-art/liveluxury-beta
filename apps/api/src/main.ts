@@ -13263,6 +13263,22 @@ export async function bootstrap(customPort?: number) {
             sendJson(200, { status: 'ok', data: externalBeta128Engine.exportPilotSummary(parseActor128({ role: qRole })) });
             return;
           }
+          if (pathname === '/api/v1/external-beta-128/quality/risks' && req.method === 'GET') {
+            const qRole = url.searchParams.get('role') || 'ADMIN';
+            sendJson(200, { status: 'ok', data: externalBeta128Engine.getRiskInventory132(parseActor128({ role: qRole })) });
+            return;
+          }
+          if (pathname === '/api/v1/external-beta-128/quality/regression' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: externalBeta128Engine.runRegressionSuite132(parseActor128(body.actor || body)) });
+            return;
+          }
+          if (pathname === '/api/v1/external-beta-128/quality/performance' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const data = await externalBeta128Engine.measureConcurrencyPerformance132(parseActor128(body.actor || body), body.levels);
+            sendJson(200, { status: 'ok', data });
+            return;
+          }
           if (pathname === '/api/v1/external-beta-128/six-role-check' && req.method === 'POST') {
             const body = await readJsonBody();
             sendJson(200, { status: 'ok', data: externalBeta128Engine.runSixRoleBetaValidation(parseActor128(body.actor || body)) });

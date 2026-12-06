@@ -120,3 +120,27 @@ test('Fase 131: Pilot campaigns, temp invites/revocation, RBAC 403, selective au
   assert.equal(summary.publicUrlVerified, false);
   assert.equal(summary.selectiveAudit.modules.length, 6);
 });
+
+test('Fase 132: Regression suite 113.0, real concurrency benchmark (1/5/10/20) & risk inventory', async () => {
+  const engine = ExternalBetaCenter128Engine.getInstance();
+
+  assert.throws(
+    () => engine.runRegressionSuite132(viewerActor),
+    (err: unknown) => err instanceof ExternalBeta128Error && err.statusCode === 403,
+  );
+
+  const reg = engine.runRegressionSuite132(adminActor);
+  assert.equal(reg.total, 4);
+  assert.equal(reg.passed, 4);
+  assert.equal(reg.regressionsDetected, 0);
+
+  const perf = await engine.measureConcurrencyPerformance132(adminActor, [1, 5, 10, 20]);
+  assert.equal(perf.fabricatedMetrics, false);
+  assert.equal(perf.results.length, 4);
+  assert.ok(perf.results.every((r) => r.errors === 0 && r.totalDurationMs >= 0));
+  assert.ok(perf.memory.heapUsedMb > 0);
+
+  const risks = engine.getRiskInventory132(adminActor);
+  assert.equal(risks.summary.critical, 0);
+  assert.equal(risks.summary.high, 0);
+});

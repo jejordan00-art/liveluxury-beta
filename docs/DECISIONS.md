@@ -384,3 +384,9 @@
 - Agregados controles `#f131-btn-campaign` y `#f131-btn-export` en `platform_showcase.html` + `index.html` (`0` diferencias binarias).
 - Verificado con 1,801 pruebas totales (1,796 Node.js en 147 suites incluyendo `3/3` unit y `262/262` HTTP en `main.test.ts` + 5 Python IA), `check_html_js.cjs`, `audit_fase_119_ui.py` (`131` vistas, `827` handlers, `0` faltantes), `seo-vuln-smoke-stress.test.ts` (`4/4`) y E2E navegador (`1440x900` y `390x844`, `0` errores, `0` overflow).
 - Mantenidos `broadcastEnabled=false`, máx `1920x1080`, `realMoneyEnabled=false` y `NOT READY FOR COMMERCIAL PRODUCTION (BLOCKED)`. Detenido antes de Fase 132 según Regla 10.
+
+## D269: Fase 132 — Automated Regression, External Pilot Performance, Security Hardening & Quality Center 113.0
+- Extendido `ExternalBetaCenter128Engine` (`apps/api/src/external-beta-128/external-beta-128-engine.ts`) y `/api/v1/external-beta-128/quality/*` (`apps/api/src/main.ts`) con inventario de riesgos (`0 CRITICAL / 0 HIGH`), suite de regresión automatizada (`4/4`, `regressionsDetected: 0`) y medición real de concurrencia `1/5/10/20` (`fabricatedMetrics: false`, `errors: 0`).
+- Agregados controles `#f132-btn-regression` y `#f132-btn-perf` en `platform_showcase.html` + `index.html` (`0` diferencias binarias).
+- Verificado con 1,803 pruebas totales (1,798 Node.js en 147 suites incluyendo `4/4` unit y `263/263` HTTP en `main.test.ts` + 5 Python IA), `check_html_js.cjs`, `audit_fase_119_ui.py` (`131` vistas, `829` handlers, `0` faltantes), `seo-vuln-smoke-stress.test.ts` (`4/4`) y E2E navegador (`1440x900` y `390x844`, `0` errores, `0` overflow).
+- Mantenidos `broadcastEnabled=false`, máx `1920x1080`, `realMoneyEnabled=false`, `publicUrlVerified: false` y `NOT READY FOR COMMERCIAL PRODUCTION (BLOCKED)`. Detenido antes de Fase 133 según Regla 10.

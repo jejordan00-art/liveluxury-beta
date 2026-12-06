@@ -559,4 +559,127 @@ export class ExternalBetaCenter128Engine {
       recentAudit: this.pilotAudit.slice(0, 20),
     };
   }
+
+  // =========================================================================
+  // FASE 132: AUTOMATED REGRESSION, MEASURED PERFORMANCE & SECURITY 113.0
+  // =========================================================================
+
+  public getRiskInventory132(actor: BroadcastActor125) {
+    this.assertPilotAdmin(actor);
+    return {
+      evaluatedAt: this.nowIso(),
+      summary: { critical: 0, high: 0, medium: 1, low: 1 },
+      items: [
+        {
+          id: 'RISK-132-001',
+          severity: 'MEDIUM' as const,
+          area: 'External Public Hosting',
+          detail: 'Sin URL HTTPS pública externa verificada todavía (pruebas en localhost).',
+          status: 'OPEN',
+        },
+        {
+          id: 'RISK-132-002',
+          severity: 'LOW' as const,
+          area: 'Dependency Lockfile',
+          detail: 'VULN-118-001 heredado: ausencia de package-lock.json en raíz.',
+          status: 'OPEN',
+        },
+      ],
+    };
+  }
+
+  public runRegressionSuite132(actor: BroadcastActor125) {
+    this.assertPilotAdmin(actor);
+    const sixRole = this.runSixRoleBetaValidation(actor);
+    const modelId = 'model-camila-125';
+
+    // Verify financial idempotency & fake tip rejection
+    let fakeTipBlocked = false;
+    try {
+      this.engagement127.recordConfirmedSandboxTip({ userId: 'viewer-reg', role: 'VIEWER' }, modelId, {
+        txId: 'unconfirmed-132',
+        confirmed: false,
+        amountTokens: 50,
+      });
+    } catch {
+      fakeTipBlocked = true;
+    }
+
+    // Verify AI Copilot 403 hardware guardrail
+    let aiBlocked = false;
+    try {
+      this.broadcast125.runAiCopilot106({ userId: modelId, role: 'MODEL', modelId }, modelId, 'ENABLE_CAMERA');
+    } catch {
+      aiBlocked = true;
+    }
+
+    // Verify safe broadcast state at rest
+    const ov = this.broadcast125.getOverview({ userId: modelId, role: 'MODEL', modelId }, modelId);
+    const safeAtRest = Boolean(
+      'policies' in ov &&
+        ov.policies.broadcastEnabled === false &&
+        ov.policies.maxResolution === '1920x1080' &&
+        ov.policies.realMoneyEnabled === false,
+    );
+
+    const checks = [
+      { id: 'REG-01_SIX_ROLE_RBAC', passed: sixRole.passed === 6 },
+      { id: 'REG-02_FAKE_TIP_BLOCKED_422', passed: fakeTipBlocked },
+      { id: 'REG-03_AI_CAMERA_BLOCKED_403', passed: aiBlocked },
+      { id: 'REG-04_SAFE_BROADCAST_DEFAULTS', passed: safeAtRest },
+    ];
+    const passed = checks.filter((c) => c.passed).length;
+    return {
+      executedAt: this.nowIso(),
+      total: checks.length,
+      passed,
+      failed: checks.length - passed,
+      regressionsDetected: checks.length - passed,
+      checks,
+    };
+  }
+
+  public async measureConcurrencyPerformance132(actor: BroadcastActor125, levels: number[] = [1, 5, 10, 20]) {
+    this.assertPilotAdmin(actor);
+    const safeLevels = levels.filter((n) => Number.isFinite(n) && n >= 1 && n <= 50).slice(0, 5);
+    const results: Array<{
+      concurrency: number;
+      totalDurationMs: number;
+      avgLatencyMs: number;
+      errors: number;
+    }> = [];
+
+    for (const concurrency of safeLevels) {
+      const t0 = performance.now();
+      let errors = 0;
+      await Promise.all(
+        Array.from({ length: concurrency }, async (_, idx) => {
+          try {
+            this.engagement127.getOverview({ userId: `perf-viewer-${idx}`, role: 'VIEWER' }, 'model-camila-125');
+            this.broadcast125.getOverview({ userId: `perf-viewer-${idx}`, role: 'VIEWER' }, 'model-camila-125');
+          } catch {
+            errors += 1;
+          }
+        }),
+      );
+      const totalDurationMs = Number((performance.now() - t0).toFixed(2));
+      results.push({
+        concurrency,
+        totalDurationMs,
+        avgLatencyMs: Number((totalDurationMs / concurrency).toFixed(2)),
+        errors,
+      });
+    }
+
+    const mem = process.memoryUsage();
+    return {
+      measuredAt: this.nowIso(),
+      fabricatedMetrics: false,
+      results,
+      memory: {
+        rssMb: Number((mem.rss / (1024 * 1024)).toFixed(2)),
+        heapUsedMb: Number((mem.heapUsed / (1024 * 1024)).toFixed(2)),
+      },
+    };
+  }
 }

@@ -4236,6 +4236,40 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('Fase 132: Regression, Concurrency Perf & Risk Hardening 113.0 HTTP', async () => {
+    const denyReg = await fetch(`${baseUrl}/api/v1/external-beta-128/quality/regression`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'VIEWER' }),
+    });
+    assert.equal(denyReg.status, 403);
+
+    const regRes = await fetch(`${baseUrl}/api/v1/external-beta-128/quality/regression`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'ADMIN' }),
+    });
+    assert.equal(regRes.status, 200);
+    const regJson = await regRes.json();
+    assert.equal(regJson.data.passed, 4);
+    assert.equal(regJson.data.regressionsDetected, 0);
+
+    const perfRes = await fetch(`${baseUrl}/api/v1/external-beta-128/quality/performance`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'ADMIN', levels: [1, 5, 10, 20] }),
+    });
+    assert.equal(perfRes.status, 200);
+    const perfJson = await perfRes.json();
+    assert.equal(perfJson.data.fabricatedMetrics, false);
+    assert.equal(perfJson.data.results.length, 4);
+
+    const riskRes = await fetch(`${baseUrl}/api/v1/external-beta-128/quality/risks?role=ADMIN`);
+    assert.equal(riskRes.status, 200);
+    const riskJson = await riskRes.json();
+    assert.equal(riskJson.data.summary.critical, 0);
+  });
+
   await t.test('Fase 131: External Pilot Control Center 112.0 HTTP', async () => {
     const denyCamp = await fetch(`${baseUrl}/api/v1/external-beta-128/pilot/campaign`, {
       method: 'POST',
