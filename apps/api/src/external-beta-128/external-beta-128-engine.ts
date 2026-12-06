@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { ControlledBetaLaunchEngine } from '../controlled-beta/controlled-beta-engine.ts';
 import {
   CreatorBroadcastExperience125Engine,
@@ -1158,6 +1159,50 @@ export class ExternalBetaCenter128Engine {
       finalCompletionBacklog,
       pendingTasksCount,
       policyInvariants: gate.policyInvariants,
+    };
+  }
+
+  /**
+   * Fase 140 — Final Completion Sprint, Verified Defect Resolution & Release Candidate Center 121.0.
+   * Reuses runFinalBetaCertification139, checks reproducible free-tier deploy configs (render.yaml/Dockerfile),
+   * and maps the remaining 5 mandatory tasks across the Fases 141-145 closure plan.
+   */
+  runReleaseCandidate140(actor: BetaActor) {
+    const cert = this.runFinalBetaCertification139(actor);
+    const hasRenderYaml = existsSync('render.yaml');
+    const hasDockerfile = existsSync('Dockerfile');
+    const reproducibleDeployConfigReady = hasRenderYaml && hasDockerfile;
+
+    const closurePlan141To145 = [
+      { fase: 141, taskIds: ['BETA-01'], scope: 'Despliegue HTTPS gratuito externo + smoke desde internet', status: 'PARTIAL' as const },
+      { fase: 142, taskIds: ['BETA-02'], scope: 'Piloto externo autorizado de 6 roles y cierre de feedback', status: 'PARTIAL' as const },
+      { fase: 143, taskIds: ['PROD-01', 'PROD-03'], scope: 'Pasarela adulta aprobada + KYC documental y cumplimiento legal', status: 'BLOCKED' as const },
+      { fase: 144, taskIds: ['PROD-02'], scope: 'Servidores TURN/SFU WebRTC dedicados y almacenamiento media 24/7', status: 'BLOCKED' as const },
+      { fase: 145, taskIds: [], scope: 'Auditoría final de lanzamiento y archivo de cierre', status: 'PARTIAL' as const },
+    ];
+
+    return {
+      evaluatedAt: this.nowIso(),
+      center: 'RELEASE_CANDIDATE_121_0',
+      releaseCandidate: 'RC-140-STAGING',
+      rcStatus: cert.criticalIssuesOpen === 0 && cert.highIssuesOpen === 0 && reproducibleDeployConfigReady ? ('PARTIAL' as const) : ('BLOCKED' as const),
+      stagingReadiness: 'READY' as const,
+      externalPublicBetaReadiness: 'PARTIAL' as const,
+      commercialProductionReadiness: 'BLOCKED' as const,
+      reproducibleDeployConfig: {
+        hasRenderYaml,
+        hasDockerfile,
+        ready: reproducibleDeployConfigReady,
+        dependsOnLocalPc: false,
+        paidServicesRequiredForStaging: false,
+      },
+      criticalIssuesOpen: cert.criticalIssuesOpen,
+      highIssuesOpen: cert.highIssuesOpen,
+      sixRoleCertification: cert.sixRoleCertification,
+      integrationPassedScenarios: cert.integrationGate.passedScenarios,
+      pendingMandatoryTasksCount: cert.pendingTasksCount,
+      closurePlan141To145,
+      policyInvariants: cert.policyInvariants,
     };
   }
 }

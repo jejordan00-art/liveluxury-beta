@@ -1,8 +1,15 @@
 # Estado del proyecto
 
-Fase actual: **139 (FINALIZADA — FINAL EXTERNAL BETA CERTIFICATION, CRITICAL ISSUE CLOSURE & PRODUCTION TRANSITION ASSESSMENT CENTER 120.0)**. Subtarea completada: **139 (Final External Beta Certification & Production Transition Assessment 120.0 - D276)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **PARTIALLY READY PARA BETA EXTERNA / BLOCKED PARA PRODUCCIÓN COMERCIAL (`criticalIssuesOpen: 0`, `highIssuesOpen: 0`, `10/10` integración, `6/6` roles, `1,813` tests `npm test` + `5` tests Python AI pasando + E2E Desktop/Móvil; `5` tareas pendientes obligatorias: `2` pre-beta `BETA-01..02` + `3` pre-producción `PROD-01..03`)**.
+Fase actual: **140 (FINALIZADA — FINAL COMPLETION SPRINT, VERIFIED DEFECT RESOLUTION & RELEASE CANDIDATE CENTER 121.0)**. Subtarea completada: **140 (Release Candidate `RC-140-STAGING` & Fases 141–145 Closure Plan - D277)**. Subtarea siguiente: **NINGUNA (Detenerse antes de la siguiente subtarea)**. Estado: **RELEASE CANDIDATE `RC-140-STAGING` (`rcStatus: PARTIAL` — `READY` en Staging Local, `PARTIAL` para Beta Pública pendiente de `BETA-01..02`, `BLOCKED` para Producción Comercial pendiente de `PROD-01..03`; `1,815` tests `npm test` + `5` tests Python AI pasando + E2E Desktop/Móvil)**.
 
-Alcance: Plataforma global consolidada SSOT (Fases 0–139) completando la certificación final de beta externa, cierre de incidencias críticas/altas y evaluación objetiva de transición a producción sobre `ExternalBetaCenter128Engine` y `platform_showcase.html` sin duplicar módulos.
+Alcance: Plataforma global consolidada SSOT (Fases 0–140) añadiendo blueprint reproducible gratuito (`render.yaml` + `Dockerfile`), `runReleaseCandidate140` y plan concreto de cierre Fases 141–145 (`5` tareas obligatorias) sin duplicar módulos.
+
+Acciones realizadas en Fase 140 — Final Completion Sprint & Release Candidate 121.0 (D277):
+- `render.yaml` + `Dockerfile`: Blueprint gratuito reproducible sin depender del PC local (`REAL_PAYMENTS_ENABLED=false`, `BROADCAST_ENABLED=false`, `MAX_STREAM_RESOLUTION=1920x1080`).
+- `apps/api/src/external-beta-128/external-beta-128-engine.ts` + `.test.ts`: Añadido `runReleaseCandidate140(actor)` verificando `RC-140-STAGING`, `reproducibleDeployConfig.ready`, `6/6` roles, `10/10` integración y plan Fases 141–145 (`5` tareas pendientes).
+- `apps/api/src/main.ts` + `.test.ts`: Montado `GET /api/v1/external-beta-128/release-candidate-121`.
+- `platform_showcase.html` + `index.html`: Añadido `#f140-btn-rc` y `runReleaseCandidate140UI()`, verificado E2E (`1440x900` y `390x844`, `0` errores, `0` desbordamiento horizontal).
+- `FASE_140_FINAL_REPORT.md`: Informe final compacto de la Fase 140.
 
 Acciones realizadas en Fase 139 — Final External Beta Certification & Transition Assessment 120.0 (D276):
 - `apps/api/src/external-beta-128/external-beta-128-engine.ts` + `.test.ts`: Añadido `runFinalBetaCertification139(actor)` y corregida colisión de `ppvId`/`txId` en `runIntegrationQualityGate138` para ejecuciones repetibles (`10/10`), entregando scorecard de 10 áreas, `6/6` roles y backlog priorizado (`5` tareas obligatorias).

@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: liveluxury-beta-staging
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: HOST
+        value: 0.0.0.0
+      - key: REAL_PAYMENTS_ENABLED
+        value: "false"
+      - key: BROADCAST_ENABLED
+        value: "false"
+      - key: MAX_STREAM_RESOLUTION
+        value: "1920x1080"
+      - key: RATE_LIMIT_MAX_PER_MIN
+        value: "300"
+      - key: APP_SECRET
+        generateValue: true

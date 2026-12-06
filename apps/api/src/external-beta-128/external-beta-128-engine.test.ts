@@ -241,3 +241,34 @@ test('Fase 139: Final External Beta Certification, Critical Closure & Transition
   assert.equal(cert.policyInvariants.maxResolution, '1920x1080');
   assert.equal(cert.policyInvariants.publicUrlVerified, false);
 });
+
+test('Fase 140: Release Candidate 121.0, reproducible deploy configs & Fases 141-145 closure plan', () => {
+  const engine = ExternalBetaCenter128Engine.getInstance();
+
+  assert.throws(
+    () => engine.runReleaseCandidate140(viewerActor),
+    (err: unknown) => err instanceof ExternalBeta128Error && err.statusCode === 403,
+  );
+
+  const rc = engine.runReleaseCandidate140(adminActor);
+  assert.equal(rc.center, 'RELEASE_CANDIDATE_121_0');
+  assert.equal(rc.releaseCandidate, 'RC-140-STAGING');
+  assert.equal(rc.rcStatus, 'PARTIAL');
+  assert.equal(rc.stagingReadiness, 'READY');
+  assert.equal(rc.externalPublicBetaReadiness, 'PARTIALLY READY'.startsWith('PARTIAL') ? 'PARTIAL' : 'BLOCKED');
+  assert.equal(rc.commercialProductionReadiness, 'BLOCKED');
+  assert.equal(rc.reproducibleDeployConfig.hasRenderYaml, true);
+  assert.equal(rc.reproducibleDeployConfig.hasDockerfile, true);
+  assert.equal(rc.reproducibleDeployConfig.ready, true);
+  assert.equal(rc.reproducibleDeployConfig.dependsOnLocalPc, false);
+  assert.equal(rc.criticalIssuesOpen, 0);
+  assert.equal(rc.highIssuesOpen, 0);
+  assert.equal(rc.integrationPassedScenarios, 10);
+  assert.equal(rc.sixRoleCertification.passed, 6);
+  assert.equal(rc.pendingMandatoryTasksCount, 5);
+  assert.equal(rc.closurePlan141To145.length, 5);
+  assert.equal(rc.policyInvariants.broadcastEnabled, false);
+  assert.equal(rc.policyInvariants.realMoneyEnabled, false);
+  assert.equal(rc.policyInvariants.maxResolution, '1920x1080');
+  assert.equal(rc.policyInvariants.publicUrlVerified, false);
+});

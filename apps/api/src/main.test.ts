@@ -4236,6 +4236,23 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('Fase 140: Release Candidate 121.0 & Fases 141-145 Closure HTTP', async () => {
+    const denyRes = await fetch(`${baseUrl}/api/v1/external-beta-128/release-candidate-121?role=VIEWER`);
+    assert.equal(denyRes.status, 403);
+
+    const res = await fetch(`${baseUrl}/api/v1/external-beta-128/release-candidate-121?role=ADMIN`);
+    assert.equal(res.status, 200);
+    const json = await res.json();
+    assert.equal(json.data.center, 'RELEASE_CANDIDATE_121_0');
+    assert.equal(json.data.releaseCandidate, 'RC-140-STAGING');
+    assert.equal(json.data.rcStatus, 'PARTIAL');
+    assert.equal(json.data.reproducibleDeployConfig.ready, true);
+    assert.equal(json.data.pendingMandatoryTasksCount, 5);
+    assert.equal(json.data.closurePlan141To145.length, 5);
+    assert.equal(json.data.policyInvariants.broadcastEnabled, false);
+    assert.equal(json.data.policyInvariants.realMoneyEnabled, false);
+  });
+
   await t.test('Fase 139: Final External Beta Certification & Transition Assessment 120.0 HTTP', async () => {
     const denyRes = await fetch(`${baseUrl}/api/v1/external-beta-128/certification-120?role=VIEWER`);
     assert.equal(denyRes.status, 403);

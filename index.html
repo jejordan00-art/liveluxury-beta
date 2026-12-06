@@ -31323,6 +31323,9 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
             <button id="f139-btn-certification" onclick="runCertification139UI()" class="f136-touch-target px-4 py-2 rounded-xl bg-[#29C7B8] hover:bg-teal-400 text-[#090B12] text-xs font-bold cursor-pointer">
               🏆 Certificación 120.0
             </button>
+            <button id="f140-btn-rc" onclick="runReleaseCandidate140UI()" class="f136-touch-target px-4 py-2 rounded-xl bg-[#4385F5] hover:bg-blue-500 text-[#F4F7FC] text-xs font-bold cursor-pointer">
+              🚀 Release Candidate 121.0
+            </button>
           </div>
         </div>
 
@@ -50541,6 +50544,16 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
         f128Log('CERTIFICATION_139', data);
       } catch (err) {
         f128Log('CERTIFICATION_139_ERR', { error: err.message });
+      }
+    }
+
+    async function runReleaseCandidate140UI() {
+      try {
+        const res = await fetch('/api/v1/external-beta-128/release-candidate-121?role=ADMIN');
+        const data = await res.json();
+        f128Log('RELEASE_CANDIDATE_140', data);
+      } catch (err) {
+        f128Log('RELEASE_CANDIDATE_140_ERR', { error: err.message });
       }
     }
 
