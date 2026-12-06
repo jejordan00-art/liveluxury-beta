@@ -31341,6 +31341,9 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
             <button id="f145-btn-closure" onclick="runFinalClosure145UI()" class="f136-touch-target px-4 py-2 rounded-xl bg-[#29C7B8] hover:bg-teal-400 text-[#090B12] text-xs font-bold cursor-pointer">
               🏁 Cierre Final 126.0
             </button>
+            <button id="f146-btn-operational-closure" onclick="runOperationalClosureUI()" class="f136-touch-target px-4 py-2 rounded-xl bg-[#8765E8] hover:bg-violet-500 text-[#F4F7FC] text-xs font-bold cursor-pointer">
+              🔧 Cierre Operativo
+            </button>
           </div>
         </div>
 
@@ -50624,6 +50627,16 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
         f128Log('FINAL_CLOSURE_145', data);
       } catch (err) {
         f128Log('FINAL_CLOSURE_145_ERR', { error: err.message });
+      }
+    }
+
+    async function runOperationalClosureUI() {
+      try {
+        const res = await fetch('/api/v1/external-beta-128/operational-closure?role=ADMIN');
+        const data = await res.json();
+        f128Log('OPERATIONAL_CLOSURE', data);
+      } catch (err) {
+        f128Log('OPERATIONAL_CLOSURE_ERR', { error: err.message });
       }
     }
 

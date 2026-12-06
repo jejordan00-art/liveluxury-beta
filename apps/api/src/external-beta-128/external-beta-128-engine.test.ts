@@ -389,3 +389,26 @@ test('Fase 145: Final Platform Certification, Go/No-Go Scorecard & Project Closu
   assert.equal(closure.policyInvariants.maxResolution, '1920x1080');
   assert.equal(closure.policyInvariants.publicUrlVerified, false);
 });
+
+test('Operational Blockers Closure: BETA-01..02 & PROD-01..03 technical resolution on RC-145', async () => {
+  const engine = ExternalBetaCenter128Engine.getInstance();
+
+  await assert.rejects(
+    () => engine.runOperationalBlockersResolution(viewerActor),
+    (err: unknown) => err instanceof ExternalBeta128Error && err.statusCode === 403,
+  );
+
+  const op = await engine.runOperationalBlockersResolution(adminActor);
+  assert.equal(op.center, 'OPERATIONAL_BLOCKERS_CLOSURE_RC145');
+  assert.equal(op.baseReleaseCandidate, 'RC-145-FINAL-CLOSURE');
+  assert.equal(op.betaParticipantLifecycleVerified, true);
+  assert.equal(op.paymentMode, 'sandbox');
+  assert.equal(op.productionPaymentsLocked, true);
+  assert.equal(op.sixRolePassed, 6);
+  assert.equal(op.publicUrlVerified, false);
+  assert.equal(op.billableResourcesActivated, false);
+  assert.equal(op.blockers.length, 5);
+  assert.equal(op.policyInvariants.broadcastEnabled, false);
+  assert.equal(op.policyInvariants.realMoneyEnabled, false);
+  assert.equal(op.policyInvariants.maxResolution, '1920x1080');
+});

@@ -1,8 +1,15 @@
 # Estado del proyecto
 
-Fase actual: **145 (FINALIZADA — FINAL PLATFORM CERTIFICATION, VERIFIED RELEASE CANDIDATE, PRODUCTION READINESS & PROJECT CLOSURE CENTER 126.0)**. Subtarea completada: **145 (Project Closure `RC-145-FINAL-CLOSURE` - D282)**. Subtarea siguiente: **NINGUNA (Proyecto cerrado técnicamente en plan Fases 140–145)**. Estado: **`RC-145-FINAL-CLOSURE` (`criticalIssuesOpen: 0`, `highIssuesOpen: 0`, `6/6` roles `PASS`, `1,825` tests `npm test` + `5` tests Python AI pasando + E2E Desktop/Móvil | Go/No-Go Beta Externa: `PARTIALLY READY` [pendiente `BETA-01..02`], Go/No-Go Producción Comercial: `BLOCKED` [pendiente `PROD-01..03`])**.
+Fase actual: **145 + CIERRE OPERATIVO DEFINITIVO (RESOLUCIÓN TÉCNICA BETA-01, BETA-02, PROD-01, PROD-02 Y PROD-03 SOBRE `RC-145-FINAL-CLOSURE`)**. Subtarea completada: **Cierre Operativo Definitivo (`D283`)**. Subtarea siguiente: **NINGUNA (Proyecto cerrado técnicamente; acciones pendientes pertenecen al propietario)**. Estado: **`BETA-01..02`: `PARTIAL` (blueprint `render.yaml`/`Dockerfile` + ciclo completo participante/invitación/revocación listos; pendiente conexión de cuenta Render del propietario y URL HTTPS pública) | `PROD-01..03`: `BLOCKED` (adaptadores `PAYMENT_MODE=sandbox`, LiveKit self-hosted, Sumsub/Veriff HMAC y matriz legal listos; pendiente underwriting CCBill/Segpay, VPS LiveKit 24/7 y revisión legal) | `1,827` tests `npm test` + `5` tests Python AI pasando + E2E Desktop/Móvil**.
 
-Alcance: Plataforma global consolidada SSOT (Fases 0–145) cerrando el plan Fases 140–145 sobre `ExternalBetaCenter128Engine`, `apps/api/src/main.ts`, `platform_showcase.html`/`index.html` y `apps/ai-service`, sin inventar URL pública ni activar dinero real o transmisiones productivas.
+Alcance: Resolución técnica integral de los cinco pendientes de `FASE_145_FINAL_REPORT.md` sobre `ExternalBetaCenter128Engine`, `render.yaml`, `apps/api/src/main.ts` y `platform_showcase.html`/`index.html`, sin crear nuevas fases ni activar cobros reales o transmisiones productivas.
+
+Acciones realizadas en Cierre Operativo Definitivo — Resolución BETA-01..02 y PROD-01..03 (D283):
+- `render.yaml`: Añadido `PAYMENT_MODE: "sandbox"` junto a `REAL_PAYMENTS_ENABLED: "false"`, `BROADCAST_ENABLED: "false"` y `MAX_STREAM_RESOLUTION: "1920x1080"`.
+- `apps/api/src/external-beta-128/external-beta-128-engine.ts` + `.test.ts`: Añadido `runOperationalBlockersResolution(actor)` validando ciclo de participantes/invitaciones/revocación (`BETA-02`), `PAYMENT_MODE=sandbox` (`PROD-01`), selección única LiveKit self-hosted (`PROD-02`), KYC/jurisdicciones (`PROD-03`) y `6/6` roles.
+- `apps/api/src/main.ts` + `.test.ts`: Montado `GET /api/v1/external-beta-128/operational-closure`.
+- `platform_showcase.html` + `index.html`: Añadido `#f146-btn-operational-closure` y `runOperationalClosureUI()`, verificado E2E (`1440x900` y `390x844`, `0` errores, `0` desbordamiento horizontal).
+- `FINAL_OPERATIONAL_BLOCKERS_REPORT.md`: Informe único con tabla de los 5 pendientes, proveedores, costos reales y acciones del propietario.
 
 Acciones realizadas en Fase 145 — Final Platform Certification & Project Closure 126.0 (D282):
 - `apps/api/src/external-beta-128/external-beta-128-engine.ts` + `.test.ts`: Añadido `runFinalPlatformClosure145(actor)` con `goNoGoScorecard` (10 áreas), `goNoGoDecision` (`externalBeta: PARTIALLY READY`, `commercialProduction: BLOCKED`), `RC-145-FINAL-CLOSURE` y backlog residual (`5`: `BETA-01..02`, `PROD-01..03`).

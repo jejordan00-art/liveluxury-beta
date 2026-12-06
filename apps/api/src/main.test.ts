@@ -4236,6 +4236,23 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('Operational Closure: BETA-01..02 & PROD-01..03 Resolution HTTP', async () => {
+    const denyRes = await fetch(`${baseUrl}/api/v1/external-beta-128/operational-closure?role=VIEWER`);
+    assert.equal(denyRes.status, 403);
+
+    const res = await fetch(`${baseUrl}/api/v1/external-beta-128/operational-closure?role=ADMIN`);
+    assert.equal(res.status, 200);
+    const json = await res.json();
+    assert.equal(json.data.center, 'OPERATIONAL_BLOCKERS_CLOSURE_RC145');
+    assert.equal(json.data.baseReleaseCandidate, 'RC-145-FINAL-CLOSURE');
+    assert.equal(json.data.betaParticipantLifecycleVerified, true);
+    assert.equal(json.data.paymentMode, 'sandbox');
+    assert.equal(json.data.productionPaymentsLocked, true);
+    assert.equal(json.data.blockers.length, 5);
+    assert.equal(json.data.policyInvariants.broadcastEnabled, false);
+    assert.equal(json.data.policyInvariants.realMoneyEnabled, false);
+  });
+
   await t.test('Fase 145: Final Platform Closure & Release Candidate 126.0 HTTP', async () => {
     const denyRes = await fetch(`${baseUrl}/api/v1/external-beta-128/final-closure-126?role=VIEWER`);
     assert.equal(denyRes.status, 403);

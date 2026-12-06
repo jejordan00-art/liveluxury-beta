@@ -11,6 +11,8 @@ services:
         value: 0.0.0.0
       - key: REAL_PAYMENTS_ENABLED
         value: "false"
+      - key: PAYMENT_MODE
+        value: "sandbox"
       - key: BROADCAST_ENABLED
         value: "false"
       - key: MAX_STREAM_RESOLUTION

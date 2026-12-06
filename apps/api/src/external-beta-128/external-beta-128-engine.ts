@@ -1587,4 +1587,97 @@ export class ExternalBetaCenter128Engine {
       policyInvariants: prep.policyInvariants,
     };
   }
+
+  /**
+   * Cierre Operativo Definitivo — Resolución técnica de BETA-01, BETA-02, PROD-01, PROD-02 y PROD-03
+   * sobre RC-145-FINAL-CLOSURE sin crear nuevas fases ni activar pagos reales o emisiones productivas.
+   */
+  async runOperationalBlockersResolution(actor: BetaActor) {
+    const closure = await this.runFinalPlatformClosure145(actor);
+
+    // BETA-02: Verify external participant registration, synthetic role assignment, and invite revocation lifecycle
+    const betaParticipant = this.registerParticipant(actor, {
+      alias: `tester-op-${Date.now().toString(36)}`,
+      role: 'VIEWER',
+      devicePlatform: 'WEB_DESKTOP',
+    });
+    const activeCamp = Array.from(this.pilotCampaigns.values()).find((c) => c.status === 'ACTIVE');
+    const invite = activeCamp
+      ? this.issuePilotInvite(actor, { campaignId: activeCamp.campaignId, role: 'VIEWER', ttlHours: 1 })
+      : null;
+    const betaRevoked = invite ? this.revokePilotInvite(actor, invite.inviteId) : null;
+    const betaLifecycleOk = Boolean(betaParticipant.participantId && (!betaRevoked || betaRevoked.status === 'REVOKED'));
+
+    // PROD-01: Enforce PAYMENT_MODE=sandbox vs production locked
+    const paymentMode = process.env.PAYMENT_MODE === 'production' ? 'production' : 'sandbox';
+    const productionPaymentsLocked = paymentMode === 'sandbox' && closure.policyInvariants.realMoneyEnabled === false;
+
+    const blockers = [
+      {
+        id: 'BETA-01' as const,
+        initialStatus: 'PARTIAL' as const,
+        finalStatus: 'PARTIAL' as const,
+        implemented: 'render.yaml (PAYMENT_MODE=sandbox, REAL_PAYMENTS_ENABLED=false, BROADCAST_ENABLED=false, 1920x1080) + Dockerfile + /health',
+        missing: 'Conexión de repositorio GitHub en cuenta Render del propietario y verificación de URL HTTPS pública',
+        ownerAction: 'Conectar repo en Render Free Web Service y validar /health en la URL HTTPS generada',
+        mandatoryCost: false,
+        freeOptionViable: true,
+      },
+      {
+        id: 'BETA-02' as const,
+        initialStatus: 'PARTIAL' as const,
+        finalStatus: 'PARTIAL' as const,
+        implemented: 'Ciclo completo registro/rol sintético/incidencias/revocación sin PII validado en 6 roles',
+        missing: 'Ejecución de pruebas con participantes externos reales desde otra red sobre la URL pública de BETA-01',
+        ownerAction: 'Invitar testers autorizados usando la URL HTTPS de BETA-01 y revocar accesos al finalizar',
+        mandatoryCost: false,
+        freeOptionViable: true,
+      },
+      {
+        id: 'PROD-01' as const,
+        initialStatus: 'BLOCKED' as const,
+        finalStatus: 'BLOCKED' as const,
+        implemented: 'Adaptador desacoplado, PAYMENT_MODE=sandbox, webhooks HMAC, idempotencia 409, ledger/conciliación y realMoneyEnabled=false',
+        missing: 'Underwriting aprobado de IPSP/MoR adulto (CCBill o Segpay) para entidad en Colombia y activación expresa',
+        ownerAction: 'Aplicar a CCBill/Segpay con documentos societarios, KYC/consentimiento y políticas legales; cubrir tasas/reservas',
+        mandatoryCost: true,
+        freeOptionViable: false,
+      },
+      {
+        id: 'PROD-02' as const,
+        initialStatus: 'BLOCKED' as const,
+        finalStatus: 'BLOCKED' as const,
+        implemented: 'Selección única LiveKit self-hosted (SFU + TURN/STUN integrado, puertos 7880/443, 7881, 3478, 5349, 50000-60000) + tope 1080p y securityLock',
+        missing: 'VPS/nodos dedicados con ancho de banda y puertos UDP/TLS abiertos para tráfico 24/7',
+        ownerAction: 'Provisionar infraestructura LiveKit dedicada y almacenamiento multimedia bajo presupuesto aprobado',
+        mandatoryCost: true,
+        freeOptionViable: false,
+      },
+      {
+        id: 'PROD-03' as const,
+        initialStatus: 'BLOCKED' as const,
+        finalStatus: 'BLOCKED' as const,
+        implemented: 'Motores KYC/KYB (Sumsub/Veriff HMAC), mayoría de edad, consentimiento, auditoría inmutable y retención/eliminación',
+        missing: 'Revisión jurídica formal multi-jurisdicción (Colombia Ley 1581, EE.UU. 2257 si aplica, UE GDPR/DSA) y contrato KYC productivo',
+        ownerAction: 'Contratar revisión legal especializada y activar cuenta productiva de proveedor KYC (Sumsub/Veriff)',
+        mandatoryCost: true,
+        freeOptionViable: false,
+      },
+    ];
+
+    return {
+      evaluatedAt: this.nowIso(),
+      center: 'OPERATIONAL_BLOCKERS_CLOSURE_RC145',
+      baseReleaseCandidate: closure.releaseCandidate.version,
+      betaParticipantLifecycleVerified: betaLifecycleOk,
+      paymentMode,
+      productionPaymentsLocked,
+      selectedStreamingEngine: 'LiveKit Self-Hosted (SFU + Built-in STUN/TURN)',
+      sixRolePassed: closure.sixRolePassed,
+      publicUrlVerified: false,
+      billableResourcesActivated: false,
+      blockers,
+      policyInvariants: closure.policyInvariants,
+    };
+  }
 }
