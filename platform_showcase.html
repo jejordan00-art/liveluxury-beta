@@ -10361,7 +10361,7 @@
                 </div>
                 <div class="flex justify-between items-center">
                   <span class="text-zinc-300 font-semibold">Audio de Alertas:</span>
-                  <button class="px-3 py-1 rounded bg-emerald-600 text-white font-bold">ON (-6 dB)</button>
+                  <button onclick="this.textContent = this.textContent.includes('ON') ? 'MUTED' : 'ON (-6 dB)'" class="px-3 py-1 rounded bg-emerald-600 text-white font-bold cursor-pointer">ON (-6 dB)</button>
                 </div>
                 <div class="flex justify-between items-center">
                   <span class="text-zinc-300 font-semibold">Transición de Escena:</span>
@@ -10725,7 +10725,7 @@
           <!-- Indicadores de Estado: WiFi, Notificaciones, Configuración -->
           <div class="flex items-center gap-4 text-slate-300">
             <!-- WiFi -->
-            <button title="Conexión WebRTC SFU Activa (4,500 kbps)" class="text-emerald-400 hover:text-emerald-300 transition">
+            <button onclick="switchView('infra-streaming')" title="Conexión WebRTC SFU Activa (4,500 kbps)" class="text-emerald-400 hover:text-emerald-300 transition cursor-pointer">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.393 9.393c5.857-5.857 15.355-5.857 21.214 0" /></svg>
             </button>
             <!-- Notificaciones -->
@@ -10846,7 +10846,7 @@
                 </div>
                 <div class="flex items-center justify-between text-xs pt-1">
                   <div class="flex items-center gap-2">
-                    <button class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold transition">Detener Stream</button>
+                    <button onclick="switchView('creator-broadcast-125')" class="px-3 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold transition cursor-pointer">Detener Stream</button>
                     <button onclick="switchView('studio')" class="px-3 py-1.5 rounded-lg bg-[#211A35] hover:bg-[#342752] text-zinc-300 font-bold transition">Abrir Studio Completo</button>
                   </div>
                   <span class="text-zinc-400 font-mono">Tiempo online: 01:24:18</span>
@@ -31314,6 +31314,9 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
             <button id="f136-btn-ux-audit" onclick="loadUx136AuditUI()" class="f136-touch-target px-4 py-2 rounded-xl bg-[#29C7B8] hover:bg-teal-400 text-[#101827] text-xs font-bold cursor-pointer">
               ✨ Diseño &amp; A11y 117.0
             </button>
+            <button id="f137-btn-audit" onclick="runButton137AuditUI()" class="f136-touch-target px-4 py-2 rounded-xl bg-[#8765E8] hover:bg-violet-500 text-[#F4F7FC] text-xs font-bold cursor-pointer">
+              🔘 Auditoría Botones 118.0
+            </button>
           </div>
         </div>
 
@@ -50508,6 +50511,11 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
     async function loadUx136AuditUI() {
       const res = await fetch('/api/v1/external-beta-128/ux-audit?role=VIEWER');
       f128Log('UX_A11Y_136', await res.json());
+    }
+
+    async function runButton137AuditUI() {
+      const res = await fetch('/api/v1/external-beta-128/button-audit?role=ADMIN');
+      f128Log('BUTTON_AUDIT_137', await res.json());
     }
 
     async function loadInfraStreamingOverviewUI() {

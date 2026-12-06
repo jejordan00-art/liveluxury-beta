@@ -13297,6 +13297,11 @@ export async function bootstrap(customPort?: number) {
             sendJson(200, { status: 'ok', data: externalBeta128Engine.getUxAccessibilityAudit136(parseActor128({ role: qRole })) });
             return;
           }
+          if (pathname === '/api/v1/external-beta-128/button-audit' && req.method === 'GET') {
+            const qRole = url.searchParams.get('role') || 'ADMIN';
+            sendJson(200, { status: 'ok', data: externalBeta128Engine.runFunctionalControlAudit137(parseActor128({ role: qRole })) });
+            return;
+          }
           if (pathname === '/api/v1/external-beta-128/six-role-check' && req.method === 'POST') {
             const body = await readJsonBody();
             sendJson(200, { status: 'ok', data: externalBeta128Engine.runSixRoleBetaValidation(parseActor128(body.actor || body)) });

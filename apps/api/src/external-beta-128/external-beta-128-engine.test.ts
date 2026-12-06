@@ -189,3 +189,13 @@ test('Fase 136: Premium Design System 117.0, WCAG 2.2 AA accessibility & cross-d
   assert.equal(ux.policyInvariants.broadcastEnabled, false);
   assert.equal(ux.policyInvariants.realMoneyEnabled, false);
 });
+
+test('Fase 137: Functional button, form validation & 6-role user journey audit 118.0', () => {
+  const engine = ExternalBetaCenter128Engine.getInstance();
+  const audit = engine.runFunctionalControlAudit137(adminActor);
+  assert.equal(audit.totalChecked, 4);
+  assert.equal(audit.functionalCount, 4);
+  assert.equal(audit.defectiveCount, 0);
+  assert.equal(audit.policyInvariants.broadcastEnabled, false);
+  assert.equal(audit.policyInvariants.realMoneyEnabled, false);
+});

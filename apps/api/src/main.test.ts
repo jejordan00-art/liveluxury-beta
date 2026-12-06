@@ -4236,6 +4236,16 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('Fase 137: Functional Button, Form & 6-Role Journey Audit 118.0 HTTP', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/external-beta-128/button-audit?role=ADMIN`);
+    assert.equal(res.status, 200);
+    const json = await res.json();
+    assert.equal(json.data.totalChecked, 4);
+    assert.equal(json.data.functionalCount, 4);
+    assert.equal(json.data.defectiveCount, 0);
+    assert.equal(json.data.policyInvariants.broadcastEnabled, false);
+  });
+
   await t.test('Fase 136: Design System 117.0, Accessibility & Cross-Device HTTP', async () => {
     const uxRes = await fetch(`${baseUrl}/api/v1/external-beta-128/ux-audit?role=VIEWER`);
     assert.equal(uxRes.status, 200);
