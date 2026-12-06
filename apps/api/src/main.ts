@@ -13327,6 +13327,21 @@ export async function bootstrap(customPort?: number) {
             sendJson(200, { status: 'ok', data: realtimeOps133Engine.getSuperAdminSecurityView(parseActor133({ role: qRole })) });
             return;
           }
+          if (pathname === '/api/v1/realtime-ops-133/deployment' && req.method === 'GET') {
+            const qRole = url.searchParams.get('role') || 'ADMIN';
+            sendJson(200, { status: 'ok', data: realtimeOps133Engine.getDeploymentStatus134(parseActor133({ role: qRole })) });
+            return;
+          }
+          if (pathname === '/api/v1/realtime-ops-133/deployment/validate-url' && req.method === 'POST') {
+            const body = await readJsonBody();
+            sendJson(200, { status: 'ok', data: realtimeOps133Engine.validateExternalUrlConfig134(parseActor133(body.actor || body), body) });
+            return;
+          }
+          if (pathname === '/api/v1/realtime-ops-133/deployment/hosting-matrix' && req.method === 'GET') {
+            const qRole = url.searchParams.get('role') || 'ADMIN';
+            sendJson(200, { status: 'ok', data: realtimeOps133Engine.getFreeHostingMatrix134(parseActor133({ role: qRole })) });
+            return;
+          }
           if (pathname === '/api/v1/realtime-ops-133/simulate-10' && req.method === 'POST') {
             const body = await readJsonBody();
             sendJson(200, { status: 'ok', data: realtimeOps133Engine.runIncidentSimulationLab10(parseActor133(body.actor || body)) });

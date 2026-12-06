@@ -4236,6 +4236,30 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('Fase 134: External Deployment Center, HTTPS Guard & Hosting Matrix 115.0 HTTP', async () => {
+    const denyDep = await fetch(`${baseUrl}/api/v1/realtime-ops-133/deployment?role=VIEWER`);
+    assert.equal(denyDep.status, 403);
+
+    const depRes = await fetch(`${baseUrl}/api/v1/realtime-ops-133/deployment?role=ADMIN`);
+    assert.equal(depRes.status, 200);
+    const depJson = await depRes.json();
+    assert.equal(depJson.data.configuredUrl, null);
+    assert.equal(depJson.data.services.streaming, 'BLOCKED');
+    assert.equal(depJson.data.broadcastPolicy.broadcastEnabled, false);
+
+    const badUrlRes = await fetch(`${baseUrl}/api/v1/realtime-ops-133/deployment/validate-url`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'ADMIN', publicUrl: 'http://127.0.0.1:8081' }),
+    });
+    assert.equal(badUrlRes.status, 422);
+
+    const matRes = await fetch(`${baseUrl}/api/v1/realtime-ops-133/deployment/hosting-matrix?role=ADMIN`);
+    assert.equal(matRes.status, 200);
+    const matJson = await matRes.json();
+    assert.equal(matJson.data.noUnlimitedFreeHosting, true);
+  });
+
   await t.test('Fase 133: Real-Time Monitoring, Safe Recovery & 10-Incident Lab 114.0 HTTP', async () => {
     const hRes = await fetch(`${baseUrl}/api/v1/realtime-ops-133/health?role=ADMIN`);
     assert.equal(hRes.status, 200);

@@ -66,3 +66,32 @@ test('Fase 133: SuperAdmin-only security view & 10-scenario isolated incident si
   assert.equal(lab.total, 10);
   assert.equal(lab.passed, 10);
 });
+
+test('Fase 134: External deployment center, HTTPS URL guard (422), RBAC (403) & free hosting matrix', () => {
+  const engine = RealtimeOpsRecovery133Engine.getInstance();
+
+  assert.throws(
+    () => engine.getDeploymentStatus134(viewerActor),
+    (err: unknown) => err instanceof RealtimeOps133Error && err.statusCode === 403,
+  );
+
+  const st = engine.getDeploymentStatus134(adminActor);
+  assert.equal(st.configuredUrl, null);
+  assert.equal(st.httpsEnabled, false);
+  assert.equal(st.services.streaming, 'BLOCKED');
+  assert.equal(st.networkSecurity.corsRestricted, true);
+  assert.equal(st.broadcastPolicy.broadcastEnabled, false);
+  assert.equal(st.broadcastPolicy.maxResolution, '1920x1080');
+  assert.equal(st.broadcastPolicy.realMoneyEnabled, false);
+
+  // Reject http:// or localhost (422)
+  assert.throws(
+    () => engine.validateExternalUrlConfig134(adminActor, { publicUrl: 'http://localhost:8081' }),
+    (err: unknown) => err instanceof RealtimeOps133Error && err.statusCode === 422,
+  );
+
+  const matrix = engine.getFreeHostingMatrix134(adminActor);
+  assert.equal(matrix.noUnlimitedFreeHosting, true);
+  assert.equal(matrix.billingRiskMitigation, 'NO_PAID_RESOURCES_ACTIVATED');
+  assert.equal(matrix.providers.length, 3);
+});

@@ -31288,6 +31288,12 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
             <button id="f133-btn-unsafe-403" onclick="testOps133Unsafe403UI()" class="px-4 py-2 rounded-xl bg-[#F27785]/25 border border-[#F27785]/50 text-[#F27785] text-xs font-bold cursor-pointer">
               🚫 Bloquear Rec. Financiera (403)
             </button>
+            <button id="f134-btn-deploy-status" onclick="loadDeploy134StatusUI()" class="px-4 py-2 rounded-xl bg-[#4385F5] hover:bg-blue-500 text-[#F4F7FC] text-xs font-bold cursor-pointer">
+              🌐 Estado Despliegue 115.0
+            </button>
+            <button id="f134-btn-hosting-matrix" onclick="loadDeploy134MatrixUI()" class="px-4 py-2 rounded-xl bg-[#243149] hover:bg-slate-700 text-[#F4F7FC] text-xs font-bold cursor-pointer">
+              ☁️ Matriz Hosting Gratuito
+            </button>
           </div>
         </div>
 
@@ -50455,6 +50461,16 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
         body: JSON.stringify({ role: 'ADMIN', action: 'DUPLICATE_TIP_TX' }),
       });
       f128Log('OPS_UNSAFE_BLOCKED_403', await res.json());
+    }
+
+    async function loadDeploy134StatusUI() {
+      const res = await fetch('/api/v1/realtime-ops-133/deployment?role=ADMIN');
+      f128Log('DEPLOY_STATUS_134', await res.json());
+    }
+
+    async function loadDeploy134MatrixUI() {
+      const res = await fetch('/api/v1/realtime-ops-133/deployment/hosting-matrix?role=ADMIN');
+      f128Log('HOSTING_MATRIX_134', await res.json());
     }
 
     async function loadInfraStreamingOverviewUI() {

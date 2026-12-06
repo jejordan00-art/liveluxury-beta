@@ -397,3 +397,9 @@
 - Agregados controles `#f133-btn-health`, `#f133-btn-sim10` y `#f133-btn-unsafe-403` en `platform_showcase.html` + `index.html` (`0` diferencias binarias).
 - Verificado con 1,806 pruebas totales (1,801 Node.js en 147 suites incluyendo `2/2` unit y `264/264` HTTP en `main.test.ts` + 5 Python IA), `check_html_js.cjs`, `audit_fase_119_ui.py` (`131` vistas, `832` handlers, `0` faltantes), `seo-vuln-smoke-stress.test.ts` (`4/4`) y E2E navegador (`1440x900` y `390x844`, `0` errores, `0` overflow).
 - Mantenidos `broadcastEnabled=false`, máx `1920x1080`, `realMoneyEnabled=false` y `NOT READY FOR COMMERCIAL PRODUCTION (BLOCKED)`. Detenido antes de Fase 134 según Regla 10.
+
+## D271: Fase 134 — External Deployment Verification, Network Security & Public Beta Access Center 115.0
+- Extendido `RealtimeOpsRecovery133Engine` (`apps/api/src/realtime-ops-133/realtime-ops-133-engine.ts`) y `/api/v1/realtime-ops-133/deployment*` (`apps/api/src/main.ts`) con estado de despliegue (`LOCAL_STAGING_ONLY`, `configuredUrl: null`, `services.streaming: BLOCKED`), guardia HTTPS (`422` ante `http://` o `localhost`), seguridad de red y matriz honesta de hosting gratuito (`noUnlimitedFreeHosting: true`, `NO_PAID_RESOURCES_ACTIVATED`).
+- Agregados controles `#f134-btn-deploy-status` y `#f134-btn-hosting-matrix` en `platform_showcase.html` + `index.html` (`0` diferencias binarias).
+- Verificado con 1,808 pruebas totales (1,803 Node.js en 147 suites incluyendo `3/3` unit y `265/265` HTTP en `main.test.ts` + 5 Python IA), `check_html_js.cjs`, `audit_fase_119_ui.py` (`131` vistas, `834` handlers, `0` faltantes), `seo-vuln-smoke-stress.test.ts` (`4/4`) y E2E navegador (`1440x900` y `390x844`, `0` errores, `0` overflow).
+- Mantenidos `broadcastEnabled=false`, máx `1920x1080`, `realMoneyEnabled=false` y `NOT READY FOR COMMERCIAL PRODUCTION (BLOCKED)`. Detenido antes de Fase 135 según Regla 10.

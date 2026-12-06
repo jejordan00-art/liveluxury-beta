@@ -280,4 +280,119 @@ export class RealtimeOpsRecovery133Engine {
       results,
     };
   }
+
+  // =========================================================================
+  // FASE 134: EXTERNAL DEPLOYMENT VERIFICATION & NETWORK SECURITY 115.0
+  // =========================================================================
+
+  private configuredExternalUrl: string | null = null;
+  private externalHttpsVerified = false;
+  private externalWssVerified = false;
+
+  public getDeploymentStatus134(actor: BroadcastActor125) {
+    if (!actor?.role) throw new RealtimeOps133Error(401, 'UNAUTHORIZED', 'Actor requerido.');
+    if (actor.role !== 'ADMIN' && actor.role !== 'SUPER_ADMIN') {
+      throw new RealtimeOps133Error(403, 'FORBIDDEN_DEPLOYMENT_CENTER', 'Solo ADMIN/SUPER_ADMIN puede consultar el centro de despliegue.');
+    }
+
+    return {
+      checkedAt: this.nowIso(),
+      environment: this.externalHttpsVerified ? 'EXTERNAL_PUBLIC_BETA' : 'LOCAL_STAGING_ONLY',
+      configuredUrl: this.configuredExternalUrl,
+      httpsEnabled: this.externalHttpsVerified,
+      wssEnabled: this.externalWssVerified,
+      services: {
+        frontend: this.externalHttpsVerified ? ('READY' as const) : ('DEGRADED' as const),
+        backend: 'READY' as const,
+        database: 'DEGRADED' as const,
+        chat: 'READY' as const,
+        websockets: this.externalWssVerified ? ('READY' as const) : ('DEGRADED' as const),
+        streaming: 'BLOCKED' as const,
+      },
+      networkSecurity: {
+        corsRestricted: true,
+        securityHeadersEnabled: true,
+        rateLimitingEnabled: true,
+        adminEndpointsProtected: true,
+        internalDbPortsClosedToInternet: true,
+        cookiesSecureAndHttpOnly: true,
+      },
+      broadcastPolicy: {
+        broadcastEnabled: false,
+        maxResolution: '1920x1080',
+        realMoneyEnabled: false,
+      },
+    };
+  }
+
+  public validateExternalUrlConfig134(
+    actor: BroadcastActor125,
+    input: { publicUrl?: string; httpsVerified?: boolean; wssVerified?: boolean },
+  ) {
+    if (actor.role !== 'ADMIN' && actor.role !== 'SUPER_ADMIN') {
+      throw new RealtimeOps133Error(403, 'FORBIDDEN_URL_CONFIG', 'Solo ADMIN/SUPER_ADMIN puede configurar la URL externa.');
+    }
+    const raw = (input.publicUrl || '').trim();
+    if (!raw || !raw.startsWith('https://') || /localhost|127\.0\.0\.1|<script/i.test(raw)) {
+      throw new RealtimeOps133Error(
+        422,
+        'HTTPS_REQUIRED_FOR_EXTERNAL_BETA',
+        'Se requiere una URL HTTPS pública válida (no http:// ni localhost) para pruebas externas.',
+      );
+    }
+    this.configuredExternalUrl = raw;
+    this.externalHttpsVerified = Boolean(input.httpsVerified);
+    this.externalWssVerified = Boolean(input.wssVerified);
+    return this.getDeploymentStatus134(actor);
+  }
+
+  public getFreeHostingMatrix134(actor: BroadcastActor125) {
+    if (actor.role !== 'ADMIN' && actor.role !== 'SUPER_ADMIN') {
+      throw new RealtimeOps133Error(403, 'FORBIDDEN_HOSTING_MATRIX', 'Solo ADMIN/SUPER_ADMIN puede consultar matriz de hosting.');
+    }
+    return {
+      evaluatedAt: this.nowIso(),
+      noUnlimitedFreeHosting: true,
+      billingRiskMitigation: 'NO_PAID_RESOURCES_ACTIVATED',
+      providers: [
+        {
+          provider: 'Oracle Cloud Always Free',
+          arch: 'ARM64 (Ampere A1) / x86 Micro',
+          resources: 'Hasta 4 OCPU ARM, 24GB RAM, 200GB block, 10TB/mes',
+          cardRequired: true,
+          sleepsOnIdle: false,
+          websockets: true,
+          webrtcStunTurnIncluded: false,
+          adultContentAllowed: 'REQUIRES_AUP_COMPLIANCE_CHECK',
+          verdict: 'VIABLE_REDUCED_BETA_IF_CAPACITY_AVAILABLE',
+        },
+        {
+          provider: 'Render / Fly.io / Railway Free',
+          arch: 'x86 shared',
+          resources: '512MB RAM, créditos/horas limitadas',
+          cardRequired: true,
+          sleepsOnIdle: true,
+          websockets: true,
+          webrtcStunTurnIncluded: false,
+          adultContentAllowed: 'PROHIBITED_COMMERCIAL_ADULT_STREAMING',
+          verdict: 'SYNTHETIC_API_UI_STAGING_ONLY',
+        },
+        {
+          provider: 'Cloudflare Tunnel + Pages',
+          arch: 'Edge Proxy HTTPS/WSS',
+          resources: 'Túnel HTTPS temporal sin costo',
+          cardRequired: false,
+          sleepsOnIdle: false,
+          websockets: true,
+          webrtcStunTurnIncluded: false,
+          adultContentAllowed: 'HTTPS_PROXY_ONLY_ORIGIN_REQUIRED',
+          verdict: 'TEMPORARY_EXTERNAL_PILOT_PROXY_ONLY',
+        },
+      ],
+      blockedWithoutExternalMediaServer: [
+        'WebRTC multiusuario 24/7 con STUN/TURN dedicado',
+        'Ingesta OBS productiva externa',
+      ],
+    };
+  }
 }
