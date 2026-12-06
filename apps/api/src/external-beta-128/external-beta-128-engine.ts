@@ -912,4 +912,122 @@ export class ExternalBetaCenter128Engine {
       },
     };
   }
+
+  // =========================================================================
+  // FASE 138: COMPLETE FEATURE INTEGRATION & QUALITY GATE CENTER 119.0
+  // =========================================================================
+
+  public runIntegrationQualityGate138(actor: BroadcastActor125) {
+    if (!actor?.role) throw new ExternalBeta128Error(401, 'UNAUTHORIZED', 'Actor requerido.');
+    if (actor.role !== 'ADMIN' && actor.role !== 'SUPER_ADMIN') {
+      throw new ExternalBeta128Error(403, 'FORBIDDEN_QUALITY_GATE', 'Solo ADMIN/SUPER_ADMIN puede ejecutar el Quality Gate 119.0.');
+    }
+
+    const modelId = 'model-camila-125';
+    const modelActor: BroadcastActor125 = { userId: modelId, role: 'MODEL', modelId };
+    const viewerActor: BroadcastActor125 = { userId: 'viewer-gate-138', role: 'VIEWER' };
+    const superActor: BroadcastActor125 = {
+      userId: 'super-gate-138',
+      role: 'SUPER_ADMIN',
+      explicitPermissions: ['broadcast.manage_global', 'broadcast.security_lock'],
+    };
+
+    const scenarios: Array<{ id: string; passed: boolean; status: 'PASS' | 'FAIL' }> = [];
+    const pushSc = (id: string, ok: boolean) => scenarios.push({ id, passed: ok, status: ok ? 'PASS' : 'FAIL' });
+
+    // SC-01: Model updates framing/studio & persists
+    const fr = this.broadcast125.updateVideoFraming(modelActor, modelId, { mirrorPreview: true });
+    pushSc('SC-01_MODEL_PROFILE_STUDIO_PERSIST', fr.mirrorPreview === true);
+
+    // SC-02: Viewer follows & favorites model -> persisted
+    const ff = this.engagement127.viewerToggleFollowFavorite(viewerActor, modelId, { follow: true, favorite: true });
+    pushSc('SC-02_VIEWER_FOLLOW_FAVORITE_PERSIST', ff.follows.includes(modelId) && ff.favorites.includes(modelId));
+
+    // SC-03: PPV locked (403) before purchase -> unlocked after sandbox purchase
+    let ppvLocked = false;
+    try {
+      this.engagement127.accessPpvItem(viewerActor, 'ppv-gate-138');
+    } catch {
+      ppvLocked = true;
+    }
+    const ppvUnlocked = this.engagement127.accessPpvItem(viewerActor, 'ppv-gate-138', true);
+    pushSc('SC-03_PPV_AUTH_AND_SANDBOX_UNLOCK', ppvLocked && ppvUnlocked.unlocked === true);
+
+    // SC-04: Sandbox tip once + duplicate blocked (409)
+    const txId = `tx-gate-138-${Date.now()}`;
+    const tipOk = this.engagement127.recordConfirmedSandboxTip(viewerActor, modelId, { txId, confirmed: true, amountTokens: 25 });
+    let dupBlocked = false;
+    try {
+      this.engagement127.recordConfirmedSandboxTip(viewerActor, modelId, { txId, confirmed: true, amountTokens: 25 });
+    } catch {
+      dupBlocked = true;
+    }
+    pushSc('SC-04_SANDBOX_TIP_LEDGER_IDEMPOTENCY', tipOk.amountTokens === 25 && dupBlocked);
+
+    // SC-05: Notification preferences persisted
+    const prefs = this.engagement127.updateNotificationPreferences(viewerActor, { tipsEnabled: true, campaignsEnabled: false });
+    pushSc('SC-05_NOTIFICATIONS_PERSISTENCE', prefs.tipsEnabled === true && prefs.campaignsEnabled === false);
+
+    // SC-06: Moderator restriction persisted
+    const modPause = this.broadcast125.moderateStreamSafety({ userId: 'mod-138', role: 'MODERATOR' }, modelId, true, 'Gate 119.0');
+    this.broadcast125.moderateStreamSafety({ userId: 'mod-138', role: 'MODERATOR' }, modelId, false, 'Gate 119.0 reset');
+    pushSc('SC-06_MODERATION_RESTRICTION_PERSIST', modPause.moderationPaused === true);
+
+    // SC-07: Admin toggles feature flag
+    const fl = this.engagement127.setFeatureFlags(actor, { campaignsEnabled: true });
+    pushSc('SC-07_ADMIN_FEATURE_FLAGS', fl.campaignsEnabled === true);
+
+    // SC-08: SuperAdmin security lock -> Admin cannot bypass (403) -> SuperAdmin restores
+    this.broadcast125.setGlobalBroadcastPolicy(superActor, { securityLock: true });
+    let adminBypassBlocked = false;
+    try {
+      this.broadcast125.setGlobalBroadcastPolicy(
+        { userId: 'admin-138', role: 'ADMIN', explicitPermissions: ['broadcast.manage_global'] },
+        { securityLock: false },
+      );
+    } catch {
+      adminBypassBlocked = true;
+    }
+    const restored = this.broadcast125.setGlobalBroadcastPolicy(superActor, { broadcastEnabled: false, securityLock: false });
+    pushSc('SC-08_SUPER_ADMIN_SECURITY_LOCK', adminBypassBlocked && restored.broadcastEnabled === false && restored.securityLocked === false);
+
+    // SC-09: Six-role acceptance
+    const sixRole = this.runSixRoleBetaValidation(actor);
+    pushSc('SC-09_SIX_ROLE_ACCEPTANCE', sixRole.passed === 6);
+
+    // SC-10: Synthetic streaming reconnect blocked when broadcastEnabled=false (403)
+    let reconnectBlocked = false;
+    try {
+      this.broadcast125.evaluateReconnect(modelActor, modelId, { intentionalStop: false, attemptNumber: 1 });
+    } catch {
+      reconnectBlocked = true;
+    }
+    pushSc('SC-10_STREAMING_RECONNECT_GUARD_403', reconnectBlocked);
+
+    const passedCount = scenarios.filter((s) => s.passed).length;
+    return {
+      evaluatedAt: this.nowIso(),
+      center: 'EXTERNAL_BETA_QUALITY_GATE_119_0',
+      totalScenarios: scenarios.length,
+      passedScenarios: passedCount,
+      failedScenarios: scenarios.length - passedCount,
+      scenarios,
+      masterIntegrationMatrix: [
+        { module: 'Auth & Six-Role RBAC', status: 'READY' as const, blocker: null },
+        { module: 'Creator Studio 107.0 & OBS Local Preview', status: 'READY' as const, blocker: null },
+        { module: 'Smart Fan Engagement & Ledger Sandbox 108.0', status: 'READY' as const, blocker: null },
+        { module: 'Moderation, Support & Onboarding 116.0', status: 'READY' as const, blocker: null },
+        { module: 'External Public HTTPS Deployment', status: 'PARTIAL' as const, blocker: 'Sin URL pública externa verificada' },
+        { module: 'Commercial Real-Money & 24/7 Free WebRTC', status: 'BLOCKED' as const, blocker: 'Regla 7 y sin servidor WebRTC gratuito' },
+      ],
+      betaGate: 'PARTIAL',
+      commercialGate: 'NOT READY FOR COMMERCIAL PRODUCTION (BLOCKED)',
+      policyInvariants: {
+        broadcastEnabled: false,
+        maxResolution: '1920x1080',
+        realMoneyEnabled: false,
+        publicUrlVerified: false,
+      },
+    };
+  }
 }

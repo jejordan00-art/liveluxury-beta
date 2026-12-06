@@ -199,3 +199,22 @@ test('Fase 137: Functional button, form validation & 6-role user journey audit 1
   assert.equal(audit.policyInvariants.broadcastEnabled, false);
   assert.equal(audit.policyInvariants.realMoneyEnabled, false);
 });
+
+test('Fase 138: Complete 10-scenario integration & External Beta Quality Gate 119.0', () => {
+  const engine = ExternalBetaCenter128Engine.getInstance();
+
+  assert.throws(
+    () => engine.runIntegrationQualityGate138(viewerActor),
+    (err: unknown) => err instanceof ExternalBeta128Error && err.statusCode === 403,
+  );
+
+  const gate = engine.runIntegrationQualityGate138(adminActor);
+  assert.equal(gate.totalScenarios, 10);
+  assert.equal(gate.passedScenarios, 10);
+  assert.equal(gate.failedScenarios, 0);
+  assert.equal(gate.betaGate, 'PARTIAL');
+  assert.equal(gate.commercialGate, 'NOT READY FOR COMMERCIAL PRODUCTION (BLOCKED)');
+  assert.equal(gate.policyInvariants.broadcastEnabled, false);
+  assert.equal(gate.policyInvariants.realMoneyEnabled, false);
+  assert.equal(gate.policyInvariants.maxResolution, '1920x1080');
+});
