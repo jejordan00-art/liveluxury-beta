@@ -4236,6 +4236,36 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('Fase 131: External Pilot Control Center 112.0 HTTP', async () => {
+    const denyCamp = await fetch(`${baseUrl}/api/v1/external-beta-128/pilot/campaign`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'VIEWER', name: 'NoAuth' }),
+    });
+    assert.equal(denyCamp.status, 403);
+
+    const campRes = await fetch(`${baseUrl}/api/v1/external-beta-128/pilot/campaign`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'ADMIN', name: 'Piloto HTTP 112.0' }),
+    });
+    assert.equal(campRes.status, 201);
+    const campJson = await campRes.json();
+
+    const invRes = await fetch(`${baseUrl}/api/v1/external-beta-128/pilot/invite`, {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ role: 'ADMIN', campaignId: campJson.data.campaignId, roleTarget: 'VIEWER', ttlHours: 12 }),
+    });
+    assert.equal(invRes.status, 201);
+
+    const expRes = await fetch(`${baseUrl}/api/v1/external-beta-128/pilot/export?role=ADMIN`);
+    assert.equal(expRes.status, 200);
+    const expJson = await expRes.json();
+    assert.equal(expJson.data.piiIncluded, false);
+    assert.equal(expJson.data.publicUrlVerified, false);
+  });
+
   await t.test('Fase 130: Final Beta Stabilization, Usability Feedback & Go/No-Go 111.0 HTTP', async () => {
     const uBefore = await fetch(`${baseUrl}/api/v1/external-beta-128/usability?role=ADMIN`);
     assert.equal(uBefore.status, 200);

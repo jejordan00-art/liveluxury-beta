@@ -91,3 +91,32 @@ test('Fase 130: Honest usability metrics (no invented percentages), feedback sub
   assert.equal(go.realMoneyEnabled, false);
   assert.equal(go.maxResolution, '1920x1080');
 });
+
+test('Fase 131: Pilot campaigns, temp invites/revocation, RBAC 403, selective audit & PII-free summary export', () => {
+  const engine = ExternalBetaCenter128Engine.getInstance();
+
+  assert.throws(
+    () => engine.createPilotCampaign(viewerActor, { name: 'Piloto Prohibido' }),
+    (err: unknown) => err instanceof ExternalBeta128Error && err.statusCode === 403,
+  );
+
+  const camp = engine.createPilotCampaign(adminActor, { name: 'Piloto Externo 112.0', targetDate: '2026-12-15' });
+  assert.equal(camp.status, 'ACTIVE');
+
+  const inv = engine.issuePilotInvite(adminActor, { campaignId: camp.campaignId, role: 'VIEWER', ttlHours: 12 });
+  assert.equal(inv.status, 'ACTIVE');
+
+  const rev = engine.revokePilotInvite(adminActor, inv.inviteId);
+  assert.equal(rev.status, 'REVOKED');
+
+  const paused = engine.setPilotCampaignStatus(adminActor, camp.campaignId, 'PAUSED');
+  assert.equal(paused.status, 'PAUSED');
+
+  const closed = engine.setPilotCampaignStatus(adminActor, camp.campaignId, 'CLOSED');
+  assert.equal(closed.status, 'CLOSED');
+
+  const summary = engine.exportPilotSummary(adminActor);
+  assert.equal(summary.piiIncluded, false);
+  assert.equal(summary.publicUrlVerified, false);
+  assert.equal(summary.selectiveAudit.modules.length, 6);
+});

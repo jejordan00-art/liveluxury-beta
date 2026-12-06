@@ -31267,6 +31267,12 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
             <button id="f130-btn-gonogo" onclick="evaluateBeta130GoNoGoUI()" class="px-4 py-2 rounded-xl bg-[#F5BE62] hover:bg-amber-300 text-[#101827] text-xs font-bold cursor-pointer">
               🚦 Dictamen Go/No-Go 111.0
             </button>
+            <button id="f131-btn-campaign" onclick="createPilot131CampaignUI()" class="px-4 py-2 rounded-xl bg-[#8765E8] hover:bg-violet-500 text-[#F4F7FC] text-xs font-bold cursor-pointer">
+              🚀 Crear Campaña Piloto
+            </button>
+            <button id="f131-btn-export" onclick="exportPilot131SummaryUI()" class="px-4 py-2 rounded-xl bg-[#243149] hover:bg-slate-700 text-[#F4F7FC] text-xs font-bold cursor-pointer">
+              📤 Exportar Resumen
+            </button>
           </div>
         </div>
 
@@ -50379,6 +50385,20 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
         body: JSON.stringify({ role, devicePlatform, browser: navigator.userAgent.slice(0, 32), completedTask: true, easyToFind: true, improvementSuggestion }),
       });
       f128Log('BETA_FEEDBACK_130', await res.json());
+    }
+
+    async function createPilot131CampaignUI() {
+      const res = await fetch('/api/v1/external-beta-128/pilot/campaign', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ role: 'ADMIN', name: 'Piloto Externo 112.0' }),
+      });
+      f128Log('PILOT_CAMPAIGN_131', await res.json());
+    }
+
+    async function exportPilot131SummaryUI() {
+      const res = await fetch('/api/v1/external-beta-128/pilot/export?role=ADMIN');
+      f128Log('PILOT_EXPORT_131', await res.json());
     }
 
     async function loadInfraStreamingOverviewUI() {

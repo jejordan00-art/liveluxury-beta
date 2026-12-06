@@ -68,6 +68,21 @@ export class ExternalBetaCenter128Engine {
   private readonly participants = new Map<string, BetaParticipant128>();
   private readonly scenarioRuns: BetaScenarioResult128[] = [];
   private readonly issues = new Map<string, BetaIssue128>();
+  private readonly pilotCampaigns = new Map<string, {
+    campaignId: string;
+    name: string;
+    targetDate: string;
+    status: 'ACTIVE' | 'PAUSED' | 'CLOSED';
+    updatedAt: string;
+  }>();
+  private readonly pilotInvites = new Map<string, {
+    inviteId: string;
+    campaignId: string;
+    role: BroadcastRole125;
+    status: 'ACTIVE' | 'REVOKED';
+    expiresAt: string;
+  }>();
+  private readonly pilotAudit: Array<{ at: string; actorId: string; action: string; detail: string }> = [];
   private readonly feedbackEntries: Array<{
     feedbackId: string;
     role: BroadcastRole125;
@@ -446,6 +461,102 @@ export class ExternalBetaCenter128Engine {
       maxResolution: '1920x1080',
       realMoneyEnabled: false,
       reasons,
+    };
+  }
+
+  // =========================================================================
+  // FASE 131: EXTERNAL PILOT OPERATIONS & CONTINUOUS QUALITY CENTER 112.0
+  // =========================================================================
+
+  private assertPilotAdmin(actor: BroadcastActor125): void {
+    if (actor.role !== 'ADMIN' && actor.role !== 'SUPER_ADMIN') {
+      throw new ExternalBeta128Error(403, 'FORBIDDEN_PILOT_ADMIN', 'Solo ADMIN/SUPER_ADMIN puede gestionar campañas e invitaciones del piloto.');
+    }
+  }
+
+  public createPilotCampaign(actor: BroadcastActor125, input: { name: string; targetDate?: string }) {
+    this.assertPilotAdmin(actor);
+    const name = (input.name || '').trim();
+    if (!name) throw new ExternalBeta128Error(422, 'CAMPAIGN_NAME_REQUIRED', 'Nombre de campaña obligatorio.');
+    this.assertSafeText(name, 'campaign.name');
+    const campaign = {
+      campaignId: `pilot-${createHash('sha256').update(`${name}:${Date.now()}`).digest('hex').slice(0, 8)}`,
+      name,
+      targetDate: input.targetDate || new Date(Date.now() + 7 * 86400_000).toISOString().slice(0, 10),
+      status: 'ACTIVE' as const,
+      updatedAt: this.nowIso(),
+    };
+    this.pilotCampaigns.set(campaign.campaignId, campaign);
+    this.pilotAudit.unshift({ at: this.nowIso(), actorId: actor.userId, action: 'CREATE_PILOT_CAMPAIGN', detail: campaign.campaignId });
+    return campaign;
+  }
+
+  public setPilotCampaignStatus(actor: BroadcastActor125, campaignId: string, status: 'ACTIVE' | 'PAUSED' | 'CLOSED') {
+    this.assertPilotAdmin(actor);
+    const camp = this.pilotCampaigns.get(campaignId);
+    if (!camp) throw new ExternalBeta128Error(404, 'PILOT_CAMPAIGN_NOT_FOUND', 'Campaña piloto no encontrada.');
+    camp.status = status;
+    camp.updatedAt = this.nowIso();
+    this.pilotAudit.unshift({ at: this.nowIso(), actorId: actor.userId, action: `PILOT_${status}`, detail: campaignId });
+    return camp;
+  }
+
+  public issuePilotInvite(actor: BroadcastActor125, input: { campaignId: string; role: BroadcastRole125; ttlHours?: number }) {
+    this.assertPilotAdmin(actor);
+    const camp = this.pilotCampaigns.get(input.campaignId);
+    if (!camp || camp.status !== 'ACTIVE') {
+      throw new ExternalBeta128Error(409, 'PILOT_CAMPAIGN_NOT_ACTIVE', 'La campaña piloto debe estar ACTIVE para emitir invitaciones.');
+    }
+    const ttlMs = Math.max(1, Math.min(72, input.ttlHours ?? 24)) * 3600_000;
+    const invite = {
+      inviteId: `inv-${createHash('sha256').update(`${input.campaignId}:${input.role}:${Date.now()}`).digest('hex').slice(0, 10)}`,
+      campaignId: input.campaignId,
+      role: input.role,
+      status: 'ACTIVE' as const,
+      expiresAt: new Date(Date.now() + ttlMs).toISOString(),
+    };
+    this.pilotInvites.set(invite.inviteId, invite);
+    this.pilotAudit.unshift({ at: this.nowIso(), actorId: actor.userId, action: 'ISSUE_PILOT_INVITE', detail: `${invite.inviteId}:${invite.role}` });
+    return invite;
+  }
+
+  public revokePilotInvite(actor: BroadcastActor125, inviteId: string) {
+    this.assertPilotAdmin(actor);
+    const inv = this.pilotInvites.get(inviteId);
+    if (!inv) throw new ExternalBeta128Error(404, 'INVITE_NOT_FOUND', 'Invitación no encontrada.');
+    inv.status = 'REVOKED';
+    this.pilotAudit.unshift({ at: this.nowIso(), actorId: actor.userId, action: 'REVOKE_PILOT_INVITE', detail: inviteId });
+    return inv;
+  }
+
+  public getSelectiveAuditStatus131(actor: BroadcastActor125) {
+    if (!actor?.role) throw new ExternalBeta128Error(401, 'UNAUTHORIZED', 'Actor requerido.');
+    return {
+      auditedAt: this.nowIso(),
+      modules: [
+        { module: 'Auth & Six-Role RBAC', status: 'READY' as const },
+        { module: 'Creator Studio 107.0 & OBS Local Preview', status: 'READY' as const },
+        { module: 'Smart Fan Engagement & Ledger Sandbox 108.0', status: 'READY' as const },
+        { module: 'External Pilot Control Center 112.0', status: 'READY' as const },
+        { module: 'External Public HTTPS Hosting', status: 'PARTIAL' as const },
+        { module: 'Commercial Real-Money Payments & 24/7 Free WebRTC', status: 'BLOCKED' as const },
+      ],
+    };
+  }
+
+  public exportPilotSummary(actor: BroadcastActor125) {
+    this.assertPilotAdmin(actor);
+    return {
+      exportedAt: this.nowIso(),
+      piiIncluded: false,
+      publicUrlVerified: false,
+      campaigns: Array.from(this.pilotCampaigns.values()),
+      activeInvites: Array.from(this.pilotInvites.values()).filter((i) => i.status === 'ACTIVE').length,
+      revokedInvites: Array.from(this.pilotInvites.values()).filter((i) => i.status === 'REVOKED').length,
+      usability: this.getBetaUsabilityMetrics(actor),
+      goNoGo: this.evaluateBetaGoNoGo(actor),
+      selectiveAudit: this.getSelectiveAuditStatus131(actor),
+      recentAudit: this.pilotAudit.slice(0, 20),
     };
   }
 }

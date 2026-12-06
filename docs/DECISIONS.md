@@ -378,3 +378,9 @@
 - Agregados controles `#f130-fb-suggestion`, `#f130-btn-feedback` y `#f130-btn-gonogo` en `platform_showcase.html` + `index.html` (`0` diferencias binarias).
 - Verificado con 1,799 pruebas totales (1,794 Node.js en 147 suites incluyendo `2/2` unit y `261/261` HTTP en `main.test.ts` + 5 Python IA), `check_html_js.cjs`, `audit_fase_119_ui.py` (`131` vistas, `825` handlers, `0` faltantes), `seo-vuln-smoke-stress.test.ts` (`4/4`) y E2E navegador (`1440x900` y `390x844`, `0` errores, `0` overflow).
 - Dictamen oficial: Beta `PARTIALLY READY` (sin URL pública externa verificada) | Producción Comercial `NOT READY FOR COMMERCIAL PRODUCTION (BLOCKED)` (`broadcastEnabled=false`, máx `1920x1080`, `realMoneyEnabled=false`). Detenido antes de Fase 131 según Regla 10.
+
+## D268: Fase 131 — External Pilot Operations, Real User Testing & Continuous Quality Center 112.0
+- Extendido `ExternalBetaCenter128Engine` (`apps/api/src/external-beta-128/external-beta-128-engine.ts`) y `/api/v1/external-beta-128/pilot/*` (`apps/api/src/main.ts`) con gestión de campañas (`ACTIVE`/`PAUSED`/`CLOSED`), emisión y revocación de invitaciones temporales (`403` fuera de `ADMIN`/`SUPER_ADMIN`), auditoría selectiva (`READY`/`PARTIAL`/`BLOCKED`) y exportación sin PII (`piiIncluded: false`, `publicUrlVerified: false`).
+- Agregados controles `#f131-btn-campaign` y `#f131-btn-export` en `platform_showcase.html` + `index.html` (`0` diferencias binarias).
+- Verificado con 1,801 pruebas totales (1,796 Node.js en 147 suites incluyendo `3/3` unit y `262/262` HTTP en `main.test.ts` + 5 Python IA), `check_html_js.cjs`, `audit_fase_119_ui.py` (`131` vistas, `827` handlers, `0` faltantes), `seo-vuln-smoke-stress.test.ts` (`4/4`) y E2E navegador (`1440x900` y `390x844`, `0` errores, `0` overflow).
+- Mantenidos `broadcastEnabled=false`, máx `1920x1080`, `realMoneyEnabled=false` y `NOT READY FOR COMMERCIAL PRODUCTION (BLOCKED)`. Detenido antes de Fase 132 según Regla 10.
