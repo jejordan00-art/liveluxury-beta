@@ -4,7 +4,7 @@ COPY package.json tsconfig.json index.html platform_showcase.html ./
 COPY src ./src
 COPY apps/api ./apps/api
 COPY packages ./packages
-ENV NODE_ENV=production
+ENV NODE_ENV=staging
 ENV HOST=0.0.0.0
 ENV PORT=8080
 ENV REAL_PAYMENTS_ENABLED=false

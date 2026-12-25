@@ -6,7 +6,7 @@ services:
     healthCheckPath: /health
     envVars:
       - key: NODE_ENV
-        value: production
+        value: staging
       - key: HOST
         value: 0.0.0.0
       - key: REAL_PAYMENTS_ENABLED
@@ -20,4 +20,6 @@ services:
       - key: RATE_LIMIT_MAX_PER_MIN
         value: "300"
       - key: APP_SECRET
+        generateValue: true
+      - key: JWT_SECRET
         generateValue: true

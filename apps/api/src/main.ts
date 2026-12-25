@@ -288,7 +288,7 @@ export async function bootstrap(customPort?: number) {
   const listenHost = process.env.HOST || '127.0.0.1';
   // 1. Instanciación de motores y controladores
   const healthService = new HealthService();
-  const authService = new AuthService();
+  const authService = new AuthService(process.env.JWT_SECRET || process.env.APP_SECRET);
   const authController = new AuthController(authService);
   const creatorsEngine = new CreatorsEngine();
   const creatorsController = new CreatorsController(creatorsEngine);
