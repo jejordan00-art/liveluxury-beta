@@ -1,7 +1,7 @@
 {
   "appId": "com.liveluxury.beta",
   "appName": "LiveLuxury Beta",
-  "webDir": ".",
+  "webDir": "www",
   "bundledWebRuntime": false,
   "server": {
     "androidScheme": "https",
