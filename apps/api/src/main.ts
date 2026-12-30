@@ -606,7 +606,7 @@ export async function bootstrap(customPort?: number) {
       if (pathname === '/api/v1/payments/webhook' && req.method === 'POST') {
         const body = await readJsonBody();
         const signature = (req.headers['x-signature-hmac-sha256'] as string) || '';
-        const result = paymentsController.handleWebhook(body, signature);
+        const result = paymentsController.handleProcessWebhook(body, signature);
         sendJson(result.status, result.body);
         return;
       }
@@ -12093,8 +12093,26 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           if (pathname === '/api/v1/media-vault/wallet/sandbox-credit' && req.method === 'POST') {
+            if (process.env.NODE_ENV === 'production') {
+              sendJson(403, { status: 'error', code: 'SANDBOX_DISABLED_IN_PROD', message: 'Créditos sandbox deshabilitados en producción.' });
+              return;
+            }
+            if (strictAuth && !session) {
+              sendJson(401, { status: 'error', code: 'UNAUTHORIZED', message: 'Autenticación requerida para recargar créditos sandbox.' });
+              return;
+            }
             const body = await readJsonBody();
-            sendJson(200, { status: 'ok', data: mediaVaultEngine.creditSandboxTokens(body.buyerId || 'UI-VIEWER', Number(body.tokens || 500)) });
+            const targetBuyerId = session ? (body.buyerId && (session.role === 'ADMIN' || session.role === 'SUPER_ADMIN') ? String(body.buyerId) : session.userId) : String(body.buyerId || 'UI-VIEWER');
+            if (session && body.buyerId && String(body.buyerId) !== session.userId && session.role !== 'ADMIN' && session.role !== 'SUPER_ADMIN') {
+              sendJson(403, { status: 'error', code: 'FORBIDDEN', message: 'No puedes acreditar saldo a otra cuenta.' });
+              return;
+            }
+            const tokens = Number(body.tokens ?? 500);
+            if (!Number.isInteger(tokens) || tokens <= 0 || tokens > 10000) {
+              sendJson(400, { status: 'error', code: 'INVALID_AMOUNT', message: 'El monto sandbox debe ser un entero entre 1 y 10000.' });
+              return;
+            }
+            sendJson(200, { status: 'ok', data: mediaVaultEngine.creditSandboxTokens(targetBuyerId, tokens) });
             return;
           }
           if (pathname === '/api/v1/media-vault/ppv/purchase' && req.method === 'POST') {
@@ -12108,7 +12126,16 @@ export async function bootstrap(customPort?: number) {
             return;
           }
           if (pathname === '/api/v1/media-vault/purchased-library' && req.method === 'GET') {
-            const buyerId = urlObj.searchParams.get('buyerId') || 'UI-VIEWER';
+            if (strictAuth && !session) {
+              sendJson(401, { status: 'error', code: 'UNAUTHORIZED', message: 'Autenticación requerida para consultar tu biblioteca PPV.' });
+              return;
+            }
+            const qBuyerId = urlObj.searchParams.get('buyerId');
+            if (session && qBuyerId && qBuyerId !== session.userId && session.role !== 'ADMIN' && session.role !== 'SUPER_ADMIN') {
+              sendJson(403, { status: 'error', code: 'FORBIDDEN', message: 'No puedes consultar compras PPV de otro usuario.' });
+              return;
+            }
+            const buyerId = session?.userId || qBuyerId || 'UI-VIEWER';
             sendJson(200, { status: 'ok', data: mediaVaultEngine.getPurchasedLibrary(actorFromReq(), buyerId) });
             return;
           }

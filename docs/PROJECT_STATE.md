@@ -1384,3 +1384,9 @@ Pruebas ejecutadas:
   (2) Se corrigieron dos bugs reales detectados en Smoke/Fallas (`StreamingEngine.listActiveRooms()` en `apps/api/src/streaming/streaming-engine.ts` corrigiendo `GET /api/v1/streaming/rooms` de `500` a `200`, y captura `SyntaxError`/`INVALID_JSON` devolviendo `400` en `apps/api/src/main.ts`);
   (3) Se optimizó el servido estático con caché en memoria (`staticFileCache` + `Cache-Control: public, max-age=60`) bajando `p95` HTML de `929.89 ms` a `770.20 ms` (`-17.2%`) y se ajustó `backlog=2048` + `keepAliveTimeout=65000` bajando caídas a `500 VUs` en lectura de `24.2%` a `6.6%` (`0%` en `10..250 VUs` y `0%` en `10..500 VUs` para `/ledger/balance`);
   (4) Documentado en `PERF_LOAD_STRESS_REPORT.md` y validado con `npm test` (`1841/1841` en 147 suites).
+
+- **Auditoría Financiera Integral (D290):**
+  (1) Se corrigió `POST /api/v1/payments/webhook` en `apps/api/src/main.ts` (`handleWebhook` -> `handleProcessWebhook`, evitando `500` y validando firma HMAC-SHA256);
+  (2) Se cerraron brechas en `/api/v1/media-vault/wallet/sandbox-credit` (bloqueo en `production`, `401` sin sesión en `strictAuth`, `403` ante `buyerId` ajeno y validación entera `1..10000`) y `/api/v1/media-vault/purchased-library` (`401`/`403` anti-IDOR);
+  (3) Se creó `apps/api/src/ledger/financial-audit.test.ts` verificando `20` propinas concurrentes sin saldo negativo, idempotencia `5x` y rechazo de webhook falso;
+  (4) Documentado en `FINANCIAL_AUDIT_REPORT.md` y validado con `29/29` financieras y `npm test` (`1844/1844` en 147 suites).
