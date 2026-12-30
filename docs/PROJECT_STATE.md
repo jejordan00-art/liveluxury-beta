@@ -1390,3 +1390,9 @@ Pruebas ejecutadas:
   (2) Se cerraron brechas en `/api/v1/media-vault/wallet/sandbox-credit` (bloqueo en `production`, `401` sin sesión en `strictAuth`, `403` ante `buyerId` ajeno y validación entera `1..10000`) y `/api/v1/media-vault/purchased-library` (`401`/`403` anti-IDOR);
   (3) Se creó `apps/api/src/ledger/financial-audit.test.ts` verificando `20` propinas concurrentes sin saldo negativo, idempotencia `5x` y rechazo de webhook falso;
   (4) Documentado en `FINANCIAL_AUDIT_REPORT.md` y validado con `29/29` financieras y `npm test` (`1844/1844` en 147 suites).
+
+- **Auditoría Completa de Streaming, Salas, Modelos, Espectadores y Chat (D291):**
+  (1) Se endureció el handshake WebSocket `/ws/chat-ops` en `apps/api/src/main.ts` validando `platform_session`/`Bearer` (`401` sin sesión bajo `strictAuth`) y bloqueando suplantación por query `?userId=`/`?role=`;
+  (2) Se protegieron `/api/v1/chat/moderation` (`401` sin sesión, `403` para `VIEWER`, habilitando `MODEL`/`MODERATOR`/`ADMIN`/`SUPER_ADMIN` desde `session.role`) y `/api/v1/chat/message`;
+  (3) Se ajustó `StreamingEngine.listActiveRooms()` para listar únicamente salas `ACTIVE` públicas (`!isPrivate`);
+  (4) Se creó `apps/api/src/streaming/streaming-chat-privacy.test.ts` (`14/14` streaming/chat) y se documentó en `STREAMING_CHAT_AUDIT_REPORT.md`, pasando `npm test` (`1848/1848` en 147 suites).

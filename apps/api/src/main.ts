@@ -1195,13 +1195,18 @@ export async function bootstrap(customPort?: number) {
       // 20. Chat en Tiempo Real, Moderación, Propinas e Insignias (Paso 4)
       // -------------------------------------------------------------
       if (pathname === '/api/v1/chat/message' && req.method === 'POST') {
+        const strictAuth = process.env.NODE_ENV === 'production' || process.env.ENFORCE_STRICT_SESSION_AUTH === 'true';
+        if (strictAuth && !session) {
+          sendJson(401, { status: 'error', code: 'UNAUTHORIZED', message: 'Inicie sesión para enviar mensajes en el chat.' });
+          return;
+        }
         const body = await readJsonBody();
         const clientIp = req.socket.remoteAddress || '127.0.0.1';
         const result = unifiedRealtimeChatEngine.postMessage({
           roomId: body.roomId || 'room_default',
           senderUserId: session?.userId || body.senderUserId || 'usr_anonymous',
           senderDisplayName: session?.email?.split('@')[0] || body.senderDisplayName || 'Espectador',
-          role: session?.role || body.role || 'VIEWER',
+          role: session?.role || (strictAuth ? 'VIEWER' : body.role) || 'VIEWER',
           channel: body.channel,
           recipientUserId: body.recipientUserId,
           text: body.text || '',
@@ -1215,8 +1220,15 @@ export async function bootstrap(customPort?: number) {
       }
 
       if (pathname === '/api/v1/chat/moderation' && req.method === 'POST') {
+        const strictAuth = process.env.NODE_ENV === 'production' || process.env.ENFORCE_STRICT_SESSION_AUTH === 'true';
+        if (strictAuth && !session) {
+          sendJson(401, { status: 'error', code: 'UNAUTHORIZED', message: 'Autenticación requerida para moderar chat.' });
+          return;
+        }
         const body = await readJsonBody();
-        const isModOrAdmin = session ? ['MODEL', 'ADMIN'].includes(session.role) : !!body.isModelOrAdmin;
+        const isModOrAdmin = session
+          ? ['MODEL', 'MODERATOR', 'ADMIN', 'SUPER_ADMIN'].includes(session.role)
+          : (strictAuth ? false : !!body.isModelOrAdmin);
         const result = unifiedRealtimeChatEngine.executeModeration({
           roomId: body.roomId || 'room_default',
           moderatorUserId: session?.userId || body.moderatorUserId || 'mod_default',
@@ -13715,8 +13727,27 @@ export async function bootstrap(customPort?: number) {
         socket.destroy();
         return;
       }
-      const userId = urlObj.searchParams.get('userId') || '';
-      const role = (urlObj.searchParams.get('role') || 'ANONYMOUS') as any;
+      const strictAuth = process.env.NODE_ENV === 'production' || process.env.ENFORCE_STRICT_SESSION_AUTH === 'true';
+      let wsSession: AuthSessionPayload | undefined;
+      const wsAuth = req.headers.authorization;
+      let wsToken = '';
+      if (wsAuth && wsAuth.startsWith('Bearer ')) {
+        wsToken = wsAuth.slice(7).trim();
+      } else if (req.headers.cookie) {
+        const cm = req.headers.cookie.match(/(?:^|;\s*)platform_session=([^;]+)/);
+        if (cm && cm[1]) wsToken = decodeURIComponent(cm[1]);
+      }
+      if (wsToken) {
+        const verified = authService.verifySessionToken(wsToken);
+        if (verified.valid && verified.payload) wsSession = verified.payload;
+      }
+      if (strictAuth && !wsSession) {
+        socket.write('HTTP/1.1 401 Unauthorized\r\n\r\n');
+        socket.destroy();
+        return;
+      }
+      const userId = wsSession?.userId || urlObj.searchParams.get('userId') || '';
+      const role = (wsSession?.role || (strictAuth ? 'ANONYMOUS' : urlObj.searchParams.get('role')) || 'ANONYMOUS') as any;
       const channelId = urlObj.searchParams.get('channelId') || 'pub-room-valeria';
       const studioId = urlObj.searchParams.get('studioId') || undefined;
       if (!userId || role === 'ANONYMOUS') {

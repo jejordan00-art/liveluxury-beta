@@ -61,7 +61,7 @@ export class StreamingEngine {
   }
 
   public listActiveRooms(): LiveRoomRecord[] {
-    return Array.from(this.rooms.values()).filter((r) => r.status !== 'ENDED');
+    return Array.from(this.rooms.values()).filter((r) => r.status === 'ACTIVE' && !(r as any).isPrivate);
   }
 
   /**
