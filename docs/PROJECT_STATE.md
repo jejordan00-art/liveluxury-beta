@@ -1433,3 +1433,8 @@ Pruebas ejecutadas:
   (1) Inventario real de integraciones (`AiServiceClient`, `ConditionalPaymentsEngine`, `SumsubVeriffAdapter`, `AdultPaymentGatewaysEngine`, LiveKit/OBS, SMTP y PostgreSQL/Redis) diferenciando módulos activos/sandbox de bloqueadores externos;
   (2) Se endurecieron `AiServiceClient` (`apps/api/src/ai/ai-service-client.ts`) y `SumsubVeriffAdapter` (`apps/api/src/compliance/sumsub-adapter.ts`) leyendo `INTERNAL_AI_API_KEY`, `AI_SERVICE_URL` y `SUMSUB_WEBHOOK_SECRET` y rechazando claves de respaldo cuando `NODE_ENV=production`;
   (3) Se añadió prueba de rechazo en `apps/api/src/ai/ai-service-client.test.ts`, se entregó `EXTERNAL_INTEGRATIONS_AUDIT_REPORT.md` y se validó con `38/38` focalizadas y `npm test` (`1852/1852` en 147 suites).
+
+- **Auditoría Final, QA Integral y Certificación Interna (D299):**
+  (1) Se consolidaron las 12 auditorías previas con regresión fresca (`npm test`: `1852/1852` en `147` suites, Python AI `5/5`, UI `131` vistas / `852` onclicks / `1,711` botones / `0` diferencias);
+  (2) Se generaron los 13 entregables obligatorios en `AUDITORIA_FINAL_LIVELUXURY/` (`01_RESUMEN_EJECUTIVO.md` a `13_DECISION_SALIDA_PRODUCCION.md`, incluyendo `10_MATRIZ_DE_PRUEBAS.csv`);
+  (3) Dictamen oficial emitido: **APROBADO CON OBSERVACIONES para Staging / Beta Controlada** (`ENFORCE_STRICT_SESSION_AUTH=true`, `PAYMENT_MODE=sandbox`, `BROADCAST_ENABLED=false`) y **NO LISTA PARA PRODUCCIÓN** por bloqueadores externos (`PROD-01..03`, PostgreSQL/Redis, SMTP y auditoría GCP live).

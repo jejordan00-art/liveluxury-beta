@@ -1,0 +1,13 @@
+id,area,prueba,resultado,estado,evidencia
+CERT-01,Regresion Node.js,npm test tras ultima edicion (147 suites),1852 pass / 0 fail / 0 skipped (26.62s),APROBADO,npm test
+CERT-02,Python AI Service,unittest apps/ai-service/tests/test_api.py,5 pass / 0 fail (0.742s),APROBADO,apps/ai-service/tests/test_api.py
+CERT-03,UI Sintaxis y Controles,check_html_js.cjs + audit_fase_137_controls.py + fc /b,131 vistas / 852 onclicks / 1711 botones / 0 diffs,APROBADO,scripts/audit_fase_137_controls.py
+CERT-04,6 Roles & Inbox/BOLA,auth-controller + auth-http-security + studios-controller,6 roles autenticables + 401/403 cross-role/BOLA/email enmascarado,APROBADO,apps/api/src/auth/auth-http-security.test.ts
+CERT-05,Finanzas & Concurrencia,financial-audit + ledger + payments + studios,29/29 pass; 20 propinas simultaneas saldo=0 sin doble gasto,APROBADO,apps/api/src/ledger/financial-audit.test.ts
+CERT-06,Streaming/WS/Chat,streaming-chat-privacy + streaming-controller/engine,14/14 pass; WS /ws/chat-ops 101/401 y moderacion 401/403,APROBADO,apps/api/src/streaming/streaming-chat-privacy.test.ts
+CERT-07,Load & Stress HTTP,scripts/perf_load_stress_runner.mjs (10..500 VUs),0% error 10..250 VUs lectura (p95 198ms) y 10..500 VUs ledger (p95 237ms),APROBADO CON OBSERVACIONES,PERF_LOAD_STRESS_RESULTS.json
+CERT-08,E2E Browser 6 Resoluciones y 6 Roles,Browser 127.0.0.1:8084 (1920x1080 a 360x800),0 errores JS / 0 overflow / menus dinamicos por rol,APROBADO,browser_evidence/e99fccd8/final_step_55.png
+CERT-09,DB Schema & Migracion 001,postgres-repository.test.ts + cobertura --experimental-test-coverage,22/22 pass (78.11% lineas) + migracion 001 reversible,APROBADO CON OBSERVACIONES,packages/database/migrations/001_roles_indexes_rls.sql
+CERT-10,GCP Cloud Run & Backup Restore,Inspeccion gcloud/Cloud SQL/Secret Manager,gcloud/docker CLI ausentes en estacion local,BLOQUEADO,INFRASTRUCTURE_DEVOPS_REPORT.md
+CERT-11,SMTP & Entregabilidad Email,Envio real Gmail/Outlook + SPF/DKIM/DMARC,Sin proveedor SMTP ni plantillas HTML implementadas,PENDIENTE,EMAIL_NOTIFICATIONS_AUDIT_REPORT.md
+CERT-12,WebRTC SFU Media & Soak 60m,LiveKit SFU 1080p en vivo + Soak 15-60m + ZAP/Semgrep/Lighthouse,Sin cluster SFU externo ni escaneres locales instalados,BLOQUEADO,PERF_LOAD_STRESS_REPORT.md
