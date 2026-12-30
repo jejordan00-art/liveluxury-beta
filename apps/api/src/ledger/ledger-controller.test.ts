@@ -190,4 +190,25 @@ describe('Fase 14.B - Controlador HTTP de billetera y transacciones TEST', () =>
     );
     assert.equal(doubleRev.status, 409);
   });
+
+  it('rechaza sesiones no autenticadas (401), edad no verificada (403) y parámetros inválidos (400/404) en todos los endpoints', () => {
+    const controller = new LedgerController();
+
+    assert.equal(controller.handleFaucet(undefined, 100, 'idem_no_auth').status, 401);
+    assert.equal(controller.handleFaucet(mockUnverifiedSession, 100, 'idem_no_age').status, 403);
+    assert.equal(controller.handleFaucet(mockViewerSession, 10.5, 'idem_float').status, 400);
+
+    assert.equal(controller.handleTip(undefined, 'creator_camila', 10, 'room_1', 'idem_tip_no_auth').status, 401);
+    assert.equal(controller.handleTip(mockUnverifiedSession, 'creator_camila', 10, 'room_1', 'idem_tip_no_age').status, 403);
+    assert.equal(controller.handleTip(mockViewerSession, '', 10, 'room_1', 'idem_tip_no_recipient').status, 400);
+    assert.equal(controller.handleTip(mockViewerSession, 'creator_camila', 10.5, 'room_1', 'idem_tip_float').status, 400);
+    assert.equal(controller.handleTip(mockViewerSession, 'creator_camila', 10, 'room_1', '').status, 400);
+
+    assert.equal(controller.handleGetTransactions(undefined).status, 401);
+    assert.equal(controller.handleGetTransactions(mockUnverifiedSession).status, 403);
+
+    assert.equal(controller.handleReversal(undefined, 'tx_1', 'motivo', 'idem_rev_no_auth').status, 401);
+    assert.equal(controller.handleReversal(mockAdminSession, '', 'motivo', 'idem_rev_missing_tx').status, 400);
+    assert.equal(controller.handleReversal(mockAdminSession, 'tx_nonexistent', 'motivo', 'idem_rev_404').status, 404);
+  });
 });

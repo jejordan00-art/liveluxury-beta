@@ -1438,3 +1438,9 @@ Pruebas ejecutadas:
   (1) Se consolidaron las 12 auditorías previas con regresión fresca (`npm test`: `1852/1852` en `147` suites, Python AI `5/5`, UI `131` vistas / `852` onclicks / `1,711` botones / `0` diferencias);
   (2) Se generaron los 13 entregables obligatorios en `AUDITORIA_FINAL_LIVELUXURY/` (`01_RESUMEN_EJECUTIVO.md` a `13_DECISION_SALIDA_PRODUCCION.md`, incluyendo `10_MATRIZ_DE_PRUEBAS.csv`);
   (3) Dictamen oficial emitido: **APROBADO CON OBSERVACIONES para Staging / Beta Controlada** (`ENFORCE_STRICT_SESSION_AUTH=true`, `PAYMENT_MODE=sandbox`, `BROADCAST_ENABLED=false`) y **NO LISTA PARA PRODUCCIÓN** por bloqueadores externos (`PROD-01..03`, PostgreSQL/Redis, SMTP y auditoría GCP live).
+
+- **Plan Maestro de Remediación, Implementación y Preparación para Producción (D300):**
+  (1) Se implementó la capa desacoplada de correos transaccionales (`apps/api/src/notifications/email-transport.ts`, `email-transport.test.ts`: `2/2` aprobadas) con `EmailProviderAdapter`, `NoopSandboxEmailAdapter`, deduplicación por `eventId`, escape HTML y matriz `TEMPLATE_ALLOWED_ROLES`;
+  (2) Se añadieron gates Semgrep SAST (`p/security-audit`) y Trivy FS (`CRITICAL,HIGH`) a `.github/workflows/ci-release-pipeline.yml`;
+  (3) Se cerró la brecha de mayoría de edad (`403 AGE_VERIFICATION_REQUIRED`) en `LedgerController.handleGetTransactions` (`apps/api/src/ledger/ledger-controller.ts`) y se añadieron pruebas límite en `ledger-controller.test.ts`, elevando la cobertura medida de Auth/Ledger/DB a **88.37% líneas** (`34/34` pruebas focalizadas);
+  (4) Se generaron los 14 entregables en `PRODUCTION_READINESS_LIVELUXURY/` (`01_PLAN_MAESTRO.md` a `14_ESTADO_DE_PRODUCCION.md`), manteniendo **APROBADO CON OBSERVACIONES para Beta Privada** y **NO LISTA PARA PRODUCCIÓN** hasta resolver los 5 bloqueadores externos (`PROD-01..03`, Cloud SQL/Memorystore, GCP/SMTP live), validado con `npm test` (**1855/1855** en `148` suites) y Python AI (**5/5**).

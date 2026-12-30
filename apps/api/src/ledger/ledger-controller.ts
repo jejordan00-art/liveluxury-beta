@@ -281,6 +281,19 @@ export class LedgerController {
       };
     }
 
+    if (!session.isAgeVerified) {
+      return {
+        status: 403,
+        body: {
+          success: false,
+          error: {
+            code: 'AGE_VERIFICATION_REQUIRED',
+            message: 'Verificación de mayoría de edad obligatoria.',
+          },
+        },
+      };
+    }
+
     // Administradores ven auditoría completa; usuarios regulares solo sus transacciones
     const filterUserId = session.role === 'ADMIN' ? undefined : session.userId;
     const history = this.engine.getTransactionHistory(filterUserId);

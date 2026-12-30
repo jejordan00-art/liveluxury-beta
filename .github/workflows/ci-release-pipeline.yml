@@ -36,6 +36,21 @@ jobs:
       - name: Run Python AI service unit tests
         run: python -m unittest discover -s apps/ai-service/tests
 
+      - name: Security SAST Scan (Semgrep)
+        uses: semgrep/semgrep-action@v1
+        continue-on-error: false
+        with:
+          config: p/security-audit
+
+      - name: Filesystem & Container Config Vulnerability Scan (Trivy)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: fs
+          scan-ref: .
+          severity: CRITICAL,HIGH
+          exit-code: '1'
+          ignore-unfixed: true
+
       - name: Generate immutable release archive & SHA-256 checksum
         run: |
           COMMIT_SHA=$(git rev-parse --short HEAD)
