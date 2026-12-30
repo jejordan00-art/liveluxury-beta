@@ -1355,3 +1355,9 @@ Pruebas ejecutadas:
 - Node.js: `npm test` (`node --experimental-strip-types --test src/core/*.test.ts apps/**/*.test.ts packages/**/*.test.ts`) (1138 pass, 0 fail).
 - Python: `apps/ai-service/.venv/Scripts/python.exe -m unittest discover -s apps/ai-service/tests` (5 pass, 0 fail).
 - Total plataforma: **1,143 pruebas automatizadas aprobadas (100% de éxito, 0 regresiones)**.
+
+- **Auditoría Integral, Seguridad y Optimización Profesional (Fases 1–13 — D285):**
+  (1) Endurecimiento de autenticación en `apps/api/src/auth/auth-service.ts` y `auth-controller.ts` (bloqueo temporal por fuerza bruta tras 5 intentos fallidos por 15 min, lista `revokedTokens`, `getLoginAuditLog()` enmascarado sin secretos y flag `; Secure` en cookies para `staging`/`production`);
+  (2) Corrección crítica en `apps/api/src/main.ts` para extraer cookie `HttpOnly` `platform_session`, revocar token y limpiar `platform_session=` en `/api/v1/auth/logout`, y bloquear suplantación de rol (`?role=ADMIN` / `x-role`) en `parseActor128` cuando `NODE_ENV=production` o `ENFORCE_STRICT_SESSION_AUTH=true`;
+  (3) Limpieza honesta de badges en `platform_showcase.html` (`index.html`) reemplazando `18 U.S.C. § 2257 Verified` y `WebRTC E2EE & TLS 1.3` por `Age-Gate & KYC Sandbox` y `TLS 1.3 Transport Security`, y ocultamiento de `#platform-tool-container` hasta autenticar roles privilegiados;
+  (4) Nuevas pruebas `apps/api/src/auth/auth-http-security.test.ts` y ampliación de `auth-controller.test.ts`, entrega de `TECHNICAL_AUDIT_REPORT.md` y verificación total: `npm test` (`1834/1834` en 147 suites), Python AI (`5/5`), UI checks (`0` vistas/funciones faltantes) y E2E en navegador (`1440x900` y `390x844`, `0` errores consola, `0` overflow).

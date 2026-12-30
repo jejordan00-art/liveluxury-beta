@@ -66,4 +66,36 @@ test('Fase 9.B - Servicio y controlador de autenticación NestJS con cookies seg
     assert.match(logoutRes.clearCookieHeader, /platform_session=;/);
     assert.match(logoutRes.clearCookieHeader, /Max-Age=0/);
   });
+
+  await t.test('debe bloquear temporalmente tras 5 intentos fallidos y registrar auditoría sin secretos', () => {
+    const bruteService = new AuthService('test-secret-for-brute-force-9b!');
+    const targetEmail = 'viewer@demo.com';
+    for (let i = 0; i < 5; i++) {
+      const failRes = bruteService.login(targetEmail, 'clave-incorrecta');
+      assert.equal(failRes.success, false);
+    }
+    const lockedRes = bruteService.login(targetEmail, 'demo-pass-2026');
+    assert.equal(lockedRes.success, false);
+    assert.match(lockedRes.error || '', /bloqueada temporalmente/i);
+
+    const auditLogs = bruteService.getLoginAuditLog();
+    assert.ok(auditLogs.length >= 6);
+    const serialized = JSON.stringify(auditLogs);
+    assert.doesNotMatch(serialized, /clave-incorrecta/);
+    assert.doesNotMatch(serialized, /demo-pass-2026/);
+    assert.match(serialized, /vi\*\*\*@demo\.com/);
+  });
+
+  await t.test('debe invalidar token revocado mediante revokeToken', () => {
+    const revService = new AuthService('test-secret-for-revoke-token!!');
+    const loginRes = revService.login('model@demo.com', 'demo-pass-2026');
+    assert.equal(loginRes.success, true);
+    const token = loginRes.data?.token || '';
+    assert.ok(token);
+    assert.equal(revService.verifySessionToken(token).valid, true);
+    revService.revokeToken(token);
+    assert.equal(revService.verifySessionToken(token).valid, false);
+    const meAfterRevoke = revService.getMe(token);
+    assert.equal(meAfterRevoke.success, false);
+  });
 });

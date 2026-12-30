@@ -51,7 +51,8 @@ export class AuthController {
       };
     }
 
-    const cookieHeader = `${result.cookie.name}=${result.cookie.value}; Path=${result.cookie.path}; HttpOnly; SameSite=${result.cookie.sameSite}; Max-Age=${result.cookie.maxAgeMs / 1000}`;
+    const secureFlag = result.cookie.secure ? '; Secure' : '';
+    const cookieHeader = `${result.cookie.name}=${result.cookie.value}; Path=${result.cookie.path}; HttpOnly${secureFlag}; SameSite=${result.cookie.sameSite}; Max-Age=${result.cookie.maxAgeMs / 1000}`;
 
     return {
       status: 200,

@@ -22,10 +22,39 @@ export class AuthService {
   private engine: AuthEngine;
   private usersDatabase: Map<string, AuthenticatedUser> = new Map();
   private passwordHashes: Map<string, string> = new Map();
+  private failedAttempts: Map<string, { count: number; lockedUntil: number }> = new Map();
+  private revokedTokens: Set<string> = new Set();
+  private loginAuditLog: Array<{ at: string; emailMasked: string; outcome: 'SUCCESS' | 'FAILED' | 'LOCKED' | 'LOGOUT'; reason?: string }> = [];
 
   constructor(secretKey?: string) {
     this.engine = new AuthEngine(secretKey);
     this.seedDemoUsers();
+  }
+
+  private maskEmail(email: string): string {
+    const [local, domain] = email.split('@');
+    if (!domain) return '***';
+    return `${(local || '').slice(0, 2)}***@${domain}`;
+  }
+
+  private recordLoginAudit(email: string, outcome: 'SUCCESS' | 'FAILED' | 'LOCKED' | 'LOGOUT', reason?: string): void {
+    this.loginAuditLog.unshift({ at: new Date().toISOString(), emailMasked: this.maskEmail(email), outcome, reason });
+    if (this.loginAuditLog.length > 200) this.loginAuditLog.length = 200;
+  }
+
+  public getLoginAuditLog() {
+    return [...this.loginAuditLog];
+  }
+
+  public revokeToken(token: string): void {
+    if (token) this.revokedTokens.add(token);
+  }
+
+  public verifySessionToken(token: string) {
+    if (!token || this.revokedTokens.has(token)) {
+      return { valid: false, error: 'Sesión revocada o inválida' };
+    }
+    return this.engine.verifySessionToken(token);
   }
 
   private seedDemoUsers(): void {
@@ -108,13 +137,32 @@ export class AuthService {
     error?: string;
   } {
     const key = email.trim().toLowerCase();
+    const now = Date.now();
+    const lockState = this.failedAttempts.get(key);
+    if (lockState && lockState.lockedUntil > now) {
+      this.recordLoginAudit(key, 'LOCKED', 'Brute-force temporary lockout active');
+      return { success: false, error: 'Cuenta bloqueada temporalmente por múltiples intentos fallidos. Intenta en 15 minutos.' };
+    }
+
     const user = this.usersDatabase.get(key);
     const passwordOk = verifyPassword(password ?? '', this.passwordHashes.get(key));
     if (!user || !passwordOk) {
-      return { success: false, error: 'Credenciales inválidas' };
+      const nextCount = (lockState?.count || 0) + 1;
+      const lockedUntil = nextCount >= 5 ? now + 15 * 60 * 1000 : 0;
+      this.failedAttempts.set(key, { count: nextCount, lockedUntil });
+      this.recordLoginAudit(key, lockedUntil > 0 ? 'LOCKED' : 'FAILED', 'Invalid credentials');
+      return {
+        success: false,
+        error: lockedUntil > 0
+          ? 'Demasiados intentos fallidos. Acceso bloqueado temporalmente por 15 minutos.'
+          : 'Credenciales inválidas',
+      };
     }
 
+    this.failedAttempts.delete(key);
+
     if (!user.isAgeVerified && user.role !== 'ANONYMOUS') {
+      this.recordLoginAudit(key, 'FAILED', 'Age not verified');
       return {
         success: false,
         error: 'El usuario no tiene la mayoría de edad verificada',
@@ -122,13 +170,14 @@ export class AuthService {
     }
 
     const tokenResult = this.engine.createSessionToken(user);
+    this.recordLoginAudit(key, 'SUCCESS');
     const maxAgeMs = 24 * 60 * 60 * 1000;
 
     const cookie: CookieConfig = {
       name: 'platform_session',
       value: tokenResult.token,
       httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
+      secure: process.env.NODE_ENV === 'production' || process.env.NODE_ENV === 'staging',
       sameSite: 'lax',
       path: '/',
       maxAgeMs,
@@ -149,7 +198,7 @@ export class AuthService {
     user?: AuthenticatedUser;
     error?: string;
   } {
-    const verified = this.engine.verifySessionToken(token);
+    const verified = this.verifySessionToken(token);
     if (!verified.valid || !verified.payload) {
       return { success: false, error: verified.error ?? 'Sesión inválida' };
     }

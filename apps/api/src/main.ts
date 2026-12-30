@@ -388,12 +388,18 @@ export async function bootstrap(customPort?: number) {
     const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
     const pathname = url.pathname;
 
-    // Extracción de sesión
+    // Extracción de sesión (Bearer token o cookie HttpOnly platform_session + lista de revocación)
     const authHeader = req.headers.authorization;
-    let session: AuthSessionPayload | undefined;
+    let rawToken = '';
     if (authHeader && authHeader.startsWith('Bearer ')) {
-      const token = authHeader.slice(7);
-      const verify = authService.verifySessionToken(token);
+      rawToken = authHeader.slice(7).trim();
+    } else if (req.headers.cookie) {
+      const m = req.headers.cookie.match(/(?:^|;\s*)platform_session=([^;]+)/);
+      if (m && m[1]) rawToken = decodeURIComponent(m[1]);
+    }
+    let session: AuthSessionPayload | undefined;
+    if (rawToken) {
+      const verify = authService.verifySessionToken(rawToken);
       if (verify.valid && verify.payload) {
         session = verify.payload;
       }
@@ -499,8 +505,10 @@ export async function bootstrap(customPort?: number) {
       }
 
       if (pathname === '/api/v1/auth/logout' && req.method === 'POST') {
+        if (rawToken) authService.revokeToken(rawToken);
+        const secureFlag = process.env.NODE_ENV === 'production' || process.env.NODE_ENV === 'staging' ? '; Secure' : '';
         sendJson(200, { success: true, data: { loggedOut: true } }, {
-          'Set-Cookie': 'll_auth=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0',
+          'Set-Cookie': `platform_session=; Path=/; HttpOnly${secureFlag}; SameSite=lax; Max-Age=0`,
         });
         return;
       }
@@ -13249,6 +13257,12 @@ export async function bootstrap(customPort?: number) {
       // -------------------------------------------------------------
       if (pathname.startsWith('/api/v1/external-beta-128')) {
         const parseActor128 = (raw?: Record<string, unknown>): BroadcastActor125 => {
+          if (session) {
+            return { userId: session.userId, role: (session.role === 'USER' || session.role === 'VIP' ? 'VIEWER' : session.role) as BroadcastRole125 };
+          }
+          if (process.env.NODE_ENV === 'production' || process.env.ENFORCE_STRICT_SESSION_AUTH === 'true') {
+            return { userId: 'anonymous-viewer', role: 'VIEWER' };
+          }
           const role = ((raw?.role as string) || (req.headers['x-role'] as string) || 'VIEWER').toUpperCase() as BroadcastRole125;
           const userId = (raw?.userId as string) || (req.headers['x-user-id'] as string) || `user-${role.toLowerCase()}-128`;
           return { userId, role };
