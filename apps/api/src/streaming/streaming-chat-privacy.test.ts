@@ -106,4 +106,24 @@ test('Auditoría Streaming, Salas Privadas, WebSocket y Chat bajo strictAuth', a
     });
     assert.equal(modViewer.status, 403);
   });
+
+  await t.test('Communication Ops /api/v1/communication-ops/* exige sesión en strictAuth y respeta aislamiento de notificaciones', async () => {
+    const unauthOps = await fetch(`${baseUrl}/api/v1/communication-ops/overview?userId=model-1&role=MODEL`);
+    assert.equal(unauthOps.status, 401);
+
+    const loginRes = await fetch(`${baseUrl}/api/v1/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'viewer@demo.com', password: 'demo-pass-2026' }),
+    });
+    const token = (loginRes.headers.get('set-cookie') || '').match(/platform_session=([^;]+)/)?.[1] || '';
+
+    const viewerOps = await fetch(`${baseUrl}/api/v1/communication-ops/overview?userId=model-1&role=ADMIN`, {
+      headers: { Cookie: `platform_session=${token}` },
+    });
+    assert.equal(viewerOps.status, 200);
+    const json: any = await viewerOps.json();
+    // Debe usar la identidad de la sesión (user-demo-viewer), nunca ?userId=model-1 ni ?role=ADMIN
+    assert.equal(json.data.actor?.userId || json.data.notifications?.userId, 'user-demo-viewer');
+  });
 });

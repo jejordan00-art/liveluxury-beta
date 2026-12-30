@@ -1413,3 +1413,8 @@ Pruebas ejecutadas:
   (1) Se endureció `applySecurityHeaders` (`apps/api/src/http/http-transport-helpers.ts`) añadiendo `Permissions-Policy: geolocation=(), microphone=(self), camera=(self)`, `Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'self'`, `Strict-Transport-Security` en `staging`/`production` y eliminando el comodín CORS `*` en `staging`;
   (2) Se añadieron pruebas de pentest controlado en `apps/api/src/auth/auth-http-security.test.ts` (path traversal `404`, paridad anti-enumeración `401`, cabeceras OWASP y `Cache-Control: no-store, private`);
   (3) Documentado en `PENTEST_SECURITY_REPORT.md` (con `semgrep`/`trivy`/`ZAP` marcados `NOT INSTALLED` localmente) y validado con `16/16` security/headers y `npm test` (`1849/1849` en 147 suites).
+
+- **Auditoría Completa de Correos Electrónicos, Notificaciones y Automatizaciones (D295):**
+  (1) Inventario honesto confirmando ausencia de proveedor SMTP/API, plantillas HTML y registros SPF/DKIM/DMARC en el código actual (`No implementado` / `No verificable`);
+  (2) Endurecimiento de `/api/v1/communication-ops/*` en `apps/api/src/main.ts` exigiendo sesión bajo `strictAuth` (`401`) e ignorando `?userId=`/`?role=` del cliente cuando hay sesión;
+  (3) Prueba añadida en `apps/api/src/streaming/streaming-chat-privacy.test.ts` (`7/7` comunicación/notificaciones) y entrega de `EMAIL_NOTIFICATIONS_AUDIT_REPORT.md`, validado con `npm test` (`1850/1850` en 147 suites).

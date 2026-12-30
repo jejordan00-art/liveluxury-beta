@@ -11611,17 +11611,32 @@ export async function bootstrap(customPort?: number) {
       // -------------------------------------------------------------
       if (pathname.startsWith('/api/v1/communication-ops/')) {
         const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
-        const actorFromReq = (bodyActor?: Partial<CommunicationOpsActor89>): CommunicationOpsActor89 => ({
-          userId: bodyActor?.userId || bodyActor?.actorId || (urlObj.searchParams.get('userId') || 'UI-ACTOR'),
-          role: (bodyActor?.role || (urlObj.searchParams.get('role') as any) || 'VIEWER'),
-          studioId: bodyActor?.studioId || bodyActor?.tenantId || urlObj.searchParams.get('studioId') || undefined,
-          roomId: bodyActor?.roomId || urlObj.searchParams.get('roomId') || undefined,
-          agencyId: bodyActor?.agencyId || urlObj.searchParams.get('agencyId') || undefined,
-          displayName: bodyActor?.displayName,
-          hasActiveMembership: bodyActor?.hasActiveMembership,
-          isAgeVerified18: true,
-          kycApproved: bodyActor?.kycApproved ?? true,
-        });
+        const strictAuth = process.env.NODE_ENV === 'production' || process.env.ENFORCE_STRICT_SESSION_AUTH === 'true';
+        if (strictAuth && !session) {
+          sendJson(401, { status: 'error', code: 'UNAUTHORIZED', message: 'Autenticación requerida para centro de comunicaciones y notificaciones.' });
+          return;
+        }
+        const actorFromReq = (bodyActor?: Partial<CommunicationOpsActor89>): CommunicationOpsActor89 => {
+          if (session) {
+            return {
+              userId: session.userId,
+              role: (session.role === 'USER' ? 'VIEWER' : session.role) as any,
+              isAgeVerified18: session.isAgeVerified,
+              kycApproved: session.kycStatus === 'APPROVED',
+            };
+          }
+          return {
+            userId: bodyActor?.userId || bodyActor?.actorId || (urlObj.searchParams.get('userId') || 'UI-ACTOR'),
+            role: (bodyActor?.role || (urlObj.searchParams.get('role') as any) || 'VIEWER'),
+            studioId: bodyActor?.studioId || bodyActor?.tenantId || urlObj.searchParams.get('studioId') || undefined,
+            roomId: bodyActor?.roomId || urlObj.searchParams.get('roomId') || undefined,
+            agencyId: bodyActor?.agencyId || urlObj.searchParams.get('agencyId') || undefined,
+            displayName: bodyActor?.displayName,
+            hasActiveMembership: bodyActor?.hasActiveMembership,
+            isAgeVerified18: true,
+            kycApproved: bodyActor?.kycApproved ?? true,
+          };
+        };
         try {
           if (pathname === '/api/v1/communication-ops/overview' && req.method === 'GET') {
             sendJson(200, { status: 'ok', data: communicationOpsEngine.getOverview(actorFromReq()) });
