@@ -60,8 +60,12 @@ export class SumsubVeriffAdapter {
   private readonly secretKey: string;
   private records = new Map<string, VerificationRecord>(); // key: externalUserId
 
-  constructor(secretKey = 'sumsub_webhook_secret_colombia_2026') {
-    this.secretKey = secretKey;
+  constructor(secretKey?: string) {
+    const resolved = secretKey ?? process.env.SUMSUB_WEBHOOK_SECRET ?? 'sumsub_webhook_secret_colombia_2026';
+    if (process.env.NODE_ENV === 'production' && (!resolved || resolved === 'sumsub_webhook_secret_colombia_2026')) {
+      throw new Error('SUMSUB_WEBHOOK_SECRET_REQUIRED_IN_PRODUCTION');
+    }
+    this.secretKey = resolved;
   }
 
   public createApplicantSession(req: ApplicantSessionRequest): ApplicantSessionResponse {

@@ -25,9 +25,13 @@ export class AiServiceClient {
     config?: Partial<AiServiceConfig>,
     transport?: (url: string, options: { method: string; headers: Record<string, string>; body?: string }) => Promise<{ status: number; data: unknown }>,
   ) {
+    const resolvedKey = config?.apiKey ?? process.env.INTERNAL_AI_API_KEY ?? 'test_internal_ai_secret_key_phase18';
+    if (process.env.NODE_ENV === 'production' && (!resolvedKey || resolvedKey === 'test_internal_ai_secret_key_phase18')) {
+      throw new Error('INTERNAL_AI_API_KEY_REQUIRED_IN_PRODUCTION');
+    }
     this.config = {
-      baseUrl: config?.baseUrl ?? 'http://127.0.0.1:8000',
-      apiKey: config?.apiKey ?? 'test_internal_ai_secret_key_phase18',
+      baseUrl: config?.baseUrl ?? process.env.AI_SERVICE_URL ?? 'http://127.0.0.1:8000',
+      apiKey: resolvedKey,
       timeoutMs: config?.timeoutMs ?? 500,
       circuitBreakerThreshold: config?.circuitBreakerThreshold ?? 3,
     };

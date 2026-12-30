@@ -109,4 +109,18 @@ describe('Fase 18.A - Cliente resiliente NestJS para servicio de IA', () => {
     assert.equal(client.getCircuitBreakerStatus().isOpen, false);
     assert.equal(client.getCircuitBreakerStatus().failureCount, 0);
   });
+
+  it('rechaza clave de respaldo en NODE_ENV=production cuando falta INTERNAL_AI_API_KEY', () => {
+    const prevEnv = process.env.NODE_ENV;
+    const prevKey = process.env.INTERNAL_AI_API_KEY;
+    process.env.NODE_ENV = 'production';
+    delete process.env.INTERNAL_AI_API_KEY;
+    try {
+      assert.throws(() => new AiServiceClient(), /INTERNAL_AI_API_KEY_REQUIRED_IN_PRODUCTION/);
+    } finally {
+      if (prevEnv === undefined) delete process.env.NODE_ENV;
+      else process.env.NODE_ENV = prevEnv;
+      if (prevKey !== undefined) process.env.INTERNAL_AI_API_KEY = prevKey;
+    }
+  });
 });

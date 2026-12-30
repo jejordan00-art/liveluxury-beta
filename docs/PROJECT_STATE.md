@@ -1428,3 +1428,8 @@ Pruebas ejecutadas:
   (1) Inventario de las 26 tablas reales de `packages/database/schema.sql`, métricas de monolitos (`apps/api/src/main.ts`: `13,820` líneas; `platform_showcase.html`: `51,738` líneas) y cobertura real medida con `--experimental-test-coverage` (`78.11%` líneas en Auth/Ledger/DB);
   (2) Se creó la migración aditiva y reversible `packages/database/migrations/001_roles_indexes_rls.sql` (+ `.down.sql`) añadiendo `MODERATOR` y `SUPER_ADMIN` a `users_role_check`, 5 índices faltantes y políticas RLS en `wallets` y `studio_model_relationships`;
   (3) Se añadió prueba de migración en `packages/database/postgres-repository.test.ts`, se documentó en `DB_ARCHITECTURE_CODE_QUALITY_REPORT.md` y se validó con `npm test` (`1851/1851` en 147 suites).
+
+- **Auditoría Completa de Integraciones Externas, APIs y Servicios de Terceros (D298):**
+  (1) Inventario real de integraciones (`AiServiceClient`, `ConditionalPaymentsEngine`, `SumsubVeriffAdapter`, `AdultPaymentGatewaysEngine`, LiveKit/OBS, SMTP y PostgreSQL/Redis) diferenciando módulos activos/sandbox de bloqueadores externos;
+  (2) Se endurecieron `AiServiceClient` (`apps/api/src/ai/ai-service-client.ts`) y `SumsubVeriffAdapter` (`apps/api/src/compliance/sumsub-adapter.ts`) leyendo `INTERNAL_AI_API_KEY`, `AI_SERVICE_URL` y `SUMSUB_WEBHOOK_SECRET` y rechazando claves de respaldo cuando `NODE_ENV=production`;
+  (3) Se añadió prueba de rechazo en `apps/api/src/ai/ai-service-client.test.ts`, se entregó `EXTERNAL_INTEGRATIONS_AUDIT_REPORT.md` y se validó con `38/38` focalizadas y `npm test` (`1852/1852` en 147 suites).
