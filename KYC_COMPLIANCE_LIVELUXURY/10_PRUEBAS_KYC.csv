@@ -1,0 +1,14 @@
+Caso,Escenario,Resultado_Esperado,Resultado_Verificado,Archivo_Prueba,Estado
+1,Usuario sin verificacion,Estado NOT_STARTED y acceso bloqueado,NOT_STARTED y allowed=false,apps/api/src/compliance/kyc-orchestrator.test.ts,PASS
+2,Usuario con verificacion pendiente,Estado PENDING y acceso bloqueado,PENDING y allowed=false,apps/api/src/compliance/kyc-orchestrator.test.ts,PASS
+3,Usuario aprobado con 18+,Estado VERIFIED y acceso permitido,VERIFIED y allowed=true,apps/api/src/compliance/kyc-orchestrator.test.ts,PASS
+4,Usuario rechazado,Estado REJECTED y acceso bloqueado,REJECTED/EXPIRED bloqueado,apps/api/src/compliance/kyc-orchestrator.test.ts,PASS
+5,Revision manual autorizada vs denegada,403 a no-admin y 200 auditado a ADMIN,403 MODEL/STUDIO/MOD y 200 ADMIN,apps/api/src/compliance/kyc-orchestrator.test.ts,PASS
+6,Documento no valido o expirado,Estado EXPIRED/REJECTED sin acceso,EXPIRED verificado en Veriff,apps/api/src/compliance/kyc-orchestrator.test.ts,PASS
+7,Sesion expirada o sin 18+,No pasa a VERIFIED sin ageVerified18Plus,Bloqueado sin 18+,apps/api/src/compliance/kyc-orchestrator.test.ts,PASS
+8,Webhook con firma invalida,Rechazo 401 INVALID_WEBHOOK_SIGNATURE,401 verificado,apps/api/src/compliance/kyc-orchestrator.test.ts,PASS
+9,Webhook duplicado,Idempotente 200 duplicate=true,duplicate=true sin alteracion,apps/api/src/compliance/kyc-orchestrator.test.ts,PASS
+10,Webhook fuera de orden,Ignorado 200 ignoredOutOfOrder=true,ignoredOutOfOrder=true y estado intacto,apps/api/src/compliance/kyc-orchestrator.test.ts,PASS
+11,Intento de aprobacion desde frontend/rol menor,Rechazo 403 FORBIDDEN_MANUAL_KYC_APPROVAL,403 verificado,apps/api/src/compliance/kyc-orchestrator.test.ts,PASS
+12,Reutilizacion de applicantId de otra cuenta,Rechazo 403 APPLICANT_ACCOUNT_MISMATCH,403 verificado,apps/api/src/compliance/kyc-orchestrator.test.ts,PASS
+13,Usuario suspendido con KYC previo,Acceso bloqueado ACCOUNT_SUSPENDED,allowed=false verificado,apps/api/src/compliance/kyc-orchestrator.test.ts,PASS
