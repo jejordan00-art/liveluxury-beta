@@ -2477,17 +2477,37 @@ export async function bootstrap(customPort?: number) {
       // 32. Smart Communication & Community Center (Fase 14)
       // -------------------------------------------------------------
       if (pathname === '/api/v1/communication/inbox' && req.method === 'GET') {
-        const userId = session?.userId || query.userId || 'valeria_evi';
-        const folder = (query.folder as any) || 'ALL';
-        const search = query.search as string;
+        const strictAuth = process.env.NODE_ENV === 'production' || process.env.ENFORCE_STRICT_SESSION_AUTH === 'true';
+        if (strictAuth && !session) {
+          sendJson(401, { status: 'error', code: 'UNAUTHORIZED', message: 'Autenticación requerida para consultar tu bandeja.' });
+          return;
+        }
+        const qUserId = url.searchParams.get('userId');
+        if (session && qUserId && qUserId !== session.userId) {
+          sendJson(403, { status: 'error', code: 'FORBIDDEN', message: 'No puedes consultar la bandeja privada de otro usuario.' });
+          return;
+        }
+        const userId = session?.userId || qUserId || 'valeria_evi';
+        const folder = (url.searchParams.get('folder') as any) || 'ALL';
+        const search = url.searchParams.get('search') || undefined;
         const convs = smartCommunicationEngine.listConversations(userId, folder, search);
         sendJson(200, { status: 'ok', data: convs });
         return;
       }
 
       if (pathname === '/api/v1/communication/messages' && req.method === 'GET') {
-        const conversationId = query.conversationId as string;
-        const userId = session?.userId || query.userId || 'valeria_evi';
+        const strictAuth = process.env.NODE_ENV === 'production' || process.env.ENFORCE_STRICT_SESSION_AUTH === 'true';
+        if (strictAuth && !session) {
+          sendJson(401, { status: 'error', code: 'UNAUTHORIZED', message: 'Autenticación requerida para leer mensajes privados.' });
+          return;
+        }
+        const qUserId = url.searchParams.get('userId');
+        if (session && qUserId && qUserId !== session.userId) {
+          sendJson(403, { status: 'error', code: 'FORBIDDEN', message: 'No puedes leer conversaciones privadas de otro usuario.' });
+          return;
+        }
+        const conversationId = url.searchParams.get('conversationId') || '';
+        const userId = session?.userId || qUserId || 'valeria_evi';
         try {
           const msgs = smartCommunicationEngine.getMessages(conversationId, userId);
           sendJson(200, { status: 'ok', data: msgs });
@@ -2498,11 +2518,16 @@ export async function bootstrap(customPort?: number) {
       }
 
       if (pathname === '/api/v1/communication/send' && req.method === 'POST') {
+        const strictAuth = process.env.NODE_ENV === 'production' || process.env.ENFORCE_STRICT_SESSION_AUTH === 'true';
+        if (strictAuth && !session) {
+          sendJson(401, { status: 'error', code: 'UNAUTHORIZED', message: 'Autenticación requerida para enviar mensajes.' });
+          return;
+        }
         const body = await parseJsonBody();
         try {
           const result = smartCommunicationEngine.sendMessage({
-            senderId: body.senderId || session?.userId || 'anonymous_sender',
-            senderRole: body.senderRole || session?.role || 'VIEWER',
+            senderId: session?.userId || body.senderId || 'anonymous_sender',
+            senderRole: session?.role || (strictAuth ? 'VIEWER' : body.senderRole) || 'VIEWER',
             recipientId: body.recipientId,
             content: body.content,
             replyToMessageId: body.replyToMessageId,

@@ -10,11 +10,12 @@
 ## 1. Resumen Ejecutivo y Dictamen Honesto
 
 - **Total Pruebas Ejecutadas (Tras Última Edición):**
-  - **Backend Node.js (`npm test`):** `1837/1837` **PASS** (`147` suites, `0` fail, `0` skipped, `44.87s`).
-  - **Suite Focalizada RBAC / Auth / Seguridad / SEO:** `28/28` **PASS** (`auth-controller.test.ts`, `auth-http-security.test.ts`, `seo-vuln-smoke-stress.test.ts`, `growth-engine.test.ts`).
-  - **Microservicio Python AI (`unittest`):** `5/5` **PASS** (`0.117s`).
+  - **Backend Node.js (`npm test`):** `1838/1838` **PASS** (`147` suites, `0` fail, `0` skipped, `29.70s`).
+  - **Suite Focalizada 6 Roles / Inbox / RBAC / Seguridad / SEO:** `29/29` **PASS** (`auth-controller.test.ts`, `auth-http-security.test.ts`, `seo-vuln-smoke-stress.test.ts`, `growth-engine.test.ts`).
+  - **Microservicio Python AI (`unittest`):** `5/5` **PASS** (`0.123s`).
   - **Auditoría HTML/JS y Vistas (`check_html_js.cjs` + `audit_fase_119_ui.py`):** **PASS** (`131` vistas, `missing_views: []`, `missing_onclick_fns: []`, `index.html` idéntico a `platform_showcase.html`).
-  - **E2E Navegador Real (`127.0.0.1:8081`):** `6/6` **PASS** en Desktop (`1440×900`) y Mobile (`390×844`), `0` errores de consola JS, `0` desbordamiento horizontal.
+  - **E2E Navegador Real (`127.0.0.1:8081` y `127.0.0.1:8082`):** **PASS** en Desktop (`1440×900`) y Mobile (`390×844`), `0` errores de consola JS, `0` desbordamiento horizontal; `#header-studio-btn`, `#platform-tool-container`, `#mobile-nav-studio`, `#mobile-nav-agency`, `#mobile-nav-moderation` y `#mobile-drawer-internal-links` verificados ocultos para anónimo/`VIEWER` y visibles para `ADMIN`.
+  - **Matriz Exportable:** [AUDIT_QA_MATRIX.csv](AUDIT_QA_MATRIX.csv).
 - **Estado Staging / Beta Controlada (Contenido Sintético):** **APTO CON CONTROLES** en rama `audit/qa-sec-seo-rbac`.
 - **Estado Producción Comercial:** **BLOQUEADO (`NO LISTO`)** por dependencias externas (`PROD-01` PSP adulto real, `PROD-02` clúster LiveKit/coturn 24/7, `PROD-03` KYC Sumsub/Veriff + revisión legal).
 

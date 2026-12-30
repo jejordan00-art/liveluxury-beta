@@ -130,4 +130,55 @@ test('Security Hardening HTTP - Cookie HttpOnly, Logout Revocation & Strict Sess
     const sitemapXml = await sitemapRes.text();
     assert.doesNotMatch(sitemapXml, /\/admin\/|\/studio\/|\/monitor\//);
   });
+
+  await t.test('6 roles autenticables en AuthService y protección estricta de /api/v1/communication/inbox y /messages', async () => {
+    // Verificar que los 6 roles principales (VIEWER, MODEL, STUDIO, MODERATOR, ADMIN, SUPER_ADMIN) existen y autentican
+    const sixRoles = [
+      { email: 'viewer@demo.com', expected: 'VIEWER' },
+      { email: 'model@demo.com', expected: 'MODEL' },
+      { email: 'studio@demo.com', expected: 'STUDIO' },
+      { email: 'moderator@demo.com', expected: 'MODERATOR' },
+      { email: 'admin@demo.com', expected: 'ADMIN' },
+      { email: 'superadmin@demo.com', expected: 'SUPER_ADMIN' },
+    ];
+    let viewerCookie = '';
+    for (const r of sixRoles) {
+      const lr = await fetch(`${baseUrl}/api/v1/auth/login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: r.email, password: 'demo-pass-2026' }),
+      });
+      assert.equal(lr.status, 200, `Login falló para ${r.email}`);
+      const lj: any = await lr.json();
+      assert.equal(lj.data.user.role, r.expected);
+      if (r.expected === 'VIEWER') {
+        const tok = (lr.headers.get('set-cookie') || '').match(/platform_session=([^;]+)/)?.[1] || '';
+        viewerCookie = `platform_session=${tok}`;
+      }
+    }
+
+    // Sin sesión -> 401 en inbox, messages, send
+    assert.equal((await fetch(`${baseUrl}/api/v1/communication/inbox?userId=valeria_evi`)).status, 401);
+    assert.equal((await fetch(`${baseUrl}/api/v1/communication/messages?conversationId=c1&userId=valeria_evi`)).status, 401);
+    assert.equal(
+      (
+        await fetch(`${baseUrl}/api/v1/communication/send`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ recipientId: 'valeria_evi', content: 'hola' }),
+        })
+      ).status,
+      401
+    );
+
+    // Con sesión VIEWER -> 403 al intentar leer bandeja o mensajes de otro usuario
+    assert.equal(
+      (await fetch(`${baseUrl}/api/v1/communication/inbox?userId=valeria_evi`, { headers: { Cookie: viewerCookie } })).status,
+      403
+    );
+    assert.equal(
+      (await fetch(`${baseUrl}/api/v1/communication/messages?conversationId=c1&userId=valeria_evi`, { headers: { Cookie: viewerCookie } })).status,
+      403
+    );
+  });
 });

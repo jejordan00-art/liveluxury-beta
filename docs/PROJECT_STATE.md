@@ -1366,3 +1366,9 @@ Pruebas ejecutadas:
   (1) Cierre P0 de escalación de privilegios en `POST /api/v1/users/register` (restringido a `VIEWER`/`MODEL`/`STUDIO`, `403 FORBIDDEN_ROLE` para `ADMIN`), protección IDOR y enmascaramiento de correos en `GET /api/v1/users/dashboard`, control RBAC en `/api/v1/studios/overview`, `/api/v1/studios/monitors/assign`, `/api/v1/studios/settlements/quincena`, `/api/v1/admin/macro-overview` y `/api/v1/customer-support/tickets/*`;
   (2) Alineación de `UserRole` en `apps/api/src/auth/types.ts` y ampliación de `Disallow` en `robots.txt` (`apps/api/src/growth/growth-engine.ts`) para `/agency/`, `/monitor/`, `/moderation/`, `/wallet/` y `/support/`;
   (3) Verificación total tras última edición: `npm test` (`1837/1837` en 147 suites), focalizadas (`28/28`), Python AI (`5/5`) y auditoría UI (`131` vistas, `0` errores).
+
+- **Auditoría Total LiveLuxury — 6 Roles, Privacidad de Inbox y Visibilidad Dinámica de Menús (Rama `audit/total-liveluxury-2026` — D287):**
+  (1) Se completaron los 6 roles principales (`VIEWER`, `MODEL`, `STUDIO`, `MODERATOR`, `ADMIN`, `SUPER_ADMIN`) en `AuthService.seedDemoUsers()` (`apps/api/src/auth/auth-service.ts`, solo fuera de `production`);
+  (2) Se protegieron `/api/v1/communication/inbox`, `/api/v1/communication/messages` y `/api/v1/communication/send` en `apps/api/src/main.ts` (corrigiendo además lectura `URLSearchParams` con `url.searchParams.get(...)` que devolvía `undefined`/500) exigiendo sesión (`401`) y bloqueando acceso cruzado (`403`);
+  (3) Se ocultaron `#header-studio-btn`, `#mobile-nav-studio`, `#mobile-nav-agency`, `#mobile-nav-moderation` y `#mobile-drawer-internal-links` en `platform_showcase.html` (`index.html`) mediante `syncAuthSessionUI(user)`;
+  (4) Se exportó `AUDIT_QA_MATRIX.csv` y se validó con `npm test` (`1838/1838`), focalizadas (`29/29`), Python AI (`5/5`) y E2E en navegador (`1440x900` y `390x844`).

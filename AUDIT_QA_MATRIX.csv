@@ -1,0 +1,12 @@
+id,fase,modulo,escenario,resultado_obtenido,estado,evidencia
+QA-01,Fase 4,API Core & Health,GET /health y GET /api/v1/creators (17 controladores),HTTP 200 OK y contratos validos,PASS,apps/api/src/main.test.ts
+QA-02,Fase 4,Estres & Ledger,500 ops concurrentes de ledger + rafaga Rate Limit,0 discrepancias contables y HTTP 429 activo,PASS,apps/api/src/security-audit/seo-vuln-smoke-stress.test.ts
+QA-03,Fase 1-5,6 Roles AuthService,Login de VIEWER/MODEL/STUDIO/MODERATOR/ADMIN/SUPER_ADMIN,6/6 roles autenticados con cookie HttpOnly,PASS,apps/api/src/auth/auth-http-security.test.ts
+QA-04,Fase 2,Inbox & Mensajes Privados,Acceso sin sesion o de VIEWER a /api/v1/communication/inbox y /messages de otro usuario,HTTP 401 sin sesion y HTTP 403 cruzado,PASS,apps/api/src/auth/auth-http-security.test.ts
+QA-05,Fase 1-5,RBAC & IDOR Endpoints,Auto-registro ADMIN y acceso a /users/dashboard /studios/overview /admin/macro-overview /customer-support/tickets,403 FORBIDDEN_ROLE y 401/403 RBAC/IDOR + email enmascarado,PASS,apps/api/src/auth/auth-http-security.test.ts
+QA-06,Fase 5,Auth Cookies & Brute Force,Cookie platform_session + revocacion en /logout + bloqueo tras 5 fallos,Token revocado retorna 401 y bloqueo 15 min activo,PASS,apps/api/src/auth/auth-controller.test.ts
+QA-07,Fase 8,SEO Tecnico,/robots.txt /sitemap.xml y metadatos RTA-5042/OpenGraph/JSON-LD,Paneles privados bloqueados en robots.txt y metadatos validos,PASS,apps/api/src/growth/growth-engine.test.ts
+QA-08,Fase 9,Visibilidad UI por Rol,Desktop 1440x900 y Mobile 390x844 (Anonimo vs VIEWER vs ADMIN),#header-studio-btn/#platform-tool-container/#mobile-drawer-internal-links ocultos a Anonimo/VIEWER y visibles a ADMIN con 0 errores consola,PASS,E2E Browser 127.0.0.1:8082
+QA-09,Fase 4,Regresion Completa Node.js,npm test suite completa tras ultima edicion,1838/1838 PASS en 147 suites (0 fail 0 skipped),PASS,npm test
+QA-10,Fase 4,Microservicio Python AI,unittest apps/ai-service/tests/test_api.py,5/5 PASS (0.123s),PASS,apps/ai-service/tests/test_api.py
+QA-11,Fase 6-7,Dinero Real y Streaming Comercial,Habilitacion realMoneyEnabled y broadcastEnabled en produccion,Bloqueado intencionalmente (sandbox=true y broadcast=false hasta PROD-01..03),BLOCKED,TECHNICAL_AUDIT_REPORT.md
