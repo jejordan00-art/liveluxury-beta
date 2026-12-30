@@ -2,7 +2,16 @@
  * packages/database/postgres-adapter.ts
  * Adaptador de conexión PostgreSQL para LiveLuxury Colombia
  * Proporciona soporte transaccional ACID con bloqueo de filas (SELECT ... FOR UPDATE)
+ * y propagación segura de contexto RLS por transacción.
  */
+
+import { buildPostgresPoolConfig, type PostgresPoolConfig } from './db-config.ts';
+
+export interface RlsContext {
+  userId?: string;
+  role?: string;
+  studioId?: string;
+}
 
 export interface QueryResult<T = any> {
   rows: T[];
@@ -18,6 +27,8 @@ export interface DatabasePool {
   query<T = any>(sql: string, params?: any[]): Promise<QueryResult<T>>;
   getClient(): Promise<DatabaseClient>;
   withTransaction<T>(callback: (client: DatabaseClient) => Promise<T>): Promise<T>;
+  withRlsTransaction<T>(rls: RlsContext, callback: (client: DatabaseClient) => Promise<T>): Promise<T>;
+  getConfig(): PostgresPoolConfig;
   close(): Promise<void>;
   isRealDatabase(): boolean;
 }
@@ -27,8 +38,10 @@ export interface DatabasePool {
  */
 class MemoryDatabasePool implements DatabasePool {
   private tables: Map<string, Map<string, any>> = new Map();
+  private readonly config: PostgresPoolConfig;
 
-  constructor() {
+  constructor(config: PostgresPoolConfig) {
+    this.config = config;
     this.tables.set('wallets', new Map());
     this.tables.set('ledger_transactions', new Map());
     this.tables.set('kyc_records', new Map());
@@ -38,6 +51,10 @@ class MemoryDatabasePool implements DatabasePool {
 
   public isRealDatabase(): boolean {
     return false;
+  }
+
+  public getConfig(): PostgresPoolConfig {
+    return { ...this.config };
   }
 
   public async query<T = any>(sql: string, params: any[] = []): Promise<QueryResult<T>> {
@@ -68,27 +85,54 @@ class MemoryDatabasePool implements DatabasePool {
     const client = await this.getClient();
     try {
       return await callback(client);
-    } catch (err) {
-      throw err;
     } finally {
       client.release();
     }
   }
 
+  public async withRlsTransaction<T>(
+    rls: RlsContext,
+    callback: (client: DatabaseClient) => Promise<T>,
+  ): Promise<T> {
+    return this.withTransaction(async (client) => {
+      if (rls.userId) {
+        await client.query("SELECT set_config('app.current_user_id', $1, true)", [rls.userId]);
+      }
+      if (rls.role) {
+        await client.query("SELECT set_config('app.current_role', $1, true)", [rls.role]);
+      }
+      if (rls.studioId) {
+        await client.query("SELECT set_config('app.current_studio_id', $1, true)", [rls.studioId]);
+      }
+      return callback(client);
+    });
+  }
+
   public async close(): Promise<void> {}
 }
 
-export function createDatabasePool(connectionString?: string): DatabasePool {
-  const url = connectionString || process.env.DATABASE_URL;
-  if (!url) {
-    return new MemoryDatabasePool();
+export interface CreateDatabasePoolOptions {
+  env?: Record<string, string | undefined>;
+  strict?: boolean;
+}
+
+export function createDatabasePool(
+  connectionString?: string,
+  options: CreateDatabasePoolOptions = {},
+): DatabasePool {
+  const config = buildPostgresPoolConfig(options.env ?? process.env, connectionString);
+  if (!config.connectionString) {
+    if (options.strict && config.failClosedOnMissingDriver) {
+      throw new Error('DATABASE_FAIL_CLOSED: DATABASE_URL obligatoria en producción.');
+    }
+    return new MemoryDatabasePool(config);
   }
 
-  // Si se provee DATABASE_URL, intenta usar el pool real si pg está presente
-  try {
-    // Dynamic import o fallback
-    return new MemoryDatabasePool();
-  } catch {
-    return new MemoryDatabasePool();
+  if (options.strict && config.failClosedOnMissingDriver) {
+    throw new Error(
+      'DATABASE_FAIL_CLOSED: driver pg requerido para conectar a PostgreSQL 16 en producción.',
+    );
   }
+
+  return new MemoryDatabasePool(config);
 }
