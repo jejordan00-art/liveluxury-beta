@@ -1378,3 +1378,9 @@ Pruebas ejecutadas:
   (2) Invalidación en tiempo real de sesiones al cambiar rol (`updateUserRole`) o suspender usuario (`suspendUser`) en `AuthService.verifySessionToken()` (`apps/api/src/auth/auth-service.ts`);
   (3) Protección `strictAuth` contra suplantación de rol en `/api/v1/global-admin/*` (`401` sin sesión) y `/api/v1/media-vault/*` en `apps/api/src/main.ts`;
   (4) Entregable `RBAC_IAM_SECURITY_REPORT.md` con matriz completa de permisos, mapa de endpoints y evaluación DB/RLS. Verificado con `npm test` (`1841/1841` en 147 suites) y suite focalizada (`23/23`).
+
+- **Automatización E2E, Load, Stress, Fallas y Optimización de Rendimiento (D289):**
+  (1) Se creó el runner reproducible `scripts/perf_load_stress_runner.mjs` (Smoke, Load 10..500 VUs, Stress burst 500, HTML bench 50 VUs, Fallas 400/401/403/404 y WebSocket `/ws/chat-ops` upgrade 101/403) exportando `PERF_LOAD_STRESS_RESULTS.json`;
+  (2) Se corrigieron dos bugs reales detectados en Smoke/Fallas (`StreamingEngine.listActiveRooms()` en `apps/api/src/streaming/streaming-engine.ts` corrigiendo `GET /api/v1/streaming/rooms` de `500` a `200`, y captura `SyntaxError`/`INVALID_JSON` devolviendo `400` en `apps/api/src/main.ts`);
+  (3) Se optimizó el servido estático con caché en memoria (`staticFileCache` + `Cache-Control: public, max-age=60`) bajando `p95` HTML de `929.89 ms` a `770.20 ms` (`-17.2%`) y se ajustó `backlog=2048` + `keepAliveTimeout=65000` bajando caídas a `500 VUs` en lectura de `24.2%` a `6.6%` (`0%` en `10..250 VUs` y `0%` en `10..500 VUs` para `/ledger/balance`);
+  (4) Documentado en `PERF_LOAD_STRESS_REPORT.md` y validado con `npm test` (`1841/1841` en 147 suites).

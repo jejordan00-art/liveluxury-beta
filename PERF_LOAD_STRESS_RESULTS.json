@@ -1,0 +1,277 @@
+{
+  "generatedAt": "2026-12-30T20:05:27.787Z",
+  "environment": "local-staging-127.0.0.1",
+  "smokeChecks": [
+    {
+      "name": "GET /health",
+      "status": 200
+    },
+    {
+      "name": "GET /api/v1/creators",
+      "status": 200
+    },
+    {
+      "name": "GET /api/v1/streaming/rooms",
+      "status": 200
+    },
+    {
+      "name": "GET /api/v1/auth/session",
+      "status": 200
+    },
+    {
+      "name": "GET /api/v1/ledger/balance",
+      "status": 200
+    },
+    {
+      "name": "GET /robots.txt",
+      "status": 200
+    },
+    {
+      "name": "GET /platform_showcase.html",
+      "status": 200
+    }
+  ],
+  "loadReadApi": [
+    {
+      "concurrency": 10,
+      "totalMs": 26.01,
+      "rps": 384.5,
+      "avgMs": 20.05,
+      "p50Ms": 19.89,
+      "p90Ms": 22.77,
+      "p95Ms": 23.04,
+      "p99Ms": 23.04,
+      "errorRatePct": 0,
+      "statuses": {
+        "200": 10
+      },
+      "memoryRssMb": 117.3,
+      "heapUsedMb": 26.9
+    },
+    {
+      "concurrency": 25,
+      "totalMs": 30.74,
+      "rps": 813.2,
+      "avgMs": 25.07,
+      "p50Ms": 25.55,
+      "p90Ms": 27.02,
+      "p95Ms": 27.33,
+      "p99Ms": 27.86,
+      "errorRatePct": 0,
+      "statuses": {
+        "200": 25
+      },
+      "memoryRssMb": 112.3,
+      "heapUsedMb": 30.8
+    },
+    {
+      "concurrency": 50,
+      "totalMs": 55.77,
+      "rps": 896.5,
+      "avgMs": 40.51,
+      "p50Ms": 37.38,
+      "p90Ms": 47,
+      "p95Ms": 47.23,
+      "p99Ms": 47.45,
+      "errorRatePct": 0,
+      "statuses": {
+        "200": 50
+      },
+      "memoryRssMb": 118.1,
+      "heapUsedMb": 38.8
+    },
+    {
+      "concurrency": 100,
+      "totalMs": 94.76,
+      "rps": 1055.4,
+      "avgMs": 62.77,
+      "p50Ms": 66.86,
+      "p90Ms": 82.01,
+      "p95Ms": 83.3,
+      "p99Ms": 84.03,
+      "errorRatePct": 0,
+      "statuses": {
+        "200": 100
+      },
+      "memoryRssMb": 131,
+      "heapUsedMb": 32.5
+    },
+    {
+      "concurrency": 250,
+      "totalMs": 223.6,
+      "rps": 1118.1,
+      "avgMs": 155.39,
+      "p50Ms": 153.38,
+      "p90Ms": 196.99,
+      "p95Ms": 198.44,
+      "p99Ms": 201.53,
+      "errorRatePct": 0,
+      "statuses": {
+        "200": 250
+      },
+      "memoryRssMb": 140.5,
+      "heapUsedMb": 42.1
+    },
+    {
+      "concurrency": 500,
+      "totalMs": 341.55,
+      "rps": 1463.9,
+      "avgMs": 213.29,
+      "p50Ms": 195.85,
+      "p90Ms": 286.26,
+      "p95Ms": 297.82,
+      "p99Ms": 302.39,
+      "errorRatePct": 6.6,
+      "statuses": {
+        "200": 467,
+        "NET_ERR": 33
+      },
+      "memoryRssMb": 185.4,
+      "heapUsedMb": 62.5
+    }
+  ],
+  "loadLedgerBalance": [
+    {
+      "concurrency": 10,
+      "totalMs": 10.62,
+      "rps": 941.4,
+      "avgMs": 7.96,
+      "p50Ms": 7.94,
+      "p90Ms": 8.14,
+      "p95Ms": 8.19,
+      "p99Ms": 8.19,
+      "errorRatePct": 0,
+      "statuses": {
+        "200": 10
+      },
+      "memoryRssMb": 119.5,
+      "heapUsedMb": 28
+    },
+    {
+      "concurrency": 25,
+      "totalMs": 22.54,
+      "rps": 1108.9,
+      "avgMs": 17.11,
+      "p50Ms": 17.06,
+      "p90Ms": 19.37,
+      "p95Ms": 19.69,
+      "p99Ms": 20.03,
+      "errorRatePct": 0,
+      "statuses": {
+        "200": 25
+      },
+      "memoryRssMb": 112.5,
+      "heapUsedMb": 33.3
+    },
+    {
+      "concurrency": 50,
+      "totalMs": 36.09,
+      "rps": 1385.4,
+      "avgMs": 26.97,
+      "p50Ms": 27.23,
+      "p90Ms": 28.51,
+      "p95Ms": 28.6,
+      "p99Ms": 28.63,
+      "errorRatePct": 0,
+      "statuses": {
+        "200": 50
+      },
+      "memoryRssMb": 119.1,
+      "heapUsedMb": 32
+    },
+    {
+      "concurrency": 100,
+      "totalMs": 70.07,
+      "rps": 1427.2,
+      "avgMs": 51.5,
+      "p50Ms": 51.96,
+      "p90Ms": 53.8,
+      "p95Ms": 53.84,
+      "p99Ms": 53.92,
+      "errorRatePct": 0,
+      "statuses": {
+        "200": 100
+      },
+      "memoryRssMb": 131.4,
+      "heapUsedMb": 37
+    },
+    {
+      "concurrency": 250,
+      "totalMs": 114.51,
+      "rps": 2183.3,
+      "avgMs": 84.15,
+      "p50Ms": 82.19,
+      "p90Ms": 89.84,
+      "p95Ms": 90.29,
+      "p99Ms": 90.43,
+      "errorRatePct": 0,
+      "statuses": {
+        "200": 250
+      },
+      "memoryRssMb": 157.5,
+      "heapUsedMb": 65.5
+    },
+    {
+      "concurrency": 500,
+      "totalMs": 297.32,
+      "rps": 1681.7,
+      "avgMs": 209.19,
+      "p50Ms": 206.6,
+      "p90Ms": 236.13,
+      "p95Ms": 237.07,
+      "p99Ms": 238.59,
+      "errorRatePct": 0,
+      "statuses": {
+        "200": 500
+      },
+      "memoryRssMb": 199.1,
+      "heapUsedMb": 58.7
+    }
+  ],
+  "htmlBench": {
+    "concurrency": 50,
+    "totalMs": 800.56,
+    "rps": 62.5,
+    "avgMs": 617.12,
+    "p50Ms": 619.67,
+    "p90Ms": 755.55,
+    "p95Ms": 770.2,
+    "p99Ms": 793.76,
+    "errorRatePct": 0,
+    "statuses": {
+      "200": 50
+    },
+    "memoryRssMb": 270.9,
+    "heapUsedMb": 28.2
+  },
+  "failureChecks": {
+    "invalidJson400": 400,
+    "tamperedToken401": 401,
+    "forbiddenAdmin403": 403,
+    "notFound404": 404
+  },
+  "stressBurst": {
+    "concurrency": 500,
+    "totalMs": 236.3,
+    "rps": 2115.9,
+    "avgMs": 156.3,
+    "p50Ms": 160.53,
+    "p90Ms": 178.53,
+    "p95Ms": 182.31,
+    "p99Ms": 183.58,
+    "errorRatePct": 0,
+    "statuses": {
+      "200": 500
+    },
+    "memoryRssMb": 217.4,
+    "heapUsedMb": 68.5
+  },
+  "wsUpgradeCheck": {
+    "upgraded": true,
+    "status": 101
+  },
+  "wsUnauthRejected": {
+    "rejected": true,
+    "status": 403
+  }
+}

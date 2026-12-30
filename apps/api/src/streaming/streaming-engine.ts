@@ -60,6 +60,10 @@ export class StreamingEngine {
     return this.rooms.get(roomId);
   }
 
+  public listActiveRooms(): LiveRoomRecord[] {
+    return Array.from(this.rooms.values()).filter((r) => r.status !== 'ENDED');
+  }
+
   /**
    * Genera un token efímero firmado para unirse a una sala pública
    */

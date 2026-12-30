@@ -6,7 +6,7 @@
  */
 
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve as resolvePath } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { HealthService } from './health/health.service.ts';
@@ -364,6 +364,7 @@ export async function bootstrap(customPort?: number) {
 
   // Registro de Privacidad y Geobloqueo por Ciudad de Creadoras (Protección Colombia)
   const creatorPrivacyStore = new Map<string, { blockedCities: string[]; panicTriggered?: boolean }>();
+  const staticFileCache = new Map<string, { buf: Buffer; mtimeMs: number; contentType: string }>();
 
   // 2. Servidor HTTP
   const server = createServer(async (req: IncomingMessage, res: ServerResponse) => {
@@ -438,9 +439,16 @@ export async function bootstrap(customPort?: number) {
             : relFile.endsWith('.json')
               ? 'application/manifest+json; charset=utf-8'
               : 'application/javascript; charset=utf-8';
+          const mtimeMs = statSync(targetFile).mtimeMs;
+          let cached = staticFileCache.get(targetFile);
+          if (!cached || cached.mtimeMs !== mtimeMs) {
+            cached = { buf: readFileSync(targetFile), mtimeMs, contentType };
+            staticFileCache.set(targetFile, cached);
+          }
           res.setHeader('X-Frame-Options', 'SAMEORIGIN');
-          res.writeHead(200, { 'Content-Type': contentType });
-          res.end(readFileSync(targetFile));
+          res.setHeader('Cache-Control', 'public, max-age=60');
+          res.writeHead(200, { 'Content-Type': cached.contentType });
+          res.end(cached.buf);
           return;
         }
       }
@@ -13657,8 +13665,12 @@ export async function bootstrap(customPort?: number) {
         message: `Ruta ${pathname} (${req.method}) no existe en LiveLuxury API.`,
       });
     } catch (err: any) {
-      if (err.message === 'PAYLOAD_TOO_LARGE') {
+      if (err?.message === 'PAYLOAD_TOO_LARGE') {
         sendJson(413, { status: 'error', code: 'PAYLOAD_TOO_LARGE', message: 'El cuerpo de la petición excede el límite permitido (1 MB).' });
+        return;
+      }
+      if (err instanceof SyntaxError || err?.message === 'INVALID_JSON') {
+        sendJson(400, { status: 'error', code: 'INVALID_JSON', message: 'El cuerpo JSON de la petición es inválido.' });
         return;
       }
       sendJson(500, {
@@ -13712,8 +13724,9 @@ export async function bootstrap(customPort?: number) {
     }
   });
 
+  server.keepAliveTimeout = 65000;
   return new Promise<{ server: typeof server; port: number }>((resolve, reject) => {
-    server.listen(listenPort, listenHost, () => {
+    server.listen(listenPort, listenHost, 2048, () => {
       const addr = server.address();
       const actualPort = typeof addr === 'object' && addr ? addr.port : listenPort;
       console.log(`[LiveLuxury API] Servidor iniciado en http://${listenHost}:${actualPort}`);
