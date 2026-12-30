@@ -9,6 +9,8 @@ services:
         value: staging
       - key: HOST
         value: 0.0.0.0
+      - key: ENFORCE_STRICT_SESSION_AUTH
+        value: "true"
       - key: REAL_PAYMENTS_ENABLED
         value: "false"
       - key: PAYMENT_MODE

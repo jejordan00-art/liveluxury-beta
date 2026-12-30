@@ -1,0 +1,15 @@
+.git
+.github
+.env
+.env.*
+!.env.example
+node_modules
+apps/ai-service/.venv
+android
+scratch
+*.md
+*.csv
+*.png
+*.zip
+*.sha256
+PERF_LOAD_STRESS_RESULTS.json

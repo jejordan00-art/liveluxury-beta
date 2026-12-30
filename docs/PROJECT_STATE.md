@@ -1402,3 +1402,9 @@ Pruebas ejecutadas:
   (2) Se añadió `truncate max-w-[95px] sm:max-w-[180px]` en `#header-auth-user` para evitar recorte en móvil `390px`;
   (3) Se añadió `'Cache-Control': 'no-store, private'` por defecto en `sendJsonCanonical` (`apps/api/src/http/http-transport-helpers.ts`) evitando caché compartida de respuestas JSON privadas;
   (4) Documentado en `SEO_CWV_WCAG_AUDIT_REPORT.md` (con estado honesto de Lighthouse CLI no instalado y pendientes P2 de monolito `3.29 MB` y `h1Count: 9`), validado con `16/16` SEO/HTTP/Smoke y `npm test` (`1848/1848` en 147 suites).
+
+- **Auditoría Completa de Infraestructura, DevOps y Continuidad (D293):**
+  (1) Se creó `.dockerignore` excluyendo `.git`, `.env`, `.venv`, `android/` y artefactos;
+  (2) Se endureció `Dockerfile` ejecutando como usuario no privilegiado `USER node` (`COPY --chown=node:node`), añadiendo `HEALTHCHECK` contra `/health`, `ENFORCE_STRICT_SESSION_AUTH=true` y `PAYMENT_MODE=sandbox`;
+  (3) Se añadió `ENFORCE_STRICT_SESSION_AUTH: "true"` en `render.yaml`;
+  (4) Documentado en `INFRASTRUCTURE_DEVOPS_REPORT.md` (con estado honesto `BLOCKED` para GCP live / Cloud SQL al no estar instalados `gcloud` ni `docker` localmente), verificado con reinicio/recuperación `/health` (`200 ok:true`) y `npm test` (`1848/1848` en 147 suites).
