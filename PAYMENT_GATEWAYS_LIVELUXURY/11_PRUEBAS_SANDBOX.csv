@@ -1,0 +1,19 @@
+Caso,Escenario,Resultado_Esperado,Resultado_Verificado,Archivo_Prueba,Estado
+1,Pago aprobado Segpay,Estado APPROVED y saldo acreditado,APPROVED y 200 creditos,apps/api/src/payments/commercial-payment-orchestrator.test.ts,PASS
+2,Pago rechazado CCBill,Estado DECLINED sin acreditar saldo,DECLINED verificado,apps/api/src/payments/commercial-payment-orchestrator.test.ts,PASS
+3,Pago pendiente CCBill,Estado PENDING sin acreditar saldo,PENDING verificado,apps/api/src/payments/commercial-payment-orchestrator.test.ts,PASS
+4,Pago/Suscripcion cancelada,Estado CANCELLED,CANCELLED verificado en suscripcion,apps/api/src/payments/commercial-payment-orchestrator.test.ts,PASS
+5,Webhook valido firmado,200 procesado,200 procesado,apps/api/src/payments/commercial-payment-orchestrator.test.ts,PASS
+6,Webhook firma invalida,401 INVALID_WEBHOOK_SIGNATURE,401 verificado,apps/api/src/payments/commercial-payment-orchestrator.test.ts,PASS
+7,Webhook duplicado,200 duplicate=true sin doble abono,duplicate=true sin duplicar saldo,apps/api/src/payments/commercial-payment-orchestrator.test.ts,PASS
+8,Evento fuera de orden,200 ignoredOutOfOrder=true,ignoredOutOfOrder=true y APPROVED intacto,apps/api/src/payments/commercial-payment-orchestrator.test.ts,PASS
+9,Reembolso / Reverso,Asiento inverso trazable en ledger,processReversal ligado al original,apps/api/src/payments/commercial-payment-orchestrator.test.ts,PASS
+10,Contracargo simulado,Estado CHARGEBACK y suscripcion CANCELLED,CHARGEBACK y CANCELLED verificados,apps/api/src/payments/commercial-payment-orchestrator.test.ts,PASS
+11,Creacion de suscripcion,Estado inicial PENDING,PENDING antes del webhook,apps/api/src/payments/commercial-payment-orchestrator.test.ts,PASS
+12,Renovacion exitosa,Suscripcion pasa a ACTIVE,ACTIVE verificado,apps/api/src/payments/commercial-payment-orchestrator.test.ts,PASS
+13,Cancelacion por contracargo/baja,Suscripcion pasa a CANCELLED,CANCELLED verificado,apps/api/src/payments/commercial-payment-orchestrator.test.ts,PASS
+14,Recarga sandbox,Intencion 201 y abono solo por webhook,201 checkout + credito tras webhook,apps/api/src/payments/commercial-payment-orchestrator.test.ts,PASS
+15,20 propinas concurrentes,Consistencia 80/20 sin doble gasto,Viewer 100 y Model 80 exactos,apps/api/src/payments/commercial-payment-orchestrator.test.ts,PASS
+16,Reintento idempotente,200 con mismo intentId,Mismo intentId sin duplicado,apps/api/src/payments/commercial-payment-orchestrator.test.ts,PASS
+17,Fallo del proveedor,502 PROVIDER_ERROR sin abono,502 verificado,apps/api/src/payments/commercial-payment-orchestrator.test.ts,PASS
+18,Timeout del proveedor,504 PROVIDER_TIMEOUT sin abono,504 verificado,apps/api/src/payments/commercial-payment-orchestrator.test.ts,PASS
