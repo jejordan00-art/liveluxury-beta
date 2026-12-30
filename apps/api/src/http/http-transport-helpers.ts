@@ -62,6 +62,6 @@ export function readJsonBodyCanonical(req: IncomingMessage, maxBodyBytes = 1024 
 }
 
 export function sendJsonCanonical(res: ServerResponse, status: number, body: unknown, extraHeaders?: Record<string, string>): void {
-  res.writeHead(status, { 'Content-Type': 'application/json', ...(extraHeaders || {}) });
+  res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store, private', ...(extraHeaders || {}) });
   res.end(JSON.stringify(body));
 }

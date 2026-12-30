@@ -1396,3 +1396,9 @@ Pruebas ejecutadas:
   (2) Se protegieron `/api/v1/chat/moderation` (`401` sin sesión, `403` para `VIEWER`, habilitando `MODEL`/`MODERATOR`/`ADMIN`/`SUPER_ADMIN` desde `session.role`) y `/api/v1/chat/message`;
   (3) Se ajustó `StreamingEngine.listActiveRooms()` para listar únicamente salas `ACTIVE` públicas (`!isPrivate`);
   (4) Se creó `apps/api/src/streaming/streaming-chat-privacy.test.ts` (`14/14` streaming/chat) y se documentó en `STREAMING_CHAT_AUDIT_REPORT.md`, pasando `npm test` (`1848/1848` en 147 suites).
+
+- **Auditoría SEO Avanzada, Accesibilidad, Core Web Vitals y UX/UI (D292):**
+  (1) Se añadieron atributos `alt` y `loading="lazy"` en las 4 etiquetas `<img>` sin `alt` en `platform_showcase.html` (`index.html`), pasando de `4` a `0` imágenes sin `alt` (`19/19` con `alt`);
+  (2) Se añadió `truncate max-w-[95px] sm:max-w-[180px]` en `#header-auth-user` para evitar recorte en móvil `390px`;
+  (3) Se añadió `'Cache-Control': 'no-store, private'` por defecto en `sendJsonCanonical` (`apps/api/src/http/http-transport-helpers.ts`) evitando caché compartida de respuestas JSON privadas;
+  (4) Documentado en `SEO_CWV_WCAG_AUDIT_REPORT.md` (con estado honesto de Lighthouse CLI no instalado y pendientes P2 de monolito `3.29 MB` y `h1Count: 9`), validado con `16/16` SEO/HTTP/Smoke y `npm test` (`1848/1848` en 147 suites).
