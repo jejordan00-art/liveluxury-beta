@@ -1118,11 +1118,16 @@ export async function bootstrap(customPort?: number) {
       // -------------------------------------------------------------
       if (pathname === '/api/v1/users/register' && req.method === 'POST') {
         const body = await readJsonBody();
+        const requestedRole = typeof body.role === 'string' ? body.role.trim().toUpperCase() : 'VIEWER';
+        if (requestedRole !== 'VIEWER' && requestedRole !== 'MODEL' && requestedRole !== 'STUDIO') {
+          sendJson(403, { success: false, error: { code: 'FORBIDDEN_ROLE', message: 'Solo se permite registro de cuentas VIEWER, MODEL o STUDIO.' } });
+          return;
+        }
         const result = userManagementEngine.registerAccount({
           email: body.email || '',
           password: body.password || '',
           displayName: body.displayName || '',
-          role: body.role || 'VIEWER',
+          role: requestedRole,
           age: parseInt(body.age || '0', 10),
           country: body.country || 'CO',
           city: body.city || 'Bogotá',
@@ -1150,9 +1155,27 @@ export async function bootstrap(customPort?: number) {
       }
 
       if (pathname === '/api/v1/users/dashboard' && req.method === 'GET') {
-        const targetUserId = session?.userId || url.searchParams.get('userId') || 'user-demo-viewer';
+        const strictAuth = process.env.NODE_ENV === 'production' || process.env.ENFORCE_STRICT_SESSION_AUTH === 'true';
+        if (strictAuth && !session) {
+          sendJson(401, { status: 'error', code: 'UNAUTHORIZED', message: 'Autenticación requerida para consultar el panel.' });
+          return;
+        }
+        const requestedUserId = url.searchParams.get('userId');
+        if (session && requestedUserId && requestedUserId !== session.userId && session.role !== 'ADMIN' && session.role !== 'SUPER_ADMIN') {
+          sendJson(403, { status: 'error', code: 'FORBIDDEN', message: 'No tienes permiso para consultar el panel de otro usuario.' });
+          return;
+        }
+        const targetUserId = session?.userId || requestedUserId || 'user-demo-viewer';
         try {
           const dashboardData = userManagementEngine.getRoleDashboardData(targetUserId);
+          if (dashboardData?.profile?.account && (!session || session.userId !== targetUserId)) {
+            const rawEmail = String(dashboardData.profile.account.email || '');
+            const [loc, dom] = rawEmail.split('@');
+            dashboardData.profile.account = {
+              ...dashboardData.profile.account,
+              email: dom ? `${(loc || '').slice(0, 2)}***@${dom}` : '***',
+            };
+          }
           sendJson(200, { status: 'ok', data: dashboardData });
         } catch (e: any) {
           sendJson(404, { status: 'error', message: e.message });
@@ -1288,6 +1311,15 @@ export async function bootstrap(customPort?: number) {
       // 21. Paso 6: Gestión de Estudios, Liquidaciones y Consola Admin
       // -------------------------------------------------------------
       if (pathname.startsWith('/api/v1/studios/overview') && req.method === 'GET') {
+        const strictAuth = process.env.NODE_ENV === 'production' || process.env.ENFORCE_STRICT_SESSION_AUTH === 'true';
+        if (strictAuth && (!session || !['STUDIO', 'ADMIN', 'SUPER_ADMIN'].includes(session.role))) {
+          sendJson(session ? 403 : 401, { status: 'error', code: session ? 'FORBIDDEN' : 'UNAUTHORIZED', message: 'Acceso restringido a Estudio o Administrador.' });
+          return;
+        }
+        if (session && !['STUDIO', 'ADMIN', 'SUPER_ADMIN'].includes(session.role)) {
+          sendJson(403, { status: 'error', code: 'FORBIDDEN', message: 'Acceso restringido a Estudio o Administrador.' });
+          return;
+        }
         const studioId = query.get('studioId') || 'studio_medellin_test';
         try {
           const overview = unifiedStudiosAdminEngine.getStudioOverview(studioId);
@@ -1299,6 +1331,15 @@ export async function bootstrap(customPort?: number) {
       }
 
       if (pathname === '/api/v1/studios/monitors/assign' && req.method === 'POST') {
+        const strictAuth = process.env.NODE_ENV === 'production' || process.env.ENFORCE_STRICT_SESSION_AUTH === 'true';
+        if (strictAuth && (!session || !['STUDIO', 'ADMIN', 'SUPER_ADMIN'].includes(session.role))) {
+          sendJson(session ? 403 : 401, { status: 'error', code: session ? 'FORBIDDEN' : 'UNAUTHORIZED', message: 'Acceso restringido a Estudio o Administrador.' });
+          return;
+        }
+        if (session && !['STUDIO', 'ADMIN', 'SUPER_ADMIN'].includes(session.role)) {
+          sendJson(403, { status: 'error', code: 'FORBIDDEN', message: 'Acceso restringido a Estudio o Administrador.' });
+          return;
+        }
         const body = await readJsonBody();
         const result = unifiedStudiosAdminEngine.assignStudioMonitor({
           studioId: body.studioId,
@@ -1311,6 +1352,15 @@ export async function bootstrap(customPort?: number) {
       }
 
       if (pathname === '/api/v1/studios/settlements/quincena' && req.method === 'POST') {
+        const strictAuth = process.env.NODE_ENV === 'production' || process.env.ENFORCE_STRICT_SESSION_AUTH === 'true';
+        if (strictAuth && (!session || !['ADMIN', 'SUPER_ADMIN'].includes(session.role))) {
+          sendJson(session ? 403 : 401, { status: 'error', code: session ? 'FORBIDDEN' : 'UNAUTHORIZED', message: 'Liquidación exclusiva de Administrador.' });
+          return;
+        }
+        if (session && !['ADMIN', 'SUPER_ADMIN'].includes(session.role)) {
+          sendJson(403, { status: 'error', code: 'FORBIDDEN', message: 'Liquidación exclusiva de Administrador.' });
+          return;
+        }
         const body = await readJsonBody();
         const adminId = session?.userId || body.adminUserId || 'admin_master';
         const result = unifiedStudiosAdminEngine.processQuincenaSettlement({
@@ -1325,6 +1375,15 @@ export async function bootstrap(customPort?: number) {
       }
 
       if (pathname === '/api/v1/admin/macro-overview' && req.method === 'GET') {
+        const strictAuth = process.env.NODE_ENV === 'production' || process.env.ENFORCE_STRICT_SESSION_AUTH === 'true';
+        if (strictAuth && (!session || !['ADMIN', 'SUPER_ADMIN'].includes(session.role))) {
+          sendJson(session ? 403 : 401, { status: 'error', code: session ? 'FORBIDDEN' : 'UNAUTHORIZED', message: 'Panel exclusivo de Administrador.' });
+          return;
+        }
+        if (session && !['ADMIN', 'SUPER_ADMIN'].includes(session.role)) {
+          sendJson(403, { status: 'error', code: 'FORBIDDEN', message: 'Panel exclusivo de Administrador.' });
+          return;
+        }
         const adminId = session?.userId || query.get('adminUserId') || 'admin_master';
         const overview = unifiedStudiosAdminEngine.getAdminMacroOverview(adminId);
         sendJson(200, { status: 'ok', data: overview });
@@ -7718,9 +7777,14 @@ export async function bootstrap(customPort?: number) {
       }
 
       if (pathname.startsWith('/api/v1/customer-support/tickets/') && req.method === 'GET') {
+        const strictAuth = process.env.NODE_ENV === 'production' || process.env.ENFORCE_STRICT_SESSION_AUTH === 'true';
+        if (strictAuth && !session) {
+          sendJson(401, { status: 'error', code: 'UNAUTHORIZED', message: 'Autenticación requerida para consultar tickets.' });
+          return;
+        }
         const ticketId = pathname.replace('/api/v1/customer-support/tickets/', '');
-        const actorId = url.searchParams.get('actorId') || 'viewer_anon';
-        const role = (url.searchParams.get('role') || 'VIEWER') as any;
+        const actorId = session?.userId || url.searchParams.get('actorId') || 'viewer_anon';
+        const role = (session?.role || (strictAuth ? 'VIEWER' : url.searchParams.get('role')) || 'VIEWER') as any;
         const studioId = url.searchParams.get('studioId') || undefined;
         try {
           const ticket = customerSupportEngine.getTicketWithAccessControl(ticketId, { actorId, role, studioId });
@@ -7732,12 +7796,17 @@ export async function bootstrap(customPort?: number) {
       }
 
       if (pathname === '/api/v1/customer-support/tickets/reply' && req.method === 'POST') {
+        const strictAuth = process.env.NODE_ENV === 'production' || process.env.ENFORCE_STRICT_SESSION_AUTH === 'true';
+        if (strictAuth && !session) {
+          sendJson(401, { status: 'error', code: 'UNAUTHORIZED', message: 'Autenticación requerida para responder tickets.' });
+          return;
+        }
         const body = await readJsonBody();
         try {
           const updated = customerSupportEngine.addTicketReplyAndTransition({
             ticketId: body.ticketId,
-            actorId: body.actorId || 'agent_gen_test_01',
-            actorRole: body.actorRole || 'SUPPORT_AGENT',
+            actorId: session?.userId || body.actorId || 'agent_gen_test_01',
+            actorRole: session?.role || (strictAuth ? 'VIEWER' : body.actorRole) || 'SUPPORT_AGENT',
             message: body.message || '',
             nextStatus: body.nextStatus,
             internalNote: body.internalNote === true

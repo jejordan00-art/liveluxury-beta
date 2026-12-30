@@ -1,82 +1,62 @@
-# TECHNICAL_AUDIT_REPORT.md — Auditoría Integral, Seguridad y Optimización de LiveLuxury
+# TECHNICAL_AUDIT_REPORT.md — Auditoría Integral, QA, Seguridad, SEO y RBAC de LiveLuxury
 
-**Fecha de Auditoría:** 2026-12-29  
-**Versión Auditada:** `RC-145-FINAL-CLOSURE` (+ Hardening de Auditoría Integral)  
-**Repositorio:** `https://github.com/jejordan00-art/liveluxury-beta` (rama `master`)  
-**Alcance:** Fases 1–13 de Auditoría Multidisciplinaria (Arquitectura, OWASP Top 10 / API Security Top 10, RBAC, 18+/KYC, WebRTC/OBS, Finanzas Sandbox, UX/UI, Pruebas Reales y Bloqueadores de Producción).
+**Fecha de Auditoría:** 2026-12-30  
+**Rama de Auditoría:** `audit/qa-sec-seo-rbac` (base `RC-145-FINAL-CLOSURE`)  
+**Repositorio:** `https://github.com/jejordan00-art/liveluxury-beta`  
+**Alcance:** Fases 1–10 (Arquitectura, QA funcional, Estrés/Fuego, OWASP Top 10 / API Security, RBAC y Visibilidad de Correos, SEO Técnico, Rendimiento, UX/UI y Regresión).
 
 ---
 
 ## 1. Resumen Ejecutivo y Dictamen Honesto
 
-LiveLuxury cuenta con una arquitectura modular extensa en TypeScript (`Node.js` HTTP core + motores de dominio) y un microservicio auxiliar en Python (`FastAPI` en `apps/ai-service`), acompañada de una SPA monolítica (`platform_showcase.html` sincronizada con `index.html`).
-
-- **Estado Staging / Beta Controlada (Contenido Sintético):** **APTO CON CONTROLES** tras las correcciones de seguridad aplicadas en esta auditoría.
-- **Estado Producción Comercial (Dinero Real / Streaming 24/7 / Cumplimiento Legal):** **BLOQUEADO (`NO LISTO`)**. No debe desplegarse a producción comercial sin cerrar los bloqueadores externos listados en la Sección 6.
-
----
-
-## 2. Arquitectura Real vs. Módulos Simulados (Fase 1)
-
-| Capa / Componente | Tecnología Real en Repositorio | Estado Real (Implementado vs. Simulado) |
-|---|---|---|
-| **Backend API Core** | Node.js + TypeScript (`--experimental-strip-types`), servidor HTTP nativo en `apps/api/src/main.ts` (17 controladores montados) | **Implementado** (en memoria / estado de laboratorio; PostgreSQL/Redis opcionales por entorno) |
-| **Autenticación y Sesiones** | `AuthService` + `AuthController` (`apps/api/src/auth/`) con tokens HMAC, cookie `HttpOnly` `platform_session` y hashing `scrypt` | **Implementado** (endurecido en esta auditoría) |
-| **Microservicio IA** | Python `FastAPI` (`apps/ai-service/`) con autenticación HMAC/Bearer y circuit breaker | **Implementado** (5/5 tests `unittest` pasan) |
-| **Frontend Web** | HTML5 + Tailwind CSS + Vanilla JS (`platform_showcase.html` / `index.html`, 131 vistas) | **Implementado** (monolito SPA; sin bundler SPA separado) |
-| **Streaming WebRTC / OBS** | Motores de señalización/telemetría y laboratorio sintético (`broadcastEnabled=false`, tope `1920x1080`) | **Simulado / Laboratorio** (sin clúster LiveKit/coturn 24/7 ni ingesta OBS real conectada) |
-| **Pagos y Retiros** | Ledger de doble entrada e idempotencia (`PAYMENT_MODE=sandbox`, `realMoneyEnabled=false`) | **Simulado / Sandbox** (sin PSP adulto real como CCBill/Segpay) |
-| **KYC / 18 U.S.C. § 2257** | Flujos de validación Age-Gate y estados KYC en memoria/HMAC | **Simulado / Sandbox** (sin proveedor KYC externo Sumsub/Veriff ni custodio 2257 legal) |
-| **App Android (Capacitor)** | Configuración `capacitor.config.json` y `android/` (`com.liveluxury.beta`) | **Preparado** (`apkAvailable=false`; falta JDK 17+ / Android SDK para compilar APK firmado) |
+- **Total Pruebas Ejecutadas (Tras Última Edición):**
+  - **Backend Node.js (`npm test`):** `1837/1837` **PASS** (`147` suites, `0` fail, `0` skipped, `44.87s`).
+  - **Suite Focalizada RBAC / Auth / Seguridad / SEO:** `28/28` **PASS** (`auth-controller.test.ts`, `auth-http-security.test.ts`, `seo-vuln-smoke-stress.test.ts`, `growth-engine.test.ts`).
+  - **Microservicio Python AI (`unittest`):** `5/5` **PASS** (`0.117s`).
+  - **Auditoría HTML/JS y Vistas (`check_html_js.cjs` + `audit_fase_119_ui.py`):** **PASS** (`131` vistas, `missing_views: []`, `missing_onclick_fns: []`, `index.html` idéntico a `platform_showcase.html`).
+  - **E2E Navegador Real (`127.0.0.1:8081`):** `6/6` **PASS** en Desktop (`1440×900`) y Mobile (`390×844`), `0` errores de consola JS, `0` desbordamiento horizontal.
+- **Estado Staging / Beta Controlada (Contenido Sintético):** **APTO CON CONTROLES** en rama `audit/qa-sec-seo-rbac`.
+- **Estado Producción Comercial:** **BLOQUEADO (`NO LISTO`)** por dependencias externas (`PROD-01` PSP adulto real, `PROD-02` clúster LiveKit/coturn 24/7, `PROD-03` KYC Sumsub/Veriff + revisión legal).
 
 ---
 
-## 3. Hallazgos de Ciberseguridad (Fases 2, 3, 4 y 6) y Correcciones Aplicadas
+## 2. Matriz de Roles Reales y Visibilidad de Correos (Fase 5 — Prioridad Crítica)
 
-### Hallazgos Cerrados en Esta Auditoría
+### Roles Inventariados en el Repositorio (Sin Inventar ni Duplicar)
+| Capa | Roles Existentes |
+|---|---|
+| **Base de Datos (`packages/database/schema.sql`)** | `VIEWER`, `MODEL`, `STUDIO`, `MONITOR`, `ADMIN`, `ANONYMOUS` |
+| **RBAC Core (`apps/api/src/auth/rbac.ts`)** | `VIEWER`, `MODEL`, `STUDIO`, `MONITOR`, `ADMIN`, `ANONYMOUS` |
+| **Auth Types (`apps/api/src/auth/types.ts`)** | Ampliado para cubrir todos los roles reales: `ANONYMOUS`, `USER`, `VIEWER`, `MODEL`, `STUDIO`, `MONITOR`, `MODERATOR`, `ADMIN`, `SUPER_ADMIN` |
+| **Broadcast/Beta (`BroadcastRole125`)** | `MODEL`, `STUDIO`, `VIEWER`, `MODERATOR`, `ADMIN`, `SUPER_ADMIN` |
+| **Roles de Referencia No Implementados como Cuentas Separadas** | `FINANZAS` y `MARKETING` (operados actualmente vía módulos dentro de `ADMIN` / `STUDIO`, no como roles separados en `users.role`) |
 
-1. **[CRÍTICO — CERRADO] Desalineación de Cookie `HttpOnly` y Revocación en Logout (`apps/api/src/main.ts`)**
-   - **Riesgo:** `main.ts` solo leía `Authorization: Bearer ...` e ignoraba la cookie `HttpOnly` `platform_session`; además `/api/v1/auth/logout` limpiaba `ll_auth=` en lugar de `platform_session=` y no revocaba el token JWT/HMAC.
-   - **Corrección:** Se actualizó la extracción de sesión en `apps/api/src/main.ts` para leer `Bearer` y la cookie `platform_session` validando mediante `authService.verifySessionToken(rawToken)`. `/api/v1/auth/logout` ahora invoca `authService.revokeToken(rawToken)` y expira `platform_session=; HttpOnly; SameSite=Lax; Max-Age=0`.
-
-2. **[CRÍTICO — CERRADO] Suplantación de Rol vía Query/Header (`?role=ADMIN` / `x-role`) en `parseActor128` (`apps/api/src/main.ts`)**
-   - **Riesgo:** Sin sesión válida, `parseActor128` aceptaba `?role=ADMIN` o `x-role: ADMIN`, permitiendo acceso a endpoints administrativos de beta en entornos estrictos.
-   - **Corrección:** `parseActor128` prioriza `session` autenticado y, cuando `NODE_ENV === 'production'` o `ENFORCE_STRICT_SESSION_AUTH === 'true'`, fuerza `{ userId: 'anonymous-viewer', role: 'VIEWER' }` bloqueando con `403` cualquier suplantación sin sesión.
-
-3. **[ALTO — CERRADO] Ausencia de Bloqueo por Fuerza Bruta, Lista de Revocación y Auditoría Segura (`apps/api/src/auth/auth-service.ts`, `auth-controller.ts`)**
-   - **Riesgo:** Intentos ilimitados de login, sin revocación server-side ni flag `; Secure` en cookies para staging/producción.
-   - **Corrección:** Se implementó bloqueo temporal tras 5 intentos fallidos (15 minutos), lista `revokedTokens`, `getLoginAuditLog()` con enmascaramiento de correo (sin registrar contraseñas ni tokens) y `; Secure` en `Set-Cookie` cuando `NODE_ENV === 'production' || NODE_ENV === 'staging'`.
-
-4. **[ALTO — CERRADO] Declaraciones No Verificadas y Selector Interno Expuesto en UI (`platform_showcase.html`, `index.html`)**
-   - **Riesgo:** El pie de página mostraba `18 U.S.C. § 2257 Verified` y `WebRTC E2EE & TLS 1.3` sin respaldo técnico real, y el selector `#platform-tool-select` de fases internas era visible a visitantes anónimos.
-   - **Corrección:** Se reemplazaron los badges por `Age-Gate & KYC Sandbox` y `TLS 1.3 Transport Security`, y se ocultó `#platform-tool-container` por defecto en `syncAuthSessionUI`, mostrándolo únicamente tras autenticar roles privilegiados (`ADMIN`, `SUPERADMIN`, `STUDIO`, `MODERATOR`, `MONITOR`).
-
-### Hallazgos Abiertos (Riesgo Residual)
-
-- **[ALTO — ABIERTO] Persistencia en Memoria por Defecto:** Si no se aprovisiona PostgreSQL/Redis administrado, los usuarios registrados en memoria y la lista de revocación se reinician al reiniciar el contenedor.
-- **[MEDIO — ABIERTO] Monolito Frontend (`platform_showcase.html`):** El archivo supera las 51,000 líneas; se recomienda modularización progresiva post-beta para mantenibilidad y caché granular.
-- **[BAJO — ABIERTO] Encabezado Móvil (`390px`):** Cuando el usuario tiene un correo sintético largo + badge de billetera, la fila derecha del header se recorta visualmente en el borde derecho aunque no produce desbordamiento horizontal del documento (`scrollWidth <= 390`).
+### Política de Visibilidad de Correos y Correcciones P0 Aplicadas
+1. **P0-1 (Escalamiento de Privilegios en `/api/v1/users/register` — CERRADO):** `apps/api/src/main.ts` permitía `role: "ADMIN"` en el auto-registro. Se restringió exclusivamente a `VIEWER`, `MODEL` o `STUDIO` (`403 FORBIDDEN_ROLE` para cualquier otro rol).
+2. **P0-2 (IDOR y Exposición de Correos en `/api/v1/users/dashboard` — CERRADO):** `apps/api/src/main.ts` permitía consultar `?userId=<ajeno>` sin sesión exponiendo `profile.account.email`. Ahora exige sesión bajo `ENFORCE_STRICT_SESSION_AUTH=true` / `production` (`401`), bloquea consultas a otro `userId` para no-admin (`403`) y enmascara `account.email` (`vi***@dominio`) cuando el titular no coincide con la sesión.
+3. **P0-3 (Broken Access Control en `/api/v1/studios/*` y `/api/v1/admin/macro-overview` — CERRADO):** Se añadió validación de sesión y rol (`STUDIO`/`ADMIN`/`SUPER_ADMIN` para `/studios/overview` y `/studios/monitors/assign`; `ADMIN`/`SUPER_ADMIN` para `/studios/settlements/quincena` y `/admin/macro-overview`), devolviendo `401` sin sesión en modo estricto y `403` para `VIEWER`/`MODEL`.
+4. **P0-4 (Suplantación en `/api/v1/customer-support/tickets/*` — CERRADO):** Se reemplazó la lectura ciega de `?role=` y `body.actorRole` por `session` cuando hay sesión o modo estricto (`401` sin sesión).
+5. **Endurecimiento Auth Previo (`a129107`):** Cookie `HttpOnly` `platform_session` leída en `main.ts`, revocación server-side en `/api/v1/auth/logout`, bloqueo temporal tras 5 fallos (15 min), bitácora enmascarada sin secretos y bloqueo `?role=ADMIN` en `parseActor128`.
 
 ---
 
-## 4. Verificación y Pruebas Ejecutadas (Evidencia Real)
+## 3. Matriz Resumida de Pruebas QA, Fuego/Estrés, Seguridad y SEO (Fases 1–4 y 6)
 
-Todas las pruebas se ejecutaron después de la última edición de código:
-
-| Suite / Verificación | Comando Ejecutado | Resultado Observado |
-|---|---|---|
-| **Sintaxis JS Inline & Auditoría UI** | `node scripts/check_html_js.cjs` / `python scripts/audit_fase_119_ui.py` / `fc /b index.html platform_showcase.html` | **PASS** — 2 scripts válidos, `131` vistas, `missing_views: []`, `missing_onclick_fns: []`, `index.html` idéntico a `platform_showcase.html`. |
-| **Pruebas Focalizadas Auth & Security** | `node --experimental-strip-types --test apps/api/src/auth/auth-controller.test.ts apps/api/src/auth/auth-http-security.test.ts apps/api/src/security-audit/seo-vuln-smoke-stress.test.ts` | **PASS (16/16)** — Incluye bloqueo tras 5 fallos, revocación de token en logout, autenticación por cookie `HttpOnly` `platform_session`, bloqueo `403` de `?role=ADMIN` con `ENFORCE_STRICT_SESSION_AUTH=true`, y prueba de estrés de 500 operaciones + HTTP `429`. |
-| **Suite Completa Backend Node.js** | `npm test` | **PASS (1834/1834 en 147 suites)** — `0` fallos, `0` omitidas (26.48s). |
-| **Microservicio Python AI** | `apps/ai-service/.venv/Scripts/python.exe -m unittest apps/ai-service/tests/test_api.py -v` | **PASS (5/5)** — `OK` (0.518s). |
-| **E2E Navegador Real (Staging `127.0.0.1:8081`)** | Subagente `browser` en Desktop (`1440×900`) y Mobile (`390×844`) | **PASS (6/6)** — 0 errores de consola JS, `0` overflow horizontal en Desktop (`1435px`) y Mobile (`385px`), badges honestos verificados, `#platform-tool-container` oculto para anónimo y `VIEWER`, flujo completo Login (`viewer@demo.com`) → Logout → Registro sintético verificado. |
+| ID | Tipo / Módulo | Escenario Ejecutado | Resultado | Estado |
+|---|---|---|---|---|
+| QA-01 | Smoke & Integración HTTP | `GET /health`, `/api/v1/creators`, 17 controladores en `main.test.ts` | HTTP 200 y contratos válidos | **PASS** |
+| QA-02 | Estrés & Concurrencia | `500` ops concurrentes de ledger + ráfaga Rate Limit (`seo-vuln-smoke-stress.test.ts`) | `0` discrepancias contables, HTTP `429` activado | **PASS** |
+| QA-03 | Seguridad OWASP & RBAC | XSS, SQLi, Prompt Injection, HMAC falso, EXIF GPS, `?role=ADMIN`, auto-registro `ADMIN`, IDOR `/users/dashboard`, `/studios/*`, `/admin/macro-overview`, `/customer-support/tickets/*` | Bloqueos `400`/`401`/`403` verificados | **PASS** |
+| QA-04 | Autenticación & Sesiones | Cookie `HttpOnly` `platform_session`, revocación en `/logout`, bloqueo 5 intentos fallidos | Token revocado retorna `401`, lockout activo | **PASS** |
+| QA-05 | SEO Técnico | `<title>`, `<meta description>`, `RTA-5042`, `canonical`, `hreflang`, `OpenGraph`, `JSON-LD`, `/robots.txt` y `/sitemap.xml` | Paneles internos (`/admin/`, `/studio/`, `/agency/`, `/monitor/`, `/moderation/`, `/wallet/`, `/support/`, `/noc/`) bloqueados en `robots.txt` | **PASS** |
+| QA-06 | UX / Responsive E2E | Desktop `1440×900` y Mobile `390×844` en `127.0.0.1:8081` | `0` errores consola, `0` overflow horizontal; `#platform-tool-container` oculto a visitantes/VIEWER | **PASS** |
+| QA-07 | Python AI Service | `unittest` (`test_auth_rejection`, `test_circuit_breaker_toggle`, `test_inspect_text_clean_and_flagged`) | `5/5 OK` | **PASS** |
 
 ---
 
-## 5. Recomendaciones Priorizadas de Despliegue e Infraestructura (Fases 8–13)
+## 4. Riesgos Pendientes y Recomendaciones (Fases 7–10)
 
-1. **Staging / Beta Gratuita (`BETA-01`):** Usar `render.yaml` (`NODE_ENV=staging`, `ENFORCE_STRICT_SESSION_AUTH=true`, `PAYMENT_MODE=sandbox`) únicamente para pruebas controladas con contenido sintético. Render Free presenta *spin-down* a los 15 minutos y disco efímero, por lo que no soporta streaming 24/7 ni persistencia definitiva sin PostgreSQL externo.
-2. **Bloqueadores para Producción Comercial (`PROD-01`, `PROD-02`, `PROD-03`):**
-   - **PROD-01 (Pagos Reales):** Contratación y underwriting con procesador compatible con contenido adulto (p. ej. CCBill / Segpay) y pruebas de webhooks firmados antes de habilitar dinero real.
-   - **PROD-02 (Streaming Dedicado):** Despliegue de nodos dedicados LiveKit SFU + `coturn` TURN/STUN con TLS, fuera de capas gratuitas efímeras.
-   - **PROD-03 (Cumplimiento Legal y KYC):** Integración con proveedor KYC real (Sumsub/Veriff) y revisión legal de cumplimiento 18+ / 2257 / privacidad por jurisdicción.
+1. **Persistencia en Memoria (ALTO):** Sin `DATABASE_URL` (PostgreSQL) ni Redis en ejecución, usuarios registrados y tokens revocados residen en memoria de proceso. Conectar PostgreSQL (`packages/database/schema.sql`) y Redis antes de escalar horizontalmente.
+2. **Monolito Frontend `platform_showcase.html` (MEDIO):** >51,000 líneas en un solo archivo; planificar división en módulos JS/CSS con bundler post-beta.
+3. **Header Móvil `390px` (BAJO):** Con correos sintéticos largos + badge de billetera, el borde derecho del `<header>` se recorta visualmente sin causar scroll horizontal de página.
+4. **Bloqueadores Comerciales (`PROD-01..03`):** Mantener `PAYMENT_MODE=sandbox` (`realMoneyEnabled=false`) y `broadcastEnabled=false` hasta contratar PSP adulto, nodos LiveKit/coturn dedicados y KYC Sumsub/Veriff.

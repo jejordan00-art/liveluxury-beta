@@ -158,6 +158,11 @@ Disallow: /api/
 Disallow: /room/private/
 Disallow: /admin/
 Disallow: /studio/
+Disallow: /agency/
+Disallow: /monitor/
+Disallow: /moderation/
+Disallow: /wallet/
+Disallow: /support/
 Disallow: /noc/
 
 Sitemap: ${this.baseUrl}/sitemap.xml

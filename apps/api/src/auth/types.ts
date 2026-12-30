@@ -3,7 +3,16 @@
  * Contratos y tipos de datos para autenticación y RBAC backend - Fase 9.A
  */
 
-export type UserRole = 'ANONYMOUS' | 'VIEWER' | 'MODEL' | 'ADMIN';
+export type UserRole =
+  | 'ANONYMOUS'
+  | 'USER'
+  | 'VIEWER'
+  | 'MODEL'
+  | 'STUDIO'
+  | 'MONITOR'
+  | 'MODERATOR'
+  | 'ADMIN'
+  | 'SUPER_ADMIN';
 
 export type KycStatus = 'NOT_SUBMITTED' | 'UNDER_REVIEW' | 'APPROVED' | 'REJECTED';
 

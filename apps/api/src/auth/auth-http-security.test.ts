@@ -68,4 +68,66 @@ test('Security Hardening HTTP - Cookie HttpOnly, Logout Revocation & Strict Sess
     const body: any = await res.json();
     assert.ok(body.error || body.status === 'error' || body.success === false);
   });
+
+  await t.test('Bloquea auto-registro con role=ADMIN en /api/v1/users/register (403 FORBIDDEN_ROLE)', async () => {
+    const res = await fetch(`${baseUrl}/api/v1/users/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: 'evil-admin@liveluxury.test',
+        password: 'StrongPassword123',
+        displayName: 'Evil Admin',
+        role: 'ADMIN',
+        age: 25,
+      }),
+    });
+    assert.equal(res.status, 403);
+    const body: any = await res.json();
+    assert.equal(body.error?.code, 'FORBIDDEN_ROLE');
+  });
+
+  await t.test('Protege /api/v1/users/dashboard, /api/v1/studios/overview, /api/v1/admin/macro-overview y /api/v1/customer-support/tickets contra IDOR y escalación', async () => {
+    // Sin sesión -> 401
+    assert.equal((await fetch(`${baseUrl}/api/v1/users/dashboard?userId=user-demo-admin`)).status, 401);
+    assert.equal((await fetch(`${baseUrl}/api/v1/studios/overview?studioId=studio_medellin_test`)).status, 401);
+    assert.equal((await fetch(`${baseUrl}/api/v1/admin/macro-overview`)).status, 401);
+    assert.equal((await fetch(`${baseUrl}/api/v1/customer-support/tickets/tkt-1?role=ADMIN`)).status, 401);
+
+    // Con sesión VIEWER -> 403 en paneles Studio/Admin y dashboard ajeno
+    const loginRes = await fetch(`${baseUrl}/api/v1/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'viewer@demo.com', password: 'demo-pass-2026' }),
+    });
+    const setCookie = loginRes.headers.get('set-cookie') || '';
+    const token = setCookie.match(/platform_session=([^;]+)/)?.[1] || '';
+    const cookieHeader = `platform_session=${token}`;
+
+    assert.equal(
+      (await fetch(`${baseUrl}/api/v1/users/dashboard?userId=user-demo-admin`, { headers: { Cookie: cookieHeader } })).status,
+      403
+    );
+    assert.equal(
+      (await fetch(`${baseUrl}/api/v1/studios/overview?studioId=studio_medellin_test`, { headers: { Cookie: cookieHeader } })).status,
+      403
+    );
+    assert.equal(
+      (await fetch(`${baseUrl}/api/v1/admin/macro-overview`, { headers: { Cookie: cookieHeader } })).status,
+      403
+    );
+  });
+
+  await t.test('SEO /robots.txt y /sitemap.xml protegen paneles privados e internos contra indexación', async () => {
+    const robotsRes = await fetch(`${baseUrl}/robots.txt`);
+    assert.equal(robotsRes.status, 200);
+    const robotsTxt = await robotsRes.text();
+    for (const disallowed of ['/api/', '/admin/', '/studio/', '/agency/', '/monitor/', '/moderation/', '/wallet/', '/support/']) {
+      assert.ok(robotsTxt.includes(`Disallow: ${disallowed}`), `Falta Disallow: ${disallowed} en robots.txt`);
+    }
+
+    const sitemapRes = await fetch(`${baseUrl}/sitemap.xml`);
+    assert.equal(sitemapRes.status, 200);
+    const sitemapXml = await sitemapRes.text();
+    assert.doesNotMatch(sitemapXml, /\/admin\/|\/studio\/|\/monitor\//);
+  });
 });
