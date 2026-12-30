@@ -4236,6 +4236,27 @@ test('LiveLuxury API - Arranque y Enrutamiento HTTP de Controladores Montados', 
     assert.equal(demoJson.data.broadcastEnabledAtEnd, false);
   });
 
+  await t.test('Auth Register & Login HTTP: blocks ADMIN escalation (403) & registers USER (201)', async () => {
+    const denyAdmin = await fetch(`${baseUrl}/api/v1/auth/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'badadmin@test.local', password: 'Password1234', role: 'ADMIN', isAgeVerified: true }),
+    });
+    assert.equal(denyAdmin.status, 403);
+
+    const uniqueEmail = `betauser_${Date.now()}@test.local`;
+    const regOk = await fetch(`${baseUrl}/api/v1/auth/register`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: uniqueEmail, password: 'Password1234', role: 'USER', isAgeVerified: true }),
+    });
+    assert.equal(regOk.status, 201);
+    const regJson = await regOk.json();
+    assert.equal(regJson.success, true);
+    assert.equal(regJson.data.user.email, uniqueEmail);
+    assert.ok(regJson.data.token);
+  });
+
   await t.test('App Release Info: honest Android APK availability & PWA/iOS guidance', async () => {
     const res = await fetch(`${baseUrl}/api/v1/app/release-info`);
     assert.equal(res.status, 200);

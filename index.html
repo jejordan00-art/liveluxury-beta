@@ -262,6 +262,20 @@
       <!-- 3. ACCIONES DE USUARIO EN PALETA DARK LUXURY: Cámara + Tokens con botón Fucsia '+' + Chat + Campana + Avatar 'N' -->
       <div class="flex items-center gap-1 sm:gap-3 shrink-0 relative max-w-full">
         
+        <!-- Botones visibles de Iniciar Sesión / Registro + Estado de Sesión -->
+        <div id="header-auth-actions" class="flex items-center gap-1.5">
+          <button id="btn-header-login" type="button" onclick="openAuthModal('login')" class="px-2.5 py-1.5 rounded-xl bg-[#243149] hover:bg-[#31415f] text-[#F4F7FC] border border-[#4385F5]/40 text-[11px] font-bold cursor-pointer transition">
+            Iniciar Sesión
+          </button>
+          <button id="btn-header-register" type="button" onclick="openAuthModal('register')" class="px-2.5 py-1.5 rounded-xl bg-[#4385F5] hover:bg-blue-500 text-[#F4F7FC] text-[11px] font-bold cursor-pointer transition">
+            Registro
+          </button>
+        </div>
+        <div id="header-auth-badge" class="hidden items-center gap-1.5 bg-[#1B2638] border border-[#29C7B8]/40 rounded-xl px-2.5 py-1 text-[11px]">
+          <span id="header-auth-user" class="font-bold text-[#29C7B8]">Sesión</span>
+          <button id="btn-header-logout" type="button" onclick="logoutAuthSession()" class="text-[#F27785] hover:underline font-bold ml-1 cursor-pointer">Salir</button>
+        </div>
+
         <!-- Icono Cámara con + (Emitir / Studio) en Violeta #8B5CF6 -->
         <button onclick="switchView('studio')" class="p-1.5 text-[#8B5CF6] hover:text-white hover:bg-[#211A35] rounded-xl transition border border-transparent hover:border-[#342752]" title="Emitir en vivo / Creator Studio">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -776,6 +790,14 @@
           <button onclick="confirmAge()" class="w-full py-3 px-4 rounded-xl gradient-luxury text-white font-bold text-sm shadow-lg transition">
             Validar Mayoría de Edad e Ingresar
           </button>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 border-t border-[#342752]">
+            <button id="btn-landing-login" type="button" onclick="openAuthModal('login')" class="f136-touch-target w-full py-2.5 px-4 rounded-xl bg-[#243149] hover:bg-[#31415f] border border-[#4385F5]/50 text-[#F4F7FC] font-bold text-xs cursor-pointer transition">
+              🔑 Iniciar Sesión
+            </button>
+            <button id="btn-landing-register" type="button" onclick="openAuthModal('register')" class="f136-touch-target w-full py-2.5 px-4 rounded-xl bg-[#4385F5] hover:bg-blue-500 text-[#F4F7FC] font-bold text-xs cursor-pointer transition">
+              ✨ Crear Cuenta (Registro)
+            </button>
+          </div>
         </div>
 
         <div id="age-verified-badge" class="hidden bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4 text-emerald-400 text-sm flex items-center justify-center gap-2">
@@ -51529,5 +51551,165 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
       </div>
     </div>
   </div>
+
+  <!-- MODAL DE INICIO DE SESIÓN Y REGISTRO (Pantalla Principal) -->
+  <div id="modal-auth" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-[#1B2638] border border-[#243149] rounded-2xl w-full max-w-md overflow-hidden shadow-2xl">
+      <div class="p-4 bg-[#101827] border-b border-[#243149] flex items-center justify-between">
+        <strong id="auth-modal-title" class="text-sm font-extrabold text-[#F4F7FC]">🔐 Acceso LiveLuxury Beta</strong>
+        <button type="button" onclick="closeAuthModal()" aria-label="Cerrar ventana de acceso" class="text-[#B8C5D8] hover:text-white text-lg font-bold px-2 cursor-pointer">&times;</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div class="grid grid-cols-2 gap-2 bg-[#101827] p-1 rounded-xl border border-[#243149]">
+          <button id="auth-tab-login" type="button" onclick="switchAuthModalTab('login')" class="py-2 rounded-lg text-xs font-bold bg-[#4385F5] text-[#F4F7FC] cursor-pointer">Iniciar Sesión</button>
+          <button id="auth-tab-register" type="button" onclick="switchAuthModalTab('register')" class="py-2 rounded-lg text-xs font-bold text-[#B8C5D8] hover:text-white cursor-pointer">Crear Cuenta</button>
+        </div>
+        <form id="auth-modal-form" onsubmit="submitAuthForm(event)" class="space-y-3">
+          <div>
+            <label for="auth-email" class="block text-[11px] font-bold text-[#B8C5D8] mb-1">Correo electrónico</label>
+            <input id="auth-email" type="email" required placeholder="usuario@ejemplo.com" class="w-full bg-[#101827] border border-[#243149] rounded-xl px-3 py-2.5 text-xs text-[#F4F7FC] focus:outline-none focus:border-[#4385F5]" />
+          </div>
+          <div>
+            <label for="auth-password" class="block text-[11px] font-bold text-[#B8C5D8] mb-1">Contraseña (mín. 10 caracteres, letras y números)</label>
+            <input id="auth-password" type="password" required minlength="10" placeholder="••••••••••" class="w-full bg-[#101827] border border-[#243149] rounded-xl px-3 py-2.5 text-xs text-[#F4F7FC] focus:outline-none focus:border-[#4385F5]" />
+          </div>
+          <div id="auth-register-fields" class="hidden space-y-3">
+            <div>
+              <label for="auth-role" class="block text-[11px] font-bold text-[#B8C5D8] mb-1">Tipo de cuenta (Beta)</label>
+              <select id="auth-role" class="w-full bg-[#101827] border border-[#243149] rounded-xl px-3 py-2.5 text-xs text-[#F4F7FC] focus:outline-none focus:border-[#4385F5]">
+                <option value="USER">Espectador (USER)</option>
+                <option value="MODEL">Creador / Modelo (MODEL)</option>
+                <option value="STUDIO">Estudio (STUDIO)</option>
+              </select>
+            </div>
+            <label class="flex items-start gap-2 text-[11px] text-[#B8C5D8] cursor-pointer">
+              <input id="auth-age-check" type="checkbox" class="mt-0.5 rounded border-[#243149]" />
+              <span>Confirmo que soy mayor de 18 años y acepto este entorno beta de pruebas.</span>
+            </label>
+          </div>
+          <div id="auth-feedback" class="hidden rounded-xl p-2.5 text-xs font-semibold"></div>
+          <button id="auth-submit-btn" type="submit" class="f136-touch-target w-full py-2.5 px-4 rounded-xl bg-[#4385F5] hover:bg-blue-500 text-[#F4F7FC] text-xs font-bold cursor-pointer transition">
+            Iniciar Sesión
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let authModalMode = 'login';
+    function openAuthModal(mode = 'login') {
+      switchAuthModalTab(mode);
+      document.getElementById('modal-auth')?.classList.remove('hidden');
+    }
+    function closeAuthModal() {
+      document.getElementById('modal-auth')?.classList.add('hidden');
+    }
+    function switchAuthModalTab(mode) {
+      authModalMode = mode === 'register' ? 'register' : 'login';
+      const isReg = authModalMode === 'register';
+      document.getElementById('auth-register-fields')?.classList.toggle('hidden', !isReg);
+      const tabL = document.getElementById('auth-tab-login');
+      const tabR = document.getElementById('auth-tab-register');
+      if (tabL && tabR) {
+        tabL.className = `py-2 rounded-lg text-xs font-bold cursor-pointer ${!isReg ? 'bg-[#4385F5] text-[#F4F7FC]' : 'text-[#B8C5D8] hover:text-white'}`;
+        tabR.className = `py-2 rounded-lg text-xs font-bold cursor-pointer ${isReg ? 'bg-[#4385F5] text-[#F4F7FC]' : 'text-[#B8C5D8] hover:text-white'}`;
+      }
+      const btn = document.getElementById('auth-submit-btn');
+      if (btn) btn.textContent = isReg ? 'Crear Cuenta' : 'Iniciar Sesión';
+      const fb = document.getElementById('auth-feedback');
+      if (fb) fb.classList.add('hidden');
+    }
+    function syncAuthSessionUI(user) {
+      const actions = document.getElementById('header-auth-actions');
+      const badge = document.getElementById('header-auth-badge');
+      const userLabel = document.getElementById('header-auth-user');
+      if (user && user.email) {
+        actions?.classList.add('hidden');
+        badge?.classList.remove('hidden');
+        badge?.classList.add('flex');
+        if (userLabel) userLabel.textContent = `${user.email} (${user.role || 'USER'})`;
+      } else {
+        actions?.classList.remove('hidden');
+        badge?.classList.add('hidden');
+        badge?.classList.remove('flex');
+      }
+    }
+    async function submitAuthForm(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email')?.value?.trim() || '';
+      const password = document.getElementById('auth-password')?.value || '';
+      const role = document.getElementById('auth-role')?.value || 'USER';
+      const isAgeVerified = Boolean(document.getElementById('auth-age-check')?.checked);
+      const fb = document.getElementById('auth-feedback');
+      const btn = document.getElementById('auth-submit-btn');
+      if (authModalMode === 'register' && !isAgeVerified) {
+        if (fb) {
+          fb.className = 'rounded-xl p-2.5 text-xs font-semibold bg-[#F27785]/20 text-[#F27785] border border-[#F27785]/40';
+          fb.textContent = 'Debes confirmar que eres mayor de 18 años para registrarte.';
+          fb.classList.remove('hidden');
+        }
+        return;
+      }
+      if (btn) { btn.disabled = true; btn.textContent = 'Procesando...'; }
+      try {
+        const endpoint = authModalMode === 'register' ? '/api/v1/auth/register' : '/api/v1/auth/login';
+        const payload = authModalMode === 'register' ? { email, password, role, isAgeVerified } : { email, password };
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const json = await res.json();
+        if (!res.ok || !json.success) {
+          if (fb) {
+            fb.className = 'rounded-xl p-2.5 text-xs font-semibold bg-[#F27785]/20 text-[#F27785] border border-[#F27785]/40';
+            fb.textContent = json?.error?.message || 'No fue posible completar la autenticación.';
+            fb.classList.remove('hidden');
+          }
+        } else {
+          const user = json?.data?.user;
+          try {
+            localStorage.setItem('liveluxury_age_verified', 'true');
+            localStorage.setItem('liveluxury_auth_user', JSON.stringify(user || {}));
+          } catch (_) {}
+          syncAuthSessionUI(user);
+          if (fb) {
+            fb.className = 'rounded-xl p-2.5 text-xs font-semibold bg-[#35C98C]/20 text-[#35C98C] border border-[#35C98C]/40';
+            fb.textContent = `Sesión iniciada como ${user?.email || email}`;
+            fb.classList.remove('hidden');
+          }
+          setTimeout(() => { closeAuthModal(); }, 450);
+        }
+      } catch (err) {
+        if (fb) {
+          fb.className = 'rounded-xl p-2.5 text-xs font-semibold bg-[#F27785]/20 text-[#F27785] border border-[#F27785]/40';
+          fb.textContent = 'Error de conexión con el servidor.';
+          fb.classList.remove('hidden');
+        }
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = authModalMode === 'register' ? 'Crear Cuenta' : 'Iniciar Sesión'; }
+      }
+    }
+    async function logoutAuthSession() {
+      try { await fetch('/api/v1/auth/logout', { method: 'POST' }); } catch (_) {}
+      try { localStorage.removeItem('liveluxury_auth_user'); } catch (_) {}
+      syncAuthSessionUI(null);
+    }
+    window.addEventListener('DOMContentLoaded', async () => {
+      try {
+        const res = await fetch('/api/v1/auth/session');
+        if (res.ok) {
+          const json = await res.json();
+          if (json?.success && json?.data) {
+            syncAuthSessionUI(json.data);
+            return;
+          }
+        }
+        const saved = localStorage.getItem('liveluxury_auth_user');
+        if (saved) syncAuthSessionUI(JSON.parse(saved));
+      } catch (_) {}
+    });
+  </script>
 </body>
 </html>

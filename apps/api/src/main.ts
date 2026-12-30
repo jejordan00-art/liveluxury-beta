@@ -460,6 +460,51 @@ export async function bootstrap(customPort?: number) {
         return;
       }
 
+      if (pathname === '/api/v1/auth/register' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+        const password = typeof body.password === 'string' ? body.password : '';
+        const requestedRole = typeof body.role === 'string' ? body.role.toUpperCase() : 'USER';
+        if (requestedRole !== 'USER' && requestedRole !== 'MODEL' && requestedRole !== 'STUDIO') {
+          sendJson(403, { success: false, error: { code: 'FORBIDDEN_ROLE', message: 'Solo se permite registro de cuentas USER, MODEL o STUDIO.' } });
+          return;
+        }
+        if (!email || !email.includes('@') || !password) {
+          sendJson(400, { success: false, error: { code: 'INVALID_INPUT', message: 'Correo válido y contraseña obligatorios.' } });
+          return;
+        }
+        if (body.isAgeVerified !== true) {
+          sendJson(403, { success: false, error: { code: 'AGE_VERIFICATION_REQUIRED', message: 'Debes confirmar mayoría de edad (+18).' } });
+          return;
+        }
+        const newUser = {
+          id: `usr-${Date.now().toString(36)}`,
+          email,
+          role: requestedRole as 'USER' | 'MODEL' | 'STUDIO',
+          isAgeVerified: true,
+          kycStatus: 'PENDING' as const,
+          countryCode: typeof body.countryCode === 'string' ? body.countryCode.toUpperCase() : 'CO',
+          permissions: [],
+        };
+        const reg = authService.registerUser(newUser, password);
+        if (!reg.success) {
+          sendJson(400, { success: false, error: { code: 'REGISTER_FAILED', message: reg.error || 'No se pudo registrar.' } });
+          return;
+        }
+        const loginRes = authController.handleLogin({ email, password });
+        const headers: Record<string, string> = {};
+        if (loginRes.setCookieHeader) headers['Set-Cookie'] = loginRes.setCookieHeader;
+        sendJson(201, loginRes.body, headers);
+        return;
+      }
+
+      if (pathname === '/api/v1/auth/logout' && req.method === 'POST') {
+        sendJson(200, { success: true, data: { loggedOut: true } }, {
+          'Set-Cookie': 'll_auth=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0',
+        });
+        return;
+      }
+
       if (pathname === '/api/v1/auth/session' && req.method === 'GET') {
         if (!session) {
           sendJson(401, { success: false, error: { code: 'UNAUTHORIZED', message: 'No hay sesión activa.' } });
