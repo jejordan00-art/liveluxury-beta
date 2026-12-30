@@ -5,6 +5,12 @@ on:
     branches: [master, main]
   push:
     branches: [master, main]
+  workflow_dispatch:
+    inputs:
+      staging_url:
+        description: 'URL autorizada de staging para OWASP ZAP Baseline DAST'
+        required: false
+        default: 'https://liveluxury-beta-81435484397.us-east1.run.app'
 
 permissions:
   contents: read
@@ -42,11 +48,24 @@ jobs:
         with:
           config: p/security-audit
 
-      - name: Filesystem & Container Config Vulnerability Scan (Trivy)
+      - name: Filesystem, IaC & Secret Vulnerability Scan (Trivy)
         uses: aquasecurity/trivy-action@0.28.0
         with:
           scan-type: fs
           scan-ref: .
+          scanners: vuln,config,secret
+          severity: CRITICAL,HIGH
+          exit-code: '1'
+          ignore-unfixed: true
+
+      - name: Build Docker Image & Scan Container (Trivy Image)
+        run: docker build -t liveluxury-api:${{ github.sha }} .
+
+      - name: Scan Docker Image for CRITICAL/HIGH Vulnerabilities (Trivy)
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: image
+          image-ref: liveluxury-api:${{ github.sha }}
           severity: CRITICAL,HIGH
           exit-code: '1'
           ignore-unfixed: true
@@ -57,6 +76,18 @@ jobs:
           git archive --format=zip --output="release-${COMMIT_SHA}.zip" HEAD
           sha256sum "release-${COMMIT_SHA}.zip" > "release-${COMMIT_SHA}.zip.sha256"
           cat "release-${COMMIT_SHA}.zip.sha256"
+
+  dast-staging-zap:
+    name: OWASP ZAP Baseline DAST (Staging Only)
+    needs: ci-verify
+    if: github.event_name == 'workflow_dispatch' && inputs.staging_url != ''
+    runs-on: ubuntu-latest
+    steps:
+      - name: Run OWASP ZAP Passive Baseline Scan on Staging
+        uses: zaproxy/action-baseline@v0.14.0
+        with:
+          target: ${{ inputs.staging_url }}
+          fail_action: true
 
   production-gate:
     name: Production Change Gate (Manual Human Approval Required)
