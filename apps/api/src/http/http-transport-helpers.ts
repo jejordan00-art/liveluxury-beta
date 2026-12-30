@@ -29,13 +29,19 @@ export class RateLimitBucket {
 }
 
 export function applySecurityHeaders(res: ServerResponse, corsOrigin?: string): void {
-  const allowedOrigin = corsOrigin || process.env.CORS_ORIGIN || (process.env.NODE_ENV === 'production' ? 'https://liveluxury.co' : '*');
+  const isStrictEnv = process.env.NODE_ENV === 'production' || process.env.NODE_ENV === 'staging';
+  const allowedOrigin = corsOrigin || process.env.CORS_ORIGIN || (isStrictEnv ? 'https://liveluxury.co' : '*');
   res.setHeader('Access-Control-Allow-Origin', allowedOrigin);
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  res.setHeader('Permissions-Policy', 'geolocation=(), microphone=(self), camera=(self)');
+  res.setHeader('Content-Security-Policy', "frame-ancestors 'self'; object-src 'none'; base-uri 'self'");
+  if (isStrictEnv) {
+    res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  }
 }
 
 export function readJsonBodyCanonical(req: IncomingMessage, maxBodyBytes = 1024 * 1024): Promise<any> {

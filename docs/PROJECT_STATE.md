@@ -1408,3 +1408,8 @@ Pruebas ejecutadas:
   (2) Se endureció `Dockerfile` ejecutando como usuario no privilegiado `USER node` (`COPY --chown=node:node`), añadiendo `HEALTHCHECK` contra `/health`, `ENFORCE_STRICT_SESSION_AUTH=true` y `PAYMENT_MODE=sandbox`;
   (3) Se añadió `ENFORCE_STRICT_SESSION_AUTH: "true"` en `render.yaml`;
   (4) Documentado en `INFRASTRUCTURE_DEVOPS_REPORT.md` (con estado honesto `BLOCKED` para GCP live / Cloud SQL al no estar instalados `gcloud` ni `docker` localmente), verificado con reinicio/recuperación `/health` (`200 ok:true`) y `npm test` (`1848/1848` en 147 suites).
+
+- **Auditoría Avanzada de Ciberseguridad y Pentesting (D294):**
+  (1) Se endureció `applySecurityHeaders` (`apps/api/src/http/http-transport-helpers.ts`) añadiendo `Permissions-Policy: geolocation=(), microphone=(self), camera=(self)`, `Content-Security-Policy: frame-ancestors 'self'; object-src 'none'; base-uri 'self'`, `Strict-Transport-Security` en `staging`/`production` y eliminando el comodín CORS `*` en `staging`;
+  (2) Se añadieron pruebas de pentest controlado en `apps/api/src/auth/auth-http-security.test.ts` (path traversal `404`, paridad anti-enumeración `401`, cabeceras OWASP y `Cache-Control: no-store, private`);
+  (3) Documentado en `PENTEST_SECURITY_REPORT.md` (con `semgrep`/`trivy`/`ZAP` marcados `NOT INSTALLED` localmente) y validado con `16/16` security/headers y `npm test` (`1849/1849` en 147 suites).

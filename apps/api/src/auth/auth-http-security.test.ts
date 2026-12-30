@@ -200,4 +200,37 @@ test('Security Hardening HTTP - Cookie HttpOnly, Logout Revocation & Strict Sess
     });
     assert.equal(mvUnauth.status, 403);
   });
+
+  await t.test('Pentest controlado: Path Traversal, Enumeración de Usuarios y Cabeceras OWASP', async () => {
+    // 1. Path traversal bloqueado (404 ROUTE_NOT_FOUND, nunca filtra archivos)
+    const pt1 = await fetch(`${baseUrl}/../../package.json`);
+    assert.equal(pt1.status, 404);
+    const pt2 = await fetch(`${baseUrl}/..%2F..%2F.env`);
+    assert.equal(pt2.status, 404);
+
+    // 2. Cabeceras OWASP y Cache-Control: no-store, private en API
+    const healthRes = await fetch(`${baseUrl}/health`);
+    assert.equal(healthRes.headers.get('x-content-type-options'), 'nosniff');
+    assert.equal(healthRes.headers.get('x-frame-options'), 'DENY');
+    assert.equal(healthRes.headers.get('cache-control'), 'no-store, private');
+    assert.match(healthRes.headers.get('content-security-policy') || '', /object-src 'none'/);
+    assert.match(healthRes.headers.get('permissions-policy') || '', /camera=\(self\)/);
+
+    // 3. No enumeración de usuarios (mismo mensaje y status para correo inexistente vs clave errónea)
+    const rMissing = await fetch(`${baseUrl}/api/v1/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'no-existe-pentest@demo.com', password: 'WrongPassword1' }),
+    });
+    const rBadPass = await fetch(`${baseUrl}/api/v1/auth/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email: 'viewer@demo.com', password: 'WrongPassword1' }),
+    });
+    assert.equal(rMissing.status, 401);
+    assert.equal(rBadPass.status, 401);
+    const jMissing: any = await rMissing.json();
+    const jBadPass: any = await rBadPass.json();
+    assert.equal(jMissing.error?.message, jBadPass.error?.message);
+  });
 });

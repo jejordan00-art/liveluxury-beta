@@ -47,9 +47,12 @@ describe('Fase 73 Real Refactoring — Canonical HTTP Transport Helpers', () => 
     assert.equal(headers['X-Content-Type-Options'], 'nosniff');
     assert.equal(headers['X-Frame-Options'], 'DENY');
     assert.equal(headers['Access-Control-Allow-Origin'], 'https://liveluxury.co');
+    assert.equal(headers['Permissions-Policy'], 'geolocation=(), microphone=(self), camera=(self)');
+    assert.match(headers['Content-Security-Policy'], /object-src 'none'/);
 
     sendJsonCanonical(mockRes, 201, { status: 'ok', refactored: true });
     assert.equal(writtenStatus, 201);
+    assert.equal(headers['Cache-Control'], 'no-store, private');
     assert.equal(writtenBody, '{"status":"ok","refactored":true}');
   });
 });
