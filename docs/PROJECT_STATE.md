@@ -1423,3 +1423,8 @@ Pruebas ejecutadas:
   (1) Auditoría automatizada de controles (`scripts/audit_fase_137_controls.py`: `131` vistas, `852` handlers `onclick`, `1,711` botones, `5` deshabilitados intencionalmente con `aria-disabled="true"`);
   (2) Verificación E2E real en navegador (`127.0.0.1:8084`) cubriendo 6 resoluciones (`1920×1080`, `1366×768`, `1024×768`, `768×1024`, `390×844`, `360×800`) con `0` errores consola y `0` overflow, validando `#header-auth-badge` en `360×800` (`151.03px <= 355px`) y los 6 recorridos completos por rol (`VIEWER`, `MODEL`, `STUDIO`, `MODERATOR`, `ADMIN`, `SUPER_ADMIN`);
   (3) Documentado en `UX_UI_AUDIT_REPORT.md` con tabla de seguimiento y pendientes menores.
+
+- **Auditoría de Base de Datos, Arquitectura y Calidad de Código (D297):**
+  (1) Inventario de las 26 tablas reales de `packages/database/schema.sql`, métricas de monolitos (`apps/api/src/main.ts`: `13,820` líneas; `platform_showcase.html`: `51,738` líneas) y cobertura real medida con `--experimental-test-coverage` (`78.11%` líneas en Auth/Ledger/DB);
+  (2) Se creó la migración aditiva y reversible `packages/database/migrations/001_roles_indexes_rls.sql` (+ `.down.sql`) añadiendo `MODERATOR` y `SUPER_ADMIN` a `users_role_check`, 5 índices faltantes y políticas RLS en `wallets` y `studio_model_relationships`;
+  (3) Se añadió prueba de migración en `packages/database/postgres-repository.test.ts`, se documentó en `DB_ARCHITECTURE_CODE_QUALITY_REPORT.md` y se validó con `npm test` (`1851/1851` en 147 suites).

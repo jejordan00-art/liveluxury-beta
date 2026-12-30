@@ -5,6 +5,8 @@
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { createDatabasePool } from './postgres-adapter.ts';
 import { PostgresLedgerRepository } from './postgres-ledger-repository.ts';
 import { PostgresKycRepository } from './postgres-kyc-repository.ts';
@@ -93,4 +95,21 @@ test('Postgres Persistence - KYC con HMAC y Geobloqueo de Privacidad por Ciudad'
     const isBogotaBlocked = await kycRepo.isViewerGeoblocked('creator-val', 'Bogotá', 'Cundinamarca');
     assert.equal(isBogotaBlocked, false);
   });
+});
+
+test('SQL Schema y Migración 001 (Roles, Índices y RLS reversible)', () => {
+  const dbDir = join(process.cwd(), 'packages', 'database');
+  const upPath = join(dbDir, 'migrations', '001_roles_indexes_rls.sql');
+  const downPath = join(dbDir, 'migrations', '001_roles_indexes_rls.down.sql');
+  assert.equal(existsSync(upPath), true);
+  assert.equal(existsSync(downPath), true);
+
+  const upSql = readFileSync(upPath, 'utf8');
+  const downSql = readFileSync(downPath, 'utf8');
+  assert.match(upSql, /MODERATOR/);
+  assert.match(upSql, /SUPER_ADMIN/);
+  assert.match(upSql, /ENABLE ROW LEVEL SECURITY/);
+  assert.match(upSql, /idx_settlements_studio_id/);
+  assert.match(downSql, /DISABLE ROW LEVEL SECURITY/);
+  assert.match(downSql, /DROP INDEX IF EXISTS idx_settlements_studio_id/);
 });
