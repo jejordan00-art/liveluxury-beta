@@ -1418,3 +1418,8 @@ Pruebas ejecutadas:
   (1) Inventario honesto confirmando ausencia de proveedor SMTP/API, plantillas HTML y registros SPF/DKIM/DMARC en el código actual (`No implementado` / `No verificable`);
   (2) Endurecimiento de `/api/v1/communication-ops/*` en `apps/api/src/main.ts` exigiendo sesión bajo `strictAuth` (`401`) e ignorando `?userId=`/`?role=` del cliente cuando hay sesión;
   (3) Prueba añadida en `apps/api/src/streaming/streaming-chat-privacy.test.ts` (`7/7` comunicación/notificaciones) y entrega de `EMAIL_NOTIFICATIONS_AUDIT_REPORT.md`, validado con `npm test` (`1850/1850` en 147 suites).
+
+- **Auditoría Completa de UX/UI, Diseño Visual y Experiencia de Usuario (D296):**
+  (1) Auditoría automatizada de controles (`scripts/audit_fase_137_controls.py`: `131` vistas, `852` handlers `onclick`, `1,711` botones, `5` deshabilitados intencionalmente con `aria-disabled="true"`);
+  (2) Verificación E2E real en navegador (`127.0.0.1:8084`) cubriendo 6 resoluciones (`1920×1080`, `1366×768`, `1024×768`, `768×1024`, `390×844`, `360×800`) con `0` errores consola y `0` overflow, validando `#header-auth-badge` en `360×800` (`151.03px <= 355px`) y los 6 recorridos completos por rol (`VIEWER`, `MODEL`, `STUDIO`, `MODERATOR`, `ADMIN`, `SUPER_ADMIN`);
+  (3) Documentado en `UX_UI_AUDIT_REPORT.md` con tabla de seguimiento y pendientes menores.
