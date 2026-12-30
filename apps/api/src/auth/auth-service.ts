@@ -54,7 +54,38 @@ export class AuthService {
     if (!token || this.revokedTokens.has(token)) {
       return { valid: false, error: 'Sesión revocada o inválida' };
     }
-    return this.engine.verifySessionToken(token);
+    const verified = this.engine.verifySessionToken(token);
+    if (!verified.valid || !verified.payload) {
+      return verified;
+    }
+    const liveUser = this.usersDatabase.get(verified.payload.email);
+    if (liveUser) {
+      if ((liveUser as any).suspended === true || (liveUser as any).kycStatus === 'SUSPENDED') {
+        return { valid: false, error: 'Cuenta suspendida' };
+      }
+      if (liveUser.role !== verified.payload.role) {
+        return { valid: false, error: 'Rol modificado; sesión previa invalidada' };
+      }
+    }
+    return verified;
+  }
+
+  public suspendUser(email: string, actorId = 'admin'): boolean {
+    const key = email.trim().toLowerCase();
+    const user = this.usersDatabase.get(key);
+    if (!user) return false;
+    (user as any).suspended = true;
+    this.recordLoginAudit(key, 'LOCKED', `Suspended by ${actorId}`);
+    return true;
+  }
+
+  public updateUserRole(email: string, newRole: UserRole, actorId = 'superadmin'): boolean {
+    const key = email.trim().toLowerCase();
+    const user = this.usersDatabase.get(key);
+    if (!user) return false;
+    user.role = newRole;
+    this.recordLoginAudit(key, 'SUCCESS', `Role changed to ${newRole} by ${actorId}`);
+    return true;
   }
 
   private seedDemoUsers(): void {
@@ -184,6 +215,14 @@ export class AuthService {
     }
 
     this.failedAttempts.delete(key);
+
+    if ((user as any).suspended === true || (user as any).kycStatus === 'SUSPENDED') {
+      this.recordLoginAudit(key, 'LOCKED', 'Account suspended');
+      return {
+        success: false,
+        error: 'Cuenta suspendida por seguridad o cumplimiento.',
+      };
+    }
 
     if (!user.isAgeVerified && user.role !== 'ANONYMOUS') {
       this.recordLoginAudit(key, 'FAILED', 'Age not verified');

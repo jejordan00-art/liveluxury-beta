@@ -1372,3 +1372,9 @@ Pruebas ejecutadas:
   (2) Se protegieron `/api/v1/communication/inbox`, `/api/v1/communication/messages` y `/api/v1/communication/send` en `apps/api/src/main.ts` (corrigiendo además lectura `URLSearchParams` con `url.searchParams.get(...)` que devolvía `undefined`/500) exigiendo sesión (`401`) y bloqueando acceso cruzado (`403`);
   (3) Se ocultaron `#header-studio-btn`, `#mobile-nav-studio`, `#mobile-nav-agency`, `#mobile-nav-moderation` y `#mobile-drawer-internal-links` en `platform_showcase.html` (`index.html`) mediante `syncAuthSessionUI(user)`;
   (4) Se exportó `AUDIT_QA_MATRIX.csv` y se validó con `npm test` (`1838/1838`), focalizadas (`29/29`), Python AI (`5/5`) y E2E en navegador (`1440x900` y `390x844`).
+
+- **Auditoría Avanzada RBAC, IAM, API Security y Privacidad (D288):**
+  (1) Bloqueo de BOLA entre estudios en `StudiosController.handleInviteModel` y `handleUnlinkModel` (`apps/api/src/studios/studios-controller.ts`, `403 FORBIDDEN_CROSS_STUDIO_ACCESS` cuando `studio.ownerUserId !== req.user.id`);
+  (2) Invalidación en tiempo real de sesiones al cambiar rol (`updateUserRole`) o suspender usuario (`suspendUser`) en `AuthService.verifySessionToken()` (`apps/api/src/auth/auth-service.ts`);
+  (3) Protección `strictAuth` contra suplantación de rol en `/api/v1/global-admin/*` (`401` sin sesión) y `/api/v1/media-vault/*` en `apps/api/src/main.ts`;
+  (4) Entregable `RBAC_IAM_SECURITY_REPORT.md` con matriz completa de permisos, mapa de endpoints y evaluación DB/RLS. Verificado con `npm test` (`1841/1841` en 147 suites) y suite focalizada (`23/23`).

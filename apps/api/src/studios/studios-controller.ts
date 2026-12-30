@@ -85,6 +85,12 @@ export class StudiosController {
     }
 
     const studioId = req.params?.studioId;
+    if (req.user.role === 'STUDIO' && studioId) {
+      const studio = this.engine.getStudioById(studioId);
+      if (studio && studio.ownerUserId !== req.user.id) {
+        return { status: 403, body: { error: 'FORBIDDEN_CROSS_STUDIO_ACCESS' } };
+      }
+    }
     const { modelUserId, stageName, proposedModelSplitPct } = req.body ?? {};
     if (!studioId || !modelUserId || !stageName) {
       return { status: 400, body: { error: 'MISSING_INVITATION_FIELDS' } };
@@ -128,6 +134,12 @@ export class StudiosController {
     }
 
     const studioId = req.params?.studioId;
+    if (req.user.role === 'STUDIO' && studioId) {
+      const studio = this.engine.getStudioById(studioId);
+      if (studio && studio.ownerUserId !== req.user.id) {
+        return { status: 403, body: { error: 'FORBIDDEN_CROSS_STUDIO_ACCESS' } };
+      }
+    }
     const targetModelId = req.user.role === 'MODEL' ? req.user.id : req.body?.modelUserId;
     if (!studioId || !targetModelId) {
       return { status: 400, body: { error: 'MISSING_UNLINK_PARAMS' } };

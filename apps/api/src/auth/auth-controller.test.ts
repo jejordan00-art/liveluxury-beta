@@ -98,4 +98,21 @@ test('Fase 9.B - Servicio y controlador de autenticación NestJS con cookies seg
     const meAfterRevoke = revService.getMe(token);
     assert.equal(meAfterRevoke.success, false);
   });
+
+  await t.test('debe invalidar sesión previa al cambiar rol o suspender cuenta', () => {
+    const iamService = new AuthService('test-secret-for-role-change-iam!');
+    const loginRes = iamService.login('model@demo.com', 'demo-pass-2026');
+    assert.equal(loginRes.success, true);
+    const token = loginRes.data?.token || '';
+    assert.equal(iamService.verifySessionToken(token).valid, true);
+
+    assert.equal(iamService.updateUserRole('model@demo.com', 'VIEWER', 'superadmin-1'), true);
+    const afterRoleChange = iamService.verifySessionToken(token);
+    assert.equal(afterRoleChange.valid, false);
+
+    assert.equal(iamService.suspendUser('viewer@demo.com', 'admin-1'), true);
+    const suspendedLogin = iamService.login('viewer@demo.com', 'demo-pass-2026');
+    assert.equal(suspendedLogin.success, false);
+    assert.match(suspendedLogin.error || '', /suspendida/i);
+  });
 });

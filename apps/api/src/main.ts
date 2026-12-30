@@ -12037,14 +12037,28 @@ export async function bootstrap(customPort?: number) {
       // -------------------------------------------------------------
       if (pathname.startsWith('/api/v1/media-vault/')) {
         const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
-        const actorFromReq = (bodyActor?: Partial<CreatorSocialActor111>): CreatorSocialActor111 => ({
-          userId: bodyActor?.userId || bodyActor?.actorId || (urlObj.searchParams.get('userId') || 'UI-ACTOR'),
-          role: (bodyActor?.role || (urlObj.searchParams.get('role') as any) || 'VIEWER'),
-          studioId: bodyActor?.studioId || bodyActor?.tenantId || urlObj.searchParams.get('studioId') || undefined,
-          delegatedModels: bodyActor?.delegatedModels,
-          isAgeVerified18: bodyActor?.isAgeVerified18 ?? true,
-          kycApproved: bodyActor?.kycApproved ?? true,
-        });
+        const strictAuth = process.env.NODE_ENV === 'production' || process.env.ENFORCE_STRICT_SESSION_AUTH === 'true';
+        const actorFromReq = (bodyActor?: Partial<CreatorSocialActor111>): CreatorSocialActor111 => {
+          if (session) {
+            return {
+              userId: session.userId,
+              role: (session.role === 'USER' ? 'VIEWER' : session.role) as any,
+              isAgeVerified18: session.isAgeVerified,
+              kycApproved: session.kycStatus === 'APPROVED',
+            };
+          }
+          if (strictAuth) {
+            return { userId: 'anonymous-viewer', role: 'VIEWER', isAgeVerified18: false, kycApproved: false };
+          }
+          return {
+            userId: bodyActor?.userId || bodyActor?.actorId || (urlObj.searchParams.get('userId') || 'UI-ACTOR'),
+            role: (bodyActor?.role || (urlObj.searchParams.get('role') as any) || 'VIEWER'),
+            studioId: bodyActor?.studioId || bodyActor?.tenantId || urlObj.searchParams.get('studioId') || undefined,
+            delegatedModels: bodyActor?.delegatedModels,
+            isAgeVerified18: bodyActor?.isAgeVerified18 ?? true,
+            kycApproved: bodyActor?.kycApproved ?? true,
+          };
+        };
         try {
           if (pathname === '/api/v1/media-vault/overview' && req.method === 'GET') {
             sendJson(200, { status: 'ok', data: mediaVaultEngine.getOverview(actorFromReq()) });
@@ -12286,14 +12300,32 @@ export async function bootstrap(customPort?: number) {
       // -------------------------------------------------------------
       if (pathname.startsWith('/api/v1/global-admin/')) {
         const urlObj = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
-        const actorFromReq = (bodyActor?: Partial<WorkspaceActor110>): WorkspaceActor110 => ({
-          userId: bodyActor?.userId || bodyActor?.actorId || (urlObj.searchParams.get('userId') || 'UI-ADMIN'),
-          role: (bodyActor?.role || (urlObj.searchParams.get('role') as any) || 'VIEWER'),
-          studioId: bodyActor?.studioId || bodyActor?.tenantId || urlObj.searchParams.get('studioId') || undefined,
-          explicitPermissions: bodyActor?.explicitPermissions,
-          isAgeVerified18: true,
-          kycApproved: true,
-        });
+        const strictAuth = process.env.NODE_ENV === 'production' || process.env.ENFORCE_STRICT_SESSION_AUTH === 'true';
+        if (strictAuth && !session) {
+          sendJson(401, { status: 'error', code: 'UNAUTHORIZED', message: 'Autenticación requerida para Global Admin.' });
+          return;
+        }
+        const actorFromReq = (bodyActor?: Partial<WorkspaceActor110>): WorkspaceActor110 => {
+          if (session) {
+            return {
+              userId: session.userId,
+              role: (session.role === 'USER' ? 'VIEWER' : session.role) as any,
+              isAgeVerified18: session.isAgeVerified,
+              kycApproved: session.kycStatus === 'APPROVED',
+            };
+          }
+          if (strictAuth) {
+            return { userId: 'anonymous-viewer', role: 'VIEWER', isAgeVerified18: false, kycApproved: false };
+          }
+          return {
+            userId: bodyActor?.userId || bodyActor?.actorId || (urlObj.searchParams.get('userId') || 'UI-ADMIN'),
+            role: (bodyActor?.role || (urlObj.searchParams.get('role') as any) || 'VIEWER'),
+            studioId: bodyActor?.studioId || bodyActor?.tenantId || urlObj.searchParams.get('studioId') || undefined,
+            explicitPermissions: bodyActor?.explicitPermissions,
+            isAgeVerified18: true,
+            kycApproved: true,
+          };
+        };
         try {
           if (pathname === '/api/v1/global-admin/overview' && req.method === 'GET') {
             sendJson(200, { status: 'ok', data: globalAdminCommandEngine.getOverview(actorFromReq()) });

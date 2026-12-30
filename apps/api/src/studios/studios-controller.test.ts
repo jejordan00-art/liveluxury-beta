@@ -161,4 +161,31 @@ describe('Fase 25 - Controlador HTTP de Estudios, Monitores y Liquidaciones', ()
     assert.equal(resDup.status, 400);
     assert.equal(resDup.body.error, 'PAYOUT_ALREADY_EXECUTED_DUPLICATE_PREVENTED');
   });
+
+  it('bloquea acceso cruzado (BOLA) entre estudios en handleInviteModel y handleUnlinkModel', async () => {
+    const engine = new StudiosEngine();
+    const controller = new StudiosController(engine);
+    const reg = await controller.handleRegisterStudio({
+      user: { id: 'owner_studio_a', role: 'STUDIO', isAgeVerified: true },
+      body: { name: 'Studio A', legalName: 'Studio A SAS', nitRut: '900111222-1' }
+    });
+    assert.equal(reg.status, 201);
+    const studioAId = reg.body.studio.id;
+
+    const invDenied = await controller.handleInviteModel({
+      user: { id: 'owner_studio_b', role: 'STUDIO' },
+      params: { studioId: studioAId },
+      body: { modelUserId: 'm_1', stageName: 'M1', proposedModelSplitPct: 70 }
+    });
+    assert.equal(invDenied.status, 403);
+    assert.equal(invDenied.body.error, 'FORBIDDEN_CROSS_STUDIO_ACCESS');
+
+    const unlinkDenied = await controller.handleUnlinkModel({
+      user: { id: 'owner_studio_b', role: 'STUDIO' },
+      params: { studioId: studioAId },
+      body: { modelUserId: 'm_1' }
+    });
+    assert.equal(unlinkDenied.status, 403);
+    assert.equal(unlinkDenied.body.error, 'FORBIDDEN_CROSS_STUDIO_ACCESS');
+  });
 });

@@ -181,4 +181,23 @@ test('Security Hardening HTTP - Cookie HttpOnly, Logout Revocation & Strict Sess
       403
     );
   });
+
+  await t.test('Bloquea ?role=SUPER_ADMIN en /api/v1/global-admin/* y ?role=MODEL en /api/v1/media-vault/upload bajo strictAuth', async () => {
+    const gaUnauth = await fetch(`${baseUrl}/api/v1/global-admin/overview?role=SUPER_ADMIN`);
+    assert.equal(gaUnauth.status, 401);
+
+    const gaToggleUnauth = await fetch(`${baseUrl}/api/v1/global-admin/modules/toggle?role=SUPER_ADMIN`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ moduleId: 'mod-1', enabled: false }),
+    });
+    assert.equal(gaToggleUnauth.status, 401);
+
+    const mvUnauth = await fetch(`${baseUrl}/api/v1/media-vault/upload?role=MODEL`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ title: 'spoof', assetType: 'PHOTO' }),
+    });
+    assert.equal(mvUnauth.status, 403);
+  });
 });
