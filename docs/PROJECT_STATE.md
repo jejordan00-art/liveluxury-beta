@@ -1487,3 +1487,8 @@ Pruebas ejecutadas:
   (1) Verificada correspondencia exacta de Git (`master` @ `cea3762`, `feat/cleanup-privacy-legal-rbac` @ `db0929d`, diff limpio `23` archivos) y compatibilidad total entre PROMPT 20 y PROMPT 21;
   (2) Re-ejecutada regresión completa fresca: `npm test` (**1868/1868** en `154` suites), Python AI (**5/5**), pruebas focalizadas Seguridad/RBAC/Legal/Wallet (**24/24**) y paridad binaria `platform_showcase.html === index.html` (`True`);
   (3) Generados los 13 entregables en `AUDITORIA_INTEGRACION_LIVELUXURY/` con dictamen **APPROVED WITH OBSERVATIONS** para Pull Request hacia `master` (sin merge automático; escaneos Semgrep/Trivy/ZAP pendientes de corrida en GitHub Actions y textos legales sujetos a confirmación jurídica).
+
+- **Auditoría y Optimización UX, Registro y Onboarding (D309 — rama `feat/cleanup-privacy-legal-rbac`):**
+  (1) Añadida guía de bienvenida de 3 pasos en `#view-landing`, enlace de recuperación de contraseña anti-enumeración y acceso directo a `Centro de Ayuda` en `#modal-auth` (`platform_showcase.html` e `index.html`, paridad `True`);
+  (2) Validación E2E real en navegador (`http://127.0.0.1:8084/platform_showcase.html`) verificando `0` errores de consola JS, `0` desbordamiento horizontal en las 6 resoluciones (`1920x1080`, `1366x768`, `1024x768`, `768x1024`, `390x844`, `360x800`), casillas legales desmarcadas en registro, modales legales operativos y `#admin-only-wallet-tools` oculto;
+  (3) Generados los 15 entregables en `AUDITORIA_UX_ONBOARDING_LIVELUXURY/` con dictamen **APPROVED WITH OBSERVATIONS** (`lighthouse` CLI no instalado localmente y observación menor en widget VIP preview `750 TEST` de `#view-wallet`), validado con `npm test` (**1868/1868** en `154` suites) y Python AI (**5/5**).

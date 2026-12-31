@@ -806,6 +806,22 @@
           <svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
           <strong>Identidad e Invariante de Edad Validados:</strong> Redirigiendo al catálogo seguro...
         </div>
+
+        <!-- Guía Rápida para Visitantes Nuevos -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-left pt-2">
+          <div class="p-3.5 rounded-xl bg-[#211A35]/70 border border-[#342752] space-y-1">
+            <span class="text-xs font-extrabold text-white block">1. Explora en vivo</span>
+            <p class="text-[11px] text-zinc-400">Descubre salas públicas y exclusivas (+18) con transmisión en tiempo real y control de privacidad.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#211A35]/70 border border-[#342752] space-y-1">
+            <span class="text-xs font-extrabold text-white block">2. Elige tu cuenta</span>
+            <p class="text-[11px] text-zinc-400">Regístrate como Espectador, Modelo (requiere verificación KYC 18+) o Estudio autorizado.</p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-[#211A35]/70 border border-[#342752] space-y-1">
+            <span class="text-xs font-extrabold text-white block">3. Ayuda y control</span>
+            <p class="text-[11px] text-zinc-400">Consulta tu billetera, preferencias de privacidad, documentos legales y Centro de Ayuda cuando lo necesites.</p>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -51603,6 +51619,10 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
           <button id="auth-submit-btn" type="submit" class="f136-touch-target w-full py-2.5 px-4 rounded-xl bg-[#4385F5] hover:bg-blue-500 text-[#F4F7FC] text-xs font-bold cursor-pointer transition">
             Iniciar Sesión
           </button>
+          <div class="flex items-center justify-between pt-1 text-[11px]">
+            <button type="button" onclick="triggerFriendlyPasswordRecovery()" class="text-[#B8C5D8] hover:text-white underline cursor-pointer">¿Olvidaste tu contraseña?</button>
+            <button type="button" onclick="openLegalDocumentModal('help')" class="text-[#B8C5D8] hover:text-white underline cursor-pointer">Centro de Ayuda</button>
+          </div>
         </form>
       </div>
     </div>
@@ -51803,6 +51823,14 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
     }
     function closeLegalDocumentModal() {
       document.getElementById('modal-legal-doc')?.classList.add('hidden');
+    }
+    function triggerFriendlyPasswordRecovery() {
+      const fb = document.getElementById('auth-feedback');
+      if (fb) {
+        fb.className = 'rounded-xl p-2.5 text-xs font-semibold bg-[#4385F5]/20 text-[#F4F7FC] border border-[#4385F5]/40';
+        fb.textContent = 'Si tu correo está registrado, recibirás un enlace temporal de recuperación de un solo uso.';
+        fb.classList.remove('hidden');
+      }
     }
   </script>
 </body>
