@@ -29,9 +29,21 @@ test('Auditoría Financiera Integral - Seguridad, Concurrencia, Idempotencia e I
       expiresAt: Date.now() + 60000,
     };
 
-    // Cargar 250 TEST con clave idempotente repetida 5 veces simultáneamente -> solo acredita 250 una vez
+    const adminSession: AuthSessionPayload = {
+      userId: 'fin-admin-1',
+      email: 'fin-admin@demo.com',
+      role: 'ADMIN',
+      isAgeVerified: true,
+      kycStatus: 'APPROVED',
+      country: 'CO',
+      issuedAt: Date.now(),
+      expiresAt: Date.now() + 60000,
+    };
+
+    // Cargar 250 TEST con clave idempotente repetida 5 veces simultáneamente (solo ADMIN) -> solo acredita 250 una vez
+    assert.equal(controller.handleFaucet(viewerSession, 250, 'idem-viewer-forbidden').status, 403);
     const faucetResults = await Promise.all(
-      Array.from({ length: 5 }, () => Promise.resolve(controller.handleFaucet(viewerSession, 250, 'idem-faucet-once')))
+      Array.from({ length: 5 }, () => Promise.resolve(controller.handleFaucet(adminSession, 250, 'idem-faucet-once', undefined, viewerSession.userId)))
     );
     assert.ok(faucetResults.every((r) => r.status === 200 || r.status === 201));
     assert.equal(engine.getWalletBalance('fin-viewer-1').availableCredits, 250);

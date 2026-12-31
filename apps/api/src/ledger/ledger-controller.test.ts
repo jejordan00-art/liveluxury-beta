@@ -61,19 +61,24 @@ describe('Fase 14.B - Controlador HTTP de billetera y transacciones TEST', () =>
     assert.equal((validRes.body as any).data.availableCredits, 0);
   });
 
-  it('handleFaucet permite recarga de prueba con 201 y respeta idempotencia con 200', () => {
+  it('handleFaucet restringe a ADMIN/SUPER_ADMIN (403 a VIEWER), permite recarga con 201 y respeta idempotencia con 200', () => {
     const controller = new LedgerController();
 
+    // VIEWER o MODEL no pueden ejecutar faucet (403)
+    const viewerForbidden = controller.handleFaucet(mockViewerSession, 100, 'idem_forbidden_v');
+    assert.equal(viewerForbidden.status, 403);
+    assert.equal(controller.handleFaucet(mockModelSession, 100, 'idem_forbidden_m').status, 403);
+
     // Monto negativo o no entero es rechazado con 400
-    const invalidAmount = controller.handleFaucet(mockViewerSession, -50, 'idem_1');
+    const invalidAmount = controller.handleFaucet(mockAdminSession, -50, 'idem_1');
     assert.equal(invalidAmount.status, 400);
 
     // Sin clave de idempotencia es rechazado con 400
-    const missingIdem = controller.handleFaucet(mockViewerSession, 100, '');
+    const missingIdem = controller.handleFaucet(mockAdminSession, 100, '');
     assert.equal(missingIdem.status, 400);
 
-    // Recarga válida
-    const valid = controller.handleFaucet(mockViewerSession, 300, 'idem_faucet_300');
+    // Recarga válida ejecutada por ADMIN hacia cuenta de prueba
+    const valid = controller.handleFaucet(mockAdminSession, 300, 'idem_faucet_300', undefined, mockViewerSession.userId);
     assert.equal(valid.status, 201);
     assert.equal((valid.body as any).success, true);
 
@@ -82,7 +87,7 @@ describe('Fase 14.B - Controlador HTTP de billetera y transacciones TEST', () =>
     assert.equal((balance.body as any).data.availableCredits, 300);
 
     // Reintento idéntico retorna 200 sin duplicar saldo
-    const duplicate = controller.handleFaucet(mockViewerSession, 300, 'idem_faucet_300');
+    const duplicate = controller.handleFaucet(mockAdminSession, 300, 'idem_faucet_300', undefined, mockViewerSession.userId);
     assert.equal(duplicate.status, 200);
     assert.equal(controller.handleGetBalance(mockViewerSession).body.data.availableCredits, 300);
   });
@@ -90,8 +95,8 @@ describe('Fase 14.B - Controlador HTTP de billetera y transacciones TEST', () =>
   it('handleTip bloquea fondos insuficientes (402), auto-propina (400) y procesa propina 80/20 (201)', () => {
     const controller = new LedgerController();
 
-    // Fondear al espectador con 100 créditos
-    controller.handleFaucet(mockViewerSession, 100, 'faucet_init_100');
+    // Fondear al espectador con 100 créditos vía ADMIN
+    controller.handleFaucet(mockAdminSession, 100, 'faucet_init_100', undefined, mockViewerSession.userId);
 
     // Auto-propina
     const selfTip = controller.handleTip(
@@ -132,8 +137,8 @@ describe('Fase 14.B - Controlador HTTP de billetera y transacciones TEST', () =>
   it('handleGetTransactions filtra por usuario para espectadores y muestra global a administradores', () => {
     const controller = new LedgerController();
 
-    controller.handleFaucet(mockViewerSession, 200, 'f_usr1');
-    controller.handleFaucet(mockModelSession, 100, 'f_mod1');
+    controller.handleFaucet(mockAdminSession, 200, 'f_usr1', undefined, mockViewerSession.userId);
+    controller.handleFaucet(mockAdminSession, 100, 'f_mod1', undefined, mockModelSession.userId);
 
     const viewerHistory = controller.handleGetTransactions(mockViewerSession);
     assert.equal(viewerHistory.status, 200);
@@ -148,7 +153,7 @@ describe('Fase 14.B - Controlador HTTP de billetera y transacciones TEST', () =>
     const controller = new LedgerController();
 
     // Fondear y enviar propina
-    controller.handleFaucet(mockViewerSession, 100, 'faucet_for_rev');
+    controller.handleFaucet(mockAdminSession, 100, 'faucet_for_rev', undefined, mockViewerSession.userId);
     const tip = controller.handleTip(
       mockViewerSession,
       mockModelSession.userId,
@@ -196,7 +201,7 @@ describe('Fase 14.B - Controlador HTTP de billetera y transacciones TEST', () =>
 
     assert.equal(controller.handleFaucet(undefined, 100, 'idem_no_auth').status, 401);
     assert.equal(controller.handleFaucet(mockUnverifiedSession, 100, 'idem_no_age').status, 403);
-    assert.equal(controller.handleFaucet(mockViewerSession, 10.5, 'idem_float').status, 400);
+    assert.equal(controller.handleFaucet(mockAdminSession, 10.5, 'idem_float').status, 400);
 
     assert.equal(controller.handleTip(undefined, 'creator_camila', 10, 'room_1', 'idem_tip_no_auth').status, 401);
     assert.equal(controller.handleTip(mockUnverifiedSession, 'creator_camila', 10, 'room_1', 'idem_tip_no_age').status, 403);

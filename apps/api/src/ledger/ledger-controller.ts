@@ -68,13 +68,14 @@ export class LedgerController {
   }
 
   /**
-   * POST /api/wallet/faucet - Recarga simulada de créditos TEST para pruebas
+   * POST /api/wallet/faucet - Recarga simulada de créditos TEST (EXCLUSIVO ADMIN / SUPER_ADMIN)
    */
   public handleFaucet(
     session: AuthSessionPayload | undefined,
     amount: number | undefined,
     idempotencyKey: string | undefined,
     reason?: string,
+    targetUserId?: string,
   ): HttpHandlerResult<LedgerTransaction> {
     if (!session) {
       return {
@@ -84,6 +85,19 @@ export class LedgerController {
           error: {
             code: 'UNAUTHORIZED',
             message: 'Autenticación requerida para recargar créditos de prueba.',
+          },
+        },
+      };
+    }
+
+    if (session.role !== 'ADMIN' && session.role !== 'SUPER_ADMIN') {
+      return {
+        status: 403,
+        body: {
+          success: false,
+          error: {
+            code: 'FORBIDDEN_ROLE',
+            message: 'Operación de faucet restringida exclusivamente a administradores autorizados.',
           },
         },
       };
@@ -129,7 +143,7 @@ export class LedgerController {
     }
 
     const result = this.engine.creditFaucet({
-      userId: session.userId,
+      userId: targetUserId?.trim() || session.userId,
       amount,
       idempotencyKey,
       reason: reason || 'Recarga de prueba controlada (Faucet)',

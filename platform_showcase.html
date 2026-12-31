@@ -512,10 +512,10 @@
     <!-- Footer del Drawer -->
     <div class="p-3 border-t border-[#211A35] bg-[#181325] flex items-center justify-between">
       <div class="flex items-center gap-1.5">
-        <span class="text-xs font-mono font-bold text-[#F5F5FA]">1,250 TEST</span>
+        <span class="text-xs font-mono font-bold text-[#F5F5FA]">1,250 Tokens</span>
       </div>
-      <button onclick="quickFaucet(100)" class="px-2.5 py-1 rounded-md gradient-luxury text-white text-[10px] font-bold shadow-sm glow-fuchsia">
-        + Recargar
+      <button id="mobile-admin-faucet-btn" onclick="quickFaucet(100)" class="hidden px-2.5 py-1 rounded-md gradient-luxury text-white text-[10px] font-bold shadow-sm glow-fuchsia">
+        + Admin Faucet
       </button>
     </div>
   </aside>
@@ -4272,33 +4272,36 @@
       </div>
     </section>
 
-    <!-- 5. VISTA: BILLETERA, FAUCET & CHECKOUT CONDICIONAL -->
+    <!-- 5. VISTA: MI BILLETERA Y FACTURACIÓN (Herramientas TEST/Faucet/Ledger exclusivas ADMIN) -->
     <section id="view-wallet" class="view-panel hidden space-y-5">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <div class="lg:col-span-5 bg-[#191328] border border-[#2b2146] rounded-2xl p-5 space-y-4 shadow-xl">
           <h3 class="font-bold text-base text-white flex items-center gap-2">
-            💎 Billetera TEST & Faucet Gratuito
+            💎 Mi Billetera y Créditos
           </h3>
           <p class="text-xs text-zinc-400 leading-relaxed">
-            Regla de Negocio 7: <strong>Cero dinero real</strong> hasta aprobación regulatoria. Todas las operaciones se asientan en el Ledger con balance estricto.
+            Consulta tu saldo disponible, gestiona la privacidad de tu rango VIP y revisa el estado de tus movimientos autorizados.
           </p>
 
-          <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-3">
-            <span class="text-xs font-bold text-white block">Recarga Inmediata para Pruebas (Faucet):</span>
-            <div class="grid grid-cols-2 gap-2">
-              <button onclick="quickFaucet(100)" class="py-2.5 rounded-xl gradient-luxury text-white font-bold text-xs shadow transition">+100 TEST</button>
-              <button onclick="quickFaucet(500)" class="py-2.5 rounded-xl gradient-luxury text-white font-bold text-xs shadow transition">+500 TEST</button>
+          <!-- Herramientas internas exclusivas para ADMIN / SUPER_ADMIN -->
+          <div id="admin-only-wallet-tools" class="hidden space-y-3 border border-amber-500/30 bg-amber-950/10 rounded-xl p-3">
+            <span class="text-[10px] uppercase tracking-wider font-black text-amber-300 block">🛡️ Herramientas Internas de Staging (Solo Admin)</span>
+            <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] space-y-2">
+              <span class="text-xs font-bold text-white block">Recarga de Laboratorio (Faucet Admin):</span>
+              <div class="grid grid-cols-2 gap-2">
+                <button onclick="quickFaucet(100)" class="py-2 rounded-xl gradient-luxury text-white font-bold text-xs shadow transition">+100 Admin</button>
+                <button onclick="quickFaucet(500)" class="py-2 rounded-xl gradient-luxury text-white font-bold text-xs shadow transition">+500 Admin</button>
+              </div>
             </div>
-          </div>
-
-          <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-2">
-            <span class="text-xs font-bold text-white block">Checkout Simulado en Sandbox (Segpay & CCBill):</span>
-            <button onclick="simulateHmacWebhook()" class="w-full py-2.5 rounded-xl bg-[#2c1e47] hover:bg-[#39265c] text-white text-xs font-bold border border-[#8B5CF6]/40 transition">
-              Simular Postback Segpay HMAC-SHA256 (+250 TEST)
-            </button>
-            <button onclick="simulateQuincenaDiscountPurchase()" class="w-full py-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-xs font-black border border-amber-400/40 transition">
-              🔥 Campaña Quincena Días 15 y 30 (-20% OFF + 15% Bono = +575 TEST)
-            </button>
+            <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752] space-y-2">
+              <span class="text-xs font-bold text-white block">Simulador Sandbox (Segpay & CCBill):</span>
+              <button onclick="simulateHmacWebhook()" class="w-full py-2 rounded-xl bg-[#2c1e47] hover:bg-[#39265c] text-white text-xs font-bold border border-[#8B5CF6]/40 transition">
+                Simular Postback Segpay HMAC-SHA256
+              </button>
+              <button onclick="simulateQuincenaDiscountPurchase()" class="w-full py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 text-xs font-black border border-amber-400/40 transition">
+                Campaña Quincena Sandbox
+              </button>
+            </div>
           </div>
 
           <!-- OPCIÓN DE PRIVACIDAD DE RANGO VIP EN SALAS -->
@@ -4335,34 +4338,34 @@
         <div class="lg:col-span-7 bg-[#191328] border border-[#2b2146] rounded-2xl p-5 space-y-3 shadow-xl">
           <div class="flex justify-between items-center border-b border-[#2b2146] pb-3">
             <div>
-              <h3 class="font-bold text-base text-white">Libro Mayor Inmutable (Double-Entry Ledger)</h3>
-              <p class="text-xs text-zinc-400">Total Emitido == Billeteras Espectadores + Creadoras + Comisión 20%</p>
+              <h3 class="font-bold text-base text-white">Historial de Mis Movimientos</h3>
+              <p class="text-xs text-zinc-400">Resumen privado de tus movimientos autorizados en plataforma</p>
             </div>
             <span class="px-2.5 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs font-mono font-bold">
-              CONCILIADO OK
+              VERIFICADO
             </span>
+          </div>
+
+          <div id="admin-only-ledger-badge" class="hidden p-2.5 rounded-xl bg-amber-950/20 border border-amber-500/30 text-[11px] text-amber-300 font-semibold">
+            🛡️ Vista Administrativa: Auditoría de Libro Mayor Inmutable habilitada para tu rol.
           </div>
 
           <div class="overflow-x-auto custom-scrollbar">
             <table class="w-full text-xs text-left">
               <thead>
                 <tr class="text-zinc-500 border-b border-[#2b2146]">
-                  <th class="pb-2">Hora</th>
-                  <th class="pb-2">Asiento</th>
-                  <th class="pb-2">Debe (Origen)</th>
-                  <th class="pb-2">Haber (Destino)</th>
-                  <th class="pb-2 text-right">Monto</th>
+                  <th class="pb-2">Fecha</th>
+                  <th class="pb-2">Concepto</th>
+                  <th class="pb-2 text-right">Tokens</th>
                   <th class="pb-2 text-right">Estado</th>
                 </tr>
               </thead>
               <tbody id="ledger-history-table" class="divide-y divide-[#2b2146]/60 font-mono">
                 <tr>
-                  <td class="py-2 text-zinc-400">22:00:00</td>
-                  <td class="text-white font-sans font-semibold">INITIAL_GRANT</td>
-                  <td class="text-rose-400">system:faucet</td>
-                  <td class="text-emerald-400">wallet:usr_viewer</td>
+                  <td class="py-2 text-zinc-400">2026-12-30</td>
+                  <td class="text-white font-sans font-semibold">Saldo inicial de cuenta</td>
                   <td class="text-right text-white font-bold">1,250</td>
-                  <td class="text-right"><span class="px-2 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-400">POSTED</span></td>
+                  <td class="text-right"><span class="px-2 py-0.5 rounded text-[10px] bg-emerald-500/20 text-emerald-400">COMPLETADO</span></td>
                 </tr>
               </tbody>
             </table>
@@ -23003,14 +23006,13 @@
             <span class="text-zinc-500">Atención y Salvaguarda 24/7</span>
           </div>
           <div class="flex flex-wrap items-center justify-center gap-2.5 text-xs text-zinc-300">
-            <a href="javascript:void(0)" onclick="showSystemChatNotice('🛡️ Centro de Seguridad y Consentimiento 18+ USC 2257 activo.')" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] hover:border-purple-500/40 transition-all shadow-sm">Seguridad y Consentimiento</a>
-            <a href="javascript:void(0)" onclick="showSystemChatNotice('📜 Términos y Condiciones generales de LiveLuxury.')" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] hover:border-purple-500/40 transition-all shadow-sm">Términos del Servicio</a>
-            <a href="javascript:void(0)" onclick="showSystemChatNotice('🔒 Política de Privacidad y Protección de Datos Zero Raw Storage.')" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] hover:border-purple-500/40 transition-all shadow-sm">Política de Privacidad</a>
-            <a href="javascript:void(0)" onclick="showSystemChatNotice('⚖️ Portal DMCA y Retiro Inmediato de Contenido bajo revisión humana obligatoria.')" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] hover:border-purple-500/40 transition-all shadow-sm">Portal DMCA</a>
+            <a href="javascript:void(0)" onclick="openLegalDocumentModal('privacy')" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] hover:border-purple-500/40 transition-all shadow-sm">Política de Privacidad</a>
+            <a href="javascript:void(0)" onclick="openLegalDocumentModal('terms')" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] hover:border-purple-500/40 transition-all shadow-sm">Términos y Condiciones</a>
+            <a href="javascript:void(0)" onclick="openLegalDocumentModal('community')" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] hover:border-purple-500/40 transition-all shadow-sm">Normas de la Comunidad</a>
+            <a href="javascript:void(0)" onclick="openLegalDocumentModal('help')" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] hover:border-purple-500/40 transition-all shadow-sm">Centro de Ayuda</a>
+            <a href="javascript:void(0)" onclick="openLegalDocumentModal('contact')" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] hover:border-purple-500/40 transition-all shadow-sm">Contacto</a>
             <a href="javascript:void(0)" onclick="switchView('trust-safety')" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] hover:border-purple-500/40 transition-all shadow-sm">Trust & Safety</a>
-            <a href="javascript:void(0)" onclick="showSystemChatNotice('🚨 Canal Confidencial 24/7 para Denuncias de Contenido No Consentido.')" class="px-3.5 py-1.5 rounded-xl bg-rose-950/40 hover:bg-rose-900/50 border border-rose-500/40 text-rose-300 font-bold transition-all shadow-sm">🚨 Denunciar Contenido No Consentido</a>
             <a href="javascript:void(0)" onclick="switchView('wallet')" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] hover:border-purple-500/40 transition-all shadow-sm">Billetera & Facturación</a>
-            <a href="javascript:void(0)" onclick="switchView('support-center'); loadSupportCenterOverviewUI();" class="px-3.5 py-1.5 rounded-xl bg-[#120d24] hover:bg-[#1d1538] border border-[#251a42] hover:border-purple-500/40 transition-all shadow-sm">Centro de Ayuda</a>
           </div>
         </div>
 
@@ -51586,7 +51588,15 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
             </div>
             <label class="flex items-start gap-2 text-[11px] text-[#B8C5D8] cursor-pointer">
               <input id="auth-age-check" type="checkbox" class="mt-0.5 rounded border-[#243149]" />
-              <span>Confirmo que soy mayor de 18 años y acepto este entorno beta de pruebas.</span>
+              <span>Confirmo que soy mayor de 18 años.</span>
+            </label>
+            <label class="flex items-start gap-2 text-[11px] text-[#B8C5D8] cursor-pointer">
+              <input id="auth-privacy-check" type="checkbox" class="mt-0.5 rounded border-[#243149]" />
+              <span>Acepto explícitamente la <button type="button" onclick="openLegalDocumentModal('privacy')" class="underline text-[#8B5CF6] hover:text-white">Política de Privacidad</button> (v1.0.0-beta).</span>
+            </label>
+            <label class="flex items-start gap-2 text-[11px] text-[#B8C5D8] cursor-pointer">
+              <input id="auth-terms-check" type="checkbox" class="mt-0.5 rounded border-[#243149]" />
+              <span>Acepto explícitamente los <button type="button" onclick="openLegalDocumentModal('terms')" class="underline text-[#8B5CF6] hover:text-white">Términos y Condiciones</button> y las <button type="button" onclick="openLegalDocumentModal('community')" class="underline text-[#8B5CF6] hover:text-white">Normas de la Comunidad</button>.</span>
             </label>
           </div>
           <div id="auth-feedback" class="hidden rounded-xl p-2.5 text-xs font-semibold"></div>
@@ -51646,6 +51656,9 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
       toggleEl(mobAgency, Boolean(user && (role === 'STUDIO' || isAdmin)));
       toggleEl(mobMod, Boolean(user && (role === 'MODERATOR' || isAdmin)));
       toggleEl(mobInternal, Boolean(user && isAdmin));
+      toggleEl(document.getElementById('admin-only-wallet-tools'), Boolean(user && isAdmin));
+      toggleEl(document.getElementById('admin-only-ledger-badge'), Boolean(user && isAdmin));
+      toggleEl(document.getElementById('mobile-admin-faucet-btn'), Boolean(user && isAdmin));
       if (user && user.email) {
         actions?.classList.add('hidden');
         badge?.classList.remove('hidden');
@@ -51663,12 +51676,14 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
       const password = document.getElementById('auth-password')?.value || '';
       const role = document.getElementById('auth-role')?.value || 'USER';
       const isAgeVerified = Boolean(document.getElementById('auth-age-check')?.checked);
+      const acceptedPrivacy = Boolean(document.getElementById('auth-privacy-check')?.checked);
+      const acceptedTerms = Boolean(document.getElementById('auth-terms-check')?.checked);
       const fb = document.getElementById('auth-feedback');
       const btn = document.getElementById('auth-submit-btn');
-      if (authModalMode === 'register' && !isAgeVerified) {
+      if (authModalMode === 'register' && (!isAgeVerified || !acceptedPrivacy || !acceptedTerms)) {
         if (fb) {
           fb.className = 'rounded-xl p-2.5 text-xs font-semibold bg-[#F27785]/20 text-[#F27785] border border-[#F27785]/40';
-          fb.textContent = 'Debes confirmar que eres mayor de 18 años para registrarte.';
+          fb.textContent = 'Debes confirmar mayoría de edad (18+) y aceptar explícitamente la Política de Privacidad y los Términos y Condiciones.';
           fb.classList.remove('hidden');
         }
         return;
@@ -51732,6 +51747,63 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
         if (saved) syncAuthSessionUI(JSON.parse(saved));
       } catch (_) {}
     });
+  </script>
+  <!-- MODAL LEGAL Y SOPORTE PÚBLICO (Privacidad, Términos, Normas, Ayuda y Contacto) -->
+  <div id="modal-legal-doc" role="dialog" aria-modal="true" aria-labelledby="legal-modal-title" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-[#1B2638] border border-[#243149] rounded-2xl w-full max-w-2xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="p-4 bg-[#101827] border-b border-[#243149] flex items-center justify-between">
+        <strong id="legal-modal-title" class="text-sm font-extrabold text-[#F4F7FC]">Documento Legal</strong>
+        <button type="button" onclick="closeLegalDocumentModal()" aria-label="Cerrar documento legal" class="text-[#B8C5D8] hover:text-white text-lg font-bold px-2 cursor-pointer">&times;</button>
+      </div>
+      <div id="legal-modal-body" class="p-5 overflow-y-auto custom-scrollbar text-xs text-[#B8C5D8] space-y-3 leading-relaxed"></div>
+      <div class="p-3 bg-[#101827] border-t border-[#243149] flex justify-end">
+        <button type="button" onclick="closeLegalDocumentModal()" class="px-4 py-2 rounded-xl bg-[#4385F5] text-white text-xs font-bold cursor-pointer">Cerrar</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    const LEGAL_DOC_CONTENT = {
+      privacy: {
+        title: '🔒 Política de Privacidad (Borrador Beta v1.0.0-beta)',
+        html: '<p class="p-2 rounded-lg bg-amber-950/30 border border-amber-500/30 text-amber-300"><strong>Aviso:</strong> Borrador sujeto a revisión jurídica definitiva. Razón social, domicilio y correo oficial: <em>[PENDIENTE DE CONFIRMACIÓN LEGAL]</em>.</p>'
+          + '<p><strong>1. Datos recopilados:</strong> Correo electrónico de registro, rol de cuenta, preferencias de idioma/tema, registros técnicos de sesión y aceptación legal.</p>'
+          + '<p><strong>2. Verificación de identidad y edad (18+):</strong> Gestionada mediante proveedores especializados (Sumsub/Veriff). LiveLuxury conserva hashes HMAC y estado de verificación, evitando almacenar fotografías de documentos.</p>'
+          + '<p><strong>3. Información financiera:</strong> Los pagos son procesados mediante pasarelas alojadas (Segpay/CCBill) sin almacenar números completos de tarjeta ni CVV.</p>'
+          + '<p><strong>4. Cookies, conservación y seguridad:</strong> Cookies HttpOnly de sesión estricta, cifrado en tránsito, control RBAC/RLS y conservación limitada conforme a políticas aplicables.</p>'
+          + '<p><strong>5. Derechos y menores:</strong> Acceso, corrección y eliminación (DSR). Plataforma estrictamente para mayores de 18 años; se prohíbe el acceso a menores.</p>'
+      },
+      terms: {
+        title: '📜 Términos y Condiciones (Borrador Beta v1.0.0-beta)',
+        html: '<p class="p-2 rounded-lg bg-amber-950/30 border border-amber-500/30 text-amber-300"><strong>Aviso:</strong> Borrador basado en funciones reales del producto; no constituye asesoría legal definitiva. Jurisdicción y arbitraje: <em>[PENDIENTE DE REVISIÓN JURÍDICA]</em>.</p>'
+          + '<p><strong>1. Edad y registro:</strong> Uso exclusivo para mayores de 18 años con verificación obligatoria y aceptación explícita de estos términos.</p>'
+          + '<p><strong>2. Roles y uso:</strong> Reglas específicas para Espectadores, Modelos (KYC obligatorio), Estudios (KYB y relación autorizada) y Moderadores en salas públicas y privadas.</p>'
+          + '<p><strong>3. Tokens, billeteras y pagos:</strong> Tokens digitales para interacción en salas; liquidaciones, comisiones, suscripciones, cancelaciones, reembolsos y contracargos sujetos a las reglas de pasarela.</p>'
+          + '<p><strong>4. Conducta, propiedad intelectual y suspensión:</strong> Prohibido contenido no consentido o ilícito; suspensión inmediata ante infracciones graves.</p>'
+      },
+      community: {
+        title: '🛡️ Normas de la Comunidad',
+        html: '<p>Respeto mutuo, consentimiento explícito, cero tolerancia a menores de edad, prohibición de grabaciones no autorizadas, acoso, suplantación o pagos externos fraudulentos.</p>'
+      },
+      help: {
+        title: '💬 Centro de Ayuda',
+        html: '<p>Consulta guías de cuenta, seguridad de sesión, verificación 18+, uso de billetera y reportes de moderación desde el Centro de Soporte de tu panel.</p>'
+      },
+      contact: {
+        title: '✉️ Contacto Oficial',
+        html: '<p>Razón social y domicilio legal: <em>[PENDIENTE DE CONFIRMACIÓN LEGAL]</em>.</p><p>Canal de privacidad y soporte oficial: <em>[PENDIENTE DE CONFIRMACIÓN LEGAL]</em>.</p>'
+      }
+    };
+    function openLegalDocumentModal(kind) {
+      const doc = LEGAL_DOC_CONTENT[kind] || LEGAL_DOC_CONTENT.privacy;
+      const t = document.getElementById('legal-modal-title');
+      const b = document.getElementById('legal-modal-body');
+      if (t) t.textContent = doc.title;
+      if (b) b.innerHTML = doc.html;
+      document.getElementById('modal-legal-doc')?.classList.remove('hidden');
+    }
+    function closeLegalDocumentModal() {
+      document.getElementById('modal-legal-doc')?.classList.add('hidden');
+    }
   </script>
 </body>
 </html>

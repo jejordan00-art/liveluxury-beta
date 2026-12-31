@@ -28,6 +28,18 @@ const mockModelSession: AuthSessionPayload = {
   exp: Math.floor(Date.now() / 1000) + 3600,
 };
 
+const mockAdminSession: AuthSessionPayload = {
+  userId: 'admin_wallet',
+  email: 'admin_wallet@example.com',
+  username: 'admin_star',
+  role: 'ADMIN',
+  isAgeVerified: true,
+  country: 'CO',
+  kycStatus: 'APPROVED',
+  iat: Math.floor(Date.now() / 1000),
+  exp: Math.floor(Date.now() / 1000) + 3600,
+};
+
 describe('Fase 14.C - Cliente frontend de billetera, recargas TEST y propinas', () => {
   it('syncBalance consulta saldo y notifica reactivamente a los observadores', async () => {
     const controller = new LedgerController();
@@ -48,24 +60,30 @@ describe('Fase 14.C - Cliente frontend de billetera, recargas TEST y propinas', 
     assert.equal(notifiedBalance, 0);
   });
 
-  it('requestFaucet recarga créditos TEST, actualiza el saldo y registra la transacción', async () => {
+  it('requestFaucet bloquea VIEWER y permite a ADMIN recargar créditos TEST y actualizar saldo', async () => {
     const controller = new LedgerController();
-    const client = new WalletClient({
+    const viewerClient = new WalletClient({
       controller,
       session: mockViewerSession,
     });
+    assert.equal(await viewerClient.requestFaucet(250, 'Intento no autorizado'), null);
+
+    const adminClient = new WalletClient({
+      controller,
+      session: mockAdminSession,
+    });
 
     let lastBalance = 0;
-    client.onBalanceChange((bal) => {
+    adminClient.onBalanceChange((bal) => {
       lastBalance = bal;
     });
 
-    const tx = await client.requestFaucet(250, 'Recarga para pruebas');
+    const tx = await adminClient.requestFaucet(250, 'Recarga para pruebas');
     assert.ok(tx);
     assert.equal(tx.type, 'TEST_FAUCET');
-    assert.equal(client.getAvailableCredits(), 250);
+    assert.equal(adminClient.getAvailableCredits(), 250);
     assert.equal(lastBalance, 250);
-    assert.equal(client.getTransactions().length, 1);
+    assert.equal(adminClient.getTransactions().length, 1);
   });
 
   it('sendTip transfiere créditos, reduce el saldo y emite error si los fondos son insuficientes', async () => {
@@ -85,8 +103,9 @@ describe('Fase 14.C - Cliente frontend de billetera, recargas TEST y propinas', 
     assert.equal(failedTip, null);
     assert.match(reportedError, /Saldo insuficiente/i);
 
-    // Recargar y volver a intentar
-    await client.requestFaucet(100);
+    // Recargar vía ADMIN y volver a intentar
+    controller.handleFaucet(mockAdminSession, 100, 'idem_wc_tip', undefined, mockViewerSession.userId);
+    await client.syncBalance();
     assert.equal(client.getAvailableCredits(), 100);
 
     const successfulTip = await client.sendTip(mockModelSession.userId, 40, 'room_live_1');
@@ -102,7 +121,8 @@ describe('Fase 14.C - Cliente frontend de billetera, recargas TEST y propinas', 
       session: mockViewerSession,
     });
 
-    await client.requestFaucet(100);
+    controller.handleFaucet(mockAdminSession, 100, 'idem_wc_hist', undefined, mockViewerSession.userId);
+    await client.syncBalance();
     await client.sendTip(mockModelSession.userId, 30, 'room_1');
 
     const list = await client.fetchTransactions();
@@ -123,8 +143,10 @@ describe('Fase 14.C - Cliente frontend de billetera, recargas TEST y propinas', 
     assert.match(emptyTxHtml, /No registra movimientos/);
 
     // Con saldo y transacciones
-    await client.requestFaucet(200);
+    controller.handleFaucet(mockAdminSession, 200, 'idem_wc_render', undefined, mockViewerSession.userId);
+    await client.syncBalance();
     await client.sendTip(mockModelSession.userId, 50, 'room_1');
+    await client.fetchTransactions();
 
     const balanceHtml = client.renderBalanceSummaryHtml();
     assert.match(balanceHtml, /role="status"/);

@@ -195,6 +195,7 @@ import {
   type BroadcastRole125,
 } from './creator-broadcast-125/creator-broadcast-125-engine.ts';
 import { RateLimitBucket, applySecurityHeaders, readJsonBodyCanonical, sendJsonCanonical } from './http/http-transport-helpers.ts';
+import { LegalAcceptanceService } from './legal/legal-acceptance.ts';
 import type { AuthSessionPayload } from './auth/types.ts';
 
 const creatorDiscoveryEngine = CreatorDiscoveryEngine.getInstance();
@@ -296,6 +297,7 @@ export async function bootstrap(customPort?: number) {
   const streamingController = new StreamingController(streamingEngine);
   const ledgerEngine = new LedgerEngine();
   const ledgerController = new LedgerController(ledgerEngine);
+  const legalAcceptanceService = new LegalAcceptanceService();
   const privateSessionEngine = new PrivateSessionEngine(ledgerEngine);
   const privateSessionController = new PrivateSessionController(privateSessionEngine);
   const paymentsEngine = new ConditionalPaymentsEngine(ledgerEngine);
@@ -573,23 +575,60 @@ export async function bootstrap(customPort?: number) {
         return;
       }
 
-      if (pathname === '/api/v1/ledger/faucet' && req.method === 'POST') {
+      if ((pathname === '/api/v1/ledger/faucet' || pathname === '/api/wallet/faucet') && req.method === 'POST') {
         const body = await readJsonBody();
-        const result = ledgerController.handleCreditFaucet(session, body);
+        const result = ledgerController.handleFaucet(
+          session,
+          body.amount,
+          body.idempotencyKey || `faucet_${Date.now()}`,
+          body.reason,
+          body.targetUserId,
+        );
         sendJson(result.status, result.body);
         return;
       }
 
       if (pathname === '/api/v1/ledger/tip' && req.method === 'POST') {
         const body = await readJsonBody();
-        const result = ledgerController.handleTransferTip(session, body);
+        const result = ledgerController.handleTip(
+          session,
+          body.recipientUserId,
+          body.amount,
+          body.roomId,
+          body.idempotencyKey || `tip_${Date.now()}`,
+        );
         sendJson(result.status, result.body);
         return;
       }
 
       if (pathname === '/api/v1/ledger/transactions' && req.method === 'GET') {
-        const result = ledgerController.handleListTransactions(session);
+        const result = ledgerController.handleGetTransactions(session);
         sendJson(result.status, result.body);
+        return;
+      }
+
+      if (pathname === '/api/v1/legal/documents' && req.method === 'GET') {
+        sendJson(200, { success: true, data: legalAcceptanceService.listCurrentDocuments() });
+        return;
+      }
+
+      if (pathname === '/api/v1/legal/accept' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const result = legalAcceptanceService.registerAcceptance(session, {
+          documentType: body.documentType,
+          version: body.version,
+          explicitlyAccepted: body.explicitlyAccepted,
+          channel: body.channel || 'WEB_REGISTER',
+          userAgent: String(req.headers['user-agent'] || '').slice(0, 120),
+        });
+        sendJson(result.status, result.record ? { success: true, data: result.record } : { success: false, error: result.error });
+        return;
+      }
+
+      if (pathname === '/api/v1/legal/history' && req.method === 'GET') {
+        const targetUserId = parsedUrl.searchParams.get('userId') || undefined;
+        const result = legalAcceptanceService.getUserHistory(session, targetUserId);
+        sendJson(result.status, result.records ? { success: true, data: result.records } : { success: false, error: result.error });
         return;
       }
 
