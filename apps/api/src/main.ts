@@ -626,7 +626,7 @@ export async function bootstrap(customPort?: number) {
       }
 
       if (pathname === '/api/v1/legal/history' && req.method === 'GET') {
-        const targetUserId = parsedUrl.searchParams.get('userId') || undefined;
+        const targetUserId = url.searchParams.get('userId') || undefined;
         const result = legalAcceptanceService.getUserHistory(session, targetUserId);
         sendJson(result.status, result.records ? { success: true, data: result.records } : { success: false, error: result.error });
         return;
