@@ -483,15 +483,46 @@ export class ControlledBetaLaunchEngine {
     return Array.from(this.invitations.values());
   }
 
+  public revokeInvitation(code: string): { success: boolean; message: string } {
+    const inv = this.invitations.get(code.trim().toUpperCase());
+    if (!inv) {
+      return { success: false, message: 'Invitación no encontrada.' };
+    }
+    inv.status = 'REVOKED';
+    return { success: true, message: 'Invitación revocada correctamente.' };
+  }
+
+  public revokeParticipant(participantId: string): { success: boolean; message: string } {
+    const part = this.participants.get(participantId);
+    if (!part) {
+      return { success: false, message: 'Participante no encontrado.' };
+    }
+    part.status = 'REVOKED';
+    return { success: true, message: 'Acceso piloto revocado correctamente.' };
+  }
+
   public validateAndRedeemInvitation(params: {
     code: string;
     userId: string;
     userAge: number;
     acceptedTerms: boolean;
+    email?: string;
+    requestedRole?: string;
   }): { success: boolean; participant?: BetaParticipant; message: string } {
     const inv = this.invitations.get(params.code.trim().toUpperCase());
     if (!inv) {
       return { success: false, message: 'Código de invitación inválido o inexistente.' };
+    }
+
+    if (params.email && inv.email !== params.email.trim().toLowerCase()) {
+      return { success: false, message: 'La invitación no corresponde a este correo electrónico.' };
+    }
+
+    if (params.requestedRole) {
+      const normalizedReq = params.requestedRole.trim().toUpperCase();
+      if (normalizedReq === 'ADMIN' || normalizedReq === 'SUPER_ADMIN' || normalizedReq !== inv.role) {
+        return { success: false, message: 'La invitación no autoriza el rol solicitado.' };
+      }
     }
 
     if (inv.status !== 'PENDING') {
@@ -535,7 +566,7 @@ export class ControlledBetaLaunchEngine {
       role: inv.role,
       cohortId: inv.cohortId,
       ageVerified: true,
-      kycVerified: inv.role === 'MODEL',
+      kycVerified: false, // La invitación nunca omite el flujo KYC obligatorio
       consentSigned: true,
       status: 'ACTIVE',
       joinedAt: now.toISOString(),

@@ -493,6 +493,25 @@ export async function bootstrap(customPort?: number) {
           sendJson(403, { success: false, error: { code: 'AGE_VERIFICATION_REQUIRED', message: 'Debes confirmar mayoría de edad (+18).' } });
           return;
         }
+        if (process.env.PRIVATE_BETA_INVITE_ONLY === 'true') {
+          const inviteCode = typeof body.inviteCode === 'string' ? body.inviteCode.trim() : '';
+          if (!inviteCode) {
+            sendJson(403, { success: false, error: { code: 'INVITE_CODE_REQUIRED', message: 'Beta privada activa: se requiere un código de invitación válido.' } });
+            return;
+          }
+          const redeem = controlledBetaLaunchEngine.validateAndRedeemInvitation({
+            code: inviteCode,
+            userId: email,
+            userAge: 18,
+            acceptedTerms: true,
+            email,
+            requestedRole: requestedRole === 'USER' ? 'VIEWER' : requestedRole,
+          });
+          if (!redeem.success) {
+            sendJson(403, { success: false, error: { code: 'INVALID_BETA_INVITATION', message: redeem.message } });
+            return;
+          }
+        }
         const newUser = {
           id: `usr-${Date.now().toString(36)}`,
           email,
@@ -6547,6 +6566,17 @@ export async function bootstrap(customPort?: number) {
       }
 
       if (pathname === '/api/v1/controlled-beta/invitations' && req.method === 'POST') {
+        const strictAuth = process.env.NODE_ENV === 'production' || process.env.ENFORCE_STRICT_SESSION_AUTH === 'true';
+        if (strictAuth) {
+          if (!session?.userId) {
+            sendJson(401, { status: 'error', error: { code: 'UNAUTHORIZED', message: 'Sesión administrativa requerida.' } });
+            return;
+          }
+          if (session.role !== 'ADMIN' && session.role !== 'SUPER_ADMIN') {
+            sendJson(403, { status: 'error', error: { code: 'FORBIDDEN_ROLE', message: 'Solo ADMIN o SUPER_ADMIN pueden emitir invitaciones beta.' } });
+            return;
+          }
+        }
         const body = await parseJsonBody(req);
         if (!body?.email || !body?.role || !body?.cohortId) {
           sendJson(400, { status: 'error', message: 'Campos obligatorios: email, role, cohortId' });
@@ -6557,7 +6587,7 @@ export async function bootstrap(customPort?: number) {
             email: body.email,
             role: body.role,
             cohortId: body.cohortId,
-            invitedBy: body.invitedBy || 'admin',
+            invitedBy: session?.userId || body.invitedBy || 'admin',
           });
           sendJson(201, { status: 'ok', data: inv });
         } catch (err: any) {
@@ -6566,7 +6596,40 @@ export async function bootstrap(customPort?: number) {
         return;
       }
 
+      if (pathname === '/api/v1/controlled-beta/invitations/revoke' && req.method === 'POST') {
+        const strictAuth = process.env.NODE_ENV === 'production' || process.env.ENFORCE_STRICT_SESSION_AUTH === 'true';
+        if (strictAuth) {
+          if (!session?.userId) {
+            sendJson(401, { status: 'error', error: { code: 'UNAUTHORIZED', message: 'Sesión administrativa requerida.' } });
+            return;
+          }
+          if (session.role !== 'ADMIN' && session.role !== 'SUPER_ADMIN') {
+            sendJson(403, { status: 'error', error: { code: 'FORBIDDEN_ROLE', message: 'Solo ADMIN o SUPER_ADMIN pueden revocar invitaciones beta.' } });
+            return;
+          }
+        }
+        const body = await parseJsonBody(req);
+        if (!body?.code) {
+          sendJson(400, { status: 'error', message: 'Campo obligatorio: code' });
+          return;
+        }
+        const rev = controlledBetaLaunchEngine.revokeInvitation(String(body.code));
+        sendJson(rev.success ? 200 : 404, { status: rev.success ? 'ok' : 'error', data: rev });
+        return;
+      }
+
       if (pathname === '/api/v1/controlled-beta/invitations' && req.method === 'GET') {
+        const strictAuth = process.env.NODE_ENV === 'production' || process.env.ENFORCE_STRICT_SESSION_AUTH === 'true';
+        if (strictAuth) {
+          if (!session?.userId) {
+            sendJson(401, { status: 'error', error: { code: 'UNAUTHORIZED', message: 'Sesión administrativa requerida.' } });
+            return;
+          }
+          if (session.role !== 'ADMIN' && session.role !== 'SUPER_ADMIN') {
+            sendJson(403, { status: 'error', error: { code: 'FORBIDDEN_ROLE', message: 'Solo ADMIN o SUPER_ADMIN pueden listar invitaciones beta.' } });
+            return;
+          }
+        }
         const invs = controlledBetaLaunchEngine.getInvitations();
         sendJson(200, { status: 'ok', data: invs });
         return;
