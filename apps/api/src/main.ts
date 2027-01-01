@@ -10,7 +10,8 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve as resolvePath } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { HealthService } from './health/health.service.ts';
-import { AuthService } from './auth/auth-service.ts';
+import { AuthService, type AuthSessionPayload } from './auth/auth-service.ts';
+import { AreaRbacGate } from './auth/area-rbac-gate.ts';
 import { AuthController } from './auth/auth-controller.ts';
 import { CreatorsEngine } from './creators/creators-engine.ts';
 import { CreatorsController } from './creators/creators-controller.ts';
@@ -343,6 +344,7 @@ export async function bootstrap(customPort?: number) {
   const obsControlAndOverlaysEngine = new ObsControlAndOverlaysEngine(process.env.APP_SECRET);
   const studioProProductionEngine = new StudioProProductionEngine();
   const securityCommandEngine = new SecurityCommandEngine(process.env.APP_SECRET);
+  const areaRbacGate = new AreaRbacGate();
   const growthEngine = new GrowthEngine(process.env.APP_SECRET);
   const premiumMonetizationEngine = new PremiumMonetizationEngine(process.env.APP_SECRET);
   const trustAndSafetyEngine = new TrustAndSafetyEngine(process.env.APP_SECRET);
@@ -418,6 +420,27 @@ export async function bootstrap(customPort?: number) {
     };
 
     try {
+      const strictAreaAuth =
+        process.env.NODE_ENV === 'production' ||
+        process.env.NODE_ENV === 'staging' ||
+        process.env.ENFORCE_STRICT_SESSION_AUTH === 'true';
+      const areaDecision = areaRbacGate.evaluate(req.method || 'GET', pathname || '/', session, strictAreaAuth);
+      if (!areaDecision.allowed) {
+        sendJson(areaDecision.status, {
+          success: false,
+          error: {
+            code: areaDecision.code,
+            message: areaDecision.message,
+            area: areaDecision.area,
+          },
+        });
+        return;
+      }
+
+      if (pathname === '/api/v1/admin/rbac/audit-log' && req.method === 'GET') {
+        sendJson(200, { success: true, data: areaRbacGate.getAuditSnapshot() });
+        return;
+      }
       // -------------------------------------------------------------
       // 0. Interfaz Web Estática Unificada (Showcase + PWA Fases 0-84)
       // -------------------------------------------------------------
