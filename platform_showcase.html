@@ -4416,7 +4416,7 @@
           </div>
           <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752]">
             <span class="text-[10px] text-zinc-400 block uppercase font-bold">Tokens Comprados</span>
-            <strong id="vip-info-last-tokens" class="text-sm font-mono text-emerald-400 block mt-0.5">750 TEST</strong>
+            <strong id="vip-info-last-tokens" class="text-sm font-mono text-emerald-400 block mt-0.5">750 Tokens</strong>
           </div>
           <div class="p-3 rounded-xl bg-[#211A35] border border-[#342752]">
             <span class="text-[10px] text-zinc-400 block uppercase font-bold">Color Activo Hasta</span>
@@ -4432,9 +4432,9 @@
           </div>
         </div>
 
-        <!-- Botones para probar los 5 rangos de recarga VIP y el vencimiento automático a los 30 días -->
-        <div class="space-y-2 pt-1">
-          <span class="font-bold text-white block">Probar Recarga Válida y Cambio Automático de Color (Reinicia 30 días):</span>
+        <!-- Simulador VIP exclusivo para ADMIN / SUPER_ADMIN en staging -->
+        <div id="admin-only-vip-simulator" class="hidden space-y-2 pt-1 border border-amber-500/30 bg-amber-950/10 rounded-xl p-3">
+          <span class="font-bold text-amber-300 block">🛡️ Simulador VIP de Staging (Solo Admin):</span>
           <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
             <button onclick="applyVipReloadTier(50, 'Bronce', '#CD7F32', '🥉 Bronce', '🥈 Plata (100+)')" class="py-2 px-2.5 rounded-xl bg-[#211A35] hover:bg-[#2c2247] border border-[#CD7F32]/50 font-bold text-center" style="color: #CD7F32;">
               🥉 +50 (Bronce)
@@ -34208,7 +34208,7 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
         tierEl.style.color = hexColor;
       }
       if (lastDateEl) lastDateEl.innerText = '17/11/2026';
-      if (lastTokensEl) lastTokensEl.innerText = `${tokens.toLocaleString()} TEST`;
+      if (lastTokensEl) lastTokensEl.innerText = `${tokens.toLocaleString()} Tokens`;
       if (expDateEl) expDateEl.innerText = '17/12/2026';
       if (daysLeftEl) daysLeftEl.innerText = '30 días';
       if (nextTierEl) nextTierEl.innerText = nextLabel;
@@ -34218,7 +34218,7 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
         chatBadge.style.color = hexColor;
       }
 
-      showSystemChatNotice(`👑 ¡Recarga confirmada de ${tokens} TEST! Tu nivel subió a ${badgeLabel} (${hexColor}) con vigencia renovada por 30 días hasta el 17/12/2026.`);
+      showSystemChatNotice(`👑 ¡Nivel VIP actualizado a ${badgeLabel} (${hexColor}) con vigencia por 30 días (${tokens} Tokens).`);
     }
 
     function expireVipReloadStatus() {
@@ -51677,6 +51677,7 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
       toggleEl(mobMod, Boolean(user && (role === 'MODERATOR' || isAdmin)));
       toggleEl(mobInternal, Boolean(user && isAdmin));
       toggleEl(document.getElementById('admin-only-wallet-tools'), Boolean(user && isAdmin));
+      toggleEl(document.getElementById('admin-only-vip-simulator'), Boolean(user && isAdmin));
       toggleEl(document.getElementById('admin-only-ledger-badge'), Boolean(user && isAdmin));
       toggleEl(document.getElementById('mobile-admin-faucet-btn'), Boolean(user && isAdmin));
       if (user && user.email) {
