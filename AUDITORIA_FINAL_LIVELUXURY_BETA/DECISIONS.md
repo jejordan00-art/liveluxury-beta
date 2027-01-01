@@ -1,0 +1,6 @@
+# DECISIONS — Auditoría Final Integral (PROMPT 40)
+
+- **D326 (Auditoría Integral Final, Validación y Decisión de Apertura — rama `feat/cleanup-privacy-legal-rbac`):**
+  1. Re-verificada la suite completa sin modificaciones destructivas: `npm test` (**1883/1883 PASS** en **157** suites), Python AI (**5/5 OK**), paridad binaria `index.html === platform_showcase.html` (**`True`**) y preservación íntegra de `render.yaml` (`ENFORCE_STRICT_SESSION_AUTH="true"`, `PAYMENT_MODE="sandbox"`, `REAL_PAYMENTS_ENABLED="false"`, `BROADCAST_ENABLED="false"`).
+  2. Consolidados los 17 entregables finales en `AUDITORIA_FINAL_LIVELUXURY_BETA/` (`01_INVENTARIO_GENERAL.md` .. `15_CHECKLIST_APERTURA_BETA.md`, `PROJECT_STATE.md`, `DECISIONS.md`) manteniendo intactas todas las auditorías previas (Prompts 1–39) y `master` sin cambios (`cea3762`).
+  3. Emitido dictamen oficial **`BLOCKED`** para apertura de beta privada con participantes externos reales mientras persistan `PROD-01` (PostgreSQL 16 / Redis 7 / DR), `PROD-03` (SMTP, KYC vivo, LiveKit SFU/`coturn`), `COMP-01..04` (entidad legal, revisión jurídica, DPO/DMCA, retención) y `SOAK-72H` (`NOT_EXECUTED`), dejando documentado que la plataforma **tampoco está lista para producción**.
