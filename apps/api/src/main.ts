@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { HealthService } from './health/health.service.ts';
 import { AuthService, type AuthSessionPayload } from './auth/auth-service.ts';
 import { AreaRbacGate } from './auth/area-rbac-gate.ts';
+import { ModelStudioGovernanceService, GovernanceError } from './compliance/model-studio-governance.ts';
 import { AuthController } from './auth/auth-controller.ts';
 import { CreatorsEngine } from './creators/creators-engine.ts';
 import { CreatorsController } from './creators/creators-controller.ts';
@@ -345,6 +346,10 @@ export async function bootstrap(customPort?: number) {
   const studioProProductionEngine = new StudioProProductionEngine();
   const securityCommandEngine = new SecurityCommandEngine(process.env.APP_SECRET);
   const areaRbacGate = new AreaRbacGate();
+  const governanceService = new ModelStudioGovernanceService({
+    secret: process.env.APP_SECRET,
+    providerConnected: Boolean(process.env.SUMSUB_API_KEY || process.env.VERIFF_API_KEY),
+  });
   const growthEngine = new GrowthEngine(process.env.APP_SECRET);
   const premiumMonetizationEngine = new PremiumMonetizationEngine(process.env.APP_SECRET);
   const trustAndSafetyEngine = new TrustAndSafetyEngine(process.env.APP_SECRET);
@@ -440,6 +445,66 @@ export async function bootstrap(customPort?: number) {
       if (pathname === '/api/v1/admin/rbac/audit-log' && req.method === 'GET') {
         sendJson(200, { success: true, data: areaRbacGate.getAuditSnapshot() });
         return;
+      }
+
+      // -------------------------------------------------------------
+      // 0.B Gobernanza Independiente de Modelos, Estudios y Doble Verificación
+      // -------------------------------------------------------------
+      if (pathname?.startsWith('/api/v1/governance/')) {
+        if (!session) {
+          sendJson(401, { success: false, error: { code: 'UNAUTHORIZED', message: 'Sesión requerida.' } });
+          return;
+        }
+        try {
+          if (pathname === '/api/v1/governance/models/register' && req.method === 'POST') {
+            if (!['MODEL', 'ADMIN', 'SUPER_ADMIN'].includes(session.role.toUpperCase())) {
+              sendJson(403, { success: false, error: { code: 'FORBIDDEN_ROLE', message: 'Solo cuentas MODEL o ADMIN pueden registrar perfiles de modelo.' } });
+              return;
+            }
+            const body = await readJsonBody();
+            const created = governanceService.registerModelAccount({ ...body, ownerUserId: session.userId });
+            sendJson(201, { success: true, data: created });
+            return;
+          }
+          if (pathname === '/api/v1/governance/models/broadcast-check' && req.method === 'POST') {
+            const body = await readJsonBody();
+            const check = governanceService.assertBroadcastAuthorized({
+              actorUserId: session.userId,
+              actorRole: session.role,
+              modelAccountId: body.modelAccountId,
+              personId: body.personId,
+            });
+            sendJson(200, { success: true, data: check });
+            return;
+          }
+          if (pathname === '/api/v1/governance/studios/register' && req.method === 'POST') {
+            if (!['STUDIO', 'ADMIN', 'SUPER_ADMIN'].includes(session.role.toUpperCase())) {
+              sendJson(403, { success: false, error: { code: 'FORBIDDEN_ROLE', message: 'Solo cuentas STUDIO o ADMIN pueden registrar estudios.' } });
+              return;
+            }
+            const body = await readJsonBody();
+            const created = governanceService.registerStudioAccount({ ...body, ownerUserId: session.userId });
+            sendJson(201, { success: true, data: created });
+            return;
+          }
+          if (pathname.startsWith('/api/v1/governance/studios/') && pathname.endsWith('/dashboard') && req.method === 'GET') {
+            const studioId = pathname.split('/')[5];
+            const statusFilter = url.searchParams.get('status') || undefined;
+            const dash = governanceService.getStudioDashboard(studioId, session.userId, session.role, statusFilter);
+            sendJson(200, { success: true, data: dash });
+            return;
+          }
+          if (pathname === '/api/v1/governance/admin/audit' && req.method === 'GET') {
+            sendJson(200, { success: true, data: governanceService.getGovernanceAuditLog() });
+            return;
+          }
+        } catch (err) {
+          if (err instanceof GovernanceError) {
+            sendJson(err.status, { success: false, error: { code: err.code, message: err.message } });
+            return;
+          }
+          throw err;
+        }
       }
       // -------------------------------------------------------------
       // 0. Interfaz Web Estática Unificada (Showcase + PWA Fases 0-84)

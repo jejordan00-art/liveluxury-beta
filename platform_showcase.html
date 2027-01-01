@@ -2603,6 +2603,31 @@
 
     <!-- 4. VISTA: CREATOR STUDIO (PANEL DE TRANSMISIÓN DE LA MODELO) -->
     <section id="view-studio" class="view-panel hidden space-y-5">
+      <!-- Panel Exclusivo de Modelo: Doble Verificación, Múltiples Personas y Retiro -->
+      <div id="model-double-verification-panel" class="bg-[#14141f] border border-[#302d40] rounded-2xl p-5 space-y-4 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#302d40] pb-3">
+          <div>
+            <h3 class="text-base font-bold text-[#f8f6fc]">🪪 Verificación Independiente de Modelo (Doble Validación & Múltiples Personas)</h3>
+            <p class="text-xs text-[#aaa6bd]">Cada persona en la cuenta debe completar Verificación 1 (Documento) y Verificación 2 (Identidad Personal + 18+) por separado.</p>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-[#100d1a] border border-[#302d40] text-[11px] font-semibold text-[#c8b3ff]">PROVEEDOR: PENDING / BLOCKED (SANDBOX)</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-[#100d1a] border border-[#302d40] space-y-1">
+            <span class="text-[#aaa6bd] font-semibold block">Verificación 1 · Documento</span>
+            <span class="text-[#d4af37] font-bold">Pasaporte / Cédula / Licencia / Permiso (con o sin vencimiento)</span>
+          </div>
+          <div class="p-3 rounded-xl bg-[#100d1a] border border-[#302d40] space-y-1">
+            <span class="text-[#aaa6bd] font-semibold block">Verificación 2 · Identidad Personal</span>
+            <span class="text-[#c8b3ff] font-bold">Prueba de vida, biometría legal y mayoría de edad 18+</span>
+          </div>
+          <div class="p-3 rounded-xl bg-[#100d1a] border border-[#302d40] space-y-1">
+            <span class="text-[#aaa6bd] font-semibold block">Vinculación con Estudios & Retiro</span>
+            <span class="text-[#f8f6fc]">Requiere consentimiento expreso; retiro independiente con retención legal.</span>
+          </div>
+        </div>
+      </div>
+
       <!-- FASE 95: AVISO VISIBLE DE TRANSMISIÓN TEMPORALMENTE DESHABILITADA + ACCESO A DIAGNÓSTICO -->
       <div id="studio-broadcast-disabled-banner" role="status" class="p-4 rounded-2xl bg-amber-950/40 border border-amber-500/40 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 shadow-lg">
         <div class="space-y-0.5">
@@ -4998,15 +5023,30 @@
             <h3 class="font-bold text-lg text-white flex items-center gap-2">
               🏢 Panel Administrativo de Estudio: Medellín Luxury Studios SAS
             </h3>
-            <p class="text-xs text-zinc-400">
-              NIT: 901.445.882-1 • Verificación Sumsub KYB Aprobada • El estudio no puede aprobar KYC de modelos ni ver contraseñas
+            <p class="text-xs text-[#aaa6bd]">
+              Verificación independiente de Representante Legal y Organización • El estudio NO puede transmitir ni aprobar verificaciones ni ver documentos completos.
             </p>
           </div>
           <div class="flex items-center gap-2">
-            <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-              ✓ Sumsub KYB & Cámara de Comercio Activos
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-[#100d1a] text-[#d4af37] border border-[#302d40]">
+              Proveedor KYB: PENDING / BLOCKED (SANDBOX) · Sin transmisión
             </span>
           </div>
+        </div>
+
+        <!-- Panel Exclusivo de Estudio: Modelos Vinculadas por Consentimiento y Retiro de Estudio -->
+        <div id="studio-governance-panel" class="p-4 rounded-xl bg-[#14141f] border border-[#302d40] space-y-3 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <strong class="text-[#f8f6fc]">👥 Modelos Vinculadas al Estudio (Solo consentidas · Documentos protegidos)</strong>
+            <select aria-label="Filtrar modelos del estudio por estado de verificación" class="bg-[#100d1a] border border-[#302d40] text-[#f8f6fc] rounded-lg px-2.5 py-1 text-[11px]">
+              <option value="">Todos los estados</option>
+              <option value="VERIFIED">VERIFIED</option>
+              <option value="PENDING">PENDING</option>
+              <option value="EXPIRED">EXPIRED (Alerta vencimiento)</option>
+              <option value="SUSPENDED">SUSPENDED</option>
+            </select>
+          </div>
+          <p class="text-[#aaa6bd]">Las invitaciones requieren aceptación expresa de la modelo. Los números de documento se muestran enmascarados.</p>
         </div>
 
         <!-- KPIs Financieros y Liquidación Quincenal (15 y Último día 00:00 COT) -->

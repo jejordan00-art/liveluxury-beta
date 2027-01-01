@@ -81,6 +81,7 @@ const ADMINISTRATION_PREFIXES = [
   '/api/v1/release-engineering',
   '/api/v1/infra-finops',
   '/api/v1/audit',
+  '/api/v1/governance/admin',
 ];
 
 const RESTRICTED_CONTENT_PREFIXES = [
