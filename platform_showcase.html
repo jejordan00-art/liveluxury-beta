@@ -51,21 +51,21 @@
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root {
-      /* Midnight Violet (Paleta Principal Oficial) */
-      --bg-dark: #0B0D14;
-      --card-bg: #151823;
-      --menu-bg: #202434;
-      --border-color: #272c40;
-      --primary: #8B5CF6;
-      --accent: #D946EF;
+      /* LiveLuxury Obsidian & Lavender (Alineado con Figma 2:2) */
+      --bg-dark: #070410;
+      --card-bg: #14141f;
+      --menu-bg: #1c1b29;
+      --border-color: #302d40;
+      --primary: #a984ff;
+      --accent: #c8b3ff;
       --live-red: #F43F5E;
       --online-green: #22C55E;
-      --text-main: #F8FAFC;
-      --text-muted: #94A3B8;
+      --text-main: #f8f6fc;
+      --text-muted: #aaa6bd;
 
-      --font-display: 'Space Grotesk', system-ui, sans-serif;
+      --font-display: 'Inter', 'Space Grotesk', system-ui, sans-serif;
       --font-body: 'Inter', system-ui, sans-serif;
-      --font-controls: 'Manrope', system-ui, sans-serif;
+      --font-controls: 'Inter', 'Manrope', system-ui, sans-serif;
     }
 
     [data-theme="black-gold"] {
@@ -223,51 +223,59 @@
   <!-- ========================================================================= -->
   <!-- BARRA SUPERIOR: CABECERA PRINCIPAL LIVELUXURY SUITE (#0b0819/#16102a) -->
   <!-- ========================================================================= -->
-  <header class="bg-[#101018] border-b border-[#211A35] sticky top-0 z-50 px-2.5 sm:px-4 py-2.5 shadow-2xl max-w-full">
-    <div class="max-w-[1700px] w-full mx-auto flex flex-wrap items-center justify-between gap-1.5 sm:gap-4">
+  <header class="bg-[#0c0a14]/95 backdrop-blur-md border-b border-[#302d40] sticky top-0 z-50 px-3 sm:px-6 py-2.5 shadow-2xl max-w-full">
+    <div class="max-w-[1440px] w-full mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-4">
       
-      <!-- 1. MENÚ HAMBURGUESA ACCESIBLE (ESTILO STRIPCHAT) + LOGO PRINCIPAL (Dark Luxury) -->
-      <div class="flex items-center gap-2 shrink-0">
-        <button onclick="toggleMobileDrawer()" class="p-1.5 text-zinc-300 hover:text-white hover:bg-[#211A35] rounded-xl transition border border-transparent hover:border-[#342752] focus-visible:ring-2 focus-visible:ring-[#8B5CF6]" title="Menú lateral" aria-label="Abrir menú de navegación">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <!-- 1. MENÚ HAMBURGUESA + LOGO LIVELUXURY + NAVEGACIÓN PRINCIPAL (Figma 2:2) -->
+      <div class="flex items-center gap-3 shrink-0">
+        <button onclick="toggleMobileDrawer()" class="p-1.5 text-[#aaa6bd] hover:text-[#f8f6fc] hover:bg-[#1c1b29] rounded-lg transition border border-transparent hover:border-[#302d40] focus-visible:ring-2 focus-visible:ring-[#a984ff] lg:hidden" title="Menú lateral" aria-label="Abrir menú de navegación">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
         </button>
-        <a id="brand-home-btn-desktop" href="#home" role="link" tabindex="0" aria-label="Ir a la página de inicio principal de LiveLuxury" title="Ir al inicio principal de LiveLuxury" class="flex items-center select-none cursor-pointer focus-visible:ring-2 focus-visible:ring-[#8B5CF6] rounded-lg px-1" onclick="return navigateHomeLiveLuxury(event)" onkeydown="handleBrandHomeKeydown(event)">
-          <span class="text-2xl font-black tracking-tight bg-gradient-to-r from-[#8B5CF6] via-[#EC4899] to-[#8B5CF6] bg-clip-text text-transparent font-serif italic" style="filter: drop-shadow(0 2px 10px rgba(236, 72, 153, 0.45));">
+        <a id="brand-home-btn-desktop" href="#home" role="link" tabindex="0" aria-label="Ir a la página de inicio principal de LiveLuxury" title="Ir al inicio principal de LiveLuxury" class="flex items-center gap-2 select-none cursor-pointer focus-visible:ring-2 focus-visible:ring-[#a984ff] rounded-lg px-1" onclick="return navigateHomeLiveLuxury(event)" onkeydown="handleBrandHomeKeydown(event)">
+          <span class="w-7 h-7 rounded-lg bg-[#1c1b29] border border-[#302d40] inline-flex items-center justify-center text-[#a984ff] shadow-sm">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          </span>
+          <span class="text-lg font-bold tracking-tight text-[#f8f6fc]">
             LiveLuxury
           </span>
         </a>
+        <nav class="hidden lg:flex items-center gap-1 ml-2 text-[13px] font-medium" aria-label="Navegación rápida">
+          <button type="button" onclick="switchMainTab('inicio')" class="px-3 py-1.5 rounded-lg text-[#aaa6bd] hover:text-[#f8f6fc] hover:bg-[#1c1b29] transition cursor-pointer">Inicio</button>
+          <button type="button" onclick="switchMainTab('inicio')" class="px-3 py-1.5 rounded-lg bg-[#1c1b29] text-[#f8f6fc] transition cursor-pointer">Explorar</button>
+          <button type="button" onclick="switchView('favorites')" class="px-3 py-1.5 rounded-lg text-[#aaa6bd] hover:text-[#f8f6fc] hover:bg-[#1c1b29] transition cursor-pointer">Favoritos</button>
+        </nav>
       </div>
 
-      <!-- 2. BUSCADOR CENTRAL LIMPIO EN PALETA DARK LUXURY (#181325 con borde #2b2146) -->
-      <div class="flex-1 max-w-xl mx-2 sm:mx-4 hidden md:block">
-        <div class="relative flex items-center bg-[#181325] border border-[#2b2146] focus-within:border-[#8B5CF6] rounded-xl overflow-hidden transition px-3 shadow-inner">
-          <span class="text-[#8B5CF6] text-sm mr-2 shrink-0">
+      <!-- 2. BUSCADOR CENTRAL LIMPIO EN PALETA FIGMA (#100d1a con borde #302d40) -->
+      <div class="flex-1 max-w-md mx-2 sm:mx-4 hidden md:block">
+        <div class="relative flex items-center bg-[#100d1a] border border-[#302d40] focus-within:border-[#8b5cf6] rounded-xl overflow-hidden transition px-3">
+          <span class="text-[#aaa6bd] text-sm mr-2 shrink-0">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
           </span>
           <input 
             id="global-search-input"
             type="text" 
             oninput="executeGlobalSearch(this.value)"
-            placeholder="Buscar modelo, ciudad (#Medellín) o etiqueta (#Lovense)..." 
-            class="w-full bg-transparent text-xs text-[#F5F5FA] py-2 focus:outline-none placeholder-zinc-500 font-sans min-w-0"
+            placeholder="Buscar salas o creadores..." 
+            class="w-full bg-transparent text-xs text-[#f8f6fc] py-2 focus:outline-none placeholder-[#aaa6bd]/70 font-sans min-w-0"
           >
-          <button onclick="executeGlobalSearch(document.getElementById('global-search-input').value)" class="shrink-0 ml-1.5 px-2.5 py-1 rounded-lg bg-[#211A35] hover:bg-[#342752] text-[10px] font-bold text-purple-300 transition">
-            Buscar
+          <button onclick="executeGlobalSearch(document.getElementById('global-search-input').value)" class="shrink-0 ml-1.5 px-2 py-0.5 rounded-md bg-[#1c1b29] border border-[#302d40] text-[10px] font-medium text-[#aaa6bd] hover:text-[#f8f6fc] transition">
+            Ctrl K
           </button>
         </div>
       </div>
 
-      <!-- 3. ACCIONES DE USUARIO EN PALETA DARK LUXURY: Cámara + Tokens con botón Fucsia '+' + Chat + Campana + Avatar 'N' -->
-      <div class="flex items-center gap-1 sm:gap-3 shrink-0 relative max-w-full">
+      <!-- 3. ACCIONES DE USUARIO EN PALETA FIGMA (#1c1b29 Ingresar + #a984ff Registro) -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0 relative max-w-full">
         
         <!-- Botones visibles de Iniciar Sesión / Registro + Estado de Sesión -->
-        <div id="header-auth-actions" class="flex items-center gap-1.5">
-          <button id="btn-header-login" type="button" onclick="openAuthModal('login')" class="px-2.5 py-1.5 rounded-xl bg-[#243149] hover:bg-[#31415f] text-[#F4F7FC] border border-[#4385F5]/40 text-[11px] font-bold cursor-pointer transition">
+        <div id="header-auth-actions" class="flex items-center gap-2">
+          <button id="btn-header-login" type="button" onclick="openAuthModal('login')" class="px-3 py-1.5 rounded-[9px] bg-[#1c1b29] hover:bg-[#272538] text-[#f8f6fc] border border-[#302d40] text-xs font-semibold cursor-pointer transition">
             Iniciar Sesión
           </button>
-          <button id="btn-header-register" type="button" onclick="openAuthModal('register')" class="px-2.5 py-1.5 rounded-xl bg-[#4385F5] hover:bg-blue-500 text-[#F4F7FC] text-[11px] font-bold cursor-pointer transition">
+          <button id="btn-header-register" type="button" onclick="openAuthModal('register')" class="px-3.5 py-1.5 rounded-[9px] bg-[#a984ff] hover:bg-[#b89aff] text-[#070410] text-xs font-semibold cursor-pointer transition">
             Registro
           </button>
         </div>
@@ -1551,55 +1559,14 @@
             <img src="/assets/figma-room/stage-bg.png" alt="Escenario de transmisión en vivo" class="absolute inset-0 w-full h-full object-cover opacity-55 pointer-events-none" />
             <div class="absolute inset-0 pointer-events-none" style="background: radial-gradient(ellipse at center, rgba(9,9,15,0.28) 0%, rgba(9,9,15,0.68) 60%, rgba(9,9,15,0.88) 100%);"></div>
             
-            <!-- BARRA SUPERIOR UNIFICADA DEL REPRODUCTOR (SIN SUPERPOSICIÓN ENTRE IZQUIERDA Y DERECHA) -->
-            <div class="absolute top-0 inset-x-0 z-20 p-3 bg-gradient-to-b from-black/90 via-black/50 to-transparent flex flex-wrap items-center justify-between gap-2">
-              <!-- Grupo Izquierdo: Estado En Vivo, Audiencia, Torneo y Lovense -->
-              <div class="flex flex-wrap items-center gap-1.5">
-                <span class="px-2 py-1 rounded-md text-[10px] font-black uppercase tracking-wider bg-[#EC4899] text-white flex items-center gap-1.5 shadow-lg">
-                  <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span> EN VIVO
-                </span>
-                <span class="px-2 py-1 rounded-md text-[10px] font-bold bg-[#191328]/90 border border-[#342752] text-zinc-200">
-                  👥 842
-                </span>
-                <button onclick="switchRoomProfileTab('fanclub')" class="px-2 py-1 rounded-md text-[10px] font-bold bg-amber-500/20 border border-amber-400/40 text-amber-300 hover:bg-amber-500/30 transition flex items-center gap-1" title="Ranking en vivo estilo BongaCams">
-                  🏆 <span id="hud-contest-rank">#3 Torneo (14,850 pts)</span>
-                </button>
-                <span id="hud-lovense-pill" class="px-2 py-1 rounded-md text-[10px] font-bold bg-pink-500/20 border border-pink-400/40 text-pink-300 flex items-center gap-1">
-                  💗 Lovense: <strong id="hud-lovense-state">Listo</strong>
-                </span>
-              </div>
-
-              <!-- Grupo Derecho: Selector Completo de Calidades del Mercado, CC, PiP, Minimizar, Maximizar y Audio -->
-              <div class="flex flex-wrap items-center gap-1.5">
-                <select id="viewer-quality-select" onchange="changeViewerVideoQuality(this.value)" class="bg-[#191328]/95 border border-[#8B5CF6]/60 text-[#F8FAFC] text-[10px] font-mono font-bold rounded-md px-2 py-1 focus:outline-none cursor-pointer shadow" title="Todas las calidades de video del mercado (Simulcast / HLS Adaptativo)">
-                  <option value="AUTO">⚙️ Auto (ABR Inteligente)</option>
-                  <!-- Tope máximo de transmisión en plataforma: 1080p (1920x1080) -->
-                  <option value="1080p_60">1080p60 Full HD (Alta Fluidez)</option>
-                  <option value="1080p_30">1080p30 Full HD (Estándar)</option>
-                  <option value="900p_60">900p60 HD+ (Widescreen)</option>
-                  <option value="720p_60">720p60 HD (Fluido)</option>
-                  <option value="720p_30">720p30 HD</option>
-                  <option value="540p">540p qHD (Balanceado)</option>
-                  <option value="480p">480p SD (Estable)</option>
-                  <option value="360p">360p LD (Datos Móviles)</option>
-                  <option value="240p">240p (Ahorro de Datos)</option>
-                  <option value="144p">144p (Conexión Lenta)</option>
-                  <option value="AUDIO_ONLY">🎵 Solo Audio (64 kbps)</option>
-                </select>
-
-                <button onclick="toggleLiveAudioSubtitles()" id="btn-live-subtitles" class="px-2 py-1 rounded-md bg-[#191328]/90 border border-[#342752] text-[10px] font-bold text-zinc-300 hover:text-white transition" title="Subtítulos traducidos de voz en vivo (Whisper IA)">
-                  🔤 CC: OFF
-                </button>
-                <button onclick="toggleStreamDiagnosticsHUD()" id="btn-stream-diag" class="px-2 py-1 rounded-md bg-[#191328]/90 border border-emerald-500/40 text-[10px] font-bold text-emerald-400 hover:text-white transition flex items-center gap-1" title="Panel de Diagnóstico Técnico de Transmisión (FPS, Bitrate, Latencia, Jitter)">
-                  📊 Stats
-                </button>
-                <span id="room-player-tech-state-badge" class="px-2 py-1 rounded-md bg-emerald-950/90 border border-emerald-500/40 text-[9.5px] font-mono font-bold text-emerald-300">
-                  ESTADO: PLAYING (LAB ≤1080P)
-                </span>
-                <button id="btn-hud-minimize" onclick="minimizeRoomVideoToFloatingUI()" aria-label="Minimizar video en ventana flotante" class="px-2 py-1 rounded-md bg-[#191328]/90 border border-pink-500/40 text-[10px] font-bold text-pink-200 hover:text-white transition cursor-pointer" title="Minimizar video en ventana flotante interna">
-                  🗕 Minimizar
-                </button>
-              </div>
+            <!-- BARRA SUPERIOR LIMPIA ESTILO FIGMA 2:2 -->
+            <div class="absolute top-0 inset-x-0 z-20 px-4 pt-4 flex items-center justify-between gap-2 pointer-events-none">
+              <span class="pointer-events-auto px-3 py-1 rounded-full bg-[#1c1b29]/90 border border-[#302d40] text-[11px] font-semibold text-[#f8f6fc] inline-flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> EN VIVO · LAB
+              </span>
+              <span id="room-player-tech-state-badge" class="pointer-events-auto px-3 py-1 rounded-full bg-[#100d1a]/90 border border-[#302d40] text-[11px] font-semibold text-[#aaa6bd]">
+                PLAYING · LAB ≤1080P
+              </span>
             </div>
 
             <!-- OVERLAY DE DIAGNÓSTICO TÉCNICO EN VIVO (FPS, BITRATE, LATENCIA, JITTER, CODEC) -->
@@ -1658,32 +1625,33 @@
               </div>
             </div>
 
-            <!-- BARRA INFERIOR DENTRO DEL VIDEO: ÚNICAMENTE META ACTUAL Y TERMÓMETRO XLOVE -->
-            <div class="absolute bottom-3 left-3 right-3 z-20 bg-[#191328]/90 backdrop-blur-md border border-[#392b57] rounded-xl p-2.5 shadow-xl space-y-1.5">
-              <div class="flex flex-wrap justify-between items-center gap-2 text-xs font-bold">
-                <span class="text-white flex items-center gap-1.5">
-                  🎯 Meta: <span id="goal-title-display" class="text-[#EC4899]">Baile Privado Especial</span>
-                </span>
-                <div class="flex items-center gap-2">
-                  <span class="text-zinc-300 font-mono text-[11px]">
-                    <span id="goal-current" class="text-emerald-400 font-bold">780</span> / <span id="goal-target-display">1,000</span> TEST (<span id="goal-percent">78%</span>)
-                  </span>
-                  <button onclick="toggleGoalModal()" title="Establecer meta de la sala (Modelo)" class="px-2 py-0.5 rounded-lg bg-[#211A35] hover:bg-[#342752] border border-[#392b57] hover:border-[#EC4899] text-[10px] text-zinc-300 hover:text-white transition flex items-center gap-1">
-                    ⚙️ Meta
-                  </button>
-                </div>
+            <!-- BARRA MULTIMEDIA INFERIOR ESTILO FIGMA 2:2 -->
+            <div class="absolute bottom-0 inset-x-0 z-20 bg-gradient-to-r from-[#100d1a]/95 via-[#100d1a]/95 to-[#1c1b29]/95 px-3 py-2 flex items-center justify-between gap-2 border-t border-[#302d40]/60">
+              <div class="flex items-center gap-1.5 text-xs text-[#aaa6bd]">
+                <button type="button" onclick="toggleRoomPlayerMuteUI()" aria-label="Silenciar o activar audio" class="w-8 h-8 rounded-lg hover:bg-[#1c1b29] text-[#f8f6fc] inline-flex items-center justify-center transition cursor-pointer">🔊</button>
+                <span class="font-mono text-[11px] px-1">LIVE · 1080p</span>
+                <button type="button" onclick="switchRoomProfileTab('fanclub')" class="hidden sm:inline-flex items-center gap-1 text-[11px] text-[#d4af37] hover:underline px-1.5 cursor-pointer">🏆 <span id="hud-contest-rank">#3 Torneo</span></button>
+                <span id="hud-lovense-pill" class="hidden md:inline-flex items-center gap-1 text-[11px] text-[#c8b3ff] px-1">💗 <strong id="hud-lovense-state" class="font-medium">Listo</strong></span>
               </div>
-              <div class="w-full bg-[#101018] rounded-full h-1.5 overflow-hidden border border-[#2b2146]">
-                <div id="goal-bar" class="gradient-luxury h-full rounded-full transition-all duration-500" style="width: 78%;"></div>
-              </div>
-              <!-- TERMÓMETRO DE AMBIENTE XLOVECAM -->
-              <div class="flex items-center justify-between gap-3 pt-1 border-t border-white/10 text-[10px]">
-                <span class="text-zinc-300 font-bold flex items-center gap-1">
-                  🌡️ Termómetro Xlove: <strong id="room-heat-badge" class="text-amber-300">🔥 Caliente · Ambiente Intenso (68%)</strong>
-                </span>
-                <div class="w-28 sm:w-40 bg-[#101018] rounded-full h-1.5 overflow-hidden border border-[#2b2146]">
-                  <div id="room-heat-bar" class="bg-gradient-to-r from-sky-400 via-pink-500 to-amber-400 h-full rounded-full transition-all duration-500" style="width: 68%;"></div>
-                </div>
+              <div class="flex items-center gap-1.5">
+                <select id="viewer-quality-select" aria-label="Calidad de video" onchange="changeViewerVideoQuality(this.value)" class="bg-[#100d1a] border border-[#302d40] text-[#aaa6bd] text-[11px] font-semibold rounded-full px-2.5 py-1 focus:outline-none cursor-pointer">
+                  <option value="AUTO">AUTO</option>
+                  <option value="1080p_60">1080p60</option>
+                  <option value="1080p_30">1080p30</option>
+                  <option value="900p_60">900p60</option>
+                  <option value="720p_60">720p60</option>
+                  <option value="720p_30">720p30</option>
+                  <option value="540p">540p</option>
+                  <option value="480p">480p</option>
+                  <option value="360p">360p</option>
+                  <option value="240p">240p</option>
+                  <option value="144p">144p</option>
+                  <option value="AUDIO_ONLY">AUDIO</option>
+                </select>
+                <button onclick="toggleLiveAudioSubtitles()" id="btn-live-subtitles" class="px-2 py-1 rounded-lg hover:bg-[#1c1b29] text-[11px] font-semibold text-[#aaa6bd] hover:text-[#f8f6fc] transition cursor-pointer" title="Subtítulos traducidos (Whisper IA)">CC</button>
+                <button onclick="toggleStreamDiagnosticsHUD()" id="btn-stream-diag" class="w-8 h-8 rounded-lg hover:bg-[#1c1b29] text-[#aaa6bd] hover:text-[#f8f6fc] inline-flex items-center justify-center transition cursor-pointer" title="Diagnóstico WebRTC">⚙️</button>
+                <button id="btn-hud-minimize" onclick="toggleRoomTheaterModeUI()" aria-label="Modo Teatro" class="w-8 h-8 rounded-lg hover:bg-[#1c1b29] text-[#aaa6bd] hover:text-[#f8f6fc] inline-flex items-center justify-center transition cursor-pointer" title="Modo Teatro">🎭</button>
+                <button type="button" onclick="toggleRoomFullscreenUI()" aria-label="Pantalla completa" class="w-8 h-8 rounded-lg hover:bg-[#1c1b29] text-[#aaa6bd] hover:text-[#f8f6fc] inline-flex items-center justify-center transition cursor-pointer" title="Pantalla completa">⛶</button>
               </div>
             </div>
 
@@ -1706,8 +1674,71 @@
             </div>
           </div>
 
+          <!-- Ficha del creador estilo Figma LiveLuxury (inmediatamente debajo del reproductor 16:9) -->
+          <div class="bg-gradient-to-r from-[#1c1b29] via-[#14141f] to-[#100d1a] border border-[#302d40] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-xl">
+            <div class="flex items-center gap-3 min-w-0">
+              <img src="/assets/figma-room/valentina-portrait.png" alt="Valentina Restrepo" class="w-11 h-11 rounded-full object-cover shrink-0 border border-[#8b5cf6]/50" />
+              <div class="min-w-0">
+                <button type="button" onclick="switchRoomProfileTab('bio')" class="inline-flex items-center gap-1.5 text-left cursor-pointer group">
+                  <span class="text-lg sm:text-xl font-bold text-[#f8f6fc] group-hover:text-[#c8b3ff] transition truncate">Valentina Restrepo</span>
+                  <svg class="w-4 h-4 text-[#a984ff] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                </button>
+                <p class="text-[13px] font-medium text-[#aaa6bd] truncate">@valentina_cams · Colombia · Español</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" onclick="toggleFollowCurrentCreator && toggleFollowCurrentCreator()" class="px-4 py-2.5 rounded-[9px] bg-[#1c1b29] hover:bg-[#272538] border border-[#302d40] text-[13px] font-semibold text-[#f8f6fc] transition cursor-pointer">
+                Seguir
+              </button>
+              <button type="button" onclick="openRoomCommerceDrawerUI('wallet')" class="px-4 py-2.5 rounded-[9px] bg-[#a984ff] hover:bg-[#b89aff] text-[13px] font-semibold text-[#070410] transition shadow-sm cursor-pointer">
+                Apoyar
+              </button>
+              <button type="button" onclick="openLegalModal('community')" aria-label="Ayuda y seguridad de la sala" class="w-10 h-10 rounded-[9px] bg-[#1c1b29] hover:bg-[#272538] border border-[#302d40] text-[#aaa6bd] hover:text-white inline-flex items-center justify-center transition cursor-pointer">
+                •••
+              </button>
+            </div>
+          </div>
+
+          <!-- Información de la sala & Comunidad Segura estilo Figma -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <div class="md:col-span-8 bg-gradient-to-r from-[#100d1a] to-[#14141f] border border-[#302d40] rounded-2xl px-5 py-4 space-y-1">
+              <p class="text-xs font-semibold text-[#c8b3ff] uppercase tracking-wide">ACERCA DE LA SALA</p>
+              <p class="text-sm text-[#f8f6fc] leading-snug">Conversaciones en español desde Medellín. Puedes seguir a Valentina aunque la sala esté fuera de línea.</p>
+            </div>
+            <button type="button" onclick="openLegalModal('community')" class="md:col-span-4 bg-gradient-to-r from-[#14141f] to-[#100d1a] hover:border-[#8b5cf6] border border-[#302d40] rounded-2xl p-4 flex flex-wrap items-center gap-2 text-left transition cursor-pointer">
+              <span class="px-2.5 py-1 rounded-md bg-[#100d1a] text-[11px] font-semibold text-[#d4af37] whitespace-nowrap">18+ · COMUNIDAD SEGURA</span>
+              <span class="text-xs font-medium text-[#aaa6bd]">Reglas, privacidad y seguridad</span>
+            </button>
+          </div>
+
+          <!-- Panel Plegable de Metas, Controles Avanzados y Shows Privados (mantiene vista principal limpia como Figma) -->
+          <details class="bg-[#14141f] border border-[#302d40] rounded-2xl p-3 space-y-3">
+            <summary class="cursor-pointer text-xs font-semibold text-[#c8b3ff] select-none flex items-center justify-between">
+              <span>🎛️ Controles avanzados de sala, Meta (<span id="goal-percent">78%</span>) y Shows Privados</span>
+              <span class="text-[11px] text-[#aaa6bd]">Expandir</span>
+            </summary>
+            <div class="pt-2 space-y-3">
+              <div class="bg-[#100d1a] border border-[#302d40] rounded-xl p-2.5 space-y-1.5">
+                <div class="flex flex-wrap justify-between items-center gap-2 text-xs font-bold">
+                  <span class="text-[#f8f6fc] flex items-center gap-1.5">🎯 Meta: <span id="goal-title-display" class="text-[#a984ff]">Baile Privado Especial</span></span>
+                  <div class="flex items-center gap-2">
+                    <span class="text-[#aaa6bd] font-mono text-[11px]"><span id="goal-current" class="text-emerald-400 font-bold">780</span> / <span id="goal-target-display">1,000</span> TEST</span>
+                    <button onclick="toggleGoalModal()" title="Establecer meta de la sala (Modelo)" class="px-2 py-0.5 rounded-lg bg-[#1c1b29] hover:bg-[#272538] border border-[#302d40] text-[10px] text-[#f8f6fc] transition">⚙️ Meta</button>
+                  </div>
+                </div>
+                <div class="w-full bg-[#070410] rounded-full h-1.5 overflow-hidden border border-[#302d40]">
+                  <div id="goal-bar" class="bg-[#a984ff] h-full rounded-full transition-all duration-500" style="width: 78%;"></div>
+                </div>
+                <div class="flex items-center justify-between gap-3 pt-1 border-t border-[#302d40]/60 text-[10px]">
+                  <span class="text-[#aaa6bd] font-semibold">🌡️ Termómetro: <strong id="room-heat-badge" class="text-[#d4af37]">🔥 Caliente (68%)</strong></span>
+                  <div class="w-28 sm:w-40 bg-[#070410] rounded-full h-1.5 overflow-hidden border border-[#302d40]">
+                    <div id="room-heat-bar" class="bg-gradient-to-r from-[#a984ff] to-[#d4af37] h-full rounded-full transition-all duration-500" style="width: 68%;"></div>
+                  </div>
+                </div>
+              </div>
+
           <!-- FASE 96: BARRA PROFESIONAL DE CONTROLES INTERACTIVOS DEL REPRODUCTOR, VOLUMEN, VISTA Y CHAT -->
-          <div id="room-pro-controls-bar" class="bg-gradient-to-r from-[#14141f] to-[#100d1a] border border-[#302d40] rounded-2xl p-3 space-y-2.5 shadow-xl" role="region" aria-label="Controles del reproductor y diseño de sala">
+          <div id="room-pro-controls-bar" class="bg-[#100d1a] border border-[#302d40] rounded-2xl p-3 space-y-2.5 shadow-xl" role="region" aria-label="Controles del reproductor y diseño de sala">
             <div class="flex flex-wrap items-center justify-between gap-2.5 text-xs">
               <!-- Controles de Audio (Silenciar + Slider 0-100%) -->
               <div class="flex items-center gap-2 bg-[#1d1633] border border-[#342752] rounded-xl px-2.5 py-1.5">
@@ -1756,44 +1787,7 @@
             </div>
           </div>
 
-          <!-- Ficha del creador estilo Figma LiveLuxury -->
-          <div class="bg-gradient-to-r from-[#1c1b29] via-[#14141f] to-[#100d1a] border border-[#302d40] rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 shadow-xl">
-            <div class="flex items-center gap-3 min-w-0">
-              <img src="/assets/figma-room/valentina-portrait.png" alt="Valentina Restrepo" class="w-11 h-11 rounded-full object-cover shrink-0 border border-[#8b5cf6]/50" />
-              <div class="min-w-0">
-                <button type="button" onclick="switchRoomProfileTab('bio')" class="inline-flex items-center gap-1.5 text-left cursor-pointer group">
-                  <span class="text-lg sm:text-xl font-bold text-[#f8f6fc] group-hover:text-[#c8b3ff] transition truncate">Valentina Restrepo</span>
-                  <svg class="w-4 h-4 text-[#a984ff] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-                </button>
-                <p class="text-[13px] font-medium text-[#aaa6bd] truncate">@valentina_cams · Colombia · Español</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button type="button" onclick="toggleFollowCurrentCreator && toggleFollowCurrentCreator()" class="px-4 py-2.5 rounded-[9px] bg-[#1c1b29] hover:bg-[#272538] border border-[#302d40] text-[13px] font-semibold text-[#f8f6fc] transition cursor-pointer">
-                Seguir
-              </button>
-              <button type="button" onclick="openRoomCommerceDrawerUI('wallet')" class="px-4 py-2.5 rounded-[9px] bg-[#a984ff] hover:bg-[#b89aff] text-[13px] font-semibold text-[#070410] transition shadow-sm cursor-pointer">
-                Apoyar
-              </button>
-              <button type="button" onclick="openLegalModal('community')" aria-label="Ayuda y seguridad de la sala" class="w-10 h-10 rounded-[9px] bg-[#1c1b29] hover:bg-[#272538] border border-[#302d40] text-[#aaa6bd] hover:text-white inline-flex items-center justify-center transition cursor-pointer">
-                •••
-              </button>
-            </div>
-          </div>
-
-          <!-- Información de la sala & Comunidad Segura estilo Figma -->
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
-            <div class="md:col-span-8 bg-gradient-to-r from-[#100d1a] to-[#14141f] border border-[#302d40] rounded-2xl px-5 py-4 space-y-1">
-              <p class="text-xs font-semibold text-[#c8b3ff] uppercase tracking-wide">ACERCA DE LA SALA</p>
-              <p class="text-sm text-[#f8f6fc] leading-snug">Conversaciones en español desde Medellín. Puedes seguir a Valentina aunque la sala esté fuera de línea.</p>
-            </div>
-            <button type="button" onclick="openLegalModal('community')" class="md:col-span-4 bg-gradient-to-r from-[#14141f] to-[#100d1a] hover:border-[#8b5cf6] border border-[#302d40] rounded-2xl p-4 flex flex-wrap items-center gap-2 text-left transition cursor-pointer">
-              <span class="px-2.5 py-1 rounded-md bg-[#100d1a] text-[11px] font-semibold text-[#d4af37] whitespace-nowrap">18+ · COMUNIDAD SEGURA</span>
-              <span class="text-xs font-medium text-[#aaa6bd]">Reglas, privacidad y seguridad</span>
-            </button>
-          </div>
-
-          <!-- BARRA DEDICADA DE CONTROLES DE SALA Y SHOWS PRIVADOS (FUERA DEL VIDEO PARA CERO SUPERPOSICIÓN) -->
+          <!-- BARRA DEDICADA DE CONTROLES DE SALA Y SHOWS PRIVADOS -->
           <div class="bg-[#191328] border border-[#2b2146] rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2.5 shadow-xl">
             <div class="flex flex-wrap items-center gap-2">
               <span id="player-source-badge" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-[#211A35] border border-[#342752] text-cyan-300">
@@ -1850,10 +1844,12 @@
               <!-- Renderizado dinámicamente mediante JS -->
             </div>
           </div>
+            </div>
+          </details>
         </div>
 
         <!-- CHAT DE ALTA DENSIDAD CON TRADUCCIÓN MULTILINGÜE (10 IDIOMAS), COLOR VIP 30D Y WHISPERS -->
-        <div id="room-chat-col" class="lg:col-span-4 bg-gradient-to-b from-[#14141f] to-[#100d1a] border border-[#302d40] rounded-2xl p-4 flex flex-col h-[740px] shadow-2xl">
+        <div id="room-chat-col" class="lg:col-span-4 bg-gradient-to-b from-[#14141f] to-[#100d1a] border border-[#302d40] rounded-2xl p-4 flex flex-col lg:h-[540px] shadow-2xl">
           <div class="flex flex-wrap justify-between items-center gap-2 border-b border-[#8b5cf6]/80 pb-2.5 mb-2">
             <div class="flex items-center gap-1.5">
               <span class="font-bold text-base text-[#f8f6fc]">Chat de la sala</span>
