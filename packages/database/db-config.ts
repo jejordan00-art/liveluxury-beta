@@ -49,15 +49,30 @@ export function buildPostgresPoolConfig(
   const connectionString = overrideUrl ?? env.DATABASE_URL;
   const isCloud = environment === 'staging' || environment === 'production';
 
+  const parsedMin = Number.parseInt(env.DATABASE_POOL_MIN ?? '', 10);
+  const parsedMax = Number.parseInt(env.DATABASE_POOL_MAX ?? '', 10);
+  const parsedTimeout = Number.parseInt(env.DATABASE_CONNECT_TIMEOUT ?? '', 10);
+  const envSsl = env.DATABASE_SSL?.toLowerCase();
+  const sslEnabled =
+    envSsl === 'true' || envSsl === 'require'
+      ? true
+      : envSsl === 'false'
+        ? false
+        : isCloud || env.PGSSLMODE === 'require';
+
   return {
     environment,
     connectionString,
-    sslEnabled: isCloud || env.PGSSLMODE === 'require',
+    sslEnabled,
     sslRejectUnauthorized: environment === 'production',
-    maxConnections: environment === 'production' ? 20 : environment === 'staging' ? 10 : 5,
-    minConnections: environment === 'production' ? 2 : 0,
+    maxConnections: Number.isFinite(parsedMax) && parsedMax > 0
+      ? parsedMax
+      : environment === 'production' ? 20 : environment === 'staging' ? 10 : 5,
+    minConnections: Number.isFinite(parsedMin) && parsedMin >= 0
+      ? parsedMin
+      : environment === 'production' ? 2 : 0,
     idleTimeoutMillis: 30_000,
-    connectionTimeoutMillis: 5_000,
+    connectionTimeoutMillis: Number.isFinite(parsedTimeout) && parsedTimeout > 0 ? parsedTimeout : 5_000,
     statementTimeoutMillis: environment === 'production' ? 10_000 : 15_000,
     failClosedOnMissingDriver: environment === 'production',
   };

@@ -23,12 +23,26 @@ export interface DatabaseClient {
   release(): void;
 }
 
+export interface PostgresObservabilityMetrics {
+  status: 'CONNECTED_LOCAL_MEMORY' | 'CONNECTED_REAL' | 'UNAVAILABLE';
+  isRealDatabase: boolean;
+  activeConnections: number;
+  availableConnections: number;
+  maxConnections: number;
+  slowQueries: number;
+  persistenceErrors: number;
+  transactionFailures: number;
+  avgLatencyMs: number;
+}
+
 export interface DatabasePool {
   query<T = any>(sql: string, params?: any[]): Promise<QueryResult<T>>;
   getClient(): Promise<DatabaseClient>;
   withTransaction<T>(callback: (client: DatabaseClient) => Promise<T>): Promise<T>;
   withRlsTransaction<T>(rls: RlsContext, callback: (client: DatabaseClient) => Promise<T>): Promise<T>;
   getConfig(): PostgresPoolConfig;
+  getMetrics(): PostgresObservabilityMetrics;
+  checkHealth(): Promise<{ ok: boolean; latencyMs: number; mode: string }>;
   close(): Promise<void>;
   isRealDatabase(): boolean;
 }
@@ -106,6 +120,30 @@ class MemoryDatabasePool implements DatabasePool {
       }
       return callback(client);
     });
+  }
+
+  public getMetrics(): PostgresObservabilityMetrics {
+    return {
+      status: 'CONNECTED_LOCAL_MEMORY',
+      isRealDatabase: false,
+      activeConnections: 0,
+      availableConnections: this.config.maxConnections,
+      maxConnections: this.config.maxConnections,
+      slowQueries: 0,
+      persistenceErrors: 0,
+      transactionFailures: 0,
+      avgLatencyMs: 0,
+    };
+  }
+
+  public async checkHealth(): Promise<{ ok: boolean; latencyMs: number; mode: string }> {
+    const start = performance.now();
+    await this.query('SELECT 1');
+    return {
+      ok: true,
+      latencyMs: Number((performance.now() - start).toFixed(3)),
+      mode: 'memory_sandbox',
+    };
   }
 
   public async close(): Promise<void> {}

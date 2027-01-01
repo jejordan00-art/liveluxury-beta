@@ -1,0 +1,56 @@
+# docker-compose.yml — Configuración reproducible local/staging para PostgreSQL 16 y Redis 7
+# No incluye contraseñas reales ni expone Redis a Internet.
+
+services:
+  postgres:
+    image: postgres:16.6-alpine
+    container_name: liveluxury-postgres16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-liveluxury_staging}
+      POSTGRES_USER: ${POSTGRES_USER:-liveluxury_app}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pg16_data:/var/lib/postgresql/data
+      - ./packages/database/schema.sql:/docker-entrypoint-initdb.d/000_schema.sql:ro
+      - ./packages/database/migrations/001_roles_indexes_rls.sql:/docker-entrypoint-initdb.d/001_roles_indexes_rls.sql:ro
+      - ./packages/database/migrations/002_least_privilege_rls.sql:/docker-entrypoint-initdb.d/002_least_privilege_rls.sql:ro
+      - ./packages/database/migrations/003_operational_persistence_tables.sql:/docker-entrypoint-initdb.d/003_operational_persistence_tables.sql:ro
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-liveluxury_app} -d ${POSTGRES_DB:-liveluxury_staging}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - liveluxury_internal
+
+  redis:
+    image: redis:7.4-alpine
+    container_name: liveluxury-redis7
+    restart: unless-stopped
+    command: >
+      redis-server
+      --appendonly yes
+      --maxmemory 256mb
+      --maxmemory-policy allkeys-lru
+      --requirepass ${REDIS_PASSWORD:?Set REDIS_PASSWORD in .env}
+    volumes:
+      - redis7_data:/data
+    # Sin mapeo de puerto externo: Redis accesible únicamente dentro de la red interna
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a ${REDIS_PASSWORD} ping | grep -q PONG"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - liveluxury_internal
+
+volumes:
+  pg16_data:
+  redis7_data:
+
+networks:
+  liveluxury_internal:
+    driver: bridge

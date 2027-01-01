@@ -1,0 +1,6 @@
+# DECISIONS — Remediación PROD-01
+
+- **D327 (Remediación Técnica PROD-01: Persistencia PostgreSQL 16, Redis 7, Migraciones y Recuperación — rama `feat/cleanup-privacy-legal-rbac`):**
+  1. Auditados los mapas/arrays en memoria de `auth-service.ts`, `ledger-engine.ts`, `support-operations-hub.ts`, `operational-safety-service.ts`, `controlled-beta-engine.ts` y `legal-acceptance.ts`.
+  2. Añadida migración `003_operational_persistence_tables.sql` (+ `.down.sql`), `ControlledMigrationRunner` (`packages/database/migration-runner.ts`), soporte `DATABASE_POOL_MIN/MAX/SSL/CONNECT_TIMEOUT` en `db-config.ts`, métricas de observabilidad en `postgres-adapter.ts` y `redis-adapter.ts` (con `failClosedAuth` en Redis), `DomainPersistenceRepository` (`persistent-state-repository.ts`), `docker-compose.yml` (PG 16 + Redis 7 internos) y `scripts/pg-backup-restore.sh`.
+  3. Validado con `16/16` pruebas focalizadas de persistencia/fallos, `1887/1887` en `npm test` (`158` suites), `5/5` Python AI y paridad HTML `True`. Clasificación honesta de `PROD-01`: **`PARTIALLY RESOLVED`** (`STAGING VALIDATION BLOCKED` por ausencia de `psql`/`pg_dump`/`redis-cli`/`docker`/`gcloud` y de instancia cloud viva autorizada). No se avanza a `PROD-03`.
