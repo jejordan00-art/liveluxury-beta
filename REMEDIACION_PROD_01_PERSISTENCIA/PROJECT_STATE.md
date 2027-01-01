@@ -8,4 +8,4 @@
   - Python AI: `5/5 OK`.
   - Paridad HTML: `True`.
 - **Banderas preservadas:** `ENFORCE_STRICT_SESSION_AUTH=true`, `PAYMENT_MODE=sandbox`, `REAL_PAYMENTS_ENABLED=false`, `BROADCAST_ENABLED=false`.
-- **Estado de `PROD-01`:** **`PARTIALLY RESOLVED`** (código, migración `003`, `ControlledMigrationRunner`, `DomainPersistenceRepository`, métricas, `docker-compose.yml` y `scripts/pg-backup-restore.sh` listos y probados en Node.js; conexión viva PostgreSQL 16 / Redis 7 en staging y `pg_restore` real **`BLOCKED`** por ausencia de `docker`/`psql`/`pg_dump`/`redis-cli`/`gcloud`).
+- **Estado de `PROD-01`:** **`PARTIALLY RESOLVED — STAGING VALIDATION BLOCKED`** (PROMPT 42 ejecutado: corregidas incompatibilidades reales `VARCHAR(64)` en `003_operational_persistence_tables.sql` y `POSTGRES_ADMIN_USER=postgres` en `docker-compose.yml`; regresión `1887/1887` + `5/5` Python AI `PASS`; validación viva PG16/Redis7/`pg_dump`/`pg_restore` **`BLOCKED`** por ausencia de binarios/Docker/staging autorizado).
