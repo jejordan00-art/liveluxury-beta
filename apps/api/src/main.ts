@@ -421,6 +421,26 @@ export async function bootstrap(customPort?: number) {
       // -------------------------------------------------------------
       // 0. Interfaz Web Estática Unificada (Showcase + PWA Fases 0-84)
       // -------------------------------------------------------------
+      if (pathname?.startsWith('/assets/figma-room/') && req.method === 'GET') {
+        const fileName = pathname.slice('/assets/figma-room/'.length);
+        if (/^[a-z0-9-]+\.png$/.test(fileName)) {
+          const repoRoot = resolvePath(fileURLToPath(new URL('.', import.meta.url)), '..', '..', '..');
+          const assetFile = resolvePath(repoRoot, 'assets', 'figma-room', fileName);
+          if (existsSync(assetFile)) {
+            const mtimeMs = statSync(assetFile).mtimeMs;
+            let cached = staticFileCache.get(assetFile);
+            if (!cached || cached.mtimeMs !== mtimeMs) {
+              cached = { buf: readFileSync(assetFile), mtimeMs, contentType: 'image/png' };
+              staticFileCache.set(assetFile, cached);
+            }
+            res.setHeader('Cache-Control', 'public, max-age=86400');
+            res.writeHead(200, { 'Content-Type': cached.contentType });
+            res.end(cached.buf);
+            return;
+          }
+        }
+      }
+
       if (
         (pathname === '/' ||
           pathname === '/index.html' ||
