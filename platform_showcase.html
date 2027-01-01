@@ -285,7 +285,7 @@
         </button>
 
         <!-- Selector de Moneda Internacional (Moneda Base: USD) -->
-        <select id="global-currency-selector" onchange="changeGlobalDisplayCurrency(this.value)" class="hidden md:inline-block bg-[#181325] border border-[#2b2146] rounded-xl px-2 py-1 text-[11px] text-emerald-300 font-bold focus:outline-none focus:border-[#8B5CF6]" title="Moneda de visualización internacional (Base: USD)">
+        <select id="global-currency-selector" aria-label="Seleccionar moneda de visualización" onchange="changeGlobalDisplayCurrency(this.value)" class="hidden md:inline-block bg-[#181325] border border-[#2b2146] rounded-xl px-2 py-1 text-[11px] text-emerald-300 font-bold focus:outline-none focus:border-[#8B5CF6]" title="Moneda de visualización internacional (Base: USD)">
           <option value="USD" selected>💵 USD ($) - Base</option>
           <option value="COP">🇨🇴 COP (Ref)</option>
           <option value="EUR">🇪🇺 EUR (Ref)</option>
@@ -373,7 +373,7 @@
 
         <!-- Selector de Paleta / Identidad Visual (Midnight Violet & Alternativas) -->
         <div class="relative shrink-0 hidden sm:block">
-          <select id="theme-selector-desktop" onchange="switchThemePalette(this.value)" class="bg-[#202434] border border-[#272c40] text-[11px] text-[#F8FAFC] font-semibold rounded-lg px-2.5 py-1 focus:outline-none focus:border-[#8B5CF6] cursor-pointer shadow-sm" title="Cambiar tema visual">
+          <select id="theme-selector-desktop" aria-label="Seleccionar tema visual" onchange="switchThemePalette(this.value)" class="bg-[#202434] border border-[#272c40] text-[11px] text-[#F8FAFC] font-semibold rounded-lg px-2.5 py-1 focus:outline-none focus:border-[#8B5CF6] cursor-pointer shadow-sm" title="Cambiar tema visual">
             <option value="midnight-violet">🎨 Midnight Violet (Oficial)</option>
             <option value="black-gold">✨ Black & Gold</option>
             <option value="crimson-night">🍷 Crimson Night</option>
@@ -2031,12 +2031,12 @@
               </div>
               <p class="text-[11px] text-zinc-400">Reserva un show 1-a-1 exclusivo en el horario de Valentina con fichas bloqueadas en custodia segura.</p>
               <div class="grid grid-cols-2 gap-2">
-                <select id="apt-time-select" class="bg-[#101018] border border-[#342752] rounded-lg px-2 py-1.5 text-white text-[11px]">
+                <select id="apt-time-select" aria-label="Seleccionar horario de cita privada" class="bg-[#101018] border border-[#342752] rounded-lg px-2 py-1.5 text-white text-[11px]">
                   <option value="Hoy 23:00 COT">Hoy 23:00 COT</option>
                   <option value="Mañana 21:00 COT">Mañana 21:00 COT</option>
                   <option value="Viernes 22:30 COT">Viernes 22:30 COT</option>
                 </select>
-                <select id="apt-duration-select" class="bg-[#101018] border border-[#342752] rounded-lg px-2 py-1.5 text-amber-300 font-bold text-[11px]">
+                <select id="apt-duration-select" aria-label="Seleccionar duración de cita privada" class="bg-[#101018] border border-[#342752] rounded-lg px-2 py-1.5 text-amber-300 font-bold text-[11px]">
                   <option value="10|300">10 min (300 TEST)</option>
                   <option value="15|450">15 min (450 TEST)</option>
                   <option value="30|900">30 min (900 TEST)</option>
@@ -51790,7 +51790,7 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
           + '<p><strong>1. Datos recopilados:</strong> Correo electrónico de registro, rol de cuenta, preferencias de idioma/tema, registros técnicos de sesión y aceptación legal.</p>'
           + '<p><strong>2. Verificación de identidad y edad (18+):</strong> Gestionada mediante proveedores especializados (Sumsub/Veriff). LiveLuxury conserva hashes HMAC y estado de verificación, evitando almacenar fotografías de documentos.</p>'
           + '<p><strong>3. Información financiera:</strong> Los pagos son procesados mediante pasarelas alojadas (Segpay/CCBill) sin almacenar números completos de tarjeta ni CVV.</p>'
-          + '<p><strong>4. Cookies, conservación y seguridad:</strong> Cookies HttpOnly de sesión estricta, cifrado en tránsito, control RBAC/RLS y conservación limitada conforme a políticas aplicables.</p>'
+          + '<p><strong>4. Cookies, almacenamiento local, conservación y seguridad:</strong> Cookies HttpOnly de sesión estricta, almacenamiento local funcional (preferencias visuales y verificación de entrada 18+), cifrado en tránsito, control RBAC/RLS y conservación limitada conforme a políticas aplicables.</p>'
           + '<p><strong>5. Derechos y menores:</strong> Acceso, corrección y eliminación (DSR). Plataforma estrictamente para mayores de 18 años; se prohíbe el acceso a menores.</p>'
       },
       terms: {
