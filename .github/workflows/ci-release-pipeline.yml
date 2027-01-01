@@ -4,7 +4,7 @@ on:
   pull_request:
     branches: [master, main]
   push:
-    branches: [master, main]
+    branches: [master, main, 'feat/**']
   workflow_dispatch:
     inputs:
       staging_url:
@@ -36,11 +36,19 @@ jobs:
       - name: Verify frontend binary parity (platform_showcase.html == index.html)
         run: cmp -s platform_showcase.html index.html
 
+      - name: Verify mandatory sandbox & strict-auth flags in render.yaml
+        run: |
+          grep -q 'ENFORCE_STRICT_SESSION_AUTH' render.yaml
+          grep -q 'value: "sandbox"' render.yaml
+          grep -q 'value: "false"' render.yaml
+
       - name: Run Node.js automated test suite (0 skipped allowed)
         run: npm test
 
-      - name: Run Python AI service unit tests
-        run: python -m unittest discover -s apps/ai-service/tests
+      - name: Install Python AI dependencies & run unit tests
+        run: |
+          python -m pip install --no-cache-dir -r apps/ai-service/requirements.txt
+          python -m unittest discover -s apps/ai-service/tests
 
       - name: Security SAST Scan (Semgrep)
         uses: semgrep/semgrep-action@v1
@@ -76,6 +84,13 @@ jobs:
           git archive --format=zip --output="release-${COMMIT_SHA}.zip" HEAD
           sha256sum "release-${COMMIT_SHA}.zip" > "release-${COMMIT_SHA}.zip.sha256"
           cat "release-${COMMIT_SHA}.zip.sha256"
+
+      - name: Upload non-sensitive checksum artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-checksum-${{ github.sha }}
+          path: release-*.zip.sha256
+          retention-days: 14
 
   dast-staging-zap:
     name: OWASP ZAP Baseline DAST (Staging Only)
