@@ -51,21 +51,79 @@
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root {
-      /* LiveLuxury Obsidian & Lavender (Alineado con Figma 2:2) */
-      --bg-dark: #070410;
-      --card-bg: #14141f;
-      --menu-bg: #1c1b29;
-      --border-color: #302d40;
-      --primary: #a984ff;
-      --accent: #c8b3ff;
+      /* LiveLuxury Obsidian, Violet & Gold */
+      --bg-dark: #09090F;
+      --card-bg: #14141F;
+      --menu-bg: #1C1B29;
+      --border-color: #27273A;
+      --primary: #8B5CF6;
+      --accent: #A78BFA;
+      --gold: #D4AF37;
       --live-red: #F43F5E;
       --online-green: #22C55E;
-      --text-main: #f8f6fc;
-      --text-muted: #aaa6bd;
+      --text-main: #F8F6FC;
+      --text-muted: #A1A1B5;
 
-      --font-display: 'Inter', 'Space Grotesk', system-ui, sans-serif;
-      --font-body: 'Inter', system-ui, sans-serif;
-      --font-controls: 'Inter', 'Manrope', system-ui, sans-serif;
+      --font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+      --font-body: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-controls: 'Inter', system-ui, sans-serif;
+    }
+
+    /* Sidebar Izquierdo Colapsable (250px expandido / 72px contraído) */
+    #desktop-left-sidebar {
+      position: fixed;
+      top: 57px;
+      bottom: 0;
+      left: 0;
+      width: 250px;
+      background: #0D0D16;
+      border-right: 1px solid #27273A;
+      overflow-y: auto;
+      overflow-x: hidden;
+      z-index: 40;
+      transition: width 200ms ease, transform 200ms ease;
+    }
+    body.sidebar-collapsed #desktop-left-sidebar {
+      width: 72px;
+    }
+    body.sidebar-collapsed #desktop-left-sidebar .sb-label,
+    body.sidebar-collapsed #desktop-left-sidebar .sb-badge,
+    body.sidebar-collapsed #desktop-left-sidebar .sb-section-body,
+    body.sidebar-collapsed #desktop-left-sidebar .sb-chevron,
+    body.sidebar-collapsed #desktop-left-sidebar .sb-heading {
+      display: none !important;
+    }
+    body.sidebar-collapsed #desktop-left-sidebar .sb-item {
+      justify-content: center;
+      padding-left: 0;
+      padding-right: 0;
+    }
+    #desktop-left-sidebar .sb-item[aria-current="page"] {
+      background: #1C1B29;
+      color: #F8F6FC;
+      border-left: 2px solid #8B5CF6;
+    }
+    @media (min-width: 1024px) {
+      body.sidebar-expanded main,
+      body.sidebar-expanded #liveluxury-lower-directory,
+      body.sidebar-expanded footer {
+        margin-left: 250px;
+        transition: margin-left 200ms ease;
+      }
+      body.sidebar-collapsed main,
+      body.sidebar-collapsed #liveluxury-lower-directory,
+      body.sidebar-collapsed footer {
+        margin-left: 72px;
+        transition: margin-left 200ms ease;
+      }
+    }
+    body.theater-mode #desktop-left-sidebar {
+      display: none !important;
+    }
+    body.theater-mode main,
+    body.theater-mode #liveluxury-lower-directory,
+    body.theater-mode footer {
+      margin-left: 0 !important;
     }
 
     [data-theme="black-gold"] {
@@ -226,26 +284,21 @@
   <header class="bg-[#0c0a14]/95 backdrop-blur-md border-b border-[#302d40] sticky top-0 z-50 px-3 sm:px-6 py-2.5 shadow-2xl max-w-full">
     <div class="max-w-[1440px] w-full mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-4">
       
-      <!-- 1. MENÚ HAMBURGUESA + LOGO LIVELUXURY + NAVEGACIÓN PRINCIPAL (Figma 2:2) -->
-      <div class="flex items-center gap-3 shrink-0">
-        <button onclick="toggleMobileDrawer()" class="p-1.5 text-[#aaa6bd] hover:text-[#f8f6fc] hover:bg-[#1c1b29] rounded-lg transition border border-transparent hover:border-[#302d40] focus-visible:ring-2 focus-visible:ring-[#a984ff] lg:hidden" title="Menú lateral" aria-label="Abrir menú de navegación">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+      <!-- 1. BOTÓN HAMBURGUESA SIEMPRE ACCESIBLE + LOGO LIVELUXURY -->
+      <div class="flex items-center gap-2.5 shrink-0">
+        <button id="btn-global-sidebar-toggle" type="button" onclick="toggleGlobalSidebar()" aria-expanded="true" aria-controls="desktop-left-sidebar" class="p-1.5 text-[#A1A1B5] hover:text-[#F8F6FC] hover:bg-[#1C1B29] rounded-lg transition border border-transparent hover:border-[#27273A] focus-visible:ring-2 focus-visible:ring-[#8B5CF6] cursor-pointer" title="Contraer o expandir menú lateral" aria-label="Alternar menú lateral de navegación">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
           </svg>
         </button>
-        <a id="brand-home-btn-desktop" href="#home" role="link" tabindex="0" aria-label="Ir a la página de inicio principal de LiveLuxury" title="Ir al inicio principal de LiveLuxury" class="flex items-center gap-2 select-none cursor-pointer focus-visible:ring-2 focus-visible:ring-[#a984ff] rounded-lg px-1" onclick="return navigateHomeLiveLuxury(event)" onkeydown="handleBrandHomeKeydown(event)">
-          <span class="w-7 h-7 rounded-lg bg-[#1c1b29] border border-[#302d40] inline-flex items-center justify-center text-[#a984ff] shadow-sm">
+        <a id="brand-home-btn-desktop" href="#home" role="link" tabindex="0" aria-label="Ir a la página de inicio principal de LiveLuxury" title="Ir al inicio principal de LiveLuxury" class="flex items-center gap-2 select-none cursor-pointer focus-visible:ring-2 focus-visible:ring-[#8B5CF6] rounded-lg px-1" onclick="return navigateHomeLiveLuxury(event)" onkeydown="handleBrandHomeKeydown(event)">
+          <span class="w-7 h-7 rounded-lg bg-[#14141F] border border-[#27273A] inline-flex items-center justify-center text-[#8B5CF6] shadow-sm">
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
           </span>
-          <span class="text-lg font-bold tracking-tight text-[#f8f6fc]">
+          <span class="text-lg font-bold tracking-tight text-[#F8F6FC]">
             LiveLuxury
           </span>
         </a>
-        <nav class="hidden lg:flex items-center gap-1 ml-2 text-[13px] font-medium" aria-label="Navegación rápida">
-          <button type="button" onclick="switchMainTab('inicio')" class="px-3 py-1.5 rounded-lg text-[#aaa6bd] hover:text-[#f8f6fc] hover:bg-[#1c1b29] transition cursor-pointer">Inicio</button>
-          <button type="button" onclick="switchMainTab('inicio')" class="px-3 py-1.5 rounded-lg bg-[#1c1b29] text-[#f8f6fc] transition cursor-pointer">Explorar</button>
-          <button type="button" onclick="switchView('favorites')" class="px-3 py-1.5 rounded-lg text-[#aaa6bd] hover:text-[#f8f6fc] hover:bg-[#1c1b29] transition cursor-pointer">Favoritos</button>
-        </nav>
       </div>
 
       <!-- 2. BUSCADOR CENTRAL LIMPIO EN PALETA FIGMA (#100d1a con borde #302d40) -->
@@ -615,6 +668,115 @@
   <!-- ========================================================================= -->
   <!-- CONTENEDOR PRINCIPAL: VISTAS INTERACTIVAS                                  -->
   <!-- ========================================================================= -->
+  <!-- MENÚ LATERAL IZQUIERDO DESPLEGABLE (250px expandido / 72px contraído • Lucide Icons) -->
+  <aside id="desktop-left-sidebar" class="hidden lg:flex flex-col py-3 px-2.5 gap-1 text-[13px] text-[#A1A1B5]" aria-label="Menú principal lateral">
+    <p class="sb-heading px-2.5 pt-1 pb-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#A1A1B5]/70">Principal</p>
+    <button type="button" data-sb-key="landing" onclick="switchView('landing'); setSidebarActive('landing')" class="sb-item flex items-center gap-3 px-2.5 py-2 rounded-lg hover:bg-[#14141F] hover:text-[#F8F6FC] transition cursor-pointer">
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+      <span class="sb-label truncate">Inicio</span>
+    </button>
+    <button type="button" data-sb-key="discover" onclick="switchMainTab('descubrir'); setSidebarActive('discover')" class="sb-item flex items-center gap-3 px-2.5 py-2 rounded-lg hover:bg-[#14141F] hover:text-[#F8F6FC] transition cursor-pointer">
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+      <span class="sb-label flex-1 text-left truncate">Explorar salas</span>
+      <span id="sb-rooms-count-badge" class="sb-badge px-1.5 py-0.5 rounded-full bg-[#1C1B29] border border-[#27273A] text-[10px] font-semibold text-[#A78BFA]">0</span>
+    </button>
+    <button type="button" data-sb-key="favorites" onclick="switchView('favorites'); setSidebarActive('favorites')" class="sb-item flex items-center gap-3 px-2.5 py-2 rounded-lg hover:bg-[#14141F] hover:text-[#F8F6FC] transition cursor-pointer">
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+      <span class="sb-label truncate">Mis favoritos</span>
+    </button>
+    <button type="button" data-sb-key="recommended" onclick="filterByTagSlug('all'); switchMainTab('descubrir'); setSidebarActive('recommended')" class="sb-item flex items-center gap-3 px-2.5 py-2 rounded-lg hover:bg-[#14141F] hover:text-[#F8F6FC] transition cursor-pointer">
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1z"/></svg>
+      <span class="sb-label truncate">Recomendados</span>
+    </button>
+    <button type="button" data-sb-key="following" onclick="switchMainTab('siguiendo'); setSidebarActive('following')" class="sb-item flex items-center gap-3 px-2.5 py-2 rounded-lg hover:bg-[#14141F] hover:text-[#F8F6FC] transition cursor-pointer">
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      <span class="sb-label truncate">Siguiendo</span>
+    </button>
+    <button type="button" data-sb-key="trending" onclick="filterByTagSlug('1080p'); switchMainTab('descubrir'); setSidebarActive('trending')" class="sb-item flex items-center gap-3 px-2.5 py-2 rounded-lg hover:bg-[#14141F] hover:text-[#F8F6FC] transition cursor-pointer">
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+      <span class="sb-label truncate">Tendencias</span>
+    </button>
+    <button type="button" data-sb-key="collection" onclick="switchView('favorites'); setSidebarActive('collection')" class="sb-item flex items-center gap-3 px-2.5 py-2 rounded-lg hover:bg-[#14141F] hover:text-[#F8F6FC] transition cursor-pointer">
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      <span class="sb-label truncate">Mi colección</span>
+    </button>
+    <button type="button" data-sb-key="history" onclick="switchView('wallet'); setSidebarActive('history')" class="sb-item flex items-center gap-3 px-2.5 py-2 rounded-lg hover:bg-[#14141F] hover:text-[#F8F6FC] transition cursor-pointer">
+      <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span class="sb-label truncate">Historial</span>
+    </button>
+    <button type="button" data-sb-key="new-talents" onclick="filterByTagSlug('all'); switchMainTab('descubrir'); setSidebarActive('new-talents')" class="sb-item flex items-center gap-3 px-2.5 py-2 rounded-lg hover:bg-[#14141F] hover:text-[#F8F6FC] transition cursor-pointer">
+      <svg class="w-4 h-4 shrink-0 text-[#D4AF37]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>
+      <span class="sb-label truncate">Nuevos talentos</span>
+    </button>
+
+    <div class="my-2 border-t border-[#27273A]"></div>
+    <p class="sb-heading px-2.5 pb-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-[#A1A1B5]/70">Descubrir</p>
+
+    <details open class="group">
+      <summary class="sb-item list-none flex items-center gap-3 px-2.5 py-2 rounded-lg hover:bg-[#14141F] hover:text-[#F8F6FC] transition cursor-pointer">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+        <span class="sb-label flex-1 truncate">Categorías</span>
+        <span class="sb-chevron text-[10px] transition group-open:rotate-180">▾</span>
+      </summary>
+      <div class="sb-section-body pl-9 pr-2 py-1 space-y-1 text-xs">
+        <button type="button" onclick="filterGenre('chicas')" class="block w-full text-left py-1 hover:text-[#F8F6FC] cursor-pointer">Creadoras</button>
+        <button type="button" onclick="filterGenre('chicos')" class="block w-full text-left py-1 hover:text-[#F8F6FC] cursor-pointer">Creadores</button>
+        <button type="button" onclick="filterGenre('parejas')" class="block w-full text-left py-1 hover:text-[#F8F6FC] cursor-pointer">Parejas</button>
+        <button type="button" onclick="filterGenre('trans')" class="block w-full text-left py-1 hover:text-[#F8F6FC] cursor-pointer">Diversidad</button>
+      </div>
+    </details>
+
+    <details class="group">
+      <summary class="sb-item list-none flex items-center gap-3 px-2.5 py-2 rounded-lg hover:bg-[#14141F] hover:text-[#F8F6FC] transition cursor-pointer">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span class="sb-label flex-1 truncate">Idioma y país</span>
+        <span class="sb-chevron text-[10px] transition group-open:rotate-180">▾</span>
+      </summary>
+      <div class="sb-section-body pl-9 pr-2 py-1 space-y-1 text-xs">
+        <button type="button" onclick="filterByRegion('colombia')" class="block w-full text-left py-1 hover:text-[#F8F6FC] cursor-pointer">Colombia</button>
+        <button type="button" onclick="filterByRegion('norteamerica')" class="block w-full text-left py-1 hover:text-[#F8F6FC] cursor-pointer">Norteamérica</button>
+        <button type="button" onclick="filterByRegion('sudamerica')" class="block w-full text-left py-1 hover:text-[#F8F6FC] cursor-pointer">Sudamérica</button>
+        <button type="button" onclick="filterByRegion('europa')" class="block w-full text-left py-1 hover:text-[#F8F6FC] cursor-pointer">Europa</button>
+      </div>
+    </details>
+
+    <details class="group">
+      <summary class="sb-item list-none flex items-center gap-3 px-2.5 py-2 rounded-lg hover:bg-[#14141F] hover:text-[#F8F6FC] transition cursor-pointer">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+        <span class="sb-label flex-1 truncate">Calidad de transmisión</span>
+        <span class="sb-chevron text-[10px] transition group-open:rotate-180">▾</span>
+      </summary>
+      <div class="sb-section-body pl-9 pr-2 py-1 space-y-1 text-xs">
+        <button type="button" onclick="filterByTagSlug('1080p')" class="block w-full text-left py-1 hover:text-[#F8F6FC] cursor-pointer">Full HD 1080p (máx.)</button>
+        <button type="button" onclick="filterByTagSlug('all')" class="block w-full text-left py-1 hover:text-[#F8F6FC] cursor-pointer">Todas las calidades</button>
+      </div>
+    </details>
+
+    <details class="group">
+      <summary class="sb-item list-none flex items-center gap-3 px-2.5 py-2 rounded-lg hover:bg-[#14141F] hover:text-[#F8F6FC] transition cursor-pointer">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+        <span class="sb-label flex-1 truncate">Más categorías</span>
+        <span class="sb-chevron text-[10px] transition group-open:rotate-180">▾</span>
+      </summary>
+      <div class="sb-section-body pl-9 pr-2 py-1 space-y-1 text-xs">
+        <button type="button" onclick="switchMainTab('etiquetas')" class="block w-full text-left py-1 hover:text-[#F8F6FC] cursor-pointer">Etiquetas</button>
+        <button type="button" onclick="switchMainTab('privados')" class="block w-full text-left py-1 hover:text-[#F8F6FC] cursor-pointer">Salas privadas</button>
+        <button type="button" onclick="filterByTagSlug('gaming')" class="block w-full text-left py-1 hover:text-[#F8F6FC] cursor-pointer">Videojuegos</button>
+      </div>
+    </details>
+
+    <div class="mt-auto pt-3 border-t border-[#27273A] space-y-1">
+      <button type="button" onclick="switchView('wallet'); setSidebarActive('settings')" data-sb-key="settings" class="sb-item flex items-center gap-3 w-full px-2.5 py-2 rounded-lg hover:bg-[#14141F] hover:text-[#F8F6FC] transition cursor-pointer">
+        <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09c-.658.003-1.25.396-1.51 1z"/></svg>
+        <span class="sb-label truncate">Configuración</span>
+      </button>
+      <button type="button" onclick="openLegalModal('help')" class="sb-item flex items-center gap-3 w-full px-2.5 py-2 rounded-lg hover:bg-[#14141F] hover:text-[#F8F6FC] transition cursor-pointer">
+        <svg class="w-4 h-4 shrink-0 text-[#8B5CF6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span class="sb-label truncate">Ayuda y seguridad</span>
+      </button>
+    </div>
+  </aside>
+
   <main class="max-w-[1700px] mx-auto p-4 md:p-6 space-y-5">
 
     <!-- 1. VISTA: PORTADA NEUTRA Y AGE-GATE -->
@@ -22847,7 +23009,64 @@
     <!-- FOOTER GLOBAL: DIRECTORIO DE CÁMARAS, ENLACES LEGALES & MULTILINGÜE        -->
     <!-- DISEÑO ORIGINAL LUXURY ENTERPRISE (LIVELUXURY FOOTER 2.0)                 -->
     <!-- ========================================================================= -->
-        <footer class="mt-20 bg-gradient-to-b from-[#0b0819] via-[#06040f] to-[#020106] border-t border-purple-500/20 pt-14 pb-14 text-zinc-400 text-xs shadow-[0_-20px_40px_rgba(0,0,0,0.7)]">
+        <!-- DIRECTORIO INFERIOR DE 5 COLUMNAS (FUNCIONAL, SIN ENLACES DECORATIVOS) -->
+        <section id="liveluxury-lower-directory" aria-label="Directorio de navegación" class="mt-16 bg-[#0D0D16] border-t border-[#27273A] py-12 px-4 md:px-8 text-xs text-[#A1A1B5]">
+          <div class="max-w-[1440px] mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-8">
+            <div class="space-y-2.5">
+              <h3 class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#D4AF37]">Creadores adultos verificados</h3>
+              <ul class="space-y-1.5">
+                <li><button type="button" onclick="filterByTagSlug('all'); switchMainTab('descubrir')" class="hover:text-[#F8F6FC] transition cursor-pointer">18–21 años (verificados 18+)</button></li>
+                <li><button type="button" onclick="filterByTagSlug('all'); switchMainTab('descubrir')" class="hover:text-[#F8F6FC] transition cursor-pointer">22–29 años</button></li>
+                <li><button type="button" onclick="filterByTagSlug('all'); switchMainTab('descubrir')" class="hover:text-[#F8F6FC] transition cursor-pointer">30–39 años</button></li>
+                <li><button type="button" onclick="filterByTagSlug('all'); switchMainTab('descubrir')" class="hover:text-[#F8F6FC] transition cursor-pointer">40+ años</button></li>
+              </ul>
+            </div>
+            <div class="space-y-2.5">
+              <h3 class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#F8F6FC]">Regiones</h3>
+              <ul class="space-y-1.5">
+                <li><button type="button" onclick="filterByRegion('norteamerica'); switchMainTab('descubrir')" class="hover:text-[#F8F6FC] transition cursor-pointer">Norteamérica</button></li>
+                <li><button type="button" onclick="filterByRegion('sudamerica'); switchMainTab('descubrir')" class="hover:text-[#F8F6FC] transition cursor-pointer">Sudamérica</button></li>
+                <li><button type="button" onclick="filterByRegion('europa'); switchMainTab('descubrir')" class="hover:text-[#F8F6FC] transition cursor-pointer">Europa</button></li>
+                <li><button type="button" onclick="filterByRegion('asia'); switchMainTab('descubrir')" class="hover:text-[#F8F6FC] transition cursor-pointer">Asia y Pacífico</button></li>
+                <li><button type="button" onclick="filterByRegion('colombia'); switchMainTab('descubrir')" class="hover:text-[#F8F6FC] transition cursor-pointer">Colombia</button></li>
+                <li><button type="button" onclick="filterByRegion('otras'); switchMainTab('descubrir')" class="hover:text-[#F8F6FC] transition cursor-pointer">Otras regiones</button></li>
+              </ul>
+            </div>
+            <div class="space-y-2.5">
+              <h3 class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#F8F6FC]">Tarifas de sesiones (sandbox)</h3>
+              <ul class="space-y-1.5">
+                <li><button type="button" onclick="switchMainTab('descubrir')" class="hover:text-[#F8F6FC] transition cursor-pointer">Salas públicas (Gratis)</button></li>
+                <li><button type="button" onclick="switchMainTab('privados')" class="hover:text-[#F8F6FC] transition cursor-pointer">Modo espía · 15 TEST/min</button></li>
+                <li><button type="button" onclick="switchMainTab('privados')" class="hover:text-[#F8F6FC] transition cursor-pointer">Privado grupal · 20 TEST/min</button></li>
+                <li><button type="button" onclick="switchMainTab('privados')" class="hover:text-[#F8F6FC] transition cursor-pointer">Privado 1-a-1 · 60 TEST/min</button></li>
+              </ul>
+            </div>
+            <div class="space-y-2.5">
+              <h3 class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#F8F6FC]">Disponibilidad</h3>
+              <ul class="space-y-1.5">
+                <li><button type="button" onclick="switchMainTab('descubrir')" class="hover:text-[#F8F6FC] transition cursor-pointer">Salas públicas</button></li>
+                <li><button type="button" onclick="switchMainTab('privados')" class="hover:text-[#F8F6FC] transition cursor-pointer">Salas privadas</button></li>
+                <li><button type="button" onclick="filterByTagSlug('all'); switchMainTab('descubrir')" class="hover:text-[#F8F6FC] transition cursor-pointer">Nuevos talentos</button></li>
+                <li><button type="button" onclick="switchMainTab('inicio')" class="hover:text-[#F8F6FC] transition cursor-pointer">Salas destacadas</button></li>
+                <li><button type="button" onclick="switchMainTab('descubrir')" class="hover:text-[#F8F6FC] transition cursor-pointer">Transmisiones (DEMO)</button></li>
+              </ul>
+            </div>
+            <div class="space-y-2.5">
+              <h3 class="text-[11px] font-semibold uppercase tracking-[0.1em] text-[#F8F6FC]">Categorías</h3>
+              <ul class="space-y-1.5">
+                <li><button type="button" onclick="filterGenre('chicas')" class="hover:text-[#F8F6FC] transition cursor-pointer">Creadoras</button></li>
+                <li><button type="button" onclick="filterGenre('chicos')" class="hover:text-[#F8F6FC] transition cursor-pointer">Creadores</button></li>
+                <li><button type="button" onclick="filterGenre('parejas')" class="hover:text-[#F8F6FC] transition cursor-pointer">Parejas</button></li>
+                <li><button type="button" onclick="filterGenre('trans')" class="hover:text-[#F8F6FC] transition cursor-pointer">Diversidad</button></li>
+                <li><button type="button" onclick="filterByTagSlug('1080p')" class="hover:text-[#F8F6FC] transition cursor-pointer">Full HD 1080p</button></li>
+                <li><button type="button" onclick="filterByTagSlug('gaming')" class="hover:text-[#F8F6FC] transition cursor-pointer">Videojuegos</button></li>
+                <li><button type="button" onclick="filterByTagSlug('vr')" class="hover:text-[#F8F6FC] transition cursor-pointer">Realidad virtual</button></li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <footer class="bg-[#09090F] border-t border-[#27273A] pt-12 pb-12 text-[#A1A1B5] text-xs">
       <div class="max-w-[1700px] mx-auto px-4 md:px-8 space-y-12">
         
         <!-- SECCIÓN DESCARGA NUESTRA APLICACIÓN (Android APK / Web / PWA iOS) -->
@@ -46713,9 +46932,50 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
       }
     }
 
+    function toggleGlobalSidebar() {
+      if (window.innerWidth < 1024 && typeof toggleMobileDrawer === 'function') {
+        toggleMobileDrawer();
+        return;
+      }
+      const isCollapsed = document.body.classList.toggle('sidebar-collapsed');
+      document.body.classList.toggle('sidebar-expanded', !isCollapsed);
+      const btn = document.getElementById('btn-global-sidebar-toggle');
+      if (btn) btn.setAttribute('aria-expanded', String(!isCollapsed));
+      try { localStorage.setItem('liveluxury_sidebar_collapsed', isCollapsed ? '1' : '0'); } catch (e) {}
+    }
+
+    function setSidebarActive(key) {
+      document.querySelectorAll('#desktop-left-sidebar .sb-item').forEach((el) => {
+        if (el.getAttribute('data-sb-key') === key) el.setAttribute('aria-current', 'page');
+        else el.removeAttribute('aria-current');
+      });
+    }
+
+    function updateSidebarRoomCount() {
+      const badge = document.getElementById('sb-rooms-count-badge');
+      if (!badge) return;
+      const realCardCount = document.querySelectorAll('#view-discover .model-card-item').length;
+      badge.textContent = String(realCardCount);
+    }
+
+    (function initGlobalSidebar() {
+      const apply = () => {
+        const collapsed = (() => { try { return localStorage.getItem('liveluxury_sidebar_collapsed') === '1'; } catch (e) { return false; } })();
+        document.body.classList.toggle('sidebar-collapsed', collapsed);
+        document.body.classList.toggle('sidebar-expanded', !collapsed);
+        const btn = document.getElementById('btn-global-sidebar-toggle');
+        if (btn) btn.setAttribute('aria-expanded', String(!collapsed));
+        updateSidebarRoomCount();
+        setSidebarActive('discover');
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', apply);
+      else apply();
+    })();
+
     function toggleRoomTheaterModeUI() {
       lreState.theaterMode = !lreState.theaterMode;
       lreState.displayMode = lreState.theaterMode ? 'THEATER' : 'NORMAL';
+      document.body.classList.toggle('theater-mode', lreState.theaterMode);
       saveLreViewerPrefs();
       applyRoomLayoutGridUI();
       showSystemChatNotice(
