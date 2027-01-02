@@ -348,98 +348,86 @@
           <option value="GBP">🇬🇧 GBP (Ref)</option>
         </select>
 
-        <!-- Indicador de Tokens con Ficha + Equivalente Fiat (USD Base) + Botón '+' Dark Luxury -->
-        <div class="flex items-center gap-1 sm:gap-1.5 bg-[#181325] border border-[#2b2146] rounded-full pl-2 sm:pl-2.5 pr-1 py-0.5 shadow-sm">
-          <svg class="w-4 h-4 text-[#8B5CF6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <!-- Indicador de Tokens (OCULTO para invitados; solo usuarios autenticados en modo sandbox) -->
+        <div id="header-wallet-pill" class="hidden items-center gap-1 sm:gap-1.5 bg-[#14141F] border border-[#27273A] rounded-full pl-2 sm:pl-2.5 pr-1 py-0.5 shadow-sm">
+          <svg class="w-4 h-4 text-[#8B5CF6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <ellipse cx="12" cy="12" rx="9" ry="6"></ellipse>
             <path d="M3 12v3c0 3.3 4 6 9 6s9-2.7 9-6v-3"></path>
           </svg>
-          <span id="global-tokens" class="text-xs font-bold font-mono text-[#F5F5FA]">1,250</span>
-          <span id="global-tokens-fiat" class="hidden sm:inline text-[10px] font-mono text-emerald-400 font-semibold">($62.50 USD)</span>
-          <!-- Botón '+' con gradiente Dark Luxury (Violeta a Fucsia) -->
-          <button onclick="openTokenShopModal()" title="Recargar Saldo Sandbox en USD ($) (Fase 48)" class="w-5 h-5 rounded-full gradient-luxury hover:opacity-90 text-white text-xs font-black flex items-center justify-center transition shadow-sm glow-fuchsia cursor-pointer">
+          <span id="global-tokens" class="text-xs font-bold font-mono text-[#F8F6FC]">0</span>
+          <span id="global-tokens-fiat" class="hidden sm:inline text-[10px] font-mono text-[#D4AF37] font-semibold">($0.00 USD)</span>
+          <button type="button" onclick="openTokenShopModal()" title="Recargar saldo sandbox" aria-label="Recargar saldo sandbox" class="w-5 h-5 rounded-full bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-bold flex items-center justify-center transition cursor-pointer">
             +
           </button>
         </div>
 
-        <!-- Globo de Chat con punto fucsia neón #EC4899 (Bandeja Unificada DMs & PMs) -->
-        <button onclick="toggleHeaderDropdown('dm')" class="relative p-1.5 text-zinc-300 hover:text-white hover:bg-[#211A35] rounded-xl transition border border-transparent hover:border-[#342752]" title="Mensajes directos (DMs & Whispers)">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <!-- Mensajes directos (OCULTO para invitados) -->
+        <button id="header-dm-btn" type="button" onclick="toggleHeaderDropdown('dm')" class="hidden relative p-1.5 text-[#A1A1B5] hover:text-[#F8F6FC] hover:bg-[#1C1B29] rounded-xl transition border border-transparent hover:border-[#27273A] cursor-pointer" title="Mensajes directos" aria-label="Mensajes directos">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
           </svg>
-          <span class="w-2 h-2 rounded-full bg-[#EC4899] absolute top-1 right-1 animate-pulse"></span>
         </button>
 
-        <!-- Campana de Notificaciones -->
-        <button onclick="toggleHeaderDropdown('notif')" class="relative p-1.5 text-zinc-300 hover:text-white hover:bg-[#202434] rounded-xl transition border border-transparent hover:border-[#272c40]" title="Centro de Notificaciones">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <!-- Campana de Notificaciones (OCULTO para invitados) -->
+        <button id="header-notif-btn" type="button" onclick="toggleHeaderDropdown('notif')" class="hidden relative p-1.5 text-[#A1A1B5] hover:text-[#F8F6FC] hover:bg-[#1C1B29] rounded-xl transition border border-transparent hover:border-[#27273A] cursor-pointer" title="Notificaciones" aria-label="Centro de Notificaciones">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/>
           </svg>
-          <span class="w-2 h-2 rounded-full bg-amber-400 absolute top-1 right-1"></span>
         </button>
 
-        <!-- DROPDOWN FLOTANTE: BANDEJA UNIFICADA DE MENSAJES DIRECTOS (DMs + Whispers) -->
-        <div id="header-dm-dropdown" class="hidden absolute right-0 top-11 w-80 bg-[#191328] border border-[#342752] rounded-2xl shadow-2xl p-4 z-50 space-y-3 text-xs">
-          <div class="flex justify-between items-center border-b border-[#2b2146] pb-2">
-            <strong class="text-white">💬 Bandeja Unificada (DMs & Whispers)</strong>
-            <button onclick="toggleHeaderDropdown('dm')" class="text-zinc-400 hover:text-white">✕</button>
+        <!-- DROPDOWN FLOTANTE: BANDEJA DE MENSAJES DIRECTOS (Sin datos ficticios ni referencias a fases) -->
+        <div id="header-dm-dropdown" class="hidden absolute right-0 top-11 w-80 bg-[#14141F] border border-[#27273A] rounded-2xl shadow-2xl p-4 z-50 space-y-3 text-xs">
+          <div class="flex justify-between items-center border-b border-[#27273A] pb-2">
+            <strong class="text-[#F8F6FC]">Mensajes directos</strong>
+            <button type="button" onclick="toggleHeaderDropdown('dm')" aria-label="Cerrar mensajes" class="text-[#A1A1B5] hover:text-[#F8F6FC] cursor-pointer">✕</button>
           </div>
-          <div class="space-y-2">
-            <div onclick="switchView('room'); toggleChatMode('private'); toggleHeaderDropdown('dm');" class="p-2.5 rounded-xl bg-[#211A35] hover:bg-[#2c2247] border border-[#EC4899]/40 cursor-pointer">
-              <div class="flex justify-between">
-                <strong class="text-[#EC4899]">💃 Valentina Restrepo</strong>
-                <span class="text-[10px] text-emerald-400">● En Vivo</span>
-              </div>
-              <p class="text-[11px] text-zinc-300 mt-0.5">"¡Hola mi amor! Te espero en mi sala o por Whisper privado 💖"</p>
-            </div>
-            <div onclick="switchView('room'); toggleHeaderDropdown('dm');" class="p-2.5 rounded-xl bg-[#211A35] hover:bg-[#2c2247] border border-white/10 cursor-pointer">
-              <div class="flex justify-between">
-                <strong class="text-purple-300">💃 Valeria_evi</strong>
-                <span class="text-[10px] text-zinc-400">Offline</span>
-              </div>
-              <p class="text-[11px] text-zinc-300 mt-0.5">"Gracias por seguirme desde Medellín ✨"</p>
-            </div>
-          </div>
-          <div class="border-t border-[#2b2146] pt-2 flex justify-end">
-            <button onclick="switchView('communication'); toggleHeaderDropdown('dm');" class="text-[11px] font-bold text-[#8B5CF6] hover:text-[#EC4899] transition">
-              Abrir Smart Communication Center (Fase 14) →
-            </button>
-          </div>
+          <p class="text-[11px] text-[#A1A1B5] py-3 text-center">No tienes mensajes nuevos en este momento.</p>
         </div>
 
-        <!-- DROPDOWN FLOTANTE: CENTRO DE NOTIFICACIONES -->
-        <div id="header-notif-dropdown" class="hidden absolute right-0 top-11 w-80 bg-[#191328] border border-[#342752] rounded-2xl shadow-2xl p-4 z-50 space-y-3 text-xs">
-          <div class="flex justify-between items-center border-b border-[#2b2146] pb-2">
-            <strong class="text-white">🔔 Notificaciones en Vivo</strong>
-            <button onclick="toggleHeaderDropdown('notif')" class="text-zinc-400 hover:text-white">✕</button>
+        <!-- DROPDOWN FLOTANTE: CENTRO DE NOTIFICACIONES (Sin notificaciones ficticias) -->
+        <div id="header-notif-dropdown" class="hidden absolute right-0 top-11 w-80 bg-[#14141F] border border-[#27273A] rounded-2xl shadow-2xl p-4 z-50 space-y-3 text-xs">
+          <div class="flex justify-between items-center border-b border-[#27273A] pb-2">
+            <strong class="text-[#F8F6FC]">Notificaciones</strong>
+            <button type="button" onclick="toggleHeaderDropdown('notif')" aria-label="Cerrar notificaciones" class="text-[#A1A1B5] hover:text-[#F8F6FC] cursor-pointer">✕</button>
           </div>
-          <div class="space-y-2">
-            <div onclick="switchView('room'); toggleHeaderDropdown('notif');" class="p-2.5 rounded-xl bg-[#211A35] border border-emerald-500/30 cursor-pointer">
-              <strong class="text-emerald-300 block">🔴 Valentina Restrepo está EN VIVO</strong>
-              <span class="text-[11px] text-zinc-300">Transmitiendo en 1080p60 con Lovense Lush 3 activo.</span>
-            </div>
-            <div onclick="switchView('wallet'); toggleHeaderDropdown('notif');" class="p-2.5 rounded-xl bg-[#211A35] border border-amber-500/30 cursor-pointer">
-              <strong class="text-amber-300 block">🥇 Nivel VIP Oro Activo (30 días)</strong>
-              <span class="text-[11px] text-zinc-300">Tu color dorado #FFD700 vence el 17/12/2026.</span>
-            </div>
-          </div>
+          <p class="text-[11px] text-[#A1A1B5] py-3 text-center">No tienes notificaciones pendientes.</p>
         </div>
 
-        <!-- Selector de Paleta / Identidad Visual (Midnight Violet & Alternativas) -->
+        <!-- Selector de Paleta / Identidad Visual -->
         <div class="relative shrink-0 hidden sm:block">
-          <select id="theme-selector-desktop" aria-label="Seleccionar tema visual" onchange="switchThemePalette(this.value)" class="bg-[#202434] border border-[#272c40] text-[11px] text-[#F8FAFC] font-semibold rounded-lg px-2.5 py-1 focus:outline-none focus:border-[#8B5CF6] cursor-pointer shadow-sm" title="Cambiar tema visual">
-            <option value="midnight-violet">🎨 Midnight Violet (Oficial)</option>
-            <option value="black-gold">✨ Black & Gold</option>
-            <option value="crimson-night">🍷 Crimson Night</option>
-            <option value="cyber-neon">⚡ Cyber Neon</option>
-            <option value="rose-luxury">🌸 Rose Luxury</option>
+          <select id="theme-selector-desktop" aria-label="Seleccionar tema visual" onchange="switchThemePalette(this.value)" class="bg-[#14141F] border border-[#27273A] text-[11px] text-[#F8F6FC] font-semibold rounded-lg px-2.5 py-1 focus:outline-none focus:border-[#8B5CF6] cursor-pointer shadow-sm" title="Cambiar tema visual">
+            <option value="midnight-violet">Midnight Violet (Oficial)</option>
+            <option value="black-gold">Black & Gold</option>
+            <option value="crimson-night">Crimson Night</option>
+            <option value="cyber-neon">Cyber Neon</option>
+            <option value="rose-luxury">Rose Luxury</option>
           </select>
         </div>
 
-        <!-- Avatar Circular Dark Luxury con Inicial 'N' -->
-        <button onclick="switchView('wallet')" class="w-7 h-7 rounded-full gradient-luxury hover:opacity-90 text-white text-xs font-black flex items-center justify-center transition shadow-md ml-1 select-none glow-fuchsia" title="Mi Cuenta / Billetera">
-          N
-        </button>
+        <!-- Menú Personal del Usuario Autenticado (OCULTO para invitados; sin letra 'N' predeterminada) -->
+        <div id="header-user-menu-container" class="hidden relative">
+          <button id="header-avatar-btn" type="button" onclick="toggleHeaderUserMenu()" aria-expanded="false" aria-haspopup="menu" aria-controls="header-user-dropdown" class="w-8 h-8 rounded-full bg-[#1C1B29] border border-[#8B5CF6]/70 hover:border-[#D4AF37] text-[#F8F6FC] text-xs font-bold flex items-center justify-center transition overflow-hidden cursor-pointer select-none" title="Menú personal">
+            <img id="header-avatar-img" src="" alt="Foto de perfil" class="hidden w-full h-full object-cover" />
+            <span id="header-avatar-initials" aria-hidden="true">?</span>
+          </button>
+          <div id="header-user-dropdown" role="menu" aria-hidden="true" class="hidden absolute right-0 top-10 w-56 bg-[#14141F] border border-[#27273A] rounded-2xl shadow-2xl py-2 z-50 text-xs text-[#F8F6FC]">
+            <div class="px-3.5 py-2 border-b border-[#27273A]">
+              <p id="header-user-menu-name" class="font-semibold text-[#F8F6FC] truncate">Usuario</p>
+              <p id="header-user-menu-role" class="text-[10px] text-[#A1A1B5] uppercase tracking-wider">VIEWER</p>
+            </div>
+            <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); switchView('wallet')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Mi perfil</button>
+            <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); switchView('wallet')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Editar perfil</button>
+            <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); switchView('wallet')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Mi cuenta</button>
+            <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); switchView('wallet')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Billetera</button>
+            <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); switchView('favorites')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Favoritos</button>
+            <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); switchView('wallet')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Historial</button>
+            <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); switchView('wallet')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Preferencias</button>
+            <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); openLegalModal('privacy')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Privacidad y seguridad</button>
+            <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); openLegalModal('help')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Centro de ayuda</button>
+            <div class="my-1 border-t border-[#27273A]"></div>
+            <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); logoutAuthSession()" class="w-full text-left px-3.5 py-2 text-rose-400 hover:bg-[#1C1B29] transition font-semibold cursor-pointer">Cerrar sesión</button>
+          </div>
+        </div>
       </div>
 
     </div>
@@ -52072,11 +52060,64 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
       }
     }
 
+    function computeUserInitials(user) {
+      const source = String(user?.displayName || user?.name || user?.email || '').trim();
+      if (!source) return 'U';
+      const cleaned = source.includes('@') ? source.split('@')[0].replace(/[._-]+/g, ' ') : source;
+      const parts = cleaned.split(/\s+/).filter(Boolean);
+      if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+      return parts[0].slice(0, 2).toUpperCase();
+    }
+
+    function closeHeaderUserMenu() {
+      const menu = document.getElementById('header-user-dropdown');
+      const btn = document.getElementById('header-avatar-btn');
+      if (menu) {
+        menu.classList.add('hidden');
+        menu.setAttribute('aria-hidden', 'true');
+      }
+      if (btn) btn.setAttribute('aria-expanded', 'false');
+    }
+
+    function toggleHeaderUserMenu() {
+      const menu = document.getElementById('header-user-dropdown');
+      const btn = document.getElementById('header-avatar-btn');
+      if (!menu || !window.__currentAuthUser) return;
+      const willOpen = menu.classList.contains('hidden');
+      document.getElementById('header-dm-dropdown')?.classList.add('hidden');
+      document.getElementById('header-notif-dropdown')?.classList.add('hidden');
+      menu.classList.toggle('hidden', !willOpen);
+      menu.setAttribute('aria-hidden', String(!willOpen));
+      if (btn) btn.setAttribute('aria-expanded', String(willOpen));
+    }
+
+    document.addEventListener('click', (ev) => {
+      const container = document.getElementById('header-user-menu-container');
+      if (container && !container.contains(ev.target)) {
+        closeHeaderUserMenu();
+      }
+    });
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') {
+        closeHeaderUserMenu();
+        document.getElementById('header-dm-dropdown')?.classList.add('hidden');
+        document.getElementById('header-notif-dropdown')?.classList.add('hidden');
+      }
+    });
+
     function syncAuthSessionUI(user) {
       window.__currentAuthUser = user || null;
       const actions = document.getElementById('header-auth-actions');
       const badge = document.getElementById('header-auth-badge');
       const userLabel = document.getElementById('header-auth-user');
+      const walletPill = document.getElementById('header-wallet-pill');
+      const dmBtn = document.getElementById('header-dm-btn');
+      const notifBtn = document.getElementById('header-notif-btn');
+      const userMenuContainer = document.getElementById('header-user-menu-container');
+      const avatarImg = document.getElementById('header-avatar-img');
+      const avatarInitials = document.getElementById('header-avatar-initials');
+      const menuName = document.getElementById('header-user-menu-name');
+      const menuRole = document.getElementById('header-user-menu-role');
       const toolContainer = document.getElementById('platform-tool-container');
       const studioBtn = document.getElementById('header-studio-btn');
       const mobStudio = document.getElementById('mobile-nav-studio');
@@ -52103,12 +52144,32 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
       toggleEl(document.getElementById('admin-only-vip-simulator'), Boolean(user && isAdmin));
       toggleEl(document.getElementById('admin-only-ledger-badge'), Boolean(user && isAdmin));
       toggleEl(document.getElementById('mobile-admin-faucet-btn'), Boolean(user && isAdmin));
-      if (user && user.email) {
+      const isAuthenticated = Boolean(user && user.email);
+      toggleEl(walletPill, isAuthenticated, 'flex');
+      toggleEl(dmBtn, isAuthenticated);
+      toggleEl(notifBtn, isAuthenticated);
+      toggleEl(userMenuContainer, isAuthenticated);
+      if (isAuthenticated) {
         actions?.classList.add('hidden');
         badge?.classList.remove('hidden');
         badge?.classList.add('flex');
-        if (userLabel) userLabel.textContent = `${user.email} (${user.role || 'USER'})`;
+        if (userLabel) userLabel.textContent = `${user.email} (${role || 'USER'})`;
+        if (menuName) menuName.textContent = user.displayName || user.email;
+        if (menuRole) menuRole.textContent = role || 'USER';
+        if (user.avatarUrl && avatarImg && avatarInitials) {
+          avatarImg.src = user.avatarUrl;
+          avatarImg.classList.remove('hidden');
+          avatarInitials.classList.add('hidden');
+        } else if (avatarImg && avatarInitials) {
+          avatarImg.src = '';
+          avatarImg.classList.add('hidden');
+          avatarInitials.textContent = computeUserInitials(user);
+          avatarInitials.classList.remove('hidden');
+        }
       } else {
+        closeHeaderUserMenu();
+        document.getElementById('header-dm-dropdown')?.classList.add('hidden');
+        document.getElementById('header-notif-dropdown')?.classList.add('hidden');
         actions?.classList.remove('hidden');
         badge?.classList.add('hidden');
         badge?.classList.remove('flex');
