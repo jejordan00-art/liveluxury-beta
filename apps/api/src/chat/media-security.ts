@@ -9,19 +9,30 @@
  */
 
 import { createHash } from 'node:crypto';
+import { ANIMATED_GIF_CATALOG } from './gif-catalog.ts';
 
 export const MAX_CHAT_IMAGE_BYTES = 5 * 1024 * 1024; // 5 MB
 
 export const ALLOWED_IMAGE_MIMES = new Set(['image/jpeg', 'image/png', 'image/webp']);
 
-export const APPROVED_GIF_CATALOG: ReadonlyArray<{ id: string; title: string; keywords: string[]; previewLabel: string }> = Object.freeze([
-  { id: 'gif-applause', title: 'Aplausos VIP', keywords: ['aplausos', 'clap', 'bravo'], previewLabel: '👏' },
-  { id: 'gif-heart-spark', title: 'Corazón Brillante', keywords: ['amor', 'corazon', 'love', 'heart'], previewLabel: '💖' },
-  { id: 'gif-party', title: 'Celebración Live', keywords: ['fiesta', 'party', 'meta', 'goal'], previewLabel: '🎉' },
-  { id: 'gif-fire', title: 'Energía en Vivo', keywords: ['fuego', 'fire', 'top', 'lit'], previewLabel: '🔥' },
-  { id: 'gif-crown', title: 'Corona Luxury', keywords: ['corona', 'crown', 'vip', 'reina'], previewLabel: '👑' },
-  { id: 'gif-wave', title: 'Saludo Especial', keywords: ['hola', 'saludo', 'wave', 'hi'], previewLabel: '👋' },
-]);
+/** Alias de compatibilidad hacia atrás para los 6 IDs históricos del catálogo. */
+export const LEGACY_GIF_ALIAS_MAP: Readonly<Record<string, string>> = Object.freeze({
+  'gif-applause': 'gif-cel-04',
+  'gif-heart-spark': 'gif-cor-02',
+  'gif-party': 'gif-cel-02',
+  'gif-fire': 'gif-rea-02',
+  'gif-crown': 'gif-cel-06',
+  'gif-wave': 'gif-sal-01',
+});
+
+export const APPROVED_GIF_CATALOG: ReadonlyArray<{ id: string; title: string; keywords: string[]; previewLabel: string }> = Object.freeze(
+  ANIMATED_GIF_CATALOG.map((g) => ({
+    id: g.id,
+    title: g.title,
+    keywords: g.keywords,
+    previewLabel: g.glyph,
+  })),
+);
 
 export const APPROVED_STICKER_CATALOG: ReadonlyArray<{ id: string; label: string; glyph: string }> = Object.freeze([
   { id: 'stk-vip-star', label: 'Estrella VIP', glyph: '⭐' },
@@ -147,7 +158,8 @@ export function validateAndSanitizeChatImage(
 }
 
 export function isApprovedGifId(id: string): boolean {
-  return APPROVED_GIF_CATALOG.some((g) => g.id === id);
+  const resolved = LEGACY_GIF_ALIAS_MAP[id] ?? id;
+  return ANIMATED_GIF_CATALOG.some((g) => g.id === resolved);
 }
 
 export function isApprovedStickerId(id: string): boolean {
