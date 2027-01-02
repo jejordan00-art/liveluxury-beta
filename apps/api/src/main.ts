@@ -509,6 +509,48 @@ export async function bootstrap(customPort?: number) {
       // -------------------------------------------------------------
       // 0. Interfaz Web Estática Unificada (Showcase + PWA Fases 0-84)
       // -------------------------------------------------------------
+      if ((pathname === '/favicon.ico' || pathname === '/favicon.svg') && req.method === 'GET') {
+        const repoRoot = resolvePath(fileURLToPath(new URL('.', import.meta.url)), '..', '..', '..');
+        const targetIcon =
+          pathname === '/favicon.ico'
+            ? resolvePath(repoRoot, 'favicon.ico')
+            : resolvePath(repoRoot, 'assets', 'icons', 'favicon.svg');
+        if (existsSync(targetIcon)) {
+          const contentType = pathname === '/favicon.ico' ? 'image/x-icon' : 'image/svg+xml';
+          const mtimeMs = statSync(targetIcon).mtimeMs;
+          let cached = staticFileCache.get(targetIcon);
+          if (!cached || cached.mtimeMs !== mtimeMs) {
+            cached = { buf: readFileSync(targetIcon), mtimeMs, contentType };
+            staticFileCache.set(targetIcon, cached);
+          }
+          res.setHeader('Cache-Control', 'public, max-age=86400');
+          res.writeHead(200, { 'Content-Type': cached.contentType });
+          res.end(cached.buf);
+          return;
+        }
+      }
+
+      if (pathname?.startsWith('/assets/icons/') && req.method === 'GET') {
+        const fileName = pathname.slice('/assets/icons/'.length);
+        if (/^[a-z0-9-]+\.(png|svg)$/.test(fileName)) {
+          const repoRoot = resolvePath(fileURLToPath(new URL('.', import.meta.url)), '..', '..', '..');
+          const iconFile = resolvePath(repoRoot, 'assets', 'icons', fileName);
+          if (existsSync(iconFile)) {
+            const contentType = fileName.endsWith('.svg') ? 'image/svg+xml' : 'image/png';
+            const mtimeMs = statSync(iconFile).mtimeMs;
+            let cached = staticFileCache.get(iconFile);
+            if (!cached || cached.mtimeMs !== mtimeMs) {
+              cached = { buf: readFileSync(iconFile), mtimeMs, contentType };
+              staticFileCache.set(iconFile, cached);
+            }
+            res.setHeader('Cache-Control', 'public, max-age=86400');
+            res.writeHead(200, { 'Content-Type': cached.contentType });
+            res.end(cached.buf);
+            return;
+          }
+        }
+      }
+
       if (pathname?.startsWith('/assets/figma-room/') && req.method === 'GET') {
         const fileName = pathname.slice('/assets/figma-room/'.length);
         if (/^[a-z0-9-]+\.png$/.test(fileName)) {
