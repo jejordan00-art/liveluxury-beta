@@ -201,7 +201,7 @@ export class AreaRbacGate {
     const isAdmin = isAdminRole(role);
 
     if (area === 'RESTRICTED_CONTENT') {
-      if (session.isAgeVerified === false) {
+      if (session.isAgeVerified !== true) {
         this.record({
           at: now,
           outcome: 'DENIED_403',

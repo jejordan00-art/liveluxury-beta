@@ -121,8 +121,8 @@ export class AuthEngine {
       };
     }
 
-    // Regla de mayoría de edad universal (excepto para rutas anónimas no sensibles)
-    if (!session.isAgeVerified) {
+    // Regla de mayoría de edad universal fail-closed (exige booleano true explícito)
+    if (session.isAgeVerified !== true) {
       return {
         allowed: false,
         statusCode: 403,

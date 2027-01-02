@@ -51,7 +51,7 @@ export class RbacEnforcer {
       return resource === 'STREAM_PUBLIC_VIEW' && action === 'READ' && context.isAgeVerified;
     }
 
-    if (!context.isAgeVerified) {
+    if (context.isAgeVerified !== true) {
       return false; // Principio inviolable de mayoría de edad (Leyes 679/2001 y 1336/2009)
     }
 

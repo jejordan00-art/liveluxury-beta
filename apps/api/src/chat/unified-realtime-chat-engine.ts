@@ -13,6 +13,13 @@ import { AdvancedBroadcastAndVipEngine } from '../streaming/advanced-broadcast-v
 
 export type ChatChannel = 'PUBLIC' | 'PRIVATE_WHISPER' | 'SYSTEM_ANNOUNCEMENT' | 'TIP_ALERT';
 
+export const ALLOWED_CHAT_CHANNELS: ReadonlySet<ChatChannel> = new Set([
+  'PUBLIC',
+  'PRIVATE_WHISPER',
+  'SYSTEM_ANNOUNCEMENT',
+  'TIP_ALERT',
+]);
+
 export type UserBadgeType =
   | 'BROADCASTER'
   | 'MODERATOR'
@@ -111,6 +118,7 @@ export class UnifiedRealtimeChatEngine {
   private readonly pinnedPublicMessages: Map<string, UnifiedChatMessage[]> = new Map();
 
   private readonly roomModerators: Map<string, Set<string>> = new Map();
+  private readonly roomFanClubMembers: Map<string, Set<string>> = new Map();
   private readonly roomKnights: Map<string, string> = new Map();
   private readonly roomParticipants: Map<string, Map<string, RoomParticipant>> = new Map();
   private readonly userMutes: Map<string, { expiresAt: number; reason: string }> = new Map();
@@ -127,6 +135,13 @@ export class UnifiedRealtimeChatEngine {
     this.vipEngine = vipEngine || new AdvancedBroadcastAndVipEngine();
   }
 
+  public registerVerifiedFanClubMember(roomId: string, userId: string): void {
+    if (!this.roomFanClubMembers.has(roomId)) {
+      this.roomFanClubMembers.set(roomId, new Set());
+    }
+    this.roomFanClubMembers.get(roomId)!.add(userId);
+  }
+
   public postMessage(params: {
     roomId: string;
     senderUserId: string;
@@ -136,13 +151,38 @@ export class UnifiedRealtimeChatEngine {
     recipientUserId?: string;
     text: string;
     tipAmount?: number;
+    tipVerifiedByLedger?: boolean;
+    verifiedLedgerTxId?: string;
+    isAgeVerified?: boolean;
     targetLang?: SupportedLanguageCode;
     privateConsentGranted?: boolean;
     isFanClubMember?: boolean;
     ipAddress?: string;
   }): { success: boolean; message?: UnifiedChatMessage; error?: string } {
-    const channel: ChatChannel = params.channel || (params.tipAmount ? 'TIP_ALERT' : 'PUBLIC');
+    // 1. Validación fail-closed de mayoría de edad cuando se provee explícitamente
+    if (params.isAgeVerified !== undefined && params.isAgeVerified !== true) {
+      return { success: false, error: 'Verificación explícita de mayoría de edad (+18) requerida.' };
+    }
+
+    // 2. Validación estricta de canal en tiempo de ejecución
+    const rawChannel = params.channel ?? (params.tipAmount && params.tipVerifiedByLedger === true ? 'TIP_ALERT' : 'PUBLIC');
+    if (!ALLOWED_CHAT_CHANNELS.has(rawChannel as ChatChannel)) {
+      return { success: false, error: `Canal de chat inválido o no permitido: ${String(rawChannel)}` };
+    }
+    const channel: ChatChannel = rawChannel as ChatChannel;
     const muteKey = `${params.roomId}:${params.senderUserId}`;
+
+    // 3. No permitir propinas/aportes confirmados sin transacción verificada por el Ledger
+    const verifiedTipAmount =
+      params.tipVerifiedByLedger === true &&
+      typeof params.tipAmount === 'number' &&
+      Number.isFinite(params.tipAmount) &&
+      params.tipAmount > 0
+        ? Math.floor(params.tipAmount)
+        : undefined;
+    if (channel === 'TIP_ALERT' && !verifiedTipAmount) {
+      return { success: false, error: 'TIP_ALERT requiere una transacción verificada del Ledger.' };
+    }
 
     if (this.userBans.has(muteKey)) {
       return { success: false, error: 'Has sido expulsado permanentemente de esta sala por infringir las reglas.' };
@@ -193,7 +233,9 @@ export class UnifiedRealtimeChatEngine {
     if (this.roomKnights.get(params.roomId) === params.senderUserId) {
       badges.push('ROOM_KNIGHT');
     }
-    if (params.isFanClubMember) {
+    // Solo otorgar insignia FAN_CLUB_VIP desde membresía verificada por backend (nunca desde body del cliente)
+    const verifiedFanMembers = this.roomFanClubMembers.get(params.roomId);
+    if (verifiedFanMembers && verifiedFanMembers.has(params.senderUserId)) {
       badges.push('FAN_CLUB_VIP');
     }
 
@@ -228,7 +270,7 @@ export class UnifiedRealtimeChatEngine {
       detectedLang = transResult.detectedSourceLanguage;
     }
 
-    if (params.tipAmount && params.tipAmount >= 200) {
+    if (verifiedTipAmount && verifiedTipAmount >= 200) {
       this.roomKnights.set(params.roomId, params.senderUserId);
     }
 
@@ -244,7 +286,7 @@ export class UnifiedRealtimeChatEngine {
       translatedText,
       detectedLang,
       targetLang: allowTranslate ? params.targetLang : undefined,
-      tipAmount: params.tipAmount,
+      tipAmount: verifiedTipAmount,
       badges,
       vipColorHex: vipColor,
       isModerator: isMod,
@@ -252,7 +294,7 @@ export class UnifiedRealtimeChatEngine {
       createdAt: nowIso,
     };
 
-    // Registrar actividad del participante
+    // Registrar actividad del participante (aportes SOLO si fueron verificados por Ledger)
     if (!this.roomParticipants.has(params.roomId)) {
       this.roomParticipants.set(params.roomId, new Map());
     }
@@ -264,7 +306,7 @@ export class UnifiedRealtimeChatEngine {
       role: params.role,
       online: true,
       lastActivityAt: nowIso,
-      confirmedTipsToRoom: (prevP?.confirmedTipsToRoom || 0) + (params.tipAmount || 0),
+      confirmedTipsToRoom: (prevP?.confirmedTipsToRoom || 0) + (verifiedTipAmount || 0),
     });
 
     // ALMACENAMIENTO ESTRICTAMENTE AISLADO

@@ -102,6 +102,7 @@ describe('Paso 4 - Chat en Tiempo Real, Moderación, Propinas, Insignias y Color
       role: 'VIEWER',
       text: 'Para la ruleta y el baile privado ✨',
       tipAmount: 250,
+      tipVerifiedByLedger: true,
     });
 
     strictEqual(tipMsg.success, true);

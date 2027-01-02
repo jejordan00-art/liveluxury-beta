@@ -82,7 +82,7 @@ test('Aislamiento estricto: PRIVATE_WHISPER nunca se filtra en historial públic
 
 test('Participantes ordenados sin exponer saldo privado y preferencias por cuenta', () => {
   const engine = new UnifiedRealtimeChatEngine('test-secret-chat-isolation-32-chars!!');
-  engine.postMessage({ roomId: 'r2', senderUserId: 'u-z', senderDisplayName: 'Zoe', role: 'VIEWER', text: 'Hola', tipAmount: 50 });
+  engine.postMessage({ roomId: 'r2', senderUserId: 'u-z', senderDisplayName: 'Zoe', role: 'VIEWER', text: 'Hola', tipAmount: 50, tipVerifiedByLedger: true });
   engine.postMessage({ roomId: 'r2', senderUserId: 'u-a', senderDisplayName: 'Ana', role: 'MODEL', text: 'Bienvenidos' });
 
   const asc = engine.getRoomParticipants('r2', { sortBy: 'alpha_asc', canSeeTips: false });
@@ -97,6 +97,110 @@ test('Participantes ordenados sin exponer saldo privado y preferencias por cuent
   assert.equal(saved.compactMode, true);
   assert.equal(engine.getChatPreferences('u-z').fontSizePx, 13, 'Preferencias aisladas por cuenta');
   assert.equal(engine.resetChatPreferences('u-a').fontSizePx, 13);
+});
+
+test('Regresión 4 hallazgos: tip sin Ledger, insignia VIP falsificada, canal inválido y edad fail-closed', async () => {
+  const { AreaRbacGate } = await import('../auth/area-rbac-gate.ts');
+  const { AuthEngine } = await import('../auth/auth-engine.ts');
+  const engine = new UnifiedRealtimeChatEngine('test-secret-chat-isolation-32-chars!!');
+
+  // 1. Tip sin transacción verificada del Ledger NO genera aporte ni TIP_ALERT
+  const unverifiedTip = engine.postMessage({
+    roomId: 'r-reg',
+    senderUserId: 'u-fake-tip',
+    senderDisplayName: 'Spoofer',
+    role: 'VIEWER',
+    channel: 'PUBLIC',
+    text: 'Propina falsa',
+    tipAmount: 999,
+    tipVerifiedByLedger: false,
+  });
+  assert.equal(unverifiedTip.success, true);
+  assert.equal(unverifiedTip.message?.tipAmount, undefined);
+  assert.equal(engine.getRoomParticipants('r-reg', { canSeeTips: true })[0].confirmedTipsToRoom, 0);
+  const fakeTipAlert = engine.postMessage({
+    roomId: 'r-reg',
+    senderUserId: 'u-fake-tip',
+    senderDisplayName: 'Spoofer',
+    role: 'VIEWER',
+    channel: 'TIP_ALERT',
+    text: 'Alerta falsa',
+    tipAmount: 500,
+    tipVerifiedByLedger: false,
+  });
+  assert.equal(fakeTipAlert.success, false);
+
+  // 2. Insignia FAN_CLUB_VIP NO se otorga desde body del cliente, solo si backend la registra
+  const spoofVip = engine.postMessage({
+    roomId: 'r-reg',
+    senderUserId: 'u-fake-vip',
+    senderDisplayName: 'NoVIP',
+    role: 'VIEWER',
+    text: 'Soy VIP mentira',
+    isFanClubMember: true,
+  });
+  assert.equal(spoofVip.message?.badges.includes('FAN_CLUB_VIP'), false);
+  engine.registerVerifiedFanClubMember('r-reg', 'u-real-vip');
+  const realVip = engine.postMessage({
+    roomId: 'r-reg',
+    senderUserId: 'u-real-vip',
+    senderDisplayName: 'RealVIP',
+    role: 'VIEWER',
+    text: 'Soy VIP real',
+  });
+  assert.equal(realVip.message?.badges.includes('FAN_CLUB_VIP'), true);
+
+  // 3. Validación estricta de canal en tiempo de ejecución
+  const badChannel = engine.postMessage({
+    roomId: 'r-reg',
+    senderUserId: 'u-real-vip',
+    senderDisplayName: 'RealVIP',
+    role: 'VIEWER',
+    channel: 'ADMIN_BACKDOOR' as any,
+    text: 'Intento de canal inválido',
+  });
+  assert.equal(badChannel.success, false);
+
+  // 4. Validación fail-closed de mayoría de edad (undefined / false / 'true' rechazados)
+  assert.equal(
+    engine.postMessage({
+      roomId: 'r-reg',
+      senderUserId: 'u-minor',
+      senderDisplayName: 'Minor',
+      role: 'VIEWER',
+      isAgeVerified: false,
+      text: 'Hola',
+    }).success,
+    false,
+  );
+  const gate = new AreaRbacGate();
+  assert.equal(
+    gate.evaluate('GET', '/api/v1/media-vault/item', {
+      userId: 'u-incomplete',
+      email: 'inc@demo.com',
+      role: 'VIEWER',
+      isAgeVerified: undefined as any,
+      kycStatus: 'NOT_SUBMITTED',
+      country: 'CO',
+      issuedAt: Date.now(),
+      expiresAt: Date.now() + 60_000,
+    }, true).allowed,
+    false,
+  );
+  const auth = new AuthEngine('test-secret-chat-isolation-32-chars!!');
+  assert.equal(
+    auth.evaluatePermission({
+      userId: 'u-str-age',
+      email: 'str@demo.com',
+      role: 'VIEWER',
+      isAgeVerified: 'true' as any,
+      kycStatus: 'NOT_SUBMITTED',
+      country: 'CO',
+      issuedAt: Date.now(),
+      expiresAt: Date.now() + 60_000,
+    }, 'READ_CATALOG').allowed,
+    false,
+  );
 });
 
 test('HTML: banner TLS removido, 3 pestañas de chat (Global/Privados/Usuarios) y ajustes presentes', () => {

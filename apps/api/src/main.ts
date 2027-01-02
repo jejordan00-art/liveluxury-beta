@@ -1466,6 +1466,10 @@ export async function bootstrap(customPort?: number) {
         }
         const body = await readJsonBody();
         const clientIp = req.socket.remoteAddress || '127.0.0.1';
+        if (strictAuth && session?.isAgeVerified !== true) {
+          sendJson(403, { status: 'error', code: 'AGE_VERIFICATION_REQUIRED', message: 'Se requiere verificación explícita de mayoría de edad (+18).' });
+          return;
+        }
         const result = unifiedRealtimeChatEngine.postMessage({
           roomId: body.roomId || 'room_default',
           senderUserId: session?.userId || body.senderUserId || 'usr_anonymous',
@@ -1474,9 +1478,11 @@ export async function bootstrap(customPort?: number) {
           channel: body.channel,
           recipientUserId: body.recipientUserId,
           text: body.text || '',
-          tipAmount: body.tipAmount ? parseInt(body.tipAmount, 10) : undefined,
+          // Prohibido confiar en tipAmount o isFanClubMember enviados por el cliente sin verificación del Ledger/backend
+          tipVerifiedByLedger: false,
+          isAgeVerified: session ? session.isAgeVerified === true : undefined,
           targetLang: body.targetLang,
-          isFanClubMember: !!body.isFanClubMember,
+          privateConsentGranted: body.privateConsentGranted === true,
           ipAddress: clientIp,
         });
         sendJson(result.success ? 200 : 400, result);
