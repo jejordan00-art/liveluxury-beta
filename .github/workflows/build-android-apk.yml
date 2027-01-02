@@ -1,4 +1,4 @@
-name: Build Android Beta APK
+name: Build Signed Android Release APK
 
 on:
   push:
@@ -6,16 +6,19 @@ on:
   workflow_dispatch:
 
 jobs:
-  build-android-apk:
+  build-android-release-apk:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Node.js 22
+      - name: Setup Node.js 24
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
+
+      - name: Run automated tests before building APK
+        run: npm test
 
       - name: Setup JDK 17
         uses: actions/setup-java@v4
@@ -23,35 +26,101 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
       - name: Prepare web assets (www)
         run: |
-          mkdir -p www
+          rm -rf www
+          mkdir -p www/assets
           cp index.html platform_showcase.html manifest.json sw.js www/
+          cp -r assets/icons www/assets/
+          if [ -d assets/figma-room ]; then cp -r assets/figma-room www/assets/; fi
 
-      - name: Install Capacitor & build Android project
+      - name: Install Capacitor & sync Android project
         run: |
-          npm init -y || true
           npm install --no-save @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6
           cp android/app/src/main/AndroidManifest.xml /tmp/AndroidManifest.xml
-          rm -rf android
-          npx cap add android
-          cp /tmp/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          rm -rf android/app/src/main/assets
+          if [ ! -f android/gradlew ]; then
+            rm -rf android
+            npx cap add android
+            cp /tmp/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          fi
           npx cap sync android
 
-      - name: Build Debug/Beta APK
+      - name: Verify release signing secrets are configured
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$ANDROID_KEYSTORE_BASE64" ] || [ -z "$ANDROID_KEYSTORE_PASSWORD" ] || [ -z "$ANDROID_KEY_ALIAS" ] || [ -z "$ANDROID_KEY_PASSWORD" ]; then
+            echo "::error::Faltan secretos de firma Android (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD). Prohibido distribuir APK debug como release."
+            exit 1
+          fi
+
+      - name: Decode release keystore (never committed)
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > /tmp/liveluxury-release.jks
+
+      - name: Build signed Release APK
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: |
           cd android
           chmod +x gradlew
-          ./gradlew assembleDebug
+          ./gradlew assembleRelease \
+            -Pandroid.injected.signing.store.file=/tmp/liveluxury-release.jks \
+            -Pandroid.injected.signing.store.password="$ANDROID_KEYSTORE_PASSWORD" \
+            -Pandroid.injected.signing.key.alias="$ANDROID_KEY_ALIAS" \
+            -Pandroid.injected.signing.key.password="$ANDROID_KEY_PASSWORD"
 
-      - name: Rename and stage APK
+      - name: Verify APK signature, stage download & generate SHA-256 metadata
         run: |
-          mkdir -p public/downloads
-          cp android/app/build/outputs/apk/debug/app-debug.apk public/downloads/liveluxury-beta-v1.0.0.apk
-          ls -lh public/downloads/liveluxury-beta-v1.0.0.apk
+          set -euo pipefail
+          APK_SRC=$(find android/app/build/outputs/apk/release -name "*.apk" | head -n 1)
+          if [ -z "$APK_SRC" ]; then
+            echo "::error::No se encontró APK release compilado."
+            exit 1
+          fi
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          "$APKSIGNER" verify --verbose "$APK_SRC"
 
-      - name: Upload APK Artifact
+          mkdir -p public/downloads
+          DEST="public/downloads/liveluxury-beta-v1.0.0.apk"
+          cp "$APK_SRC" "$DEST"
+          SIZE_BYTES=$(stat -c%s "$DEST")
+          SHA256=$(sha256sum "$DEST" | awk '{print $1}')
+          echo "$SHA256  liveluxury-beta-v1.0.0.apk" > "${DEST}.sha256"
+
+          cat <<EOF > public/downloads/release-meta.json
+          {
+            "appId": "com.liveluxury.beta",
+            "version": "1.0.0-beta",
+            "filename": "liveluxury-beta-v1.0.0.apk",
+            "signedRelease": true,
+            "sizeBytes": ${SIZE_BYTES},
+            "sha256": "${SHA256}",
+            "builtAt": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          }
+          EOF
+          ls -lh public/downloads/
+
+      - name: Cleanup keystore from runner
+        if: always()
+        run: rm -f /tmp/liveluxury-release.jks
+
+      - name: Upload signed APK & checksum artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: liveluxury-beta-v1.0.0-apk
-          path: public/downloads/liveluxury-beta-v1.0.0.apk
+          name: liveluxury-beta-v1.0.0-signed-apk
+          path: |
+            public/downloads/liveluxury-beta-v1.0.0.apk
+            public/downloads/liveluxury-beta-v1.0.0.apk.sha256
+            public/downloads/release-meta.json

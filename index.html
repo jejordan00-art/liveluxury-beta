@@ -757,6 +757,10 @@
     </details>
 
     <div class="mt-auto pt-3 border-t border-[#27273A] space-y-1">
+      <button type="button" onclick="navigateToMobileDownload()" data-sb-key="mobile-app" class="sb-item flex items-center gap-3 w-full px-2.5 py-2 rounded-lg hover:bg-[#14141F] hover:text-[#F8F6FC] transition cursor-pointer">
+        <svg class="w-4 h-4 shrink-0 text-[#D4AF37]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+        <span class="sb-label truncate">Descargar aplicación</span>
+      </button>
       <button type="button" onclick="switchView('settings'); setSidebarActive('settings')" data-sb-key="settings" class="sb-item flex items-center gap-3 w-full px-2.5 py-2 rounded-lg hover:bg-[#14141F] hover:text-[#F8F6FC] transition cursor-pointer">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09c-.658.003-1.25.396-1.51 1z"/></svg>
         <span class="sb-label truncate">Configuración</span>
@@ -23062,30 +23066,45 @@
         
         <!-- SECCIÓN DESCARGA NUESTRA APLICACIÓN (Android APK / Web / PWA iOS) -->
         <section id="app-download-section" aria-label="Descarga nuestra aplicación" class="rounded-2xl bg-[#1B2638] border border-[#243149] p-6 shadow-xl">
+        <section id="liveluxury-mobile-section" class="flex flex-col gap-5">
           <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div class="space-y-2 max-w-2xl">
-              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#243149] text-[#29C7B8] text-[11px] font-bold tracking-wide uppercase">
-                <span>📱</span> DESCARGA NUESTRA APLICACIÓN
-              </div>
-              <h2 class="text-lg font-extrabold text-[#F4F7FC]">Lleva LiveLuxury contigo en celular o escritorio</h2>
-              <p class="text-xs text-[#B8C5D8] leading-relaxed">
-                Disfruta de nuestra plataforma desde tu celular. Descarga la aplicación para Android o continúa utilizando nuestra versión web.
-              </p>
-              <div id="app-release-meta" class="text-[11px] text-[#B8C5D8] font-mono">
-                Versión: v1.0.0-beta • Tamaño APK: N/D (pendiente de compilación JDK 17 + Android SDK) • iPhone/iPad: usar versión web / PWA (APK exclusivo Android).
+            <div class="flex items-start gap-4 max-w-2xl">
+              <img src="/assets/icons/icon-192x192.png" alt="LiveLuxury Mobile" class="w-14 h-14 rounded-2xl border border-[#27273A] shadow-lg shrink-0" />
+              <div class="space-y-2">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#1C1B29] border border-[#27273A] text-[#D4AF37] text-[11px] font-bold tracking-wide uppercase">
+                  LiveLuxury Mobile
+                  <span id="mobile-detected-device" class="text-[#A78BFA] normal-case font-semibold"></span>
+                </div>
+                <h2 class="text-lg font-extrabold text-[#F8F6FC]">Lleva LiveLuxury contigo en celular, tablet o escritorio</h2>
+                <p class="text-xs text-[#A1A1B5] leading-relaxed">
+                  Disfruta una experiencia rápida y segura desde tu dispositivo. Instala nuestra aplicación web (PWA) o descarga el instalador oficial de Android cuando esté disponible.
+                </p>
+                <div id="app-release-meta" class="text-[11px] text-[#A1A1B5]">
+                  Versión: v1.0.0-beta • Android APK: Próximamente disponible • iPhone/iPad: instalación rápida desde Safari.
+                </div>
+                <div id="pwa-installed-badge" class="hidden inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-semibold">
+                  Aplicación instalada en este dispositivo
+                </div>
               </div>
             </div>
-            <div class="flex flex-wrap items-center gap-3">
-              <button id="btn-download-android" type="button" onclick="handleAndroidApkDownload()" disabled aria-disabled="true" class="f136-touch-target px-4 py-2.5 rounded-xl bg-[#243149] text-[#B8C5D8] border border-[#4385F5]/40 text-xs font-bold cursor-not-allowed opacity-80">
-                🤖 Descargar para Android (Pendiente APK firmado)
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button id="btn-download-android" type="button" onclick="handleAndroidApkDownload()" disabled aria-disabled="true" class="f136-touch-target px-4 py-2.5 rounded-xl bg-[#1C1B29] text-[#A1A1B5] border border-[#27273A] text-xs font-bold cursor-not-allowed opacity-85">
+                Descargar para Android · Próximamente
               </button>
-              <button id="btn-continue-web" type="button" onclick="switchMainTab('inicio'); window.scrollTo({ top: 0, behavior: 'smooth' });" class="f136-touch-target px-4 py-2.5 rounded-xl bg-[#4385F5] hover:bg-blue-500 text-[#F4F7FC] text-xs font-bold cursor-pointer">
-                🌐 Continuar en la web
+              <button id="btn-install-ios" type="button" onclick="handleIosInstallInstructions()" class="f136-touch-target px-4 py-2.5 rounded-xl bg-[#1C1B29] hover:bg-[#27273A] text-[#F8F6FC] border border-[#27273A] text-xs font-bold cursor-pointer">
+                Instalar en iPhone/iPad
               </button>
-              <button id="btn-install-pwa" type="button" onclick="handleInstallWebPwa()" class="f136-touch-target px-4 py-2.5 rounded-xl bg-[#8765E8] hover:bg-violet-500 text-[#F4F7FC] text-xs font-bold cursor-pointer">
-                📲 Instalar versión web
+              <button id="btn-install-pwa" type="button" onclick="handleInstallWebPwa()" class="f136-touch-target px-4 py-2.5 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-bold cursor-pointer">
+                Instalar aplicación web
+              </button>
+              <button id="btn-continue-web" type="button" onclick="switchMainTab('descubrir'); window.scrollTo({ top: 0, behavior: 'smooth' });" class="f136-touch-target px-4 py-2.5 rounded-xl bg-transparent hover:bg-[#1C1B29] text-[#A1A1B5] hover:text-[#F8F6FC] border border-[#27273A] text-xs font-semibold cursor-pointer">
+                Continuar en el navegador
               </button>
             </div>
+          </div>
+          <div id="ios-install-guide" class="hidden rounded-xl bg-[#0B0B10] border border-[#27273A] p-4 text-xs text-[#A1A1B5]">
+            <strong class="text-[#F8F6FC] block mb-1">Cómo instalar LiveLuxury en iPhone o iPad (Safari):</strong>
+            1. Abre esta página en Safari. 2. Pulsa el botón <strong>Compartir</strong>. 3. Selecciona <strong>Añadir a pantalla de inicio</strong> y confirma con <strong>Añadir</strong>.
           </div>
         </section>
 
@@ -51145,7 +51164,36 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
       deferredPwaPrompt = e;
     });
 
+    function detectMobilePlatform() {
+      const ua = navigator.userAgent || '';
+      if (/iPhone|iPad|iPod/i.test(ua)) return 'iOS';
+      if (/Android/i.test(ua)) return 'Android';
+      return 'Escritorio';
+    }
+
+    function navigateToMobileDownload() {
+      const el = document.getElementById('liveluxury-mobile-section');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      loadAppReleaseInfo();
+    }
+
+    function handleIosInstallInstructions() {
+      const guide = document.getElementById('ios-install-guide');
+      if (guide) guide.classList.toggle('hidden');
+    }
+
+    function updatePwaInstallStatus() {
+      const badge = document.getElementById('pwa-installed-badge');
+      const isStandalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || Boolean(window.navigator.standalone);
+      if (badge) badge.classList.toggle('hidden', !isStandalone);
+      const devEl = document.getElementById('mobile-detected-device');
+      if (devEl) devEl.textContent = `· ${detectMobilePlatform()}`;
+    }
+
     async function loadAppReleaseInfo() {
+      updatePwaInstallStatus();
       try {
         const res = await fetch('/api/v1/app/release-info');
         if (!res.ok) return;
@@ -51157,12 +51205,21 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
         if (info.apkAvailable && info.apkUrl) {
           verifiedApkDownloadUrl = info.apkUrl;
           const sizeMb = info.sizeBytes ? (info.sizeBytes / (1024 * 1024)).toFixed(2) + ' MB' : 'N/D';
-          if (metaEl) metaEl.textContent = `Versión: v${info.version} • Tamaño APK: ${sizeMb} • ${info.iosNote}`;
+          const hashShort = info.sha256 ? ` • SHA-256: ${info.sha256.slice(0, 12)}…` : '';
+          if (metaEl) metaEl.textContent = `Versión: v${info.version} • Tamaño: ${sizeMb}${hashShort} • ${info.iosNote}`;
           if (btnAndroid) {
             btnAndroid.disabled = false;
             btnAndroid.setAttribute('aria-disabled', 'false');
-            btnAndroid.className = 'f136-touch-target px-4 py-2.5 rounded-xl bg-[#29C7B8] hover:bg-teal-400 text-[#090B12] text-xs font-bold cursor-pointer';
-            btnAndroid.textContent = `🤖 Descargar para Android (v${info.version})`;
+            btnAndroid.className = 'f136-touch-target px-4 py-2.5 rounded-xl bg-[#D4AF37] hover:bg-amber-400 text-[#0B0B10] text-xs font-bold cursor-pointer';
+            btnAndroid.textContent = `Descargar para Android (v${info.version})`;
+          }
+        } else {
+          verifiedApkDownloadUrl = null;
+          if (metaEl) metaEl.textContent = `Versión: v${info.version} • Android APK: Próximamente disponible • Puedes instalar la aplicación web (PWA) ahora.`;
+          if (btnAndroid) {
+            btnAndroid.disabled = true;
+            btnAndroid.setAttribute('aria-disabled', 'true');
+            btnAndroid.textContent = 'Descargar para Android · Próximamente';
           }
         }
       } catch (_) {}
@@ -51178,11 +51235,17 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
         deferredPwaPrompt.prompt();
         await deferredPwaPrompt.userChoice;
         deferredPwaPrompt = null;
+        updatePwaInstallStatus();
+        return;
+      }
+      if (detectMobilePlatform() === 'iOS') {
+        const guide = document.getElementById('ios-install-guide');
+        if (guide) guide.classList.remove('hidden');
         return;
       }
       const metaEl = document.getElementById('app-release-meta');
       if (metaEl) {
-        metaEl.textContent = 'PWA: En iPhone/Safari toca Compartir → "Añadir a pantalla de inicio". En Android/Chrome usa el menú → "Instalar aplicación".';
+        metaEl.textContent = 'Para instalar la aplicación web en Chrome o Edge, abre el menú del navegador y elige "Instalar LiveLuxury".';
       }
     }
 

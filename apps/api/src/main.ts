@@ -7,6 +7,7 @@
 
 import { createServer, type IncomingMessage, type ServerResponse } from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { resolve as resolvePath } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { HealthService } from './health/health.service.ts';
@@ -13728,21 +13729,70 @@ export async function bootstrap(customPort?: number) {
       }
 
       // -------------------------------------------------------------
+      // Descarga segura de APK release firmado (solo si existe el binario real)
+      if (pathname === '/downloads/liveluxury-beta-v1.0.0.apk' && (req.method === 'GET' || req.method === 'HEAD')) {
+        const apkPath = resolvePath(process.cwd(), 'public', 'downloads', 'liveluxury-beta-v1.0.0.apk');
+        if (!existsSync(apkPath)) {
+          sendJson(404, {
+            success: false,
+            error: {
+              code: 'APK_NOT_AVAILABLE',
+              message: 'La aplicación Android aún no está disponible para descarga directa. Usa la versión web instalable (PWA).',
+            },
+          });
+          return;
+        }
+        const stat = statSync(apkPath);
+        res.writeHead(200, {
+          'Content-Type': 'application/vnd.android.package-archive',
+          'Content-Disposition': 'attachment; filename="liveluxury-beta-v1.0.0.apk"',
+          'Content-Length': String(stat.size),
+          'X-Content-Type-Options': 'nosniff',
+          'Cache-Control': 'public, max-age=3600',
+        });
+        if (req.method === 'HEAD') {
+          res.end();
+        } else {
+          res.end(readFileSync(apkPath));
+        }
+        return;
+      }
+
       if (pathname === '/api/v1/app/release-info' && req.method === 'GET') {
-        const apkPath = 'public/downloads/liveluxury-beta-v1.0.0.apk';
+        const apkPath = resolvePath(process.cwd(), 'public', 'downloads', 'liveluxury-beta-v1.0.0.apk');
+        const metaPath = resolvePath(process.cwd(), 'public', 'downloads', 'release-meta.json');
         const apkAvailable = existsSync(apkPath);
-        const sizeBytes = apkAvailable ? statSync(apkPath).size : null;
+        let sizeBytes: number | null = null;
+        let sha256: string | null = null;
+        let signedRelease = false;
+        let version = '1.0.0-beta';
+        if (apkAvailable) {
+          sizeBytes = statSync(apkPath).size;
+          if (existsSync(metaPath)) {
+            try {
+              const meta = JSON.parse(readFileSync(metaPath, 'utf8'));
+              if (typeof meta.sha256 === 'string') sha256 = meta.sha256;
+              if (typeof meta.signedRelease === 'boolean') signedRelease = meta.signedRelease;
+              if (typeof meta.version === 'string') version = meta.version;
+            } catch { /* fallback a cálculo directo */ }
+          }
+          if (!sha256) {
+            sha256 = createHash('sha256').update(readFileSync(apkPath)).digest('hex');
+          }
+        }
         sendJson(200, {
           status: 'ok',
           data: {
             appId: 'com.liveluxury.beta',
-            version: '1.0.0-beta',
+            version,
+            filename: 'liveluxury-beta-v1.0.0.apk',
             apkAvailable,
+            signedRelease,
             apkUrl: apkAvailable ? '/downloads/liveluxury-beta-v1.0.0.apk' : null,
             sizeBytes,
+            sha256,
             pwaSupported: true,
-            iosNote: 'Para iPhone/iPad usa la versión web o PWA compatible (el archivo APK es exclusivo de Android).',
-            buildRequirements: ['JDK 17+', 'Android SDK (ANDROID_HOME)', 'Capacitor Android'],
+            iosNote: 'Para iPhone y iPad usa Safari → Compartir → Añadir a pantalla de inicio.',
           },
         });
         return;
@@ -13874,25 +13924,6 @@ export async function bootstrap(customPort?: number) {
           if (pathname === '/api/v1/external-beta-128/button-audit' && req.method === 'GET') {
             const qRole = url.searchParams.get('role') || 'ADMIN';
             sendJson(200, { status: 'ok', data: externalBeta128Engine.runFunctionalControlAudit137(parseActor128({ role: qRole })) });
-            return;
-          }
-          if (pathname === '/api/v1/app/release-info' && req.method === 'GET') {
-            const apkPath = 'public/downloads/liveluxury-beta-v1.0.0.apk';
-            const apkAvailable = existsSync(apkPath);
-            const sizeBytes = apkAvailable ? statSync(apkPath).size : null;
-            sendJson(200, {
-              status: 'ok',
-              data: {
-                appId: 'com.liveluxury.beta',
-                version: '1.0.0-beta',
-                apkAvailable,
-                apkUrl: apkAvailable ? '/downloads/liveluxury-beta-v1.0.0.apk' : null,
-                sizeBytes,
-                pwaSupported: true,
-                iosNote: 'Para iPhone/iPad usa la versión web o PWA compatible (el archivo APK es exclusivo de Android).',
-                buildRequirements: ['JDK 17+', 'Android SDK (ANDROID_HOME)', 'Capacitor Android'],
-              },
-            });
             return;
           }
           if (pathname === '/api/v1/external-beta-128/operational-closure' && req.method === 'GET') {
