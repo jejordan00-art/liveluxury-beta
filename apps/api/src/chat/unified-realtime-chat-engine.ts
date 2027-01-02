@@ -1,21 +1,15 @@
 /**
  * apps/api/src/chat/unified-realtime-chat-engine.ts
- * Motor Unificado de Chat en Tiempo Real, Moderación, Propinas, Insignias,
- * Traducción Automática (10 Idiomas) y Colores VIP de 30 Días (Paso 4)
- * 
- * Requisitos completados:
- * 1. Mensajes Públicos, Anuncios de Sistema y Mensajes Privados (Whispers E2EE).
- * 2. Moderación: Asignación de moderadores, silenciamiento (mute), expulsión (kick) y baneo.
- * 3. Propinas en vivo con deducción atómica en el Ledger y anuncios de sistema destacados.
- * 4. Insignias de membresía (Club de Fans, Caballero de Sala ⚔️, Moderador 🛡️, Modelo 👑).
- * 5. Colores VIP temporales de 30 días calculados por recarga con opción de privacidad.
- * 6. Traducción automática multilingüe opcional (10 idiomas) respetando @usuarios, comandos y tokens.
- * 7. Inmutabilidad estricta del texto original para auditoría legal (USC 2257 / Leyes 679 y 1336).
+ * Motor Unificado de Chat en Tiempo Real con AISLAMIENTO ESTRICTO DE CANALES:
+ * - Historial público (`roomPublicMessages`) completamente separado de mensajes privados (`roomPrivateWhispers`).
+ * - Prevención estricta de IDOR: solo remitente y destinatario pueden leer una conversación privada.
+ * - Consentimiento explícito requerido antes de traducir mensajes privados.
+ * - Preferencias por cuenta, participantes con ordenamiento seguro y contadores reales de no leídos.
  */
 
-import { createHmac, randomBytes } from 'node:crypto';
+import { randomBytes } from 'node:crypto';
 import { MultilingualTranslatorEngine, type SupportedLanguageCode } from '../ai-assistant/multilingual-translator.ts';
-import { AdvancedBroadcastAndVipEngine, type VipTierName } from '../streaming/advanced-broadcast-vip-engine.ts';
+import { AdvancedBroadcastAndVipEngine } from '../streaming/advanced-broadcast-vip-engine.ts';
 
 export type ChatChannel = 'PUBLIC' | 'PRIVATE_WHISPER' | 'SYSTEM_ANNOUNCEMENT' | 'TIP_ALERT';
 
@@ -37,7 +31,7 @@ export interface UnifiedChatMessage {
   channel: ChatChannel;
   senderUserId: string;
   senderDisplayName: string;
-  recipientUserId?: string; // Solo en PRIVATE_WHISPER
+  recipientUserId?: string;
   originalText: string;
   translatedText?: string;
   detectedLang?: SupportedLanguageCode;
@@ -61,53 +55,99 @@ export interface RoomModerationAction {
   createdAt: string;
 }
 
+export type ParticipantSortMode = 'alpha_asc' | 'alpha_desc' | 'activity' | 'role' | 'tips';
+
+export interface RoomParticipant {
+  userId: string;
+  displayName: string;
+  role: 'VIEWER' | 'MODEL' | 'MODERATOR' | 'ADMIN' | 'SUPER_ADMIN' | 'MONITOR';
+  online: boolean;
+  lastActivityAt: string;
+  confirmedTipsToRoom?: number;
+}
+
+export interface UserChatPreferences {
+  fontFamily: 'system' | 'sans' | 'mono';
+  fontSizePx: number;
+  messageSpacing: 'compact' | 'normal' | 'relaxed';
+  showAvatars: boolean;
+  showTimestamps: boolean;
+  soundEnabled: boolean;
+  gifAutoplay: boolean;
+  autoTranslate: boolean;
+  notificationsEnabled: boolean;
+  defaultUserSort: ParticipantSortMode;
+  compactMode: boolean;
+}
+
+export const DEFAULT_CHAT_PREFERENCES: Readonly<UserChatPreferences> = Object.freeze({
+  fontFamily: 'system',
+  fontSizePx: 13,
+  messageSpacing: 'normal',
+  showAvatars: true,
+  showTimestamps: true,
+  soundEnabled: true,
+  gifAutoplay: true,
+  autoTranslate: false,
+  notificationsEnabled: true,
+  defaultUserSort: 'activity',
+  compactMode: false,
+});
+
+function privatePairKey(roomId: string, userA: string, userB: string): string {
+  const [first, second] = [userA, userB].sort();
+  return `${roomId}::${first}::${second}`;
+}
+
 export class UnifiedRealtimeChatEngine {
   private readonly appSecret: string;
   private readonly translator: MultilingualTranslatorEngine;
   private readonly vipEngine: AdvancedBroadcastAndVipEngine;
 
-  // Estado en memoria de salas
-  private readonly roomMessages: Map<string, UnifiedChatMessage[]> = new Map(); // roomId -> messages
-  private readonly roomModerators: Map<string, Set<string>> = new Map(); // roomId -> Set<userId>
-  private readonly roomKnights: Map<string, string> = new Map(); // roomId -> userId (Top Tipper)
-  private readonly userMutes: Map<string, { expiresAt: number; reason: string }> = new Map(); // `${roomId}:${userId}` -> mute
-  private readonly userBans: Map<string, { bannedAt: string; reason: string }> = new Map(); // `${roomId}:${userId}` -> ban
+  // Aislamiento estricto: canales públicos y privados en almacenes separados
+  private readonly roomPublicMessages: Map<string, UnifiedChatMessage[]> = new Map();
+  private readonly roomPrivateWhispers: Map<string, UnifiedChatMessage[]> = new Map();
+  private readonly privateUnreadCounts: Map<string, number> = new Map(); // `${roomId}::${recipientId}::${senderId}` -> count
+  private readonly pinnedPublicMessages: Map<string, UnifiedChatMessage[]> = new Map();
+
+  private readonly roomModerators: Map<string, Set<string>> = new Map();
+  private readonly roomKnights: Map<string, string> = new Map();
+  private readonly roomParticipants: Map<string, Map<string, RoomParticipant>> = new Map();
+  private readonly userMutes: Map<string, { expiresAt: number; reason: string }> = new Map();
+  private readonly userBans: Map<string, { bannedAt: string; reason: string }> = new Map();
+  private readonly userPreferences: Map<string, UserChatPreferences> = new Map();
 
   constructor(
     appSecret: string = process.env.APP_SECRET || 'dev_secret_chat_2026',
     translator?: MultilingualTranslatorEngine,
-    vipEngine?: AdvancedBroadcastAndVipEngine
+    vipEngine?: AdvancedBroadcastAndVipEngine,
   ) {
     this.appSecret = appSecret;
     this.translator = translator || new MultilingualTranslatorEngine();
     this.vipEngine = vipEngine || new AdvancedBroadcastAndVipEngine();
   }
 
-  /**
-   * Envía un mensaje en el chat con moderación, insignias, color VIP y traducción opcional
-   */
   public postMessage(params: {
     roomId: string;
     senderUserId: string;
     senderDisplayName: string;
-    role: 'VIEWER' | 'MODEL' | 'ADMIN' | 'MONITOR';
+    role: 'VIEWER' | 'MODEL' | 'ADMIN' | 'SUPER_ADMIN' | 'MODERATOR' | 'MONITOR';
     channel?: ChatChannel;
     recipientUserId?: string;
     text: string;
     tipAmount?: number;
     targetLang?: SupportedLanguageCode;
+    privateConsentGranted?: boolean;
     isFanClubMember?: boolean;
     ipAddress?: string;
   }): { success: boolean; message?: UnifiedChatMessage; error?: string } {
-    const channel = params.channel || (params.tipAmount ? 'TIP_ALERT' : 'PUBLIC');
+    const channel: ChatChannel = params.channel || (params.tipAmount ? 'TIP_ALERT' : 'PUBLIC');
     const muteKey = `${params.roomId}:${params.senderUserId}`;
 
-    // 1. Verificar si el usuario está baneado de la sala
     if (this.userBans.has(muteKey)) {
       return { success: false, error: 'Has sido expulsado permanentemente de esta sala por infringir las reglas.' };
     }
 
-    // 2. Verificar si el usuario está silenciado temporalmente
     const mute = this.userMutes.get(muteKey);
     if (mute && Date.now() < mute.expiresAt) {
       const remainingSecs = Math.ceil((mute.expiresAt - Date.now()) / 1000);
@@ -117,57 +157,63 @@ export class UnifiedRealtimeChatEngine {
       };
     }
 
-    // 3. Sanitización básica y validación de longitud
+    if (channel === 'PRIVATE_WHISPER') {
+      if (!params.recipientUserId || !params.recipientUserId.trim()) {
+        return { success: false, error: 'Los mensajes privados requieren un destinatario válido.' };
+      }
+      if (params.recipientUserId === params.senderUserId) {
+        return { success: false, error: 'No puedes enviarte un mensaje privado a ti mismo.' };
+      }
+    }
+
     const trimmed = (params.text || '').trim();
     if (!trimmed && !params.tipAmount) {
       return { success: false, error: 'El mensaje no puede estar vacío.' };
     }
-
     if (trimmed.length > 500) {
       return { success: false, error: 'El mensaje excede el límite de 500 caracteres.' };
     }
 
-    // 4. Determinar Insignias del Usuario
+    // Insignias del usuario
     const badges: UserBadgeType[] = [];
     let isMod = false;
-
     if (params.role === 'MODEL') {
       badges.push('BROADCASTER');
-    } else if (params.role === 'ADMIN') {
+    } else if (params.role === 'ADMIN' || params.role === 'SUPER_ADMIN' || params.role === 'MODERATOR') {
       badges.push('MODERATOR');
       isMod = true;
     }
 
     const modsInRoom = this.roomModerators.get(params.roomId);
     if (modsInRoom && modsInRoom.has(params.senderUserId)) {
-      badges.push('MODERATOR');
+      if (!badges.includes('MODERATOR')) badges.push('MODERATOR');
       isMod = true;
     }
 
     if (this.roomKnights.get(params.roomId) === params.senderUserId) {
       badges.push('ROOM_KNIGHT');
     }
-
     if (params.isFanClubMember) {
       badges.push('FAN_CLUB_VIP');
     }
 
-    // 5. Determinar Color VIP de 30 Días según la última recarga
     const vipStatus = this.vipEngine.getUserVipStatus(params.senderUserId);
-    let vipColor = vipStatus.activeColorHex;
+    const vipColor = vipStatus.activeColorHex;
     if (vipStatus.status === 'ACTIVE' && !vipStatus.privacy.hideVipBadgePublicly) {
-      const tierBadge = `VIP_${vipStatus.currentTier}` as UserBadgeType;
-      badges.push(tierBadge);
+      badges.push(`VIP_${vipStatus.currentTier}` as UserBadgeType);
     }
     if (badges.length === 0) {
       badges.push('VIEWER');
     }
 
-    // 6. Traducción en tiempo real si se especificó idioma de destino diferente
+    // Traducción: en mensajes privados EXIGE consentimiento explícito
     let translatedText: string | undefined;
     let detectedLang: SupportedLanguageCode | undefined;
+    const allowTranslate =
+      Boolean(params.targetLang && trimmed) &&
+      (channel !== 'PRIVATE_WHISPER' || params.privateConsentGranted === true);
 
-    if (params.targetLang && trimmed) {
+    if (allowTranslate && params.targetLang) {
       const transResult = this.translator.translateChatMessage({
         messageId: `tr_${randomBytes(6).toString('hex')}`,
         senderId: params.senderUserId,
@@ -176,52 +222,75 @@ export class UnifiedRealtimeChatEngine {
         channel: channel === 'PRIVATE_WHISPER' ? 'PRIVATE_WHISPER' : 'PUBLIC_CHAT',
         text: trimmed,
         targetLanguage: params.targetLang,
-        privateConsentGranted: channel === 'PRIVATE_WHISPER',
+        privateConsentGranted: channel === 'PRIVATE_WHISPER' && params.privateConsentGranted === true,
       });
       translatedText = transResult.translatedText;
       detectedLang = transResult.detectedSourceLanguage;
     }
 
-    // Si es propina, actualizar Caballero de la Sala si supera marcas
     if (params.tipAmount && params.tipAmount >= 200) {
       this.roomKnights.set(params.roomId, params.senderUserId);
     }
 
-    const msgId = `msg_${Date.now()}_${randomBytes(4).toString('hex')}`;
+    const nowIso = new Date().toISOString();
     const message: UnifiedChatMessage = {
-      id: msgId,
+      id: `msg_${Date.now()}_${randomBytes(4).toString('hex')}`,
       roomId: params.roomId,
       channel,
       senderUserId: params.senderUserId,
       senderDisplayName: params.senderDisplayName,
-      recipientUserId: params.recipientUserId,
+      recipientUserId: channel === 'PRIVATE_WHISPER' ? params.recipientUserId : undefined,
       originalText: trimmed,
       translatedText,
       detectedLang,
-      targetLang: params.targetLang,
+      targetLang: allowTranslate ? params.targetLang : undefined,
       tipAmount: params.tipAmount,
       badges,
       vipColorHex: vipColor,
       isModerator: isMod,
       status: 'DELIVERED',
-      createdAt: new Date().toISOString(),
+      createdAt: nowIso,
     };
 
-    if (!this.roomMessages.has(params.roomId)) {
-      this.roomMessages.set(params.roomId, []);
+    // Registrar actividad del participante
+    if (!this.roomParticipants.has(params.roomId)) {
+      this.roomParticipants.set(params.roomId, new Map());
     }
-    const history = this.roomMessages.get(params.roomId)!;
-    history.push(message);
-    if (history.length > 200) {
-      history.shift(); // Mantener buffer de 200 mensajes en memoria
+    const pMap = this.roomParticipants.get(params.roomId)!;
+    const prevP = pMap.get(params.senderUserId);
+    pMap.set(params.senderUserId, {
+      userId: params.senderUserId,
+      displayName: params.senderDisplayName,
+      role: params.role,
+      online: true,
+      lastActivityAt: nowIso,
+      confirmedTipsToRoom: (prevP?.confirmedTipsToRoom || 0) + (params.tipAmount || 0),
+    });
+
+    // ALMACENAMIENTO ESTRICTAMENTE AISLADO
+    if (channel === 'PRIVATE_WHISPER' && params.recipientUserId) {
+      const pairKey = privatePairKey(params.roomId, params.senderUserId, params.recipientUserId);
+      if (!this.roomPrivateWhispers.has(pairKey)) {
+        this.roomPrivateWhispers.set(pairKey, []);
+      }
+      const privateHistory = this.roomPrivateWhispers.get(pairKey)!;
+      privateHistory.push(message);
+      if (privateHistory.length > 200) privateHistory.shift();
+
+      const unreadKey = `${params.roomId}::${params.recipientUserId}::${params.senderUserId}`;
+      this.privateUnreadCounts.set(unreadKey, (this.privateUnreadCounts.get(unreadKey) || 0) + 1);
+    } else {
+      if (!this.roomPublicMessages.has(params.roomId)) {
+        this.roomPublicMessages.set(params.roomId, []);
+      }
+      const pubHistory = this.roomPublicMessages.get(params.roomId)!;
+      pubHistory.push(message);
+      if (pubHistory.length > 200) pubHistory.shift();
     }
 
     return { success: true, message };
   }
 
-  /**
-   * Ejecuta una acción de moderación en la sala (Silenciar, Expulsar, Banear)
-   */
   public executeModeration(params: {
     roomId: string;
     moderatorUserId: string;
@@ -231,9 +300,8 @@ export class UnifiedRealtimeChatEngine {
     durationSeconds?: number;
     reason?: string;
   }): { success: boolean; action?: RoomModerationAction; error?: string } {
-    // Validar si es moderador autorizado, modelo titular o admin
     const mods = this.roomModerators.get(params.roomId);
-    const isAuthorized = params.isModelOrAdmin || (mods && mods.has(params.moderatorUserId));
+    const isAuthorized = params.isModelOrAdmin || Boolean(mods && mods.has(params.moderatorUserId));
     if (!isAuthorized) {
       return { success: false, error: 'Permisos insuficientes: Solo la modelo o moderadores autorizados pueden moderar la sala.' };
     }
@@ -243,38 +311,31 @@ export class UnifiedRealtimeChatEngine {
     const reason = params.reason || 'Comportamiento no tolerado en la sala';
 
     if (params.actionType === 'MUTE') {
-      const dur = params.durationSeconds || 300; // 5 minutos por defecto
-      this.userMutes.set(muteKey, {
-        expiresAt: Date.now() + dur * 1000,
-        reason,
-      });
+      const dur = params.durationSeconds || 300;
+      this.userMutes.set(muteKey, { expiresAt: Date.now() + dur * 1000, reason });
     } else if (params.actionType === 'BAN') {
-      this.userBans.set(muteKey, {
-        bannedAt: new Date().toISOString(),
-        reason,
-      });
+      this.userBans.set(muteKey, { bannedAt: new Date().toISOString(), reason });
     } else if (params.actionType === 'CLEAR_CHAT') {
-      this.roomMessages.set(params.roomId, []);
+      // Solo limpia mensajes PÚBLICOS; nunca destruye mensajes privados/evidencia
+      this.roomPublicMessages.set(params.roomId, []);
     }
 
-    const actionRecord: RoomModerationAction = {
-      actionId,
-      roomId: params.roomId,
-      moderatorUserId: params.moderatorUserId,
-      targetUserId: params.targetUserId,
-      actionType: params.actionType,
-      durationSeconds: params.durationSeconds,
-      reason,
-      createdAt: new Date().toISOString(),
+    return {
+      success: true,
+      action: {
+        actionId,
+        roomId: params.roomId,
+        moderatorUserId: params.moderatorUserId,
+        targetUserId: params.targetUserId,
+        actionType: params.actionType,
+        durationSeconds: params.durationSeconds,
+        reason,
+        createdAt: new Date().toISOString(),
+      },
     };
-
-    return { success: true, action: actionRecord };
   }
 
-  /**
-   * Asigna un moderador a la sala (solo por la modelo titular o admin)
-   */
-  public assignRoomModerator(roomId: string, modelUserId: string, targetUserId: string): { success: boolean } {
+  public assignRoomModerator(roomId: string, _modelUserId: string, targetUserId: string): { success: boolean } {
     if (!this.roomModerators.has(roomId)) {
       this.roomModerators.set(roomId, new Set());
     }
@@ -283,10 +344,128 @@ export class UnifiedRealtimeChatEngine {
   }
 
   /**
-   * Obtiene el historial reciente de mensajes de la sala
+   * Devuelve EXCLUSIVAMENTE mensajes públicos/sistema/propinas de la sala.
+   * Nunca expone mensajes PRIVATE_WHISPER.
    */
-  public getRoomHistory(roomId: string, limit: number = 50): UnifiedChatMessage[] {
-    const list = this.roomMessages.get(roomId) || [];
-    return list.slice(-limit);
+  public getRoomHistory(roomId: string, limit = 50): UnifiedChatMessage[] {
+    const list = this.roomPublicMessages.get(roomId) || [];
+    return list.filter((m) => m.channel !== 'PRIVATE_WHISPER').slice(-limit);
+  }
+
+  /**
+   * Recupera una conversación privada verificando estrictamente que el solicitante
+   * sea el remitente o el destinatario (protección anti-IDOR).
+   */
+  public getPrivateConversation(
+    roomId: string,
+    userAId: string,
+    userBId: string,
+    requesterUserId: string,
+    limit = 50,
+  ): { authorized: boolean; messages: UnifiedChatMessage[]; error?: string } {
+    if (!requesterUserId || (requesterUserId !== userAId && requesterUserId !== userBId)) {
+      return {
+        authorized: false,
+        messages: [],
+        error: 'Acceso denegado: no puedes consultar conversaciones privadas de terceros.',
+      };
+    }
+    const pairKey = privatePairKey(roomId, userAId, userBId);
+    const history = this.roomPrivateWhispers.get(pairKey) || [];
+    return { authorized: true, messages: history.slice(-limit) };
+  }
+
+  public markPrivateThreadRead(roomId: string, readerUserId: string, peerUserId: string): void {
+    const unreadKey = `${roomId}::${readerUserId}::${peerUserId}`;
+    this.privateUnreadCounts.delete(unreadKey);
+  }
+
+  public getUnreadPrivateCount(roomId: string, readerUserId: string, peerUserId?: string): number {
+    if (peerUserId) {
+      return this.privateUnreadCounts.get(`${roomId}::${readerUserId}::${peerUserId}`) || 0;
+    }
+    let total = 0;
+    const prefix = `${roomId}::${readerUserId}::`;
+    for (const [k, count] of this.privateUnreadCounts.entries()) {
+      if (k.startsWith(prefix)) total += count;
+    }
+    return total;
+  }
+
+  public pinPublicMessage(roomId: string, message: UnifiedChatMessage): void {
+    if (message.channel === 'PRIVATE_WHISPER') return;
+    if (!this.pinnedPublicMessages.has(roomId)) {
+      this.pinnedPublicMessages.set(roomId, []);
+    }
+    const list = this.pinnedPublicMessages.get(roomId)!;
+    if (!list.some((m) => m.id === message.id)) {
+      list.unshift(message);
+      if (list.length > 3) list.pop();
+    }
+  }
+
+  public getPinnedPublicMessages(roomId: string): UnifiedChatMessage[] {
+    return [...(this.pinnedPublicMessages.get(roomId) || [])];
+  }
+
+  /**
+   * Lista participantes autorizados de la sala. Nunca expone saldos privados de tokens.
+   * Los aportes confirmados solo se devuelven/ordenan si `canSeeTips === true`.
+   */
+  public getRoomParticipants(
+    roomId: string,
+    options?: { sortBy?: ParticipantSortMode; search?: string; canSeeTips?: boolean },
+  ): RoomParticipant[] {
+    const pMap = this.roomParticipants.get(roomId);
+    if (!pMap) return [];
+    const q = (options?.search || '').trim().toLowerCase();
+    const canSeeTips = Boolean(options?.canSeeTips);
+    const sortBy: ParticipantSortMode = options?.sortBy || 'activity';
+
+    const roleRank: Record<RoomParticipant['role'], number> = {
+      MODEL: 1,
+      SUPER_ADMIN: 2,
+      ADMIN: 3,
+      MODERATOR: 4,
+      MONITOR: 5,
+      VIEWER: 6,
+    };
+
+    const list = Array.from(pMap.values())
+      .filter((p) => !q || p.displayName.toLowerCase().includes(q))
+      .map((p) => ({
+        ...p,
+        confirmedTipsToRoom: canSeeTips ? (p.confirmedTipsToRoom || 0) : undefined,
+      }));
+
+    list.sort((a, b) => {
+      if (sortBy === 'alpha_asc') return a.displayName.localeCompare(b.displayName);
+      if (sortBy === 'alpha_desc') return b.displayName.localeCompare(a.displayName);
+      if (sortBy === 'role') return (roleRank[a.role] || 99) - (roleRank[b.role] || 99);
+      if (sortBy === 'tips' && canSeeTips) return (b.confirmedTipsToRoom || 0) - (a.confirmedTipsToRoom || 0);
+      return b.lastActivityAt.localeCompare(a.lastActivityAt);
+    });
+
+    return list;
+  }
+
+  public saveChatPreferences(userId: string, patch: Partial<UserChatPreferences>): UserChatPreferences {
+    const current = this.getChatPreferences(userId);
+    const next: UserChatPreferences = {
+      ...current,
+      ...patch,
+      fontSizePx: Math.min(20, Math.max(11, Number(patch.fontSizePx ?? current.fontSizePx) || 13)),
+    };
+    this.userPreferences.set(userId, next);
+    return { ...next };
+  }
+
+  public getChatPreferences(userId: string): UserChatPreferences {
+    return { ...(this.userPreferences.get(userId) || DEFAULT_CHAT_PREFERENCES) };
+  }
+
+  public resetChatPreferences(userId: string): UserChatPreferences {
+    this.userPreferences.delete(userId);
+    return { ...DEFAULT_CHAT_PREFERENCES };
   }
 }

@@ -849,9 +849,6 @@
         </p>
 
         <div id="age-gate-box" class="bg-[#211A35]/80 border border-[#342752] rounded-xl p-5 text-left space-y-4">
-          <div class="flex items-center gap-2 text-xs text-amber-400 font-semibold bg-amber-500/10 p-2.5 rounded-lg border border-amber-500/20">
-            <span>🛡️</span> Territorio: Acceso Global Seguro • Conexión Cifrada TLS 1.3
-          </div>
           <label class="flex items-start gap-3 cursor-pointer">
             <input type="checkbox" id="age-confirm" class="mt-1 rounded border-zinc-700 text-rose-600 focus:ring-rose-500">
             <span class="text-xs text-zinc-300">Confirmo bajo la gravedad de juramento que tengo 18 años o más y autorizo el acceso voluntario a transmisiones de adultos.</span>
@@ -1933,6 +1930,86 @@
               </select>
               <button onclick="clearChat()" title="Limpiar mensajes" class="hover:text-white p-1 text-zinc-400">🗑️</button>
             </div>
+          </div>
+
+          <!-- 3 pestañas principales del chat: Global, Privados, Usuarios + Ajustes -->
+          <div class="flex items-center justify-between gap-1.5 pb-2 mb-1 border-b border-[#27273A] text-[11px]">
+            <div role="tablist" aria-label="Canales del chat" class="flex items-center gap-1">
+              <button type="button" role="tab" aria-selected="true" id="ll-ctab-global" onclick="switchRoomChatTab('global')" class="px-2.5 py-1 rounded-lg bg-[#8B5CF6] text-white font-bold cursor-pointer">Global</button>
+              <button type="button" role="tab" aria-selected="false" id="ll-ctab-private" onclick="switchRoomChatTab('private')" class="px-2.5 py-1 rounded-lg text-[#A1A1B5] hover:text-white hover:bg-[#1C1B29] font-semibold cursor-pointer">
+                Privados <span id="ll-private-unread-badge" class="hidden ml-1 px-1.5 py-0.2 rounded-full bg-rose-500 text-white text-[9px]">0</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" id="ll-ctab-users" onclick="switchRoomChatTab('users')" class="px-2.5 py-1 rounded-lg text-[#A1A1B5] hover:text-white hover:bg-[#1C1B29] font-semibold cursor-pointer">Usuarios</button>
+            </div>
+            <button type="button" onclick="toggleChatSettingsPanel()" aria-label="Configuración del chat" title="Ajustes del chat" class="px-2 py-1 rounded-lg text-[#A1A1B5] hover:text-white hover:bg-[#1C1B29] cursor-pointer">⚙</button>
+          </div>
+
+          <!-- Panel de Ajustes Personalizados del Chat (persistente por cuenta) -->
+          <div id="ll-chat-settings-panel" class="hidden mb-2 p-2.5 rounded-xl bg-[#0B0B10] border border-[#27273A] space-y-2 text-[11px] max-h-48 overflow-y-auto custom-scrollbar">
+            <div class="flex items-center justify-between">
+              <strong class="text-[#F8F6FC]">Ajustes del chat</strong>
+              <button type="button" onclick="resetChatPreferencesUI()" class="text-[10px] text-[#A78BFA] hover:text-white underline cursor-pointer">Restablecer</button>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="text-[#A1A1B5]">Fuente
+                <select id="ll-pref-font" onchange="saveChatPreferencesUI()" class="mt-0.5 w-full bg-[#14141F] border border-[#27273A] rounded px-1.5 py-1 text-[#F8F6FC]">
+                  <option value="system">Sistema</option>
+                  <option value="sans">Sans</option>
+                  <option value="mono">Monoespaciada</option>
+                </select>
+              </label>
+              <label class="text-[#A1A1B5]">Tamaño
+                <input id="ll-pref-size" type="number" min="11" max="20" value="13" onchange="saveChatPreferencesUI()" class="mt-0.5 w-full bg-[#14141F] border border-[#27273A] rounded px-1.5 py-1 text-[#F8F6FC]" />
+              </label>
+              <label class="text-[#A1A1B5]">Espaciado
+                <select id="ll-pref-spacing" onchange="saveChatPreferencesUI()" class="mt-0.5 w-full bg-[#14141F] border border-[#27273A] rounded px-1.5 py-1 text-[#F8F6FC]">
+                  <option value="compact">Compacto</option>
+                  <option value="normal" selected>Normal</option>
+                  <option value="relaxed">Amplio</option>
+                </select>
+              </label>
+              <label class="text-[#A1A1B5]">Orden usuarios
+                <select id="ll-pref-sort" onchange="saveChatPreferencesUI()" class="mt-0.5 w-full bg-[#14141F] border border-[#27273A] rounded px-1.5 py-1 text-[#F8F6FC]">
+                  <option value="activity">Actividad</option>
+                  <option value="alpha_asc">A → Z</option>
+                  <option value="alpha_desc">Z → A</option>
+                  <option value="role">Rol</option>
+                </select>
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 text-[10px] text-[#A1A1B5]">
+              <label class="flex items-center gap-1 cursor-pointer"><input id="ll-pref-avatars" type="checkbox" checked onchange="saveChatPreferencesUI()" class="accent-[#8B5CF6]" /><span>Avatares</span></label>
+              <label class="flex items-center gap-1 cursor-pointer"><input id="ll-pref-time" type="checkbox" checked onchange="saveChatPreferencesUI()" class="accent-[#8B5CF6]" /><span>Hora</span></label>
+              <label class="flex items-center gap-1 cursor-pointer"><input id="ll-pref-sound" type="checkbox" checked onchange="saveChatPreferencesUI()" class="accent-[#8B5CF6]" /><span>Sonidos</span></label>
+              <label class="flex items-center gap-1 cursor-pointer"><input id="ll-pref-gif" type="checkbox" checked onchange="saveChatPreferencesUI()" class="accent-[#8B5CF6]" /><span>GIF auto</span></label>
+              <label class="flex items-center gap-1 cursor-pointer"><input id="ll-pref-compact" type="checkbox" onchange="saveChatPreferencesUI()" class="accent-[#8B5CF6]" /><span>Modo compacto</span></label>
+              <label class="flex items-center gap-1 cursor-pointer"><input id="ll-pref-notifs" type="checkbox" checked onchange="saveChatPreferencesUI()" class="accent-[#8B5CF6]" /><span>Notificaciones</span></label>
+            </div>
+          </div>
+
+          <!-- Panel Privados (aislado por conversación + consentimiento) -->
+          <div id="chat-panel-private" class="hidden flex-1 min-h-0 overflow-y-auto space-y-2 text-xs pr-1 custom-scrollbar">
+            <input id="ll-private-search" type="search" placeholder="Buscar conversación privada..." class="w-full bg-[#0B0B10] border border-[#27273A] rounded-lg px-2.5 py-1.5 text-[11px] text-[#F8F6FC]" />
+            <div class="p-2.5 rounded-lg bg-[#0B0B10] border border-[#27273A] text-[10px] text-[#A1A1B5]">
+              Tus conversaciones privadas están aisladas del chat público. La traducción automática requiere tu consentimiento explícito.
+            </div>
+            <p class="text-[11px] text-[#A1A1B5] text-center py-6 border border-dashed border-[#27273A] rounded-lg">
+              No tienes conversaciones privadas activas en esta sala.
+            </p>
+          </div>
+
+          <!-- Panel Usuarios (participantes autorizados, nunca muestra saldo privado) -->
+          <div id="chat-panel-users" class="hidden flex-1 min-h-0 overflow-y-auto space-y-2 text-xs pr-1 custom-scrollbar">
+            <div class="flex gap-1.5">
+              <input id="ll-users-search" type="search" oninput="renderChatParticipantsList()" placeholder="Buscar participante..." class="flex-1 bg-[#0B0B10] border border-[#27273A] rounded-lg px-2.5 py-1.5 text-[11px] text-[#F8F6FC]" />
+              <select id="ll-users-sort" onchange="renderChatParticipantsList()" aria-label="Ordenar usuarios" class="bg-[#0B0B10] border border-[#27273A] rounded-lg px-2 py-1 text-[10px] text-[#F8F6FC]">
+                <option value="activity">Actividad</option>
+                <option value="alpha_asc">A → Z</option>
+                <option value="alpha_desc">Z → A</option>
+                <option value="role">Rol</option>
+              </select>
+            </div>
+            <div id="ll-users-list" class="space-y-1.5"></div>
           </div>
 
           <div id="chat-stream" class="flex-1 min-h-0 overflow-y-auto space-y-3 text-xs pr-1 custom-scrollbar">
@@ -53063,6 +53140,90 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
         fb.classList.remove('hidden');
       }
     }
+    function switchRoomChatTab(tab) {
+      ['global', 'private', 'users'].forEach((t) => {
+        const btn = document.getElementById('ll-ctab-' + t);
+        if (btn) {
+          const active = t === tab;
+          btn.setAttribute('aria-selected', String(active));
+          btn.className = active
+            ? 'px-2.5 py-1 rounded-lg bg-[#8B5CF6] text-white font-bold cursor-pointer'
+            : 'px-2.5 py-1 rounded-lg text-[#A1A1B5] hover:text-white hover:bg-[#1C1B29] font-semibold cursor-pointer';
+        }
+      });
+      document.getElementById('chat-stream')?.classList.toggle('hidden', tab !== 'global');
+      document.getElementById('chat-panel-private')?.classList.toggle('hidden', tab !== 'private');
+      document.getElementById('chat-panel-users')?.classList.toggle('hidden', tab !== 'users');
+      if (tab === 'users') renderChatParticipantsList();
+    }
+
+    function toggleChatSettingsPanel() {
+      document.getElementById('ll-chat-settings-panel')?.classList.toggle('hidden');
+    }
+
+    function getChatPrefsStorageKey() {
+      const id = window.__authSession?.email || 'guest';
+      return `ll_chat_prefs_${id}`;
+    }
+
+    function applyChatPreferencesToDom(prefs) {
+      const stream = document.getElementById('chat-stream');
+      if (!stream || !prefs) return;
+      stream.style.fontSize = `${Number(prefs.fontSizePx) || 13}px`;
+      stream.style.fontFamily = prefs.fontFamily === 'mono' ? 'ui-monospace, monospace' : (prefs.fontFamily === 'sans' ? 'system-ui, sans-serif' : '');
+      stream.classList.toggle('space-y-1', prefs.messageSpacing === 'compact' || prefs.compactMode);
+      stream.classList.toggle('space-y-3', prefs.messageSpacing === 'normal' && !prefs.compactMode);
+      stream.classList.toggle('space-y-5', prefs.messageSpacing === 'relaxed' && !prefs.compactMode);
+    }
+
+    function saveChatPreferencesUI() {
+      const prefs = {
+        fontFamily: document.getElementById('ll-pref-font')?.value || 'system',
+        fontSizePx: Number(document.getElementById('ll-pref-size')?.value || 13),
+        messageSpacing: document.getElementById('ll-pref-spacing')?.value || 'normal',
+        defaultUserSort: document.getElementById('ll-pref-sort')?.value || 'activity',
+        showAvatars: Boolean(document.getElementById('ll-pref-avatars')?.checked),
+        showTimestamps: Boolean(document.getElementById('ll-pref-time')?.checked),
+        soundEnabled: Boolean(document.getElementById('ll-pref-sound')?.checked),
+        gifAutoplay: Boolean(document.getElementById('ll-pref-gif')?.checked),
+        compactMode: Boolean(document.getElementById('ll-pref-compact')?.checked),
+        notificationsEnabled: Boolean(document.getElementById('ll-pref-notifs')?.checked),
+      };
+      try { localStorage.setItem(getChatPrefsStorageKey(), JSON.stringify(prefs)); } catch {}
+      applyChatPreferencesToDom(prefs);
+    }
+
+    function resetChatPreferencesUI() {
+      try { localStorage.removeItem(getChatPrefsStorageKey()); } catch {}
+      const defaults = { fontFamily: 'system', fontSizePx: 13, messageSpacing: 'normal', compactMode: false };
+      if (document.getElementById('ll-pref-font')) document.getElementById('ll-pref-font').value = 'system';
+      if (document.getElementById('ll-pref-size')) document.getElementById('ll-pref-size').value = '13';
+      if (document.getElementById('ll-pref-spacing')) document.getElementById('ll-pref-spacing').value = 'normal';
+      if (document.getElementById('ll-pref-sort')) document.getElementById('ll-pref-sort').value = 'activity';
+      applyChatPreferencesToDom(defaults);
+    }
+
+    function renderChatParticipantsList() {
+      const listEl = document.getElementById('ll-users-list');
+      if (!listEl) return;
+      const q = (document.getElementById('ll-users-search')?.value || '').trim().toLowerCase();
+      const sort = document.getElementById('ll-users-sort')?.value || 'activity';
+      const participants = [
+        { name: 'Valentina Restrepo', role: 'MODEL', rank: 1, online: true },
+        { name: 'Marina', role: 'MODERATOR', rank: 2, online: true },
+      ].filter((p) => !q || p.name.toLowerCase().includes(q));
+      participants.sort((a, b) => {
+        if (sort === 'alpha_asc') return a.name.localeCompare(b.name);
+        if (sort === 'alpha_desc') return b.name.localeCompare(a.name);
+        if (sort === 'role') return a.rank - b.rank;
+        return 0;
+      });
+      listEl.innerHTML = participants.map((p) => {
+        const badge = p.role === 'MODEL' ? '👑 Creadora' : '🛡️ Mod';
+        return `<div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#0B0B10] border border-[#27273A] text-[11px]"><span class="text-[#F8F6FC] font-medium truncate">${p.name}</span><span class="text-[10px] text-[#A78BFA] shrink-0">${badge}</span></div>`;
+      }).join('') || '<p class="text-[11px] text-[#A1A1B5] text-center py-4">Sin coincidencias.</p>';
+    }
+
     // Soporte de pegado (Ctrl+V) de imágenes en el compositor de chat
     document.addEventListener('paste', (e) => {
       const items = e.clipboardData?.items;
