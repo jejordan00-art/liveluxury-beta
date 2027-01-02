@@ -340,7 +340,7 @@
   <!-- BARRA SUPERIOR: CABECERA PRINCIPAL LIVELUXURY SUITE (#0b0819/#16102a) -->
   <!-- ========================================================================= -->
   <header class="bg-[#0c0a14]/95 backdrop-blur-md border-b border-[#302d40] sticky top-0 z-50 px-3 sm:px-6 py-2.5 shadow-2xl max-w-full">
-    <div class="max-w-[1440px] w-full mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+    <div class="max-w-[1700px] w-full mx-auto flex flex-wrap items-center justify-between gap-2 sm:gap-4">
       
       <!-- 1. BOTÓN HAMBURGUESA SIEMPRE ACCESIBLE + LOGO LIVELUXURY -->
       <div class="flex items-center gap-2.5 shrink-0">
@@ -478,15 +478,16 @@
               <p id="header-user-menu-name" class="font-semibold text-[#F8F6FC] truncate">Usuario</p>
               <p id="header-user-menu-role" class="text-[10px] text-[#A1A1B5] uppercase tracking-wider">VIEWER</p>
             </div>
-            <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); switchView('wallet')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Mi perfil</button>
-            <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); switchView('wallet')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Editar perfil</button>
-            <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); switchView('wallet')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Mi cuenta</button>
+            <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); switchView('profile')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Mi perfil</button>
+            <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); switchView('profile')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Editar perfil</button>
+            <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); switchView('settings')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Mi cuenta</button>
             <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); switchView('wallet')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Billetera</button>
             <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); switchView('favorites')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Favoritos</button>
-            <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); switchView('wallet')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Historial</button>
-            <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); switchView('wallet')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Preferencias</button>
-            <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); openLegalModal('privacy')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Privacidad y seguridad</button>
-            <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); openLegalModal('help')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Centro de ayuda</button>
+            <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); switchView('collection')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Mi colección</button>
+            <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); switchView('history')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Historial</button>
+            <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); switchView('settings')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Preferencias</button>
+            <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); switchView('settings')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Privacidad y seguridad</button>
+            <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); switchView('help')" class="w-full text-left px-3.5 py-2 hover:bg-[#1C1B29] transition cursor-pointer">Centro de ayuda</button>
             <div class="my-1 border-t border-[#27273A]"></div>
             <button role="menuitem" type="button" onclick="closeHeaderUserMenu(); logoutAuthSession()" class="w-full text-left px-3.5 py-2 text-rose-400 hover:bg-[#1C1B29] transition font-semibold cursor-pointer">Cerrar sesión</button>
           </div>
@@ -30921,7 +30922,7 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
     </section>
 
     <!-- FASE 115: GLOBAL ADMINISTRATIVE COMMAND CENTER & FEATURE FLAGS 96.0 -->
-    <section id="view-global-admin" class="hidden min-h-screen text-slate-100 p-4 sm:p-6 md:p-8 overflow-x-hidden" style="background: var(--ds-bg-graphite, #0b0d13);">
+    <section id="view-global-admin" class="view-panel hidden min-h-screen text-slate-100 p-4 sm:p-6 md:p-8 overflow-x-hidden" style="background: var(--ds-bg-graphite, #0b0d13);">
       <div class="max-w-7xl mx-auto space-y-6">
         <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 rounded-2xl p-5 border" style="background: var(--ds-surface-elevated, #131722); border-color: var(--ds-border-subtle);">
           <div>
@@ -31084,7 +31085,7 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
     </section>
 
     <!-- FASE 117: AI ENTERPRISE SUPPORT, INTELLIGENT HELPDESK & INCIDENT RESOLUTION 98.0 -->
-    <section id="view-support-center" class="hidden min-h-screen text-slate-100 p-4 sm:p-6 md:p-8 overflow-x-hidden" style="background: var(--ds-bg-graphite, #0b0d13);">
+    <section id="view-support-center" class="view-panel hidden min-h-screen text-slate-100 p-4 sm:p-6 md:p-8 overflow-x-hidden" style="background: var(--ds-bg-graphite, #0b0d13);">
       <div class="max-w-7xl mx-auto space-y-6">
         <div class="rounded-2xl border border-violet-500/30 bg-gradient-to-r from-[#121626] via-[#181c34] to-[#121626] p-5 sm:p-6 shadow-2xl">
           <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
@@ -32026,6 +32027,39 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
     </div>
 
     <!-- VISTAS DE AUDITORÍA CORRECTIVA: FAVORITOS, COLECCIÓN, HISTORIAL, CONFIGURACIÓN, AYUDA Y 404 -->
+    <!-- PANEL PERSONAL DEL USUARIO: MI PERFIL, EDICIÓN Y ACCESOS -->
+    <section id="view-profile" class="view-panel hidden space-y-6">
+      <div class="bg-[#14141F] border border-[#27273A] rounded-2xl p-6 md:p-8 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl font-bold text-[#F8F6FC]">Mi perfil</h1>
+            <p class="text-xs text-[#A1A1B5]">Gestiona tu nombre público, fotografía, favoritos, historial, billetera y privacidad.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs">
+            <button type="button" onclick="switchView('favorites')" class="px-3 py-1.5 rounded-xl bg-[#1C1B29] hover:bg-[#27273A] text-[#F8F6FC] cursor-pointer">Favoritos</button>
+            <button type="button" onclick="switchView('history')" class="px-3 py-1.5 rounded-xl bg-[#1C1B29] hover:bg-[#27273A] text-[#F8F6FC] cursor-pointer">Historial</button>
+            <button type="button" onclick="switchView('wallet')" class="px-3 py-1.5 rounded-xl bg-[#1C1B29] hover:bg-[#27273A] text-[#D4AF37] cursor-pointer">Billetera sandbox</button>
+            <button type="button" onclick="switchView('settings')" class="px-3 py-1.5 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-semibold cursor-pointer">Preferencias y seguridad</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <label class="block space-y-1 text-[#A1A1B5]">
+            <span>Nombre público</span>
+            <input id="personal-profile-displayname" type="text" maxlength="48" placeholder="Tu nombre visible" class="w-full bg-[#0B0B10] border border-[#27273A] rounded-xl px-3 py-2 text-[#F8F6FC]" />
+          </label>
+          <label class="block space-y-1 text-[#A1A1B5]">
+            <span>Correo de cuenta (solo lectura)</span>
+            <input id="personal-profile-email" type="email" disabled class="w-full bg-[#0B0B10]/60 border border-[#27273A] rounded-xl px-3 py-2 text-[#A1A1B5] cursor-not-allowed" />
+          </label>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#27273A]">
+          <span class="text-[11px] text-[#A1A1B5]">Cada cuenta accede exclusivamente a su propia información privada.</span>
+          <button type="button" onclick="savePersonalProfileUI()" class="px-4 py-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-bold cursor-pointer">Guardar cambios</button>
+        </div>
+        <p id="personal-profile-feedback" class="hidden text-xs text-emerald-300 font-semibold"></p>
+      </div>
+    </section>
+
     <section id="view-favorites" class="view-panel hidden space-y-6">
       <div class="bg-[#14141F] border border-[#27273A] rounded-2xl p-6 md:p-8 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -32594,20 +32628,30 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
         : '🔓 Privacidad desactivada: Tu nivel VIP se mostrará normalmente en el chat de la sala.');
     }
 
-    const PUBLIC_SAFE_VIEWS = new Set(['landing', 'legal', 'help', 'favorites']);
-    const AGE_GATED_PUBLIC_VIEWS = new Set(['discover', 'room', 'wallet', 'cb-discover', 'cb-tags', 'cb-privates', 'cb-following']);
+    const PUBLIC_SAFE_VIEWS = new Set(['landing', 'legal', 'help', 'not-found']);
+    const PERSONAL_AUTH_VIEWS = new Set(['profile', 'favorites', 'collection', 'history', 'settings', 'wallet']);
+    const AGE_GATED_PUBLIC_VIEWS = new Set(['discover', 'room', 'cb-discover', 'cb-tags', 'cb-privates', 'cb-following']);
     const MODEL_ALLOWED_VIEWS = new Set(['studio', 'creator-workspace', 'creator-social', 'creator-broadcast-125']);
     const STUDIO_ALLOWED_VIEWS = new Set(['agency', 'agency-talent']);
     const MODERATOR_ALLOWED_VIEWS = new Set(['moderation', 'trust-safety', 'trust-safety-ops']);
     const MONITOR_ALLOWED_VIEWS = new Set(['monitor', 'noc', 'ops-observability', 'performance-optimization', 'live-operations', 'streaming-network', 'health']);
+    const SUPPORT_ALLOWED_VIEWS = new Set(['support-center', 'help']);
+
+    function getActiveAuthUser() {
+      return window.__currentAuthUser || window.__authSession || null;
+    }
 
     function isViewAuthorizedForCurrentSession(viewName) {
       if (PUBLIC_SAFE_VIEWS.has(viewName)) return { ok: true };
       const ageOk = (() => { try { return localStorage.getItem('liveluxury_age_verified') === 'true'; } catch (e) { return false; } })();
-      const user = window.__currentAuthUser || null;
+      const user = getActiveAuthUser();
       const role = String(user?.role || '').toUpperCase();
       const isAdmin = role === 'ADMIN' || role === 'SUPER_ADMIN' || role === 'SUPERADMIN';
 
+      if (PERSONAL_AUTH_VIEWS.has(viewName)) {
+        if (!user) return { ok: false, fallback: 'landing', reason: 'AUTH_REQUIRED' };
+        return { ok: true };
+      }
       if (AGE_GATED_PUBLIC_VIEWS.has(viewName)) {
         if (!ageOk && !isAdmin) return { ok: false, fallback: 'landing', reason: 'AGE_GATE_REQUIRED' };
         return { ok: true };
@@ -32615,23 +32659,24 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
       if (!user) return { ok: false, fallback: 'landing', reason: 'AUTH_REQUIRED' };
       if (isAdmin) return { ok: true };
       if (MODEL_ALLOWED_VIEWS.has(viewName) && role === 'MODEL') return { ok: true };
-      if (STUDIO_ALLOWED_VIEWS.has(viewName) && role === 'STUDIO') return { ok: true };
+      if (STUDIO_ALLOWED_VIEWS.has(viewName) && (role === 'STUDIO' || role === 'AGENCY')) return { ok: true };
       if (MODERATOR_ALLOWED_VIEWS.has(viewName) && role === 'MODERATOR') return { ok: true };
       if (MONITOR_ALLOWED_VIEWS.has(viewName) && role === 'MONITOR') return { ok: true };
+      if (SUPPORT_ALLOWED_VIEWS.has(viewName) && role === 'SUPPORT') return { ok: true };
       return { ok: false, fallback: ageOk ? 'discover' : 'landing', reason: 'FORBIDDEN_ROLE' };
     }
 
     // 4. Cambiador de Vistas Internas con Separación de Áreas, RBAC, rutas privadas y 404
-    const PRIVATE_USER_VIEWS = new Set(['favorites', 'collection', 'history', 'settings', 'wallet', 'profile']);
+    const PRIVATE_USER_VIEWS = PERSONAL_AUTH_VIEWS;
     function switchView(viewName, skipHistory) {
+      // Las rutas privadas solicitan inicio de sesión si no existe sesión autenticada
+      if (PRIVATE_USER_VIEWS.has(viewName) && !getActiveAuthUser()) {
+        if (typeof openAuthModal === 'function') openAuthModal('login');
+        return;
+      }
       const authCheck = isViewAuthorizedForCurrentSession(viewName);
       if (!authCheck.ok) {
         viewName = authCheck.fallback;
-      }
-      // Las rutas privadas solicitan inicio de sesión si no existe sesión autenticada
-      if (PRIVATE_USER_VIEWS.has(viewName) && !(window.__authSession && window.__authSession.email)) {
-        if (typeof openAuthModal === 'function') openAuthModal('login');
-        return;
       }
       document.querySelectorAll('.view-panel').forEach(p => p.classList.add('hidden'));
       let targetView = document.getElementById('view-' + viewName);
@@ -53222,6 +53267,20 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
         const badge = p.role === 'MODEL' ? '👑 Creadora' : '🛡️ Mod';
         return `<div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#0B0B10] border border-[#27273A] text-[11px]"><span class="text-[#F8F6FC] font-medium truncate">${p.name}</span><span class="text-[10px] text-[#A78BFA] shrink-0">${badge}</span></div>`;
       }).join('') || '<p class="text-[11px] text-[#A1A1B5] text-center py-4">Sin coincidencias.</p>';
+    }
+
+    function savePersonalProfileUI() {
+      const nameInput = document.getElementById('personal-profile-displayname');
+      const fb = document.getElementById('personal-profile-feedback');
+      const clean = (nameInput?.value || '').trim().slice(0, 48);
+      if (clean && window.__currentAuthUser) {
+        window.__currentAuthUser.displayName = clean;
+        try { localStorage.setItem('ll_profile_display_name', clean); } catch {}
+      }
+      if (fb) {
+        fb.textContent = 'Perfil local actualizado correctamente.';
+        fb.classList.remove('hidden');
+      }
     }
 
     // Soporte de pegado (Ctrl+V) de imágenes en el compositor de chat
