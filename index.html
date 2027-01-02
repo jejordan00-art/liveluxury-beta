@@ -2108,156 +2108,173 @@
 
       </div>
 
-      <!-- SECCIÓN INGENIERÍA INVERSA MULTI-PLATAFORMA: CHATURBATE, STRIPCHAT, CAMSODA, BONGACAMS & XLOVECAM -->
-      <div class="mt-6 bg-[#191328] border border-[#2b2146] rounded-2xl p-4 md:p-6 shadow-xl space-y-5">
-        
-        <!-- Pestañas de Perfil Multi-Plataforma -->
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#2b2146] pb-3">
-          <div class="flex flex-wrap gap-1.5 text-xs">
-            <button onclick="switchRoomProfileTab('bio')" id="room-ptab-bio" class="room-profile-tab px-3 py-2 rounded-xl font-bold gradient-luxury text-white shadow-sm transition">
-              📜 Bio & Citas VIP
+      <!-- PERFIL PÚBLICO DE LA CREADORA — LIVELUXURY ORIGINAL (5 PESTAÑAS) -->
+      <section id="creator-public-profile" aria-label="Perfil público de la creadora" class="mt-6 bg-[#14141F] border border-[#27273A] rounded-2xl p-4 md:p-6 shadow-2xl space-y-5">
+
+        <!-- Navegación principal simplificada: 5 pestañas + acciones unificadas -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-[#27273A] pb-3">
+          <div role="tablist" aria-label="Secciones del perfil" class="flex flex-wrap items-center gap-1.5 text-xs">
+            <button type="button" role="tab" aria-selected="true" onclick="switchRoomProfileTab('bio')" id="room-ptab-bio" class="room-profile-tab px-3.5 py-2 rounded-xl font-bold bg-[#8B5CF6] text-white shadow-sm transition cursor-pointer">
+              Información
             </button>
-            <button onclick="switchRoomProfileTab('media')" id="room-ptab-media" class="room-profile-tab px-3 py-2 rounded-xl font-medium text-zinc-400 hover:text-white hover:bg-[#211A35] transition flex items-center gap-1">
-              🔒 Fotos y Videos PPV
+            <button type="button" role="tab" aria-selected="false" onclick="switchRoomProfileTab('media')" id="room-ptab-media" class="room-profile-tab px-3.5 py-2 rounded-xl font-medium text-[#A1A1B5] hover:text-white hover:bg-[#1C1B29] transition cursor-pointer">
+              Galería
             </button>
-            <button onclick="switchRoomProfileTab('wheel')" id="room-ptab-wheel" class="room-profile-tab px-3 py-2 rounded-xl font-medium text-zinc-400 hover:text-white hover:bg-[#211A35] transition flex items-center gap-1">
-              🎡 Ruleta & 🎲 Dados <span class="w-2 h-2 rounded-full bg-[#EC4899] animate-ping"></span>
+            <button type="button" role="tab" aria-selected="false" onclick="switchRoomProfileTab('fanclub')" id="room-ptab-fanclub" class="room-profile-tab px-3.5 py-2 rounded-xl font-medium text-[#A1A1B5] hover:text-white hover:bg-[#1C1B29] transition cursor-pointer">
+              Comunidad
             </button>
-            <button onclick="switchRoomProfileTab('lovense')" id="room-ptab-lovense" class="room-profile-tab px-3 py-2 rounded-xl font-medium text-zinc-400 hover:text-white hover:bg-[#211A35] transition flex items-center gap-1">
-              💗 Lovense & ⚔️ Caballeros
+            <button type="button" role="tab" aria-selected="false" onclick="switchRoomProfileTab('agenda')" id="room-ptab-agenda" class="room-profile-tab px-3.5 py-2 rounded-xl font-medium text-[#A1A1B5] hover:text-white hover:bg-[#1C1B29] transition cursor-pointer">
+              Agenda
             </button>
-            <button onclick="switchRoomProfileTab('fanclub')" id="room-ptab-fanclub" class="room-profile-tab px-3 py-2 rounded-xl font-medium text-zinc-400 hover:text-white hover:bg-[#211A35] transition flex items-center gap-1">
-              💎 Club VIP & 🏆 Torneo
-            </button>
-            <button onclick="switchRoomProfileTab('similar')" id="room-ptab-similar" class="room-profile-tab px-3 py-2 rounded-xl font-medium text-zinc-400 hover:text-white hover:bg-[#211A35] transition">
-              🔥 Más salas como esta
-            </button>
-            <button onclick="switchRoomProfileTab('share')" id="room-ptab-share" class="room-profile-tab px-3 py-2 rounded-xl font-medium text-zinc-400 hover:text-white hover:bg-[#211A35] transition">
-              🔗 Compartir
-            </button>
-            <button onclick="switchRoomProfileTab('store')" id="room-ptab-store" class="room-profile-tab px-3 py-2 rounded-xl font-bold text-emerald-400 hover:text-white hover:bg-[#211A35] transition flex items-center gap-1">
-              🛍️ Tienda & Regalos (Fase 11)
-            </button>
-            <button onclick="switchRoomProfileTab('tiers')" id="room-ptab-tiers" class="room-profile-tab px-3 py-2 rounded-xl font-bold text-purple-300 hover:text-white hover:bg-[#211A35] transition flex items-center gap-1">
-              👑 Membresías VIP/Elite
+            <button type="button" role="tab" aria-selected="false" onclick="toggleCreatorMoreMenu()" id="room-ptab-more" class="room-profile-tab px-3.5 py-2 rounded-xl font-medium text-[#A1A1B5] hover:text-white hover:bg-[#1C1B29] transition cursor-pointer" aria-expanded="false" aria-controls="creator-more-tabs-menu">
+              Más ▾
             </button>
           </div>
 
           <div class="flex flex-wrap items-center gap-1.5">
-            <button onclick="rateModelRoom('up')" class="px-2.5 py-1.5 rounded-xl bg-[#211A35] hover:bg-[#2e234a] border border-[#342752] text-xs font-bold text-emerald-400 transition" title="Valoración positiva estilo Chaturbate">
-              👍 <span id="room-likes-pct">99%</span>
+            <button id="btn-follow-model" type="button" onclick="toggleFollowCreatorPersistent('valentina_cams', this)" aria-pressed="false" class="px-3.5 py-2 rounded-xl bg-[#1C1B29] hover:bg-[#27273A] border border-[#27273A] text-xs font-bold text-[#F8F6FC] transition flex items-center gap-1.5 cursor-pointer">
+              ♡ Seguir
             </button>
-            <button onclick="rateModelRoom('down')" class="px-2 py-1.5 rounded-xl bg-[#211A35] hover:bg-[#2e234a] border border-[#342752] text-xs text-zinc-400 hover:text-rose-400 transition" title="Valoración negativa">
-              👎
+            <button id="btn-favorite-model" type="button" onclick="toggleFavoriteModelRoomUI()" aria-pressed="false" class="px-3 py-2 rounded-xl bg-[#1C1B29] hover:bg-[#27273A] border border-[#27273A] text-xs font-semibold text-[#D4AF37] transition cursor-pointer">
+              ☆ Favoritos
             </button>
-            <button id="btn-follow-model" onclick="toggleFollowModel(this)" class="px-3 py-1.5 rounded-xl bg-[#211A35] hover:bg-[#2e234a] border border-[#342752] text-xs font-bold text-zinc-200 transition flex items-center gap-1 cursor-pointer">
-              <span id="follow-heart-icon">❤️</span> <span id="follow-label">DEJAR DE SEGUIR</span>
+            <button type="button" onclick="openTipConfirmModalUI(50)" class="px-3.5 py-2 rounded-xl bg-[#D4AF37] hover:bg-amber-400 text-[#0B0B10] font-bold text-xs transition cursor-pointer">
+              Apoyar
             </button>
-            <button id="btn-favorite-model" type="button" onclick="toggleFavoriteModelRoomUI()" aria-pressed="false" class="px-3 py-1.5 rounded-xl bg-[#211A35] hover:bg-[#2e234a] border border-[#342752] text-xs font-bold text-amber-300 transition cursor-pointer">
-              ☆ FAVORITA
+            <button type="button" onclick="document.getElementById('chat-box-input')?.focus()" class="px-3 py-2 rounded-xl bg-[#1C1B29] hover:bg-[#27273A] border border-[#27273A] text-xs font-semibold text-[#F8F6FC] transition cursor-pointer">
+              Mensaje
             </button>
-            <button onclick="openSandboxMembershipConfirmUI()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-black text-xs transition shadow flex items-center gap-1 cursor-pointer">
-              💎 MEMBRESÍA VIP (VER CONDICIONES)
+            <button type="button" onclick="rateModelRoom('up')" class="px-2.5 py-2 rounded-xl bg-[#1C1B29] hover:bg-[#27273A] border border-[#27273A] text-xs font-semibold text-emerald-400 transition cursor-pointer" title="Valoración positiva">
+              👍 <span id="room-likes-pct">--</span>
             </button>
           </div>
         </div>
 
-        <!-- FASE 96: ETIQUETAS BUSCABLES DEL PERFIL + PANEL TRANSPARENTE DE CONFIRMACIÓN DE MEMBRESÍA SANDBOX -->
-        <div class="flex flex-wrap items-center justify-between gap-2 bg-[#141024] border border-[#2b2146] rounded-xl p-3 text-xs">
+        <!-- Menú contextual "Más": conserva todas las funcionalidades existentes sin saturar la cabecera -->
+        <div id="creator-more-tabs-menu" class="hidden flex flex-wrap items-center gap-1.5 p-2.5 rounded-xl bg-[#0B0B10] border border-[#27273A] text-xs">
+          <button type="button" onclick="switchRoomProfileTab('wheel'); toggleCreatorMoreMenu(false)" id="room-ptab-wheel" class="room-profile-tab px-3 py-1.5 rounded-lg text-[#A1A1B5] hover:text-white hover:bg-[#1C1B29] transition cursor-pointer">Dinámicas y Ruleta</button>
+          <button type="button" onclick="switchRoomProfileTab('lovense'); toggleCreatorMoreMenu(false)" id="room-ptab-lovense" class="room-profile-tab px-3 py-1.5 rounded-lg text-[#A1A1B5] hover:text-white hover:bg-[#1C1B29] transition cursor-pointer">Dispositivos interactivos</button>
+          <button type="button" onclick="switchRoomProfileTab('store'); toggleCreatorMoreMenu(false)" id="room-ptab-store" class="room-profile-tab px-3 py-1.5 rounded-lg text-[#A1A1B5] hover:text-white hover:bg-[#1C1B29] transition cursor-pointer">Tienda y regalos</button>
+          <button type="button" onclick="switchRoomProfileTab('tiers'); toggleCreatorMoreMenu(false)" id="room-ptab-tiers" class="room-profile-tab px-3 py-1.5 rounded-lg text-[#A1A1B5] hover:text-white hover:bg-[#1C1B29] transition cursor-pointer">Membresías</button>
+          <button type="button" onclick="switchRoomProfileTab('similar'); toggleCreatorMoreMenu(false)" id="room-ptab-similar" class="room-profile-tab px-3 py-1.5 rounded-lg text-[#A1A1B5] hover:text-white hover:bg-[#1C1B29] transition cursor-pointer">Salas similares</button>
+          <button type="button" onclick="switchRoomProfileTab('share'); toggleCreatorMoreMenu(false)" id="room-ptab-share" class="room-profile-tab px-3 py-1.5 rounded-lg text-[#A1A1B5] hover:text-white hover:bg-[#1C1B29] transition cursor-pointer">Compartir</button>
+          <button type="button" onclick="document.getElementById('ll-sticker-studio-modal')?.classList.remove('hidden'); toggleCreatorMoreMenu(false)" class="px-3 py-1.5 rounded-lg text-[#D4AF37] hover:bg-[#1C1B29] font-semibold transition cursor-pointer">Stickers de la creadora</button>
+        </div>
+
+        <!-- Chips compactos de etiquetas -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
           <div class="flex flex-wrap items-center gap-1.5">
-            <span class="text-zinc-400 font-bold text-[11px]">🏷️ Etiquetas verificadas (clic para buscar):</span>
-            <button type="button" onclick="filterByTagSlug('colombia')" class="px-2 py-0.5 rounded-lg bg-[#211A35] hover:bg-[#31264f] text-pink-300 font-mono text-[11px] cursor-pointer">#colombia</button>
-            <button type="button" onclick="filterByTagSlug('1080p')" class="px-2 py-0.5 rounded-lg bg-[#211A35] hover:bg-[#31264f] text-emerald-300 font-mono text-[11px] cursor-pointer">#1080p</button>
-            <button type="button" onclick="filterByTagSlug('lovense')" class="px-2 py-0.5 rounded-lg bg-[#211A35] hover:bg-[#31264f] text-purple-300 font-mono text-[11px] cursor-pointer">#lovense</button>
-            <button type="button" onclick="switchMainTab('etiquetas')" class="px-2 py-0.5 rounded-lg bg-[#211A35] hover:bg-[#31264f] text-cyan-300 text-[11px] cursor-pointer">🔍 Ir a Búsqueda</button>
+            <button type="button" onclick="filterByTagSlug('colombia')" class="px-2.5 py-1 rounded-full bg-[#1C1B29] hover:bg-[#27273A] border border-[#27273A] text-[#A78BFA] text-[11px] font-medium cursor-pointer">#colombia</button>
+            <button type="button" onclick="filterByTagSlug('1080p')" class="px-2.5 py-1 rounded-full bg-[#1C1B29] hover:bg-[#27273A] border border-[#27273A] text-[#D4AF37] text-[11px] font-medium cursor-pointer">#1080p</button>
+            <button type="button" onclick="filterByTagSlug('lovense')" class="px-2.5 py-1 rounded-full bg-[#1C1B29] hover:bg-[#27273A] border border-[#27273A] text-[#F472B6] text-[11px] font-medium cursor-pointer">#interactivo</button>
+            <button type="button" onclick="switchMainTab('etiquetas')" class="px-2.5 py-1 rounded-full bg-transparent hover:bg-[#1C1B29] border border-[#27273A] text-[#A1A1B5] hover:text-white text-[11px] cursor-pointer">Explorar etiquetas</button>
           </div>
-          <span class="text-[10px] text-zinc-400">Datos privados de la modelo protegidos (0 PII civil expuesta)</span>
+          <span class="text-[10px] text-[#A1A1B5]">Privacidad protegida · sin datos personales expuestos</span>
         </div>
 
-        <div id="vip-membership-confirm-box" class="hidden p-4 rounded-2xl bg-[#11221c] border border-emerald-500/40 space-y-2.5 text-xs">
+        <!-- Panel transparente de confirmación de membresía sandbox -->
+        <div id="vip-membership-confirm-box" class="hidden p-4 rounded-2xl bg-[#0B0B10] border border-[#8B5CF6]/40 space-y-2.5 text-xs">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <strong class="text-emerald-300 text-sm">👑 Información Verificada — Membresía Club de Fans VIP (Sandbox)</strong>
-            <span class="px-2 py-0.5 rounded bg-black/40 text-amber-300 font-mono text-[10px]">150 TEST / 30 días • $0 USD Real</span>
+            <strong class="text-[#F8F6FC] text-sm">Membresía VIP (Entorno de pruebas)</strong>
+            <span class="px-2 py-0.5 rounded-full bg-[#1C1B29] text-[#D4AF37] font-mono text-[10px]">150 TEST / 30 días · $0 USD real</span>
           </div>
-          <p class="text-zinc-200 text-[11px]">
-            Beneficios incluidos: insignia VIP en sala y acceso a publicaciones aprobadas. Renovación mensual únicamente en créditos TEST de laboratorio y cancelación libre en cualquier momento (no confiere inmunidad ante moderación).
+          <p class="text-[#A1A1B5] text-[11px]">
+            Incluye insignia en sala y acceso a publicaciones aprobadas. Renovación únicamente con créditos de prueba y cancelación libre en cualquier momento.
           </p>
-          <label class="flex items-center gap-2 text-[11px] text-zinc-200 cursor-pointer">
-            <input id="vip-sandbox-confirm-check" type="checkbox" class="accent-emerald-500" />
-            <span>Confirmo haber revisado precio, periodicidad y condiciones (sin cobros de dinero real).</span>
+          <label class="flex items-center gap-2 text-[11px] text-[#F8F6FC] cursor-pointer">
+            <input id="vip-sandbox-confirm-check" type="checkbox" class="accent-[#8B5CF6]" />
+            <span>Confirmo haber revisado las condiciones (sin cobros de dinero real).</span>
           </label>
           <div class="flex gap-2 pt-1">
-            <button type="button" onclick="confirmSandboxMembershipTwoStepUI()" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold cursor-pointer">✓ Confirmar Membresía Sandbox</button>
-            <button type="button" onclick="openSandboxMembershipConfirmUI()" class="px-3 py-1.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-semibold cursor-pointer">Cancelar</button>
+            <button type="button" onclick="confirmSandboxMembershipTwoStepUI()" class="px-3.5 py-1.5 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-bold cursor-pointer">Confirmar membresía</button>
+            <button type="button" onclick="openSandboxMembershipConfirmUI()" class="px-3 py-1.5 rounded-xl bg-[#1C1B29] hover:bg-[#27273A] text-[#A1A1B5] font-semibold cursor-pointer">Cancelar</button>
           </div>
         </div>
 
-        <!-- 1. SUB-PANEL: BIOGRAFÍA & AGENDA DE CITAS PRIVADAS VIP (CHATURBATE + XLOVECAM) -->
-        <div id="room-ppanel-bio" class="room-profile-panel space-y-5">
-          <!-- Banner gráfico de la creadora (estilo aphroditesweet) -->
-          <div class="relative rounded-2xl overflow-hidden border border-[#342752] bg-gradient-to-r from-[#211A35] via-[#3a1d5c] to-[#191328] p-6 md:p-8 text-center shadow-xl">
-            <span class="text-[11px] uppercase tracking-widest text-[#EC4899] font-black block mb-1">Official LiveLuxury Model Profile • Medellín Colombia</span>
-            <h2 class="text-xl md:text-3xl font-black text-white tracking-wide">LET YOUR GODDESS DAZZLE YOU WITH HER GRACE</h2>
-            <p class="text-xs text-purple-200 mt-2 max-w-xl mx-auto">
-              Transmisión exclusiva WebRTC de ultra baja latencia con respuesta háptica interactiva Lovense Lush 3.
-            </p>
+        <!-- 1. PESTAÑA: INFORMACIÓN (Portada personalizable, biografía, idiomas, publicaciones y stickers) -->
+        <div id="room-ppanel-bio" role="tabpanel" aria-labelledby="room-ptab-bio" class="room-profile-panel space-y-5">
+          <!-- Portada personalizable -->
+          <div id="creator-cover-banner" class="relative rounded-2xl overflow-hidden border border-[#27273A] bg-gradient-to-r from-[#0B0B10] via-[#211A35] to-[#14141F] p-5 md:p-7 shadow-xl">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <img src="/assets/figma-room/avatar-valentina.png" alt="Valentina Restrepo" class="w-16 h-16 md:w-20 md:h-20 rounded-2xl object-cover border-2 border-[#8B5CF6]/70 shadow-lg shrink-0" />
+                <div class="space-y-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h2 class="text-lg md:text-2xl font-extrabold text-[#F8F6FC]">Valentina Restrepo</h2>
+                    <span class="px-2 py-0.5 rounded-full bg-[#1C1B29] border border-[#27273A] text-[10px] font-semibold text-[#D4AF37]">Perfil demo</span>
+                  </div>
+                  <p class="text-xs text-[#A1A1B5]">@valentina_cams · Medellín, Colombia</p>
+                  <p class="text-[11px] text-[#A78BFA]">Disponibilidad: gestionada en tiempo real por la creadora</p>
+                </div>
+              </div>
+              <button type="button" onclick="openSandboxMembershipConfirmUI()" class="self-start sm:self-center px-4 py-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-bold transition cursor-pointer shrink-0">
+                Unirme al Club VIP
+              </button>
+            </div>
           </div>
 
-          <!-- Ficha Técnica Estructurada + Reserva de Citas VIP (XloveCam) -->
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
-            <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-2">
-              <span class="text-zinc-400 font-bold uppercase tracking-wider text-[10px] block">Identidad & Audiencia (Chaturbate Bio)</span>
-              <p><strong class="text-white">Nombre artístico:</strong> Valentina Restrepo (@valentina_cams)</p>
-              <p><strong class="text-white">Seguidores:</strong> 12,450 fieles en Colombia</p>
-              <p><strong class="text-white">Edad verificada:</strong> 24 años (18+ USC 2257)</p>
-              <p><strong class="text-white">Ubicación:</strong> Medellín, Antioquia, Colombia 🇨🇴</p>
-              <p><strong class="text-white">Idiomas:</strong> Español (Nativo), English (Fluido)</p>
-              <p><strong class="text-white">Tipo de cuerpo:</strong> Curvy Sensual y Tonificada</p>
-            </div>
-
-            <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-2.5">
-              <div class="flex justify-between items-center">
-                <span class="text-amber-300 font-bold uppercase tracking-wider text-[10px] block">📅 Agenda de Cita Privada VIP (XloveCam)</span>
-                <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[9px] font-bold">Garantía Escrow</span>
-              </div>
-              <p class="text-[11px] text-zinc-400">Reserva un show 1-a-1 exclusivo en el horario de Valentina con fichas bloqueadas en custodia segura.</p>
-              <div class="grid grid-cols-2 gap-2">
-                <select id="apt-time-select" aria-label="Seleccionar horario de cita privada" class="bg-[#101018] border border-[#342752] rounded-lg px-2 py-1.5 text-white text-[11px]">
-                  <option value="Hoy 23:00 COT">Hoy 23:00 COT</option>
-                  <option value="Mañana 21:00 COT">Mañana 21:00 COT</option>
-                  <option value="Viernes 22:30 COT">Viernes 22:30 COT</option>
-                </select>
-                <select id="apt-duration-select" aria-label="Seleccionar duración de cita privada" class="bg-[#101018] border border-[#342752] rounded-lg px-2 py-1.5 text-amber-300 font-bold text-[11px]">
-                  <option value="10|300">10 min (300 TEST)</option>
-                  <option value="15|450">15 min (450 TEST)</option>
-                  <option value="30|900">30 min (900 TEST)</option>
-                </select>
-              </div>
-              <button onclick="bookXloveAppointment()" class="w-full py-2 rounded-xl gradient-luxury hover:opacity-90 text-white font-black text-xs transition shadow">
-                📅 Confirmar Reserva con Escrow
-              </button>
-              <div id="apt-confirmed-badge" class="hidden p-2 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[11px] font-bold text-center">
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="md:col-span-2 p-4 rounded-xl bg-[#0B0B10] border border-[#27273A] space-y-2.5">
+              <h3 class="text-[11px] font-bold uppercase tracking-wider text-[#A78BFA]">Biografía</h3>
+              <p class="text-[#F8F6FC] leading-relaxed">
+                Espacio creativo y transmisiones en vivo de alta definición. Perfil de demostración para pruebas de interfaz y permisos; sin datos personales privados expuestos.
+              </p>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 border-t border-[#27273A] text-[11px]">
+                <div><span class="text-[#A1A1B5] block">Idiomas</span><strong class="text-[#F8F6FC]">Español, English</strong></div>
+                <div><span class="text-[#A1A1B5] block">Seguidores</span><strong class="text-[#F8F6FC]">Dato demo</strong></div>
+                <div><span class="text-[#A1A1B5] block">Verificación</span><strong class="text-[#A1A1B5]">Pendiente KYC real</strong></div>
               </div>
             </div>
 
-            <div class="p-4 rounded-xl bg-[#211A35] border border-[#342752] space-y-2">
-              <span class="text-zinc-400 font-bold uppercase tracking-wider text-[10px] block">Mini-Galería en Bio</span>
-              <div class="grid grid-cols-3 gap-2 pt-1">
-                <div class="aspect-square rounded-lg overflow-hidden border border-white/10 bg-purple-950/40 relative group cursor-pointer" onclick="switchRoomProfileTab('media')">
-                  <div class="absolute inset-0 flex items-center justify-center text-xs font-bold text-white bg-black/60 opacity-0 group-hover:opacity-100 transition">Ver</div>
-                  <span class="text-[9px] text-zinc-300 absolute bottom-1 left-1 font-bold">Valeria</span>
-                </div>
-                <div class="aspect-square rounded-lg overflow-hidden border border-white/10 bg-purple-950/40 relative group cursor-pointer" onclick="switchRoomProfileTab('media')">
-                  <div class="absolute inset-0 flex items-center justify-center text-xs font-bold text-white bg-black/60 opacity-0 group-hover:opacity-100 transition">Ver</div>
-                  <span class="text-[9px] text-zinc-300 absolute bottom-1 left-1 font-bold">Enfermera</span>
-                </div>
-                <div class="aspect-square rounded-lg overflow-hidden border border-white/10 bg-purple-950/40 relative group cursor-pointer" onclick="switchRoomProfileTab('media')">
-                  <div class="absolute inset-0 flex items-center justify-center text-xs font-bold text-white bg-black/60 opacity-0 group-hover:opacity-100 transition">Ver</div>
-                  <span class="text-[9px] text-zinc-300 absolute bottom-1 left-1 font-bold">Tu Vale...</span>
-                </div>
+            <div class="p-4 rounded-xl bg-[#0B0B10] border border-[#27273A] space-y-2.5">
+              <div class="flex items-center justify-between">
+                <h3 class="text-[11px] font-bold uppercase tracking-wider text-[#D4AF37]">Stickers propios</h3>
+                <button type="button" onclick="document.getElementById('ll-sticker-studio-modal')?.classList.remove('hidden')" class="text-[10px] text-[#A78BFA] hover:text-white cursor-pointer">Gestionar</button>
               </div>
-              <p class="text-[10px] text-zinc-400 italic">Haz clic en cualquier foto para abrir la galería PPV.</p>
+              <div class="flex flex-wrap gap-2">
+                <span class="ll-sticker-frame text-sm" title="Exclusivo de la creadora">👑</span>
+                <span class="ll-sticker-frame text-sm" title="Exclusivo de la creadora">💎</span>
+                <span class="ll-sticker-frame text-sm" title="Exclusivo de la creadora">✨</span>
+              </div>
+              <p class="text-[10px] text-[#A1A1B5]">Los stickers exclusivos pertenecen a la creadora y no se reutilizan sin su permiso.</p>
             </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-[#0B0B10] border border-[#27273A] space-y-2">
+            <div class="flex items-center justify-between">
+              <h3 class="text-[11px] font-bold uppercase tracking-wider text-[#A1A1B5]">Publicaciones recientes</h3>
+              <button type="button" onclick="switchRoomProfileTab('media')" class="text-[11px] text-[#A78BFA] hover:text-white cursor-pointer">Ver galería completa →</button>
+            </div>
+            <p class="text-xs text-[#A1A1B5] py-3 text-center border border-dashed border-[#27273A] rounded-lg">
+              Aún no hay publicaciones verificadas cargadas en este entorno de pruebas.
+            </p>
+          </div>
+        </div>
+
+        <!-- 4. PESTAÑA SEPARADA: AGENDA DE HORARIOS DISPONIBLES -->
+        <div id="room-ppanel-agenda" role="tabpanel" aria-labelledby="room-ptab-agenda" class="room-profile-panel hidden space-y-4">
+          <div class="p-5 rounded-xl bg-[#0B0B10] border border-[#27273A] space-y-3 text-xs">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-[#F8F6FC]">Agenda y reservas privadas</h3>
+                <p class="text-[11px] text-[#A1A1B5]">Horarios sujetos a confirmación real de la creadora (simulación en créditos TEST).</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-[#1C1B29] text-[#D4AF37] text-[10px] font-semibold">Custodia sandbox</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-w-lg">
+              <select id="apt-time-select" aria-label="Seleccionar horario" class="bg-[#14141F] border border-[#27273A] rounded-xl px-3 py-2 text-[#F8F6FC] text-xs">
+                <option value="Sin horarios publicados">Sin horarios publicados aún</option>
+              </select>
+              <select id="apt-duration-select" aria-label="Seleccionar duración" class="bg-[#14141F] border border-[#27273A] rounded-xl px-3 py-2 text-[#D4AF37] font-semibold text-xs">
+                <option value="10|300">10 min (300 TEST)</option>
+                <option value="15|450">15 min (450 TEST)</option>
+                <option value="30|900">30 min (900 TEST)</option>
+              </select>
+            </div>
+            <button type="button" onclick="bookXloveAppointment()" class="px-4 py-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-bold text-xs transition cursor-pointer">
+              Solicitar reserva sandbox
+            </button>
+            <div id="apt-confirmed-badge" class="hidden p-2.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[11px] font-semibold"></div>
           </div>
         </div>
 
@@ -2869,7 +2886,7 @@
           </div>
         </div>
 
-      </div>
+      </section>
 
     </section>
 
@@ -34021,13 +34038,28 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
     // -------------------------------------------------------------
     let isFanClubActive = false;
 
+    function toggleCreatorMoreMenu(forceOpen) {
+      const menu = document.getElementById('creator-more-tabs-menu');
+      const btn = document.getElementById('room-ptab-more');
+      if (!menu) return;
+      const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : menu.classList.contains('hidden');
+      menu.classList.toggle('hidden', !shouldOpen);
+      if (btn) btn.setAttribute('aria-expanded', String(shouldOpen));
+    }
+
     function switchRoomProfileTab(tab) {
       document.querySelectorAll('.room-profile-tab').forEach(b => {
-        b.className = 'room-profile-tab px-4 py-2 rounded-xl font-medium text-zinc-400 hover:text-white hover:bg-[#211A35] transition';
+        if (b.getAttribute('role') === 'tab') {
+          b.setAttribute('aria-selected', 'false');
+          b.className = 'room-profile-tab px-3.5 py-2 rounded-xl font-medium text-[#A1A1B5] hover:text-white hover:bg-[#1C1B29] transition cursor-pointer';
+        }
       });
       const activeBtn = document.getElementById('room-ptab-' + tab);
       if (activeBtn) {
-        activeBtn.className = 'room-profile-tab px-4 py-2 rounded-xl font-bold gradient-luxury text-white shadow-sm transition';
+        if (activeBtn.getAttribute('role') === 'tab') {
+          activeBtn.setAttribute('aria-selected', 'true');
+          activeBtn.className = 'room-profile-tab px-3.5 py-2 rounded-xl font-bold bg-[#8B5CF6] text-white shadow-sm transition cursor-pointer';
+        }
       }
 
       document.querySelectorAll('.room-profile-panel').forEach(p => {
