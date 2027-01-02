@@ -23,6 +23,11 @@ export interface ChatMediaAttachment {
   kind: 'IMAGE' | 'GIF' | 'STICKER';
   url?: string;
   catalogId?: string;
+  stickerPackId?: string;
+  allowViewerReuse?: boolean;
+  soundUrl?: string;
+  soundLabel?: string;
+  soundDurationMs?: number;
   mimeType: string;
   sizeBytes?: number;
   width?: number;

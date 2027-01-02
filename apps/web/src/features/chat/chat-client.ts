@@ -11,6 +11,7 @@ import type {
 import type { ChatController, HttpHandlerResult } from '../../../../api/src/chat/chat-controller.ts';
 import type { AuthSessionPayload } from '../../../../api/src/auth/types.ts';
 import { escapeHtmlStrict } from '../../../../api/src/chat/media-security.ts';
+import { findGifById, renderAnimatedGifMarkup } from '../../../../api/src/chat/gif-catalog.ts';
 
 export interface ChatClientOptions {
   roomId: string;
@@ -226,9 +227,18 @@ export class ChatClient {
         if (msg.type === 'IMAGE' && msg.media.url && (msg.media.url.startsWith('https://') || msg.media.url.startsWith('/'))) {
           mediaHtml = `<figure class="chat-media-image"><img src="${escapeHtmlStrict(msg.media.url)}" alt="${safeAlt}" loading="lazy" /></figure>`;
         } else if (msg.type === 'GIF') {
-          mediaHtml = `<div class="chat-media-gif" data-catalog-id="${escapeHtmlStrict(msg.media.catalogId || '')}" aria-label="GIF: ${safeAlt}">${safeAlt}</div>`;
+          const entry = msg.media.catalogId ? findGifById(msg.media.catalogId) : undefined;
+          if (entry) {
+            mediaHtml = renderAnimatedGifMarkup(entry, true);
+          } else {
+            mediaHtml = `<span class="ll-gif-card" data-catalog-id="${escapeHtmlStrict(msg.media.catalogId || '')}" role="img" aria-label="GIF: ${safeAlt}"><span class="ll-gif-caption">${safeAlt}</span></span>`;
+          }
         } else if (msg.type === 'STICKER') {
-          mediaHtml = `<div class="chat-media-sticker" data-catalog-id="${escapeHtmlStrict(msg.media.catalogId || '')}" aria-label="Sticker: ${safeAlt}">${safeAlt}</div>`;
+          const soundBtn =
+            msg.media.soundUrl && (msg.media.soundUrl.startsWith('https://') || msg.media.soundUrl.startsWith('/'))
+              ? `<button type="button" class="chat-sound-btn" data-sound-url="${escapeHtmlStrict(msg.media.soundUrl)}" aria-label="Reproducir sonido: ${escapeHtmlStrict(msg.media.soundLabel || 'Sticker')}">🔊</button>`
+              : '';
+          mediaHtml = `<figure class="ll-sticker-frame" data-catalog-id="${escapeHtmlStrict(msg.media.catalogId || '')}" aria-label="Sticker: ${safeAlt}"><span class="ll-sticker-content">${safeAlt}</span>${soundBtn}</figure>`;
         }
       }
 

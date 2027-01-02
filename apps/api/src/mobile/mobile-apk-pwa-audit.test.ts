@@ -49,9 +49,10 @@ test('Android CI, Dockerfile, Capacitor y Manifest cumplen requisitos de release
   assert.equal(html, idx, 'index.html y platform_showcase.html deben coincidir');
   assert.ok(html.includes('id="liveluxury-mobile-section"'));
   assert.ok(html.includes('Descargar aplicación'));
-  assert.ok(html.includes('Instalar en iPhone/iPad'));
-  assert.ok(html.includes('Instalar aplicación web'));
-  assert.ok(html.includes('Continuar en el navegador'));
+  assert.ok(html.includes('id="btn-install-ios"'));
+  assert.ok(html.includes('id="btn-install-pwa"'));
+  assert.ok(html.includes('id="btn-continue-web"'));
+  assert.ok(html.includes('dismissMobileBanner'));
   assert.equal(html.includes('pendiente de compilación JDK 17'), false, 'No debe exponer JDK/Gradle/SDK en UI pública');
 });
 
