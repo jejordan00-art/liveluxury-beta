@@ -1612,3 +1612,8 @@ Pruebas ejecutadas:
 - **Identidad de Favicon, Logotipo y PWA (D333 — rama `feat/cleanup-privacy-legal-rbac`):**
   (1) Diseñado emblema **L + Play** en negro obsidiana (`#09090F`), violeta (`#8B5CF6`) y dorado (`#D4AF37`) en `assets/icons/favicon.svg`, `favicon.ico` multi-resolución (`16×16`, `32×32`, `48×48`) y PNGs (`16×16`, `32×32`, `48×48`, `180×180` iOS, `192×192` y `512×512` Android/PWA);
   (2) Configurados en `<head>` de `platform_showcase.html`/`index.html` (paridad `True`), `manifest.json` (`theme_color`/`background_color: #09090F`), logotipo de cabecera y rutas estáticas seguras `/favicon.ico`, `/favicon.svg` y `/assets/icons/*` en `apps/api/src/main.ts` (`200 OK` verificados).
+
+- **Corrección Menú Lateral Overlay y Auditoría UI/UX (D334 — rama `feat/cleanup-privacy-legal-rbac`):**
+  (1) Convertido `#desktop-left-sidebar` en cajón **overlay cerrado por defecto** (`transform: translateX(-100%)`, `#global-sidebar-backdrop`, sin `margin-left` que desplace `<main>`/`footer`) en escritorio, tablet y celular;
+  (2) Unificado `toggleMobileDrawer()` con `toggleGlobalSidebar()`, añadido botón `✕`, cierre por clic en backdrop, tecla `Escape` y selección de sección (excluyendo `<summary>` de categorías internas), transición `220ms`, `aria-expanded="false"` / `aria-hidden="true"` iniciales y `overflow-x: clip`;
+  (3) Verificados 11 chequeos DOM/CSS (`PASS`), `npm test` (**1891/1891 PASS** en **160** suites), Python AI (**5/5 OK**) y paridad HTML (**`True`**).
