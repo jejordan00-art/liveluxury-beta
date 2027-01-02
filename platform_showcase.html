@@ -263,10 +263,48 @@
       --ds-error: #F27785;
       --ds-border-subtle: rgba(184, 197, 216, 0.18);
     }
+    /* === LiveLuxury Premium Motion System (transform/opacity only) === */
+    @keyframes llViewEnter {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes llMsgEnter {
+      from { opacity: 0; transform: translateY(6px) scale(0.99); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes llSkeletonShimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .view-panel:not(.hidden) {
+      animation: llViewEnter 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .model-card-item {
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 200ms ease, box-shadow 200ms ease;
+    }
+    .model-card-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(139, 92, 246, 0.55);
+      box-shadow: 0 10px 28px -12px rgba(139, 92, 246, 0.45);
+    }
+    .ll-msg-animate {
+      animation: llMsgEnter 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ll-skeleton {
+      background: linear-gradient(90deg, #14141F 25%, #1E1C2E 50%, #14141F 75%);
+      background-size: 200% 100%;
+      animation: llSkeletonShimmer 1.4s ease-in-out infinite;
+    }
+    #ll-chat-popover {
+      transition: opacity 160ms ease, transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
+      }
+      .model-card-item:hover {
+        transform: none;
       }
     }
   </style>
@@ -1982,9 +2020,61 @@
             <span id="chat-mode-hint" class="text-[10px] text-zinc-500 font-mono">Visible para todos</span>
           </div>
 
-          <form onsubmit="postChat(event)" class="pt-2 flex gap-2">
+          <!-- BARRA MULTIMEDIA DE CHAT (Emojis, GIF moderados, Imágenes JPG/PNG/WebP, Stickers) -->
+          <div id="ll-chat-multimedia-wrapper" class="relative pt-2 space-y-2">
+            <div id="ll-chat-reply-bar" class="hidden flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg bg-[#1C1B29] border border-[#8B5CF6]/40 text-[11px] text-[#A1A1B5]">
+              <span id="ll-chat-reply-text" class="truncate"></span>
+              <button type="button" onclick="clearChatReply()" aria-label="Cancelar respuesta" class="text-[#A1A1B5] hover:text-white cursor-pointer">&times;</button>
+            </div>
+            <div id="ll-chat-media-preview" class="hidden flex items-center justify-between gap-2 p-2 rounded-xl bg-[#140f21] border border-[#8B5CF6]/40">
+              <div class="flex items-center gap-2 min-w-0">
+                <img id="ll-chat-preview-img" src="" alt="Vista previa" class="w-12 h-12 rounded-lg object-cover border border-[#27273A]" />
+                <div class="min-w-0 text-[11px]">
+                  <p id="ll-chat-preview-name" class="text-[#F8F6FC] font-semibold truncate"></p>
+                  <p id="ll-chat-preview-meta" class="text-[#A1A1B5]"></p>
+                </div>
+              </div>
+              <button type="button" onclick="cancelChatMediaPreview()" class="px-2 py-1 rounded-lg bg-[#27273A] hover:bg-rose-600/80 text-white text-[10px] font-bold cursor-pointer">Cancelar</button>
+            </div>
+            <div id="ll-chat-upload-progress" class="hidden h-1.5 w-full rounded-full bg-[#1C1B29] overflow-hidden">
+              <div id="ll-chat-upload-progress-bar" class="h-full bg-gradient-to-r from-[#8B5CF6] to-[#EC4899] transition-all duration-150" style="width:0%"></div>
+            </div>
+            <div id="ll-chat-popover" role="dialog" aria-label="Selector multimedia de chat" class="hidden rounded-xl bg-[#14141F] border border-[#27273A] p-2.5 shadow-2xl space-y-2 text-xs">
+              <div class="flex items-center justify-between gap-2 border-b border-[#27273A] pb-1.5">
+                <div class="flex items-center gap-1">
+                  <button type="button" data-ll-mmtab="emoji" onclick="switchChatMediaTab('emoji')" class="px-2 py-1 rounded-lg bg-[#8B5CF6] text-white font-semibold cursor-pointer">Emojis</button>
+                  <button type="button" data-ll-mmtab="gif" onclick="switchChatMediaTab('gif')" class="px-2 py-1 rounded-lg text-[#A1A1B5] hover:text-white cursor-pointer">GIF</button>
+                  <button type="button" data-ll-mmtab="sticker" onclick="switchChatMediaTab('sticker')" class="px-2 py-1 rounded-lg text-[#A1A1B5] hover:text-white cursor-pointer">Stickers</button>
+                </div>
+                <button type="button" onclick="toggleChatMediaPopover(null)" aria-label="Cerrar selector" class="text-[#A1A1B5] hover:text-white px-1.5 cursor-pointer">&times;</button>
+              </div>
+              <input id="ll-mm-search" type="search" oninput="renderChatMediaGrid()" placeholder="Buscar emoji, GIF o sticker..." class="w-full bg-[#0B0B10] border border-[#27273A] rounded-lg px-2.5 py-1.5 text-[11px] text-[#F8F6FC] focus:outline-none focus:border-[#8B5CF6]" />
+              <div id="ll-mm-gif-controls" class="hidden flex items-center justify-between text-[10px] text-[#A1A1B5]">
+                <span>Catálogo autorizado y moderado</span>
+                <label class="flex items-center gap-1 cursor-pointer">
+                  <input id="ll-gif-autoplay" type="checkbox" checked class="accent-[#8B5CF6]" />
+                  <span>Auto-reproducir</span>
+                </label>
+              </div>
+              <div id="ll-mm-grid" class="grid grid-cols-6 sm:grid-cols-8 gap-1.5 max-h-40 overflow-y-auto custom-scrollbar"></div>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="toggleChatMediaPopover('emoji')" aria-label="Insertar emoji" title="Emojis" class="px-2 py-1 rounded-lg bg-[#140f21] hover:bg-[#1C1B29] border border-[#342752] text-xs text-[#F8F6FC] cursor-pointer">😊</button>
+                <button type="button" onclick="toggleChatMediaPopover('gif')" aria-label="Seleccionar GIF" title="GIF moderados" class="px-2 py-1 rounded-lg bg-[#140f21] hover:bg-[#1C1B29] border border-[#342752] text-[10px] font-bold text-[#A78BFA] cursor-pointer">GIF</button>
+                <button type="button" onclick="toggleChatMediaPopover('sticker')" aria-label="Enviar sticker" title="Stickers" class="px-2 py-1 rounded-lg bg-[#140f21] hover:bg-[#1C1B29] border border-[#342752] text-xs text-[#D4AF37] cursor-pointer">✨</button>
+                <label class="px-2 py-1 rounded-lg bg-[#140f21] hover:bg-[#1C1B29] border border-[#342752] text-[10px] font-semibold text-[#A1A1B5] hover:text-white cursor-pointer" title="Adjuntar imagen JPG, PNG o WebP (máx. 5 MB)">
+                  📷 Imagen
+                  <input id="ll-chat-image-input" type="file" accept="image/jpeg,image/png,image/webp" onchange="handleChatImageSelect(event)" class="hidden" />
+                </label>
+              </div>
+              <span class="text-[10px] text-[#A1A1B5] hidden sm:inline">Arrastra una imagen JPG/PNG/WebP</span>
+            </div>
+          </div>
+
+          <form onsubmit="postChat(event)" class="pt-1.5 flex gap-2">
             <input type="text" id="chat-box-input" placeholder="Envía un mensaje a Valentina..." class="flex-1 bg-[#140f21] border border-[#342752] rounded-xl px-3 py-2.5 text-xs text-white focus:outline-none focus:border-[#8B5CF6] transition">
-            <button type="submit" id="btn-chat-submit" class="px-4 py-2.5 gradient-luxury hover:opacity-90 text-white rounded-xl text-xs font-bold transition shadow-md shrink-0">
+            <button type="submit" id="btn-chat-submit" class="px-4 py-2.5 gradient-luxury hover:opacity-90 text-white rounded-xl text-xs font-bold transition shadow-md shrink-0 cursor-pointer">
               Enviar
             </button>
           </form>
@@ -52546,6 +52636,226 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
         fb.classList.remove('hidden');
       }
     }
+  </script>
+
+  <!-- Lightbox de visualización ampliada de imágenes del chat -->
+  <div id="ll-image-lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada de imagen" class="hidden fixed inset-0 z-[95] bg-black/90 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeChatLightbox()">
+    <button type="button" onclick="closeChatLightbox()" aria-label="Cerrar vista ampliada" class="absolute top-4 right-4 px-3 py-1.5 rounded-xl bg-[#1C1B29] hover:bg-[#27273A] text-white text-sm font-bold cursor-pointer">&times;</button>
+    <img id="ll-lightbox-img" src="" alt="Imagen ampliada" class="max-w-full max-h-[85vh] rounded-2xl border border-[#27273A] shadow-2xl object-contain" />
+  </div>
+
+  <script>
+    const LL_CHAT_EMOJIS = [
+      { c: '😀', k: 'feliz sonrisa' }, { c: '😍', k: 'amor corazones' }, { c: '😘', k: 'beso' },
+      { c: '🥰', k: 'enamorado' }, { c: '😉', k: 'guino' }, { c: '😎', k: 'cool' },
+      { c: '🔥', k: 'fuego hot top' }, { c: '💖', k: 'corazon brillante amor' }, { c: '💜', k: 'violeta corazon' },
+      { c: '💎', k: 'diamante vip' }, { c: '👑', k: 'corona reina vip' }, { c: '🎉', k: 'fiesta celebracion' },
+      { c: '🥂', k: 'brindis' }, { c: '👏', k: 'aplausos bravo' }, { c: '✨', k: 'estrellas brillo' },
+      { c: '🌹', k: 'rosa flor' }, { c: '⭐', k: 'estrella' }, { c: '🤩', k: 'wow' },
+      { c: '😊', k: 'tierno' }, { c: '👋', k: 'hola saludo' }, { c: '🙌', k: 'genial' },
+      { c: '💋', k: 'beso labios' }, { c: '🎵', k: 'musica' }, { c: '💬', k: 'chat' },
+    ];
+    const LL_CHAT_GIFS = [
+      { id: 'gif-applause', title: 'Aplausos VIP', glyph: '👏', k: 'aplausos clap bravo' },
+      { id: 'gif-heart-spark', title: 'Corazón Brillante', glyph: '💖', k: 'amor corazon heart' },
+      { id: 'gif-party', title: 'Celebración Live', glyph: '🎉', k: 'fiesta party meta' },
+      { id: 'gif-fire', title: 'Energía en Vivo', glyph: '🔥', k: 'fuego fire top' },
+      { id: 'gif-crown', title: 'Corona Luxury', glyph: '👑', k: 'corona crown vip' },
+      { id: 'gif-wave', title: 'Saludo Especial', glyph: '👋', k: 'hola saludo wave' },
+    ];
+    const LL_CHAT_STICKERS = [
+      { id: 'stk-vip-star', title: 'Estrella VIP', glyph: '⭐', k: 'estrella vip' },
+      { id: 'stk-diamond', title: 'Diamante', glyph: '💎', k: 'diamante luxury' },
+      { id: 'stk-rose', title: 'Rosa Luxury', glyph: '🌹', k: 'rosa flor' },
+      { id: 'stk-champagne', title: 'Brindis', glyph: '🥂', k: 'brindis copa' },
+      { id: 'stk-sparkles', title: 'Destellos', glyph: '✨', k: 'destellos brillo' },
+      { id: 'stk-kiss', title: 'Beso VIP', glyph: '😘', k: 'beso vip' },
+    ];
+    let llChatMediaTab = 'emoji';
+    let llPendingChatImage = null;
+    let llChatReplyId = null;
+
+    function getRecentEmojis() {
+      try { return JSON.parse(localStorage.getItem('ll_recent_emojis') || '[]'); } catch { return []; }
+    }
+    function recordRecentEmoji(emoji) {
+      try {
+        const next = [emoji, ...getRecentEmojis().filter((e) => e !== emoji)].slice(0, 8);
+        localStorage.setItem('ll_recent_emojis', JSON.stringify(next));
+      } catch {}
+    }
+
+    function toggleChatMediaPopover(tab) {
+      const pop = document.getElementById('ll-chat-popover');
+      if (!pop) return;
+      if (!tab || (!pop.classList.contains('hidden') && llChatMediaTab === tab)) {
+        pop.classList.add('hidden');
+        return;
+      }
+      pop.classList.remove('hidden');
+      switchChatMediaTab(tab);
+    }
+
+    function switchChatMediaTab(tab) {
+      llChatMediaTab = tab;
+      document.querySelectorAll('[data-ll-mmtab]').forEach((btn) => {
+        const active = btn.getAttribute('data-ll-mmtab') === tab;
+        btn.className = active
+          ? 'px-2 py-1 rounded-lg bg-[#8B5CF6] text-white font-semibold cursor-pointer'
+          : 'px-2 py-1 rounded-lg text-[#A1A1B5] hover:text-white cursor-pointer';
+      });
+      const gifCtl = document.getElementById('ll-mm-gif-controls');
+      if (gifCtl) gifCtl.classList.toggle('hidden', tab !== 'gif');
+      renderChatMediaGrid();
+    }
+
+    function insertChatEmoji(emoji) {
+      const input = document.getElementById('chat-box-input');
+      if (!input) return;
+      const start = input.selectionStart ?? input.value.length;
+      const end = input.selectionEnd ?? input.value.length;
+      input.value = input.value.slice(0, start) + emoji + input.value.slice(end);
+      input.focus();
+      recordRecentEmoji(emoji);
+    }
+
+    function selectChatCatalogItem(kind, item) {
+      const input = document.getElementById('chat-box-input');
+      if (input) {
+        input.value = `${item.glyph} [${kind}: ${item.title}]`;
+        input.focus();
+      }
+      toggleChatMediaPopover(null);
+    }
+
+    function renderChatMediaGrid() {
+      const grid = document.getElementById('ll-mm-grid');
+      if (!grid) return;
+      const q = (document.getElementById('ll-mm-search')?.value || '').trim().toLowerCase();
+      grid.innerHTML = '';
+
+      if (llChatMediaTab === 'emoji') {
+        const recents = getRecentEmojis();
+        const items = LL_CHAT_EMOJIS.filter((e) => !q || e.k.includes(q) || e.c.includes(q));
+        const ordered = q ? items : [...recents.map((c) => ({ c, k: 'reciente' })), ...items.filter((i) => !recents.includes(i.c))];
+        grid.className = 'grid grid-cols-6 sm:grid-cols-8 gap-1.5 max-h-40 overflow-y-auto custom-scrollbar';
+        ordered.forEach((e) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.textContent = e.c;
+          b.setAttribute('aria-label', `Emoji ${e.k}`);
+          b.className = 'p-1.5 rounded-lg hover:bg-[#1C1B29] text-base cursor-pointer transition';
+          b.onclick = () => insertChatEmoji(e.c);
+          grid.appendChild(b);
+        });
+      } else {
+        const source = llChatMediaTab === 'gif' ? LL_CHAT_GIFS : LL_CHAT_STICKERS;
+        const filtered = source.filter((item) => !q || item.k.includes(q) || item.title.toLowerCase().includes(q));
+        grid.className = 'grid grid-cols-2 sm:grid-cols-3 gap-2 max-h-40 overflow-y-auto custom-scrollbar';
+        filtered.forEach((item) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'p-2 rounded-xl bg-[#0B0B10] border border-[#27273A] hover:border-[#8B5CF6] text-left cursor-pointer transition';
+          b.innerHTML = `<span class="text-xl block">${item.glyph}</span><span class="text-[10px] text-[#F8F6FC] font-semibold truncate block">${item.title}</span>`;
+          b.onclick = () => selectChatCatalogItem(llChatMediaTab === 'gif' ? 'GIF' : 'STICKER', item);
+          grid.appendChild(b);
+        });
+      }
+    }
+
+    function validateAndPreviewChatFile(file) {
+      const warn = document.getElementById('chat-warning-box');
+      if (warn) warn.classList.add('hidden');
+      const allowed = ['image/jpeg', 'image/png', 'image/webp'];
+      if (!file || !allowed.includes(file.type)) {
+        if (warn) {
+          warn.textContent = 'Formato no permitido. Usa únicamente imágenes JPG, PNG o WebP.';
+          warn.classList.remove('hidden');
+        }
+        return;
+      }
+      if (file.size > 5 * 1024 * 1024) {
+        if (warn) {
+          warn.textContent = 'La imagen supera el límite máximo permitido de 5 MB.';
+          warn.classList.remove('hidden');
+        }
+        return;
+      }
+      llPendingChatImage = file;
+      const url = URL.createObjectURL(file);
+      const preview = document.getElementById('ll-chat-media-preview');
+      const img = document.getElementById('ll-chat-preview-img');
+      const nameEl = document.getElementById('ll-chat-preview-name');
+      const metaEl = document.getElementById('ll-chat-preview-meta');
+      if (img) img.src = url;
+      if (nameEl) nameEl.textContent = file.name;
+      if (metaEl) metaEl.textContent = `${(file.size / 1024).toFixed(1)} KB · ${file.type.replace('image/', '').toUpperCase()} · Lista para moderación y envío`;
+      if (preview) preview.classList.remove('hidden');
+    }
+
+    function handleChatImageSelect(event) {
+      const file = event?.target?.files?.[0];
+      if (file) validateAndPreviewChatFile(file);
+    }
+
+    function cancelChatMediaPreview() {
+      llPendingChatImage = null;
+      const preview = document.getElementById('ll-chat-media-preview');
+      const input = document.getElementById('ll-chat-image-input');
+      const progress = document.getElementById('ll-chat-upload-progress');
+      if (preview) preview.classList.add('hidden');
+      if (input) input.value = '';
+      if (progress) progress.classList.add('hidden');
+    }
+
+    function setChatReply(messageId, snippet) {
+      llChatReplyId = messageId;
+      const bar = document.getElementById('ll-chat-reply-bar');
+      const txt = document.getElementById('ll-chat-reply-text');
+      if (txt) txt.textContent = `Respondiendo a: ${String(snippet || '').slice(0, 60)}`;
+      if (bar) bar.classList.remove('hidden');
+    }
+
+    function clearChatReply() {
+      llChatReplyId = null;
+      document.getElementById('ll-chat-reply-bar')?.classList.add('hidden');
+    }
+
+    function openChatLightbox(src) {
+      const lb = document.getElementById('ll-image-lightbox');
+      const img = document.getElementById('ll-lightbox-img');
+      if (!lb || !img || !src) return;
+      img.src = src;
+      lb.classList.remove('hidden');
+    }
+    function closeChatLightbox() {
+      document.getElementById('ll-image-lightbox')?.classList.add('hidden');
+    }
+
+    // Drag & drop en escritorio sobre el compositor de chat
+    (function wireChatDragAndDrop() {
+      const wrap = document.getElementById('ll-chat-multimedia-wrapper');
+      if (!wrap) return;
+      wrap.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        wrap.classList.add('ring-2', 'ring-[#8B5CF6]/60', 'rounded-xl');
+      });
+      wrap.addEventListener('dragleave', () => {
+        wrap.classList.remove('ring-2', 'ring-[#8B5CF6]/60', 'rounded-xl');
+      });
+      wrap.addEventListener('drop', (e) => {
+        e.preventDefault();
+        wrap.classList.remove('ring-2', 'ring-[#8B5CF6]/60', 'rounded-xl');
+        const file = e.dataTransfer?.files?.[0];
+        if (file) validateAndPreviewChatFile(file);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeChatLightbox();
+          document.getElementById('ll-chat-popover')?.classList.add('hidden');
+        }
+      });
+    })();
   </script>
 </body>
 </html>

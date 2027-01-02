@@ -1,8 +1,14 @@
-import type { UserRole } from '../auth/auth-engine.ts';
+import type { UserRole } from '../auth/types.ts';
 
-export type ChatMessageType = 'TEXT' | 'TIP_ANNOUNCEMENT' | 'SYSTEM';
+export type ChatMessageType =
+  | 'TEXT'
+  | 'TIP_ANNOUNCEMENT'
+  | 'SYSTEM'
+  | 'GIF'
+  | 'IMAGE'
+  | 'STICKER';
 
-export type ModerationStatus = 'ALLOWED' | 'FLAGGED' | 'BLOCKED';
+export type ModerationStatus = 'ALLOWED' | 'FLAGGED' | 'BLOCKED' | 'PENDING_SCAN';
 
 export type ReportReason =
   | 'HARASSMENT'
@@ -12,6 +18,24 @@ export type ReportReason =
   | 'OTHER';
 
 export type ReportStatus = 'PENDING' | 'REVIEWED_ACTIONED' | 'REVIEWED_DISMISSED';
+
+export interface ChatMediaAttachment {
+  kind: 'IMAGE' | 'GIF' | 'STICKER';
+  url?: string;
+  catalogId?: string;
+  mimeType: string;
+  sizeBytes?: number;
+  width?: number;
+  height?: number;
+  sha256?: string;
+  exifStripped?: boolean;
+  altText?: string;
+}
+
+export interface ChatReaction {
+  emoji: string;
+  userIds: string[];
+}
 
 export interface ChatMessage {
   id: string;
@@ -25,6 +49,11 @@ export interface ChatMessage {
   moderationStatus: ModerationStatus;
   moderationReason?: string;
   tipAmount?: number;
+  media?: ChatMediaAttachment;
+  replyToId?: string;
+  reactions?: ChatReaction[];
+  deletedAt?: string;
+  deletedBy?: string;
 }
 
 export interface ChatReport {
@@ -63,6 +92,8 @@ export interface SendMessageInput {
   content: string;
   type?: ChatMessageType;
   tipAmount?: number;
+  media?: ChatMediaAttachment;
+  replyToId?: string;
 }
 
 export interface CreateReportInput {

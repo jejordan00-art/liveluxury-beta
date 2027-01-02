@@ -10,6 +10,7 @@ import type {
 } from '../../../../api/src/chat/types.ts';
 import type { ChatController, HttpHandlerResult } from '../../../../api/src/chat/chat-controller.ts';
 import type { AuthSessionPayload } from '../../../../api/src/auth/types.ts';
+import { escapeHtmlStrict } from '../../../../api/src/chat/media-security.ts';
 
 export interface ChatClientOptions {
   roomId: string;
@@ -200,12 +201,14 @@ export class ChatClient {
     const items = this.messages.map(msg => {
       let badge = '';
       if (msg.type === 'TIP_ANNOUNCEMENT') {
-        badge = `<span class="badge badge-tip" aria-label="Propina de ${msg.tipAmount} créditos TEST">★ PROPINA ${msg.tipAmount} TEST</span> `;
+        badge = `<span class="badge badge-tip" aria-label="Propina de ${Number(msg.tipAmount || 0)} créditos TEST">★ PROPINA ${Number(msg.tipAmount || 0)} TEST</span> `;
       } else if (msg.type === 'SYSTEM') {
         badge = '<span class="badge badge-system" aria-label="Mensaje del sistema">[SISTEMA]</span> ';
       } else if (msg.senderRole === 'MODEL') {
         badge = '<span class="badge badge-model" aria-label="Creador de la sala">👑 MODELO</span> ';
-      } else if (msg.senderRole === 'ADMIN') {
+      } else if (msg.senderRole === 'MODERATOR') {
+        badge = '<span class="badge badge-mod" aria-label="Moderador">🛡️ MOD</span> ';
+      } else if (msg.senderRole === 'ADMIN' || msg.senderRole === 'SUPER_ADMIN') {
         badge = '<span class="badge badge-admin" aria-label="Administrador">🛡️ ADMIN</span> ';
       }
 
@@ -213,14 +216,35 @@ export class ChatClient {
         ? ' <span class="badge badge-flagged" title="Marcado para revisión">[Bajo revisión]</span>'
         : '';
 
+      const safeUsername = escapeHtmlStrict(msg.senderUsername);
+      const safeContent = escapeHtmlStrict(msg.content);
+      const safeId = escapeHtmlStrict(msg.id);
+
+      let mediaHtml = '';
+      if (msg.media && (msg.type === 'IMAGE' || msg.type === 'GIF' || msg.type === 'STICKER')) {
+        const safeAlt = escapeHtmlStrict(msg.media.altText || msg.type);
+        if (msg.type === 'IMAGE' && msg.media.url && (msg.media.url.startsWith('https://') || msg.media.url.startsWith('/'))) {
+          mediaHtml = `<figure class="chat-media-image"><img src="${escapeHtmlStrict(msg.media.url)}" alt="${safeAlt}" loading="lazy" /></figure>`;
+        } else if (msg.type === 'GIF') {
+          mediaHtml = `<div class="chat-media-gif" data-catalog-id="${escapeHtmlStrict(msg.media.catalogId || '')}" aria-label="GIF: ${safeAlt}">${safeAlt}</div>`;
+        } else if (msg.type === 'STICKER') {
+          mediaHtml = `<div class="chat-media-sticker" data-catalog-id="${escapeHtmlStrict(msg.media.catalogId || '')}" aria-label="Sticker: ${safeAlt}">${safeAlt}</div>`;
+        }
+      }
+
+      const reactionsHtml = Array.isArray(msg.reactions) && msg.reactions.length > 0
+        ? `<div class="chat-reactions">${msg.reactions.map(r => `<span class="chat-reaction-chip">${escapeHtmlStrict(r.emoji)} ${r.userIds.length}</span>`).join('')}</div>`
+        : '';
+
       return `
-        <article class="chat-message type-${msg.type.toLowerCase()}" id="${msg.id}">
+        <article class="chat-message type-${escapeHtmlStrict(msg.type.toLowerCase())}" id="${safeId}">
           <header class="message-meta">
             ${badge}
-            <strong class="sender-name">${msg.senderUsername}</strong>
-            <time datetime="${msg.createdAt}" class="timestamp">${new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</time>
+            <strong class="sender-name">${safeUsername}</strong>
+            <time datetime="${escapeHtmlStrict(msg.createdAt)}" class="timestamp">${new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</time>
           </header>
-          <div class="message-body">${msg.content}${flagWarning}</div>
+          <div class="message-body">${mediaHtml}${safeContent}${flagWarning}</div>
+          ${reactionsHtml}
         </article>
       `.trim();
     }).join('\n');
