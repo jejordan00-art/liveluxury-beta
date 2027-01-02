@@ -90,11 +90,13 @@ export class GrowthEngine {
     creators: CreatorCatalogEntry[],
     options?: { filterNewOnly?: boolean; targetNewTalentRatio?: number }
   ): RankedCatalogResult {
-    const targetRatio = options?.targetNewTalentRatio ?? 0.25; // 25% garantizado para talento nuevo en feed principal
-    const now = Date.now();
+    const targetRatio = Math.max(0, Math.min(0.8, options?.targetNewTalentRatio ?? 0.25));
 
-    const evaluated = creators.map((c) => {
-      const isNewTalent = c.registeredDaysAgo <= 30 && c.isKycVerified;
+    // Política canónica: excluir estrictamente cuentas NO verificadas (KYC obligatorio)
+    const eligible = creators.filter((c) => c.isKycVerified === true);
+
+    const evaluated = eligible.map((c) => {
+      const isNewTalent = c.registeredDaysAgo <= 30 && c.isKycVerified === true;
       let score = 0;
 
       // Base por actividad
@@ -110,10 +112,9 @@ export class GrowthEngine {
         score += 30;
       }
 
-      // Boost de Descubrimiento para Nuevos Talentos (Previene monopolio de top modelos)
+      // Boost de Descubrimiento para Nuevos Talentos (orgánico, separado de patrocinios pagos)
       let discoveryBoostApplied = false;
       if (isNewTalent) {
-        // Boost dinámico proporcional para competir sanamente en primeras filas
         score += 350;
         discoveryBoostApplied = true;
       }
@@ -126,20 +127,40 @@ export class GrowthEngine {
       };
     });
 
-    let filtered = evaluated;
+    let ordered = evaluated.sort((a, b) => b.rankScore - a.rankScore);
     if (options?.filterNewOnly) {
-      filtered = evaluated.filter((e) => e.isNewTalent);
+      ordered = ordered.filter((e) => e.isNewTalent);
+    } else if (ordered.length > 0 && targetRatio > 0) {
+      // Aplicar efectivamente la cuota mínima del 25% para nuevos talentos cuando existan suficientes elegibles
+      const newPool = ordered.filter((e) => e.isNewTalent);
+      const vetPool = ordered.filter((e) => !e.isNewTalent);
+      const minNewRequired = Math.min(newPool.length, Math.ceil(ordered.length * targetRatio));
+      const result: typeof ordered = [];
+      let ni = 0;
+      let vi = 0;
+      // Intercalar nuevos talentos para garantizar presencia real en primeras posiciones
+      const slotInterval = minNewRequired > 0 ? Math.max(1, Math.floor(ordered.length / minNewRequired)) : ordered.length + 1;
+      for (let i = 0; i < ordered.length; i++) {
+        const shouldPickNew =
+          ni < newPool.length &&
+          (vi >= vetPool.length || (i % slotInterval === 0 && ni < minNewRequired));
+        if (shouldPickNew) {
+          result.push(newPool[ni++]);
+        } else if (vi < vetPool.length) {
+          result.push(vetPool[vi++]);
+        } else if (ni < newPool.length) {
+          result.push(newPool[ni++]);
+        }
+      }
+      ordered = result;
     }
 
-    // Ordenar descendentemente por puntuación de visibilidad
-    filtered.sort((a, b) => b.rankScore - a.rankScore);
-
-    const newTalents = filtered.filter((f) => f.isNewTalent);
+    const newTalents = ordered.filter((f) => f.isNewTalent);
 
     return {
-      totalRooms: filtered.length,
+      totalRooms: ordered.length,
       newTalentCount: newTalents.length,
-      rankedRooms: filtered,
+      rankedRooms: ordered,
     };
   }
 
