@@ -173,10 +173,20 @@ describe('Gobernanza Independiente de Modelos y Estudios (18 Pruebas Obligatoria
     const { server, port } = await bootstrap(0);
     try {
       const base = `http://127.0.0.1:${port}`;
-      const auth = new AuthEngine(process.env.APP_SECRET);
-      const tokStudio = auth.createSessionToken({ id: 'u-s1', email: 's@synthetic.local', role: 'STUDIO', displayName: 'Studio', isAgeVerified: true, kycStatus: 'APPROVED' }).token;
-      const tokViewer = auth.createSessionToken({ id: 'u-v1', email: 'v@synthetic.local', role: 'VIEWER', displayName: 'Viewer', isAgeVerified: true, kycStatus: 'NOT_SUBMITTED' }).token;
-      const tokAdmin = auth.createSessionToken({ id: 'u-a1', email: 'a@synthetic.local', role: 'ADMIN', displayName: 'Admin', isAgeVerified: true, kycStatus: 'APPROVED' }).token;
+      const demoPass = process.env.DEMO_PASSWORD ?? 'demo-pass-2026';
+      const loginAs = async (email: string) => {
+        const res = await fetch(`${base}/api/v1/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password: demoPass }),
+        });
+        const body = (await res.json()) as any;
+        assert.equal(res.status, 200, `Login falló para ${email}`);
+        return body.data.token as string;
+      };
+      const tokStudio = await loginAs('studio@demo.com');
+      const tokViewer = await loginAs('viewer@demo.com');
+      const tokAdmin = await loginAs('admin@demo.com');
 
       // Sin sesión -> 401
       const unauth = await fetch(`${base}/api/v1/governance/admin/audit`);

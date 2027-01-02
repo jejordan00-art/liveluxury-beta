@@ -20,24 +20,26 @@ describe('PROMPT 43 - Separación de 4 Áreas, Limpieza HTML Pública y RBAC Bac
       const base = `http://127.0.0.1:${port}`;
       const auth = new AuthEngine(process.env.APP_SECRET);
 
-      const mkToken = (userId: string, role: string, isAgeVerified = true) =>
-        auth.createSessionToken({
-          id: userId,
-          email: `${role.toLowerCase()}@synthetic.local`,
-          role: role as any,
-          displayName: role,
-          isAgeVerified,
-          kycStatus: 'APPROVED',
-        }).token;
+      const demoPass = process.env.DEMO_PASSWORD ?? 'demo-pass-2026';
+      const loginAs = async (email: string) => {
+        const res = await fetch(`${base}/api/v1/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password: demoPass }),
+        });
+        const body = (await res.json()) as any;
+        assert.equal(res.status, 200, `Login falló para ${email}`);
+        return body.data.token as string;
+      };
 
-      const tokViewer = mkToken('u-v1', 'VIEWER');
-      const tokModel = mkToken('u-m1', 'MODEL');
-      const tokStudio = mkToken('u-s1', 'STUDIO');
-      const tokModerator = mkToken('u-mod1', 'MODERATOR');
-      const tokMonitor = mkToken('u-mon1', 'MONITOR');
-      const tokAdmin = mkToken('u-adm1', 'ADMIN');
-      const tokSuper = mkToken('u-sa1', 'SUPER_ADMIN');
-      const tokMinor = mkToken('u-minor', 'VIEWER', false);
+      const tokViewer = await loginAs('viewer@demo.com');
+      const tokModel = await loginAs('model@demo.com');
+      const tokStudio = await loginAs('studio@demo.com');
+      const tokModerator = await loginAs('moderator@demo.com');
+      const tokMonitor = await loginAs('monitor@demo.com');
+      const tokAdmin = await loginAs('admin@demo.com');
+      const tokSuper = await loginAs('superadmin@demo.com');
+      const tokMinor = await loginAs('minor@demo.com');
 
       const call = async (path: string, token?: string) => {
         const headers: Record<string, string> = {};

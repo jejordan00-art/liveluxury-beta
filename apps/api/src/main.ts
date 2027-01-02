@@ -10,7 +10,8 @@ import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve as resolvePath } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { HealthService } from './health/health.service.ts';
-import { AuthService, type AuthSessionPayload } from './auth/auth-service.ts';
+import { AuthService } from './auth/auth-service.ts';
+import { isAdminRole, normalizeUserRole, PUBLIC_REGISTRATION_ROLES } from './auth/types.ts';
 import { AreaRbacGate } from './auth/area-rbac-gate.ts';
 import { ModelStudioGovernanceService, GovernanceError } from './compliance/model-studio-governance.ts';
 import { AuthController } from './auth/auth-controller.ts';
@@ -630,17 +631,28 @@ export async function bootstrap(customPort?: number) {
         const body = await readJsonBody();
         const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
         const password = typeof body.password === 'string' ? body.password : '';
-        const requestedRole = typeof body.role === 'string' ? body.role.toUpperCase() : 'USER';
-        if (requestedRole !== 'USER' && requestedRole !== 'MODEL' && requestedRole !== 'STUDIO') {
-          sendJson(403, { success: false, error: { code: 'FORBIDDEN_ROLE', message: 'Solo se permite registro de cuentas USER, MODEL o STUDIO.' } });
+        const rawRole = typeof body.role === 'string' ? body.role.trim().toUpperCase() : 'VIEWER';
+        const canonicalRole = normalizeUserRole(rawRole);
+        if (!PUBLIC_REGISTRATION_ROLES.includes(canonicalRole as 'VIEWER' | 'MODEL' | 'STUDIO') || rawRole === 'ANONYMOUS') {
+          sendJson(403, {
+            success: false,
+            error: {
+              code: 'FORBIDDEN_ROLE',
+              message: 'Solo se permite registro público de cuentas VIEWER (USER), MODEL o STUDIO (AGENCY).',
+            },
+          });
           return;
         }
-        if (!email || !email.includes('@') || !password) {
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !password) {
           sendJson(400, { success: false, error: { code: 'INVALID_INPUT', message: 'Correo válido y contraseña obligatorios.' } });
           return;
         }
         if (body.isAgeVerified !== true) {
           sendJson(403, { success: false, error: { code: 'AGE_VERIFICATION_REQUIRED', message: 'Debes confirmar mayoría de edad (+18).' } });
+          return;
+        }
+        if (body.acceptedConsent === false || body.termsAccepted === false) {
+          sendJson(400, { success: false, error: { code: 'CONSENT_REQUIRED', message: 'Debes aceptar explícitamente los términos y política de privacidad.' } });
           return;
         }
         if (process.env.PRIVATE_BETA_INVITE_ONLY === 'true') {
@@ -655,31 +667,74 @@ export async function bootstrap(customPort?: number) {
             userAge: 18,
             acceptedTerms: true,
             email,
-            requestedRole: requestedRole === 'USER' ? 'VIEWER' : requestedRole,
+            requestedRole: canonicalRole,
           });
           if (!redeem.success) {
             sendJson(403, { success: false, error: { code: 'INVALID_BETA_INVITATION', message: redeem.message } });
             return;
           }
         }
+        const country = typeof body.country === 'string'
+          ? body.country.trim().toUpperCase()
+          : (typeof body.countryCode === 'string' ? body.countryCode.trim().toUpperCase() : 'CO');
         const newUser = {
-          id: `usr-${Date.now().toString(36)}`,
+          id: `usr-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`,
           email,
-          role: requestedRole as 'USER' | 'MODEL' | 'STUDIO',
+          role: canonicalRole as 'VIEWER' | 'MODEL' | 'STUDIO',
           isAgeVerified: true,
-          kycStatus: 'PENDING' as const,
-          countryCode: typeof body.countryCode === 'string' ? body.countryCode.toUpperCase() : 'CO',
-          permissions: [],
+          kycStatus: 'NOT_SUBMITTED' as const,
+          country,
+          displayName: typeof body.displayName === 'string' ? body.displayName.trim().slice(0, 64) : undefined,
+          studioId: canonicalRole === 'STUDIO' ? `studio-${Date.now().toString(36)}` : undefined,
+          legalConsentAcceptedAt: new Date().toISOString(),
+          acceptedLegalVersions: {
+            terms: typeof body.acceptedLegalVersions?.terms === 'string' ? body.acceptedLegalVersions.terms : 'v1.0',
+            privacy: typeof body.acceptedLegalVersions?.privacy === 'string' ? body.acceptedLegalVersions.privacy : 'v1.0',
+            community: typeof body.acceptedLegalVersions?.community === 'string' ? body.acceptedLegalVersions.community : 'v1.0',
+          },
+          tokenVersion: 1,
         };
         const reg = authService.registerUser(newUser, password);
         if (!reg.success) {
-          sendJson(400, { success: false, error: { code: 'REGISTER_FAILED', message: reg.error || 'No se pudo registrar.' } });
+          const status = reg.code === 'DUPLICATE_EMAIL' ? 409 : 400;
+          sendJson(status, { success: false, error: { code: reg.code || 'REGISTER_FAILED', message: reg.error || 'No se pudo registrar.' } });
           return;
         }
         const loginRes = authController.handleLogin({ email, password });
         const headers: Record<string, string> = {};
         if (loginRes.setCookieHeader) headers['Set-Cookie'] = loginRes.setCookieHeader;
         sendJson(201, loginRes.body, headers);
+        return;
+      }
+
+      if (pathname === '/api/v1/auth/password-reset/request' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
+        if (!email || !email.includes('@')) {
+          sendJson(400, { success: false, error: { code: 'INVALID_INPUT', message: 'Correo válido obligatorio.' } });
+          return;
+        }
+        const resetRes = authService.requestPasswordReset(email);
+        sendJson(200, {
+          success: true,
+          data: {
+            message: 'Si el correo está registrado, recibirás instrucciones para restablecer tu contraseña.',
+            ...(process.env.NODE_ENV !== 'production' && resetRes.resetToken ? { resetToken: resetRes.resetToken, expiresAt: resetRes.expiresAt } : {}),
+          },
+        });
+        return;
+      }
+
+      if (pathname === '/api/v1/auth/password-reset/confirm' && req.method === 'POST') {
+        const body = await readJsonBody();
+        const token = typeof body.token === 'string' ? body.token.trim() : '';
+        const newPassword = typeof body.newPassword === 'string' ? body.newPassword : '';
+        const result = authService.confirmPasswordReset(token, newPassword);
+        if (!result.success) {
+          sendJson(400, { success: false, error: { code: 'RESET_FAILED', message: result.error || 'Token inválido o expirado.' } });
+          return;
+        }
+        sendJson(200, { success: true, data: { message: 'Contraseña actualizada. Todas las sesiones previas fueron invalidadas.' } });
         return;
       }
 
@@ -714,8 +769,8 @@ export async function bootstrap(customPort?: number) {
       // 4. Privacidad y Seguridad de Creadora (Geobloqueo por Ciudad & Botón de Pánico)
       // -------------------------------------------------------------
       if (pathname === '/api/v1/creators/privacy' && req.method === 'POST') {
-        if (!session || (session.role !== 'MODEL' && session.role !== 'ADMIN')) {
-          sendJson(403, { success: false, error: { code: 'FORBIDDEN', message: 'Acceso exclusivo para creadoras verificadas.' } });
+        if (!session || (normalizeUserRole(session.role) !== 'MODEL' && !isAdminRole(session.role))) {
+          sendJson(403, { success: false, error: { code: 'FORBIDDEN', message: 'Acceso exclusivo para creadoras verificadas o administradores.' } });
           return;
         }
         const body = await readJsonBody();

@@ -3,14 +3,15 @@
  * Motor criptográfico de sesiones y evaluador de permisos RBAC - Fase 9.A
  */
 
-import { createHmac } from 'node:crypto';
-import type {
-  AuthSessionPayload,
-  AuthenticatedUser,
-  AuthTokenResult,
-  GuardEvaluationResult,
-  UserPermission,
-  UserRole,
+import { createHmac, timingSafeEqual } from 'node:crypto';
+import {
+  isAdminRole,
+  normalizeUserRole,
+  type AuthSessionPayload,
+  type AuthenticatedUser,
+  type AuthTokenResult,
+  type GuardEvaluationResult,
+  type UserPermission,
 } from './types.ts';
 
 const DEFAULT_SECRET = 'antigravity-secure-dev-secret-key-32chars-min!!';
@@ -38,10 +39,13 @@ export class AuthEngine {
     const payload: AuthSessionPayload = {
       userId: user.id,
       email: user.email,
-      role: user.role,
+      role: normalizeUserRole(user.role),
       isAgeVerified: user.isAgeVerified,
       kycStatus: user.kycStatus,
       country: user.country,
+      studioId: user.studioId,
+      assignedModelIds: user.assignedModelIds,
+      tokenVersion: user.tokenVersion ?? 1,
       issuedAt: now,
       expiresAt,
     };
@@ -82,7 +86,9 @@ export class AuthEngine {
       .update(payloadBase64)
       .digest('base64url');
 
-    if (signature !== expectedSignature) {
+    const sigBuf = Buffer.from(signature, 'utf8');
+    const expBuf = Buffer.from(expectedSignature, 'utf8');
+    if (sigBuf.length !== expBuf.length || !timingSafeEqual(sigBuf, expBuf)) {
       return { valid: false, error: 'Firma criptográfica inválida' };
     }
 
@@ -124,17 +130,27 @@ export class AuthEngine {
       };
     }
 
-    const role = session.role;
+    const role = normalizeUserRole(session.role);
+    const admin = isAdminRole(role);
 
     switch (requiredPermission) {
       case 'READ_CATALOG':
       case 'VIEW_PUBLIC_STREAM':
+        return { allowed: true, statusCode: 200 };
+
       case 'SEND_CHAT_MESSAGE':
+        if (role === 'ANONYMOUS') {
+          return {
+            allowed: false,
+            statusCode: 403,
+            error: 'Se requiere una cuenta autenticada para enviar mensajes',
+          };
+        }
         return { allowed: true, statusCode: 200 };
 
       case 'SEND_TIP':
       case 'REQUEST_PRIVATE':
-        if (role === 'VIEWER' || role === 'ADMIN') {
+        if (role === 'VIEWER' || admin) {
           return { allowed: true, statusCode: 200 };
         }
         return {
@@ -144,7 +160,6 @@ export class AuthEngine {
         };
 
       case 'START_STREAM':
-      case 'ACCESS_STUDIO':
       case 'ACCESS_CREATOR_DASHBOARD':
         if (role === 'MODEL') {
           if (session.kycStatus === 'APPROVED') {
@@ -156,7 +171,7 @@ export class AuthEngine {
             error: 'Transmisión bloqueada: KYC en revisión o pendiente',
           };
         }
-        if (role === 'ADMIN') {
+        if (admin) {
           return { allowed: true, statusCode: 200 };
         }
         return {
@@ -165,9 +180,56 @@ export class AuthEngine {
           error: 'Acceso restringido exclusivamente a creadores autorizados',
         };
 
+      case 'ACCESS_STUDIO':
+        if (role === 'STUDIO' || role === 'MODEL' || admin) {
+          if (role === 'MODEL' && session.kycStatus !== 'APPROVED') {
+            return {
+              allowed: false,
+              statusCode: 403,
+              error: 'Acceso al estudio bloqueado: KYC en revisión o pendiente',
+            };
+          }
+          return { allowed: true, statusCode: 200 };
+        }
+        return {
+          allowed: false,
+          statusCode: 403,
+          error: 'Acceso restringido exclusivamente a creadores, estudios o administradores',
+        };
+
+      case 'SUPERVISE_ASSIGNED_MODELS':
+        if (role === 'MONITOR' || admin) {
+          return { allowed: true, statusCode: 200 };
+        }
+        return {
+          allowed: false,
+          statusCode: 403,
+          error: 'Acceso restringido a monitores autorizados o administradores',
+        };
+
+      case 'MODERATE_CONTENT':
+        if (role === 'MODERATOR' || admin) {
+          return { allowed: true, statusCode: 200 };
+        }
+        return {
+          allowed: false,
+          statusCode: 403,
+          error: 'Acceso restringido a moderadores o administradores',
+        };
+
+      case 'MANAGE_SUPPORT_TICKETS':
+        if (role === 'SUPPORT' || role === 'MODERATOR' || admin) {
+          return { allowed: true, statusCode: 200 };
+        }
+        return {
+          allowed: false,
+          statusCode: 403,
+          error: 'Acceso restringido a soporte autorizado o administradores',
+        };
+
       case 'MANAGE_PLATFORM':
       case 'AUDIT_LEDGER':
-        if (role === 'ADMIN') {
+        if (admin) {
           return { allowed: true, statusCode: 200 };
         }
         return {

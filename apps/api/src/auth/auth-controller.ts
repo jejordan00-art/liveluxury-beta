@@ -113,13 +113,14 @@ export class AuthController {
   /**
    * POST /api/auth/logout
    */
-  public handleLogout(): {
+  public handleLogout(token?: string): {
     status: number;
     body: ApiResponse<{ message: string }>;
     clearCookieHeader: string;
   } {
-    const { cookie } = this.authService.logout();
-    const clearCookieHeader = `${cookie.name}=; Path=${cookie.path}; HttpOnly; SameSite=${cookie.sameSite}; Max-Age=0`;
+    const { cookie } = this.authService.logout(token);
+    const secureFlag = cookie.secure ? '; Secure' : '';
+    const clearCookieHeader = `${cookie.name}=; Path=${cookie.path}; HttpOnly${secureFlag}; SameSite=${cookie.sameSite}; Max-Age=0`;
 
     return {
       status: 200,

@@ -9,12 +9,13 @@
  *   6. RESTRICTED_CONTENT (sesión autenticada + isAgeVerified === true)
  */
 
-import type { AuthSessionPayload } from './auth-service.ts';
+import { isAdminRole, normalizeUserRole, type AuthSessionPayload } from './types.ts';
 
 export type PlatformArea =
   | 'PUBLIC'
   | 'MONITORING'
   | 'MODERATION'
+  | 'SUPPORT'
   | 'ADMINISTRATION'
   | 'LABORATORY'
   | 'RESTRICTED_CONTENT';
@@ -44,6 +45,11 @@ const MODERATION_PREFIXES = [
   '/api/v1/moderation',
   '/api/v1/trust-safety',
   '/api/v1/infractions',
+];
+
+const SUPPORT_PREFIXES = [
+  '/api/v1/support-ops',
+  '/api/v1/helpdesk',
 ];
 
 const LABORATORY_PREFIXES = [
@@ -82,6 +88,9 @@ const ADMINISTRATION_PREFIXES = [
   '/api/v1/infra-finops',
   '/api/v1/audit',
   '/api/v1/governance/admin',
+  '/api/v1/internal',
+  '/api/v1/debug',
+  '/api/v1/system',
 ];
 
 const RESTRICTED_CONTENT_PREFIXES = [
@@ -99,6 +108,9 @@ export function classifyRouteArea(pathname: string): PlatformArea {
   }
   if (MODERATION_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
     return 'MODERATION';
+  }
+  if (SUPPORT_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
+    return 'SUPPORT';
   }
   if (LABORATORY_PREFIXES.some((p) => pathname === p || pathname.startsWith(`${p}/`))) {
     return 'LABORATORY';
@@ -185,8 +197,8 @@ export class AreaRbacGate {
       };
     }
 
-    const role = String(session.role || '').toUpperCase();
-    const isAdmin = role === 'ADMIN' || role === 'SUPER_ADMIN';
+    const role = normalizeUserRole(session.role);
+    const isAdmin = isAdminRole(role);
 
     if (area === 'RESTRICTED_CONTENT') {
       if (session.isAgeVerified === false) {
@@ -214,6 +226,7 @@ export class AreaRbacGate {
     const allowedRolesByArea: Record<Exclude<PlatformArea, 'PUBLIC' | 'RESTRICTED_CONTENT'>, string[]> = {
       MONITORING: ['MONITOR', 'ADMIN', 'SUPER_ADMIN'],
       MODERATION: ['MODERATOR', 'ADMIN', 'SUPER_ADMIN'],
+      SUPPORT: ['SUPPORT', 'MODERATOR', 'ADMIN', 'SUPER_ADMIN'],
       ADMINISTRATION: ['ADMIN', 'SUPER_ADMIN'],
       LABORATORY: ['ADMIN', 'SUPER_ADMIN'],
     };

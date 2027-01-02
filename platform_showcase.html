@@ -651,7 +651,7 @@
   <!-- ========================================================================= -->
   <!-- Backdrop + Menú Lateral Izquierdo Overlay (Cerrado por defecto en Desktop/Tablet/Móvil) -->
   <div id="global-sidebar-backdrop" onclick="closeGlobalSidebar()" aria-hidden="true"></div>
-  <aside id="desktop-left-sidebar" class="flex flex-col py-3 px-2.5 gap-1 text-[13px] text-[#A1A1B5]" aria-label="Menú principal lateral" aria-hidden="true">
+  <aside id="desktop-left-sidebar" class="flex flex-col py-3 px-2.5 gap-1 text-[13px] text-[#A1A1B5]" aria-label="Menú principal lateral" aria-hidden="true" inert>
     <div class="flex items-center justify-between px-2 pb-2 mb-1 border-b border-[#27273A]">
       <div class="flex items-center gap-2">
         <img src="/assets/icons/favicon.svg" alt="LiveLuxury" class="w-6 h-6 rounded-md shrink-0" />
@@ -687,11 +687,11 @@
       <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
       <span class="sb-label truncate">Tendencias</span>
     </button>
-    <button type="button" data-sb-key="collection" onclick="switchView('favorites'); setSidebarActive('collection')" class="sb-item flex items-center gap-3 px-2.5 py-2 rounded-lg hover:bg-[#14141F] hover:text-[#F8F6FC] transition cursor-pointer">
+    <button type="button" data-sb-key="collection" onclick="switchView('collection'); setSidebarActive('collection')" class="sb-item flex items-center gap-3 px-2.5 py-2 rounded-lg hover:bg-[#14141F] hover:text-[#F8F6FC] transition cursor-pointer">
       <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
       <span class="sb-label truncate">Mi colección</span>
     </button>
-    <button type="button" data-sb-key="history" onclick="switchView('wallet'); setSidebarActive('history')" class="sb-item flex items-center gap-3 px-2.5 py-2 rounded-lg hover:bg-[#14141F] hover:text-[#F8F6FC] transition cursor-pointer">
+    <button type="button" data-sb-key="history" onclick="switchView('history'); setSidebarActive('history')" class="sb-item flex items-center gap-3 px-2.5 py-2 rounded-lg hover:bg-[#14141F] hover:text-[#F8F6FC] transition cursor-pointer">
       <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
       <span class="sb-label truncate">Historial</span>
     </button>
@@ -757,11 +757,11 @@
     </details>
 
     <div class="mt-auto pt-3 border-t border-[#27273A] space-y-1">
-      <button type="button" onclick="switchView('wallet'); setSidebarActive('settings')" data-sb-key="settings" class="sb-item flex items-center gap-3 w-full px-2.5 py-2 rounded-lg hover:bg-[#14141F] hover:text-[#F8F6FC] transition cursor-pointer">
+      <button type="button" onclick="switchView('settings'); setSidebarActive('settings')" data-sb-key="settings" class="sb-item flex items-center gap-3 w-full px-2.5 py-2 rounded-lg hover:bg-[#14141F] hover:text-[#F8F6FC] transition cursor-pointer">
         <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09c-.658.003-1.25.396-1.51 1z"/></svg>
         <span class="sb-label truncate">Configuración</span>
       </button>
-      <button type="button" onclick="openLegalModal('help')" class="sb-item flex items-center gap-3 w-full px-2.5 py-2 rounded-lg hover:bg-[#14141F] hover:text-[#F8F6FC] transition cursor-pointer">
+      <button type="button" onclick="switchView('help'); setSidebarActive('help')" data-sb-key="help" class="sb-item flex items-center gap-3 w-full px-2.5 py-2 rounded-lg hover:bg-[#14141F] hover:text-[#F8F6FC] transition cursor-pointer">
         <svg class="w-4 h-4 shrink-0 text-[#8B5CF6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         <span class="sb-label truncate">Ayuda y seguridad</span>
       </button>
@@ -31803,6 +31803,111 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
       </div>
     </div>
 
+    <!-- VISTAS DE AUDITORÍA CORRECTIVA: FAVORITOS, COLECCIÓN, HISTORIAL, CONFIGURACIÓN, AYUDA Y 404 -->
+    <section id="view-favorites" class="view-panel hidden space-y-6">
+      <div class="bg-[#14141F] border border-[#27273A] rounded-2xl p-6 md:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl font-bold text-[#F8F6FC]">Mis favoritos</h1>
+            <p class="text-xs text-[#A1A1B5]">Tus creadoras y salas guardadas para acceso rápido.</p>
+          </div>
+          <button type="button" onclick="switchMainTab('descubrir'); setSidebarActive('discover')" class="px-4 py-2 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-semibold cursor-pointer">Explorar salas</button>
+        </div>
+        <div id="favorites-content" class="border border-dashed border-[#27273A] rounded-xl p-8 text-center text-xs text-[#A1A1B5]">
+          Aún no tienes salas guardadas en favoritos. Explora el catálogo y marca tus preferidas.
+        </div>
+      </div>
+    </section>
+
+    <section id="view-collection" class="view-panel hidden space-y-6">
+      <div class="bg-[#14141F] border border-[#27273A] rounded-2xl p-6 md:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl font-bold text-[#F8F6FC]">Mi colección</h1>
+            <p class="text-xs text-[#A1A1B5]">Contenido exclusivo adquirido y clips guardados en tu cuenta.</p>
+          </div>
+          <button type="button" onclick="switchMainTab('descubrir'); setSidebarActive('discover')" class="px-4 py-2 rounded-xl bg-[#1C1B29] border border-[#27273A] hover:border-[#8B5CF6] text-[#F8F6FC] text-xs font-semibold cursor-pointer">Descubrir contenido</button>
+        </div>
+        <div id="collection-content" class="border border-dashed border-[#27273A] rounded-xl p-8 text-center text-xs text-[#A1A1B5]">
+          Tu colección está vacía por el momento. Los elementos que adquieras aparecerán aquí.
+        </div>
+      </div>
+    </section>
+
+    <section id="view-history" class="view-panel hidden space-y-6">
+      <div class="bg-[#14141F] border border-[#27273A] rounded-2xl p-6 md:p-8 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl font-bold text-[#F8F6FC]">Historial</h1>
+            <p class="text-xs text-[#A1A1B5]">Salas visitadas y actividad reciente de tu sesión.</p>
+          </div>
+          <button type="button" onclick="switchMainTab('descubrir'); setSidebarActive('discover')" class="px-4 py-2 rounded-xl bg-[#1C1B29] border border-[#27273A] hover:border-[#8B5CF6] text-[#F8F6FC] text-xs font-semibold cursor-pointer">Volver al catálogo</button>
+        </div>
+        <div id="history-content" class="border border-dashed border-[#27273A] rounded-xl p-8 text-center text-xs text-[#A1A1B5]">
+          Sin actividad reciente registrada en esta cuenta.
+        </div>
+      </div>
+    </section>
+
+    <section id="view-settings" class="view-panel hidden space-y-6">
+      <div class="bg-[#14141F] border border-[#27273A] rounded-2xl p-6 md:p-8 space-y-5">
+        <div>
+          <h1 class="text-xl font-bold text-[#F8F6FC]">Configuración de cuenta y privacidad</h1>
+          <p class="text-xs text-[#A1A1B5]">Gestiona tus preferencias de notificaciones, privacidad y seguridad.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+          <div class="bg-[#0B0B10] border border-[#27273A] rounded-xl p-4 space-y-2">
+            <h2 class="font-semibold text-[#F8F6FC]">Privacidad</h2>
+            <label class="flex items-center justify-between gap-3 text-[#A1A1B5]">
+              <span>Ocultar mi actividad de visualización</span>
+              <input type="checkbox" class="rounded border-[#27273A]" />
+            </label>
+            <label class="flex items-center justify-between gap-3 text-[#A1A1B5]">
+              <span>Permitir mensajes directos solo de seguidos</span>
+              <input type="checkbox" checked class="rounded border-[#27273A]" />
+            </label>
+          </div>
+          <div class="bg-[#0B0B10] border border-[#27273A] rounded-xl p-4 space-y-2">
+            <h2 class="font-semibold text-[#F8F6FC]">Seguridad de sesión</h2>
+            <p class="text-[#A1A1B5]">Sesiones protegidas con cookies HttpOnly y revocación persistente.</p>
+            <button type="button" onclick="logoutAuthSession()" class="mt-2 px-3 py-1.5 rounded-lg bg-[#27273A] hover:bg-rose-600/80 text-white text-xs font-semibold cursor-pointer">Cerrar sesión actual</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-help" class="view-panel hidden space-y-6">
+      <div class="bg-[#14141F] border border-[#27273A] rounded-2xl p-6 md:p-8 space-y-5">
+        <div>
+          <h1 class="text-xl font-bold text-[#F8F6FC]">Centro de ayuda y seguridad</h1>
+          <p class="text-xs text-[#A1A1B5]">Soporte oficial, protección de menores (+18), reportes y documentación legal.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+          <button type="button" onclick="openLegalDocumentModal('privacy')" class="text-left bg-[#0B0B10] border border-[#27273A] hover:border-[#8B5CF6] rounded-xl p-4 space-y-1 cursor-pointer">
+            <strong class="text-[#F8F6FC] block">Política de Privacidad</strong>
+            <span class="text-[#A1A1B5]">Protección de datos y derechos de titularidad.</span>
+          </button>
+          <button type="button" onclick="openLegalDocumentModal('terms')" class="text-left bg-[#0B0B10] border border-[#27273A] hover:border-[#8B5CF6] rounded-xl p-4 space-y-1 cursor-pointer">
+            <strong class="text-[#F8F6FC] block">Términos y Condiciones</strong>
+            <span class="text-[#A1A1B5]">Reglas de uso y verificación de mayoría de edad.</span>
+          </button>
+          <button type="button" onclick="openLegalDocumentModal('community')" class="text-left bg-[#0B0B10] border border-[#27273A] hover:border-[#8B5CF6] rounded-xl p-4 space-y-1 cursor-pointer">
+            <strong class="text-[#F8F6FC] block">Normas de la Comunidad</strong>
+            <span class="text-[#A1A1B5]">Seguridad, respeto y canal de denuncias.</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-not-found" class="view-panel hidden space-y-6">
+      <div class="bg-[#14141F] border border-[#27273A] rounded-2xl p-8 md:p-12 text-center max-w-xl mx-auto space-y-4">
+        <p class="text-4xl font-extrabold text-[#D4AF37]">404</p>
+        <h1 class="text-lg font-bold text-[#F8F6FC]">Página no encontrada</h1>
+        <p class="text-xs text-[#A1A1B5]">La ruta solicitada no existe o ya no está disponible.</p>
+        <button type="button" onclick="switchMainTab('descubrir'); setSidebarActive('discover')" class="px-5 py-2.5 rounded-xl bg-[#8B5CF6] hover:bg-[#7C3AED] text-white text-xs font-semibold cursor-pointer">Volver al inicio</button>
+      </div>
+    </section>
+
   </main>
 
   <script>
@@ -32294,15 +32399,40 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
       return { ok: false, fallback: ageOk ? 'discover' : 'landing', reason: 'FORBIDDEN_ROLE' };
     }
 
-    // 4. Cambiador de Vistas Internas con Separación de Áreas y RBAC Estricto (PROMPT 43)
+    // 4. Cambiador de Vistas Internas con Separación de Áreas, RBAC, rutas privadas y 404
+    const PRIVATE_USER_VIEWS = new Set(['favorites', 'collection', 'history', 'settings', 'wallet', 'profile']);
     function switchView(viewName, skipHistory) {
       const authCheck = isViewAuthorizedForCurrentSession(viewName);
       if (!authCheck.ok) {
         viewName = authCheck.fallback;
       }
+      // Las rutas privadas solicitan inicio de sesión si no existe sesión autenticada
+      if (PRIVATE_USER_VIEWS.has(viewName) && !(window.__authSession && window.__authSession.email)) {
+        if (typeof openAuthModal === 'function') openAuthModal('login');
+        return;
+      }
       document.querySelectorAll('.view-panel').forEach(p => p.classList.add('hidden'));
-      const targetView = document.getElementById('view-' + viewName);
+      let targetView = document.getElementById('view-' + viewName);
+      if (!targetView) {
+        viewName = 'not-found';
+        targetView = document.getElementById('view-not-found');
+      }
       if (targetView) targetView.classList.remove('hidden');
+
+      if (typeof setSidebarActive === 'function') {
+        const sbMap = {
+          landing: 'landing',
+          discover: 'discover',
+          'cb-discover': 'discover',
+          'cb-following': 'following',
+          favorites: 'favorites',
+          collection: 'collection',
+          history: 'history',
+          settings: 'settings',
+          help: 'help',
+        };
+        if (sbMap[viewName]) setSidebarActive(sbMap[viewName]);
+      }
 
       try {
         if (!skipHistory && window.__currentLiveLuxuryView !== viewName && window.history && typeof window.history.pushState === 'function') {
@@ -46927,24 +47057,42 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
       }
     }
 
+    let lastFocusedBeforeSidebar = null;
     function openGlobalSidebar() {
+      lastFocusedBeforeSidebar = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       document.body.classList.add('sidebar-open');
       const aside = document.getElementById('desktop-left-sidebar');
       const backdrop = document.getElementById('global-sidebar-backdrop');
       const btn = document.getElementById('btn-global-sidebar-toggle');
-      if (aside) aside.setAttribute('aria-hidden', 'false');
+      if (aside) {
+        aside.removeAttribute('inert');
+        aside.setAttribute('aria-hidden', 'false');
+        const firstFocusable = aside.querySelector('button, [href], summary');
+        if (firstFocusable instanceof HTMLElement) {
+          setTimeout(() => firstFocusable.focus(), 50);
+        }
+      }
       if (backdrop) backdrop.setAttribute('aria-hidden', 'false');
       if (btn) btn.setAttribute('aria-expanded', 'true');
     }
 
     function closeGlobalSidebar() {
+      const wasOpen = document.body.classList.contains('sidebar-open');
       document.body.classList.remove('sidebar-open');
       const aside = document.getElementById('desktop-left-sidebar');
       const backdrop = document.getElementById('global-sidebar-backdrop');
       const btn = document.getElementById('btn-global-sidebar-toggle');
-      if (aside) aside.setAttribute('aria-hidden', 'true');
+      if (aside) {
+        aside.setAttribute('aria-hidden', 'true');
+        aside.setAttribute('inert', '');
+      }
       if (backdrop) backdrop.setAttribute('aria-hidden', 'true');
       if (btn) btn.setAttribute('aria-expanded', 'false');
+      if (wasOpen) {
+        const target = btn || lastFocusedBeforeSidebar;
+        if (target && typeof target.focus === 'function') target.focus();
+      }
+      lastFocusedBeforeSidebar = null;
     }
 
     function toggleGlobalSidebar() {
@@ -51875,9 +52023,9 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
             <div>
               <label for="auth-role" class="block text-[11px] font-bold text-[#B8C5D8] mb-1">Tipo de cuenta (Beta)</label>
               <select id="auth-role" class="w-full bg-[#101827] border border-[#243149] rounded-xl px-3 py-2.5 text-xs text-[#F4F7FC] focus:outline-none focus:border-[#4385F5]">
-                <option value="USER">Espectador (USER)</option>
+                <option value="VIEWER">Espectador (VIEWER)</option>
                 <option value="MODEL">Creador / Modelo (MODEL)</option>
-                <option value="STUDIO">Estudio (STUDIO)</option>
+                <option value="STUDIO">Estudio / Agencia (STUDIO)</option>
               </select>
             </div>
             <label class="flex items-start gap-2 text-[11px] text-[#B8C5D8] cursor-pointer">
@@ -51908,13 +52056,31 @@ Haz clic en "⚡ Laboratorio 26 Escenarios" para validar registro, edad, documen
 
   <script>
     let authModalMode = 'login';
+    let lastFocusedBeforeAuthModal = null;
     function openAuthModal(mode = 'login') {
+      lastFocusedBeforeAuthModal = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       switchAuthModalTab(mode);
-      document.getElementById('modal-auth')?.classList.remove('hidden');
+      const modal = document.getElementById('modal-auth');
+      if (modal) {
+        modal.classList.remove('hidden');
+        const firstInput = document.getElementById('auth-email');
+        if (firstInput) setTimeout(() => firstInput.focus(), 30);
+      }
     }
     function closeAuthModal() {
-      document.getElementById('modal-auth')?.classList.add('hidden');
+      const modal = document.getElementById('modal-auth');
+      if (modal) modal.classList.add('hidden');
+      if (lastFocusedBeforeAuthModal && typeof lastFocusedBeforeAuthModal.focus === 'function') {
+        lastFocusedBeforeAuthModal.focus();
+      }
+      lastFocusedBeforeAuthModal = null;
     }
+    document.addEventListener('keydown', (ev) => {
+      if (ev.key === 'Escape') {
+        const modal = document.getElementById('modal-auth');
+        if (modal && !modal.classList.contains('hidden')) closeAuthModal();
+      }
+    });
     function switchAuthModalTab(mode) {
       authModalMode = mode === 'register' ? 'register' : 'login';
       const isReg = authModalMode === 'register';
